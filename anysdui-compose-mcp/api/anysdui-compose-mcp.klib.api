@@ -1,0 +1,30 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <anysdui-kmp:anysdui-compose-mcp>
+final object dev.fediim.anysdui.compose.mcp.anysdui.generated/ComposeMcpRenderer : dev.fediim.anysdui.runtime/CatalogRenderer { // dev.fediim.anysdui.compose.mcp.anysdui.generated/ComposeMcpRenderer|null[0]
+    final val catalogId // dev.fediim.anysdui.compose.mcp.anysdui.generated/ComposeMcpRenderer.catalogId|{}catalogId[0]
+        final fun <get-catalogId>(): kotlin/String // dev.fediim.anysdui.compose.mcp.anysdui.generated/ComposeMcpRenderer.catalogId.<get-catalogId>|<get-catalogId>(){}[0]
+    final val supportedComponentNames // dev.fediim.anysdui.compose.mcp.anysdui.generated/ComposeMcpRenderer.supportedComponentNames|{}supportedComponentNames[0]
+        final fun <get-supportedComponentNames>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.compose.mcp.anysdui.generated/ComposeMcpRenderer.supportedComponentNames.<get-supportedComponentNames>|<get-supportedComponentNames>(){}[0]
+
+    final fun Render(dev.fediim.anysdui.validation/ComponentNode, dev.fediim.anysdui.runtime/RenderScope, androidx.compose.runtime/Composer?, kotlin/Int) // dev.fediim.anysdui.compose.mcp.anysdui.generated/ComposeMcpRenderer.Render|Render(dev.fediim.anysdui.validation.ComponentNode;dev.fediim.anysdui.runtime.RenderScope;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+}
+
+final object dev.fediim.anysdui.compose.mcp/McpCatalog // dev.fediim.anysdui.compose.mcp/McpCatalog|null[0]
+
+final val dev.fediim.anysdui.compose.mcp.anysdui.generated/dev_fediim_anysdui_compose_mcp_anysdui_generated_ComposeMcpRenderer$stableprop // dev.fediim.anysdui.compose.mcp.anysdui.generated/dev_fediim_anysdui_compose_mcp_anysdui_generated_ComposeMcpRenderer$stableprop|#static{}dev_fediim_anysdui_compose_mcp_anysdui_generated_ComposeMcpRenderer$stableprop[0]
+final val dev.fediim.anysdui.compose.mcp/dev_fediim_anysdui_compose_mcp_McpCatalog$stableprop // dev.fediim.anysdui.compose.mcp/dev_fediim_anysdui_compose_mcp_McpCatalog$stableprop|#static{}dev_fediim_anysdui_compose_mcp_McpCatalog$stableprop[0]
+final val dev.fediim.anysdui.compose.mcp/dev_fediim_anysdui_compose_mcp_Prepared_Ready$stableprop // dev.fediim.anysdui.compose.mcp/dev_fediim_anysdui_compose_mcp_Prepared_Ready$stableprop|#static{}dev_fediim_anysdui_compose_mcp_Prepared_Ready$stableprop[0]
+final val dev.fediim.anysdui.compose.mcp/dev_fediim_anysdui_compose_mcp_Prepared_Refused$stableprop // dev.fediim.anysdui.compose.mcp/dev_fediim_anysdui_compose_mcp_Prepared_Refused$stableprop|#static{}dev_fediim_anysdui_compose_mcp_Prepared_Refused$stableprop[0]
+
+final fun (dev.fediim.anysdui.validation/FunctionRegistry<dev.fediim.anysdui.runtime/SurfaceHost>).dev.fediim.anysdui.compose.mcp/registerMcpDataFunctions(): dev.fediim.anysdui.validation/FunctionRegistry<dev.fediim.anysdui.runtime/SurfaceHost> // dev.fediim.anysdui.compose.mcp/registerMcpDataFunctions|registerMcpDataFunctions@dev.fediim.anysdui.validation.FunctionRegistry<dev.fediim.anysdui.runtime.SurfaceHost>(){}[0]
+final fun dev.fediim.anysdui.compose.mcp.anysdui.generated/dev_fediim_anysdui_compose_mcp_anysdui_generated_ComposeMcpRenderer$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.mcp.anysdui.generated/dev_fediim_anysdui_compose_mcp_anysdui_generated_ComposeMcpRenderer$stableprop_getter|dev_fediim_anysdui_compose_mcp_anysdui_generated_ComposeMcpRenderer$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.mcp/McpApp(kotlinx.serialization.json/JsonElement?, kotlinx.serialization.json/JsonElement?, kotlinx.serialization.json/JsonArray?, kotlinx.serialization.json/JsonObject?, kotlinx.serialization.json/JsonObject?, kotlinx.serialization.json/JsonObject?, kotlinx.serialization.json/JsonObject?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.fediim.anysdui.compose.mcp/McpApp|McpApp(kotlinx.serialization.json.JsonElement?;kotlinx.serialization.json.JsonElement?;kotlinx.serialization.json.JsonArray?;kotlinx.serialization.json.JsonObject?;kotlinx.serialization.json.JsonObject?;kotlinx.serialization.json.JsonObject?;kotlinx.serialization.json.JsonObject?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.fediim.anysdui.compose.mcp/dev_fediim_anysdui_compose_mcp_McpCatalog$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.mcp/dev_fediim_anysdui_compose_mcp_McpCatalog$stableprop_getter|dev_fediim_anysdui_compose_mcp_McpCatalog$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.mcp/dev_fediim_anysdui_compose_mcp_Prepared_Ready$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.mcp/dev_fediim_anysdui_compose_mcp_Prepared_Ready$stableprop_getter|dev_fediim_anysdui_compose_mcp_Prepared_Ready$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.mcp/dev_fediim_anysdui_compose_mcp_Prepared_Refused$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.mcp/dev_fediim_anysdui_compose_mcp_Prepared_Refused$stableprop_getter|dev_fediim_anysdui_compose_mcp_Prepared_Refused$stableprop_getter(){}[0]

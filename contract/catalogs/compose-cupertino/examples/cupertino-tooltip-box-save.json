@@ -1,0 +1,39 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "save_tip",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "save_tip",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoTooltipBox",
+                    "label": "About saving",
+                    "tooltip": "tip",
+                    "content": "save"
+                },
+                {
+                    "id": "tip",
+                    "component": "CupertinoTooltip",
+                    "text": "Save the file"
+                },
+                {
+                    "id": "save",
+                    "component": "CupertinoButton",
+                    "label": "Save",
+                    "onClick": {
+                        "event": {
+                            "name": "save_tapped"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+]

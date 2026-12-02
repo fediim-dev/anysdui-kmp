@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Loading">
+<style>
+.d{animation:b 1.2s ease-in-out infinite}.d2{animation-delay:.15s}.d3{animation-delay:.3s}
+.e{animation:l 2.4s ease-in-out infinite}
+@keyframes b{0%,60%,100%{transform:none}30%{transform:translateY(-3px)}}
+@keyframes l{0%,100%{transform:none}50%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.d,.e{animation:none}}
+</style>
+<rect width="64" height="64" rx="15" fill="#ff3d8b"/><rect x="17" y="16" width="11" height="9" rx="2.5" fill="#fff"/><rect x="36" y="16" width="11" height="9" rx="2.5" fill="#fff"/><rect x="10" y="22" width="44" height="30" rx="7" fill="#fff"/>
+<g class="e"><rect x="22" y="29" width="6.5" height="8" rx="3.25" fill="#ff3d8b"/><rect x="36.5" y="29" width="6.5" height="8" rx="3.25" fill="#ff3d8b"/></g>
+<circle class="d" cx="26" cy="45" r="1.8" fill="#ff3d8b"/><circle class="d d2" cx="32" cy="45" r="1.8" fill="#ff3d8b"/><circle class="d d3" cx="38" cy="45" r="1.8" fill="#ff3d8b"/>
+</svg>

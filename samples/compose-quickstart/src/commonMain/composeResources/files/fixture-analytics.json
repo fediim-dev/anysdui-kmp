@@ -1,0 +1,125 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "quickstart_analytics",
+      "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "quickstart_analytics",
+      "components": [
+        {
+          "id": "root",
+          "component": "M3Card",
+          "content": [
+            "analytics_column"
+          ],
+          "modifier": [
+            {
+              "all": 16,
+              "type": "padding"
+            }
+          ]
+        },
+        {
+          "id": "analytics_column",
+          "component": "M3Column",
+          "spacing": 16,
+          "content": [
+            "analytics_title",
+            "analytics_chart",
+            "analytics_markdown"
+          ]
+        },
+        {
+          "id": "analytics_title",
+          "component": "M3Text",
+          "text": "Monthly Performance Analytics",
+          "style": {
+            "type": "typography",
+            "value": "headlineSmall"
+          }
+        },
+        {
+          "id": "analytics_chart",
+          "@catalogId": "urn:anysdui:compose-charts:1.0.0",
+          "component": "LineChart",
+          "label": "Monthly Growth and Conversions",
+          "series": {
+            "@path": "/analytics/series"
+          },
+          "xLabels": {
+            "@path": "/analytics/xLabels"
+          },
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            },
+            {
+              "type": "size",
+              "height": 220
+            },
+            {
+              "all": 8,
+              "type": "padding"
+            }
+          ],
+          "onPointSelected": {
+            "event": {
+              "name": "analytics_point_selected"
+            }
+          }
+        },
+        {
+          "id": "analytics_markdown",
+          "@catalogId": "urn:anysdui:compose-markdown:1.0.0",
+          "component": "Markdown",
+          "text": "### Performance Highlights\n\n- **Active Users**: Up **24%** month over month\n- **Conversion Rate**: Stable at **3.8%**\n- **System Status**: All services operational\n\n> *Analytics updated daily at 00:00 UTC.*"
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.0",
+    "updateDataModel": {
+      "surfaceId": "quickstart_analytics",
+      "path": "/",
+      "value": {
+        "analytics": {
+          "series": [
+            {
+              "name": "Active Users",
+              "values": [
+                120,
+                145,
+                190,
+                240,
+                310
+              ]
+            },
+            {
+              "name": "Conversions",
+              "values": [
+                12,
+                18,
+                22,
+                29,
+                42
+              ]
+            }
+          ],
+          "xLabels": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May"
+          ]
+        }
+      }
+    }
+  }
+]

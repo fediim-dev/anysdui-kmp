@@ -1,0 +1,138 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build & Conformance Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cache Gradle
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/*.versions.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/*.versions.toml') }}-
+            gradle-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Check Workflow Hardening
+        run: make workflow-check
+
+      - name: Guard Publication Tasks
+        run: tools/verify-publication.sh --guard-only
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Check Agent Skills Match Catalogs
+        run: |
+          python -m pip install --require-hashes --only-binary :all: -r tools/catalog-skills/uv-requirements.txt
+          make catalog-skills-check
+
+      - name: Check Prompt Sizes (RD-28)
+        run: make prompt-size-check
+
+      - name: Set up Node 20
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+
+      - name: Install Docs Check Tooling
+        run: npm ci --ignore-scripts --prefix tools/docs-check
+
+      - name: Install Playwright Chromium
+        run: tools/docs-check/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Install MkDocs
+        run: make docs-install
+
+      - name: Check Docs (Strict Build + Mermaid)
+        run: make docs-check
+
+      - name: Run Multi-Module JVM Unit Tests
+        run: ./gradlew --continue :sample-designsystem:kspCommonMainKotlinMetadata :anysdui-protocol:jvmTest :anysdui-a2a:jvmTest :anysdui-agent:jvmTest :anysdui-agent-a2a:jvmTest :anysdui-runtime:jvmTest :anysdui-validation:jvmTest :anysdui-transport-ktor:jvmTest :anysdui-processor:test :anysdui-compose-material3:jvmTest :anysdui-compose-foundation:jvmTest :anysdui-compose-material:jvmTest :sample-designsystem:jvmTest :anysdui-compose-3d:jvmTest :anysdui-compose-charts:jvmTest :anysdui-compose-cupertino:jvmTest :anysdui-compose-markdown:jvmTest :anysdui-compose-basic:jvmTest :anysdui-compose-basic:jsBrowserTest :anysdui-compose-basic:wasmJsBrowserTest :anysdui-compose-mcp:jvmTest :anysdui-compose-mcp:jsBrowserTest :anysdui-compose-mcp:wasmJsBrowserTest :anysdui-compose-xr:jvmTest :anysdui-theme-import:test :anysdui-annotations:compileKotlinJvm :anysdui-compose-testing:compileKotlinJvm :anysdui-compose-media:compileKotlinJvm
+
+      - name: Check Binary Compatibility (ABI)
+        run: |
+          tools/verify-publication.sh --check-abi-dumps
+          make abi-check
+
+      - name: Run A2UI Conformance Suite
+        run: ./gradlew :anysdui-protocol:jvmTest --tests "dev.fediim.anysdui.protocol.A2uiConformanceTest"
+
+      - name: Run Upstream A2UI Conformance Suite
+        run: ./gradlew :anysdui-runtime:jvmTest --tests "*A2uiUpstreamConformanceTest*"
+
+      - name: Compile Android Targets (published modules)
+        run: ./gradlew --continue :anysdui-a2a:compileAndroidMain :anysdui-agent:compileAndroidMain :anysdui-annotations:compileAndroidMain :anysdui-compose-3d:compileAndroidMain :anysdui-compose-basic:compileAndroidMain :anysdui-compose-charts:compileAndroidMain :anysdui-compose-cupertino:compileAndroidMain :anysdui-compose-foundation:compileAndroidMain :anysdui-compose-markdown:compileAndroidMain :anysdui-compose-material:compileAndroidMain :anysdui-compose-material3:compileAndroidMain :anysdui-compose-mcp:compileAndroidMain :anysdui-compose-media:compileAndroidMain :anysdui-compose-testing:compileAndroidMain :anysdui-compose-xr:compileAndroidMain :anysdui-protocol:compileAndroidMain :anysdui-runtime:compileAndroidMain :anysdui-transport-ktor:compileAndroidMain :anysdui-validation:compileAndroidMain
+
+      - name: Compile Web Test Sources (JS + WasmJs)
+        run: ./gradlew :anysdui-a2a:compileTestKotlinJs :anysdui-a2a:compileTestKotlinWasmJs :anysdui-agent:compileTestKotlinJs :anysdui-agent:compileTestKotlinWasmJs :anysdui-agent-a2a:compileTestKotlinJs :anysdui-agent-a2a:compileTestKotlinWasmJs :sample-designsystem:compileTestKotlinJs :sample-designsystem:compileTestKotlinWasmJs :anysdui-compose-material3:compileTestKotlinJs :anysdui-compose-material3:compileTestKotlinWasmJs :anysdui-compose-material:compileTestKotlinJs :anysdui-compose-material:compileTestKotlinWasmJs :anysdui-runtime:compileTestKotlinJs :anysdui-runtime:compileTestKotlinWasmJs :anysdui-validation:compileTestKotlinJs :anysdui-validation:compileTestKotlinWasmJs :anysdui-protocol:compileTestKotlinJs :anysdui-protocol:compileTestKotlinWasmJs :anysdui-compose-3d:compileTestKotlinJs :anysdui-compose-3d:compileTestKotlinWasmJs :anysdui-compose-basic:compileTestKotlinJs :anysdui-compose-basic:compileTestKotlinWasmJs :anysdui-compose-mcp:compileTestKotlinJs :anysdui-compose-mcp:compileTestKotlinWasmJs :anysdui-compose-testing:compileKotlinJs :anysdui-compose-testing:compileKotlinWasmJs :anysdui-compose-charts:compileKotlinJs :anysdui-compose-charts:compileKotlinWasmJs :anysdui-compose-cupertino:compileKotlinJs :anysdui-compose-cupertino:compileKotlinWasmJs :anysdui-compose-markdown:compileKotlinJs :anysdui-compose-markdown:compileKotlinWasmJs :anysdui-compose-media:compileKotlinJs :anysdui-compose-media:compileKotlinWasmJs :anysdui-annotations:compileKotlinJs :anysdui-annotations:compileKotlinWasmJs :anysdui-compose-foundation:compileKotlinJs :anysdui-compose-foundation:compileKotlinWasmJs :anysdui-transport-ktor:compileKotlinJs :anysdui-transport-ktor:compileKotlinWasmJs :anysdui-compose-xr:compileKotlinJs :anysdui-compose-xr:compileKotlinWasmJs
+
+  # iOS klibs can only be built on macOS (CONSTRAINTS.md C7). Compile tasks only: no publishing, no secrets.
+  ios-compile:
+    name: iOS Compile
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cache Gradle
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.konan
+          key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/*.versions.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/*.versions.toml') }}-
+            gradle-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Compile iOS Targets (published modules)
+        run: ./gradlew --continue :anysdui-a2a:compileKotlinIosArm64 :anysdui-a2a:compileKotlinIosSimulatorArm64 :anysdui-agent:compileKotlinIosArm64 :anysdui-agent:compileKotlinIosSimulatorArm64 :anysdui-annotations:compileKotlinIosArm64 :anysdui-annotations:compileKotlinIosSimulatorArm64 :anysdui-compose-3d:compileKotlinIosArm64 :anysdui-compose-3d:compileKotlinIosSimulatorArm64 :anysdui-compose-basic:compileKotlinIosArm64 :anysdui-compose-basic:compileKotlinIosSimulatorArm64 :anysdui-compose-charts:compileKotlinIosArm64 :anysdui-compose-charts:compileKotlinIosSimulatorArm64 :anysdui-compose-cupertino:compileKotlinIosArm64 :anysdui-compose-cupertino:compileKotlinIosSimulatorArm64 :anysdui-compose-foundation:compileKotlinIosArm64 :anysdui-compose-foundation:compileKotlinIosSimulatorArm64 :anysdui-compose-markdown:compileKotlinIosArm64 :anysdui-compose-markdown:compileKotlinIosSimulatorArm64 :anysdui-compose-material:compileKotlinIosArm64 :anysdui-compose-material:compileKotlinIosSimulatorArm64 :anysdui-compose-material3:compileKotlinIosArm64 :anysdui-compose-material3:compileKotlinIosSimulatorArm64 :anysdui-compose-mcp:compileKotlinIosArm64 :anysdui-compose-mcp:compileKotlinIosSimulatorArm64 :anysdui-compose-media:compileKotlinIosArm64 :anysdui-compose-media:compileKotlinIosSimulatorArm64 :anysdui-compose-testing:compileKotlinIosArm64 :anysdui-compose-testing:compileKotlinIosSimulatorArm64 :anysdui-compose-xr:compileKotlinIosArm64 :anysdui-compose-xr:compileKotlinIosSimulatorArm64 :anysdui-protocol:compileKotlinIosArm64 :anysdui-protocol:compileKotlinIosSimulatorArm64 :anysdui-runtime:compileKotlinIosArm64 :anysdui-runtime:compileKotlinIosSimulatorArm64 :anysdui-transport-ktor:compileKotlinIosArm64 :anysdui-transport-ktor:compileKotlinIosSimulatorArm64 :anysdui-validation:compileKotlinIosArm64 :anysdui-validation:compileKotlinIosSimulatorArm64

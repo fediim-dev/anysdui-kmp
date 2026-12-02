@@ -1,0 +1,50 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "price",
+            "catalogId": "urn:anysdui:compose-charts:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "price",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Sparkline",
+                    "values": {
+                        "@path": "/price/week"
+                    },
+                    "label": "Price over the last 7 days",
+                    "modifier": [
+                        {
+                            "type": "size",
+                            "width": 96,
+                            "height": 24
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "price",
+            "path": "/price",
+            "value": {
+                "week": [
+                    101.2,
+                    99.8,
+                    102.5,
+                    103.1,
+                    102.9,
+                    104.4,
+                    105.0
+                ]
+            }
+        }
+    }
+]

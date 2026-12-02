@@ -1,0 +1,82 @@
+{
+  "test_express_compile_single_catalog_create_surface_has_catalog_id": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_component_catalog_override": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_same_component_name_in_two_catalogs": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_function_catalog_override_in_expression_and_action": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_standalone_function_catalog_override": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_unknown_component_catalog_override_fails": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_component_not_in_overridden_catalog_fails": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_unknown_function_catalog_override_fails": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_decompile_mixed_catalog_components_and_functions": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_decompile_omits_redundant_catalog_id": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_unannotated_call_in_overridden_component_uses_surface_catalog": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_unannotated_call_not_in_surface_catalog_fails": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_decompile_function_catalog_differs_from_surface": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_create_format_rejects_duplicate_catalog_ids": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_catalog_override_rejected_below_v1_0": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_parse_response_mixed_catalogs": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_variable_holding_function_call_with_catalog_override": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_variable_holding_function_call_missing_from_named_catalog_fails": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_variable_holding_function_call_naming_unknown_catalog_fails": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_compile_variable_holding_event_with_catalog_id_fails": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "test_direct_json_snippet_is_deterministic": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_direct_json_snippet_names_its_sentinel_tag": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_snippet_describes_every_envelope_without_an_allowlist": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_snippet_describes_only_the_allowed_envelopes": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_snippet_names_both_catalogs_and_their_ids": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_snippet_names_every_component_of_the_catalog": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_snippet_names_every_function_of_the_catalog": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_snippet_omits_a_pruned_component": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_snippet_omits_a_pruned_function": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_snippet_renders_multi_catalog_examples": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_snippet_renders_supplied_examples": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_snippet_with_two_catalogs_and_pruning": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_snippet_without_examples_carries_no_example": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares the prompt verbatim to upstream's golden (expect_file); AnySDUI's Direct JSON prompt format is its own (RFC-0008 §16), pinned by the SDK's own prompt tests (operator decision 2026-10-20, #1208)"
+  },
+  "test_snippet_preserves_supplied_example_order": {
+    "issue": 820,
+    "reason": "standing deviation: the case compares a supplied example verbatim to upstream's spaced JSON layout (missing \"component\": \"Chart\",); the SDK writes examples compactly (DirectJsonPromptGenerator), so the miss is layout, not order. Example order is pinned by the SDK's own DirectJsonPromptGeneratorTest.partsComeInTheOrderGiven (RFC-0008 §16; #1208)."
+  }
+}

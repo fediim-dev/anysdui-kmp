@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anysdui.fediim.dev/schemas/v1.0/extensions/anysdui_xr_panel.schema.json",
+  "title": "AnySDUI XR SpatialPanel Extension",
+  "description": "Optional spatial panel configuration carried in createSurface.metadata.extensions.anysdui_xr_panel.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "widthDp": {
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 4096,
+      "default": 1280,
+      "description": "Initial panel width in density-independent pixels."
+    },
+    "heightDp": {
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 4096,
+      "default": 800,
+      "description": "Initial panel height in density-independent pixels."
+    },
+    "offsetDp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number", "minimum": -2000, "maximum": 2000, "default": 0 },
+        "y": { "type": "number", "minimum": -2000, "maximum": 2000, "default": 0 },
+        "z": { "type": "number", "minimum": -2000, "maximum": 2000, "default": 0 }
+      },
+      "description": "Subspace offset in dp relative to the subspace origin."
+    },
+    "movable": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the user may grab and reposition the SpatialPanel in full space."
+    },
+    "resizable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the user may resize the SpatialPanel in full space."
+    },
+    "passthrough": {
+      "type": "string",
+      "enum": ["inherit", "preferred", "disabled"],
+      "default": "inherit",
+      "description": "Passthrough requested while the spatial panel is shown: preferred asks for passthrough, disabled asks for none, inherit leaves the app's and system's choice alone."
+    }
+  }
+}

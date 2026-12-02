@@ -1,0 +1,7 @@
+{
+  "_status": 401,
+  "_headers": {
+    "WWW-Authenticate": "Bearer realm=\"anysdui-a2a\", error=\"invalid_token\""
+  },
+  "_body": "Unauthorized"
+}

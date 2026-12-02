@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Success">
+<style>
+.b{animation:hop 1.6s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes hop{0%,55%,100%{transform:none}20%{transform:translateY(-4px)}35%{transform:translateY(0) scaleY(.97)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="64" height="64" rx="15" fill="#ff3d8b"/><g class="b"><rect x="17" y="16" width="11" height="9" rx="2.5" fill="#fff"/><rect x="36" y="16" width="11" height="9" rx="2.5" fill="#fff"/><rect x="10" y="22" width="44" height="30" rx="7" fill="#fff"/><path d="M21.5 39q3.25-6 6.5 0M36 39q3.25-6 6.5 0" fill="none" stroke="#ff3d8b" stroke-width="3.4" stroke-linecap="round"/></g>
+</svg>

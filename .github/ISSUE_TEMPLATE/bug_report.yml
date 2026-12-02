@@ -1,0 +1,81 @@
+name: Bug Report
+description: File a bug report for the AnySDUI Kotlin Multiplatform SDK
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in AnySDUI! Please fill in the details below so maintainers can reproduce and fix the issue quickly.
+        If this is a security vulnerability, please do NOT open a public issue — report it privately via `SECURITY.md` (`hello@anysdui.dev` or GitHub Security Advisories).
+  - type: input
+    id: version
+    attributes:
+      label: AnySDUI Version
+      description: Which version of AnySDUI are you using?
+      placeholder: "e.g., 1.0.0-alpha04"
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Primary Affected Module
+      description: Select the module closest to the issue.
+      options:
+        - anysdui-annotations / anysdui-processor (KSP)
+        - anysdui-protocol
+        - anysdui-validation
+        - anysdui-runtime
+        - anysdui-transport-ktor
+        - anysdui-a2a / anysdui-agent-a2a
+        - anysdui-agent
+        - anysdui-compose-foundation
+        - anysdui-compose-material / anysdui-compose-material3
+        - anysdui-compose-basic
+        - anysdui-compose-charts
+        - anysdui-compose-cupertino
+        - anysdui-compose-markdown
+        - anysdui-compose-media
+        - anysdui-compose-3d
+        - anysdui-compose-xr
+        - anysdui-compose-testing
+        - anysdui-compose-mcp
+        - anysdui-theme-import / sample-designsystem
+        - anysdui-bom / Gradle Setup
+    validations:
+      required: true
+  - type: checkboxes
+    id: targets
+    attributes:
+      label: Target Platform(s)
+      description: Which Kotlin Multiplatform targets are affected?
+      options:
+        - label: Android
+        - label: iOS (Arm64 / Simulator)
+        - label: Desktop JVM
+        - label: Web (WasmJs)
+        - label: Web (Kotlin/JS)
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Describe the bug clearly, including expected vs actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction Steps / Minimal Sample
+      description: Include steps, Kotlin snippet, or minimal A2UI JSON payload that reproduces the issue.
+      placeholder: |
+        1. Configure SurfaceHost with...
+        2. Apply message...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Stack Trace / Validation Errors
+      description: Paste any relevant compiler/KSP errors, stack traces, or validation diagnostics (remove any secrets or tokens).
+      render: text

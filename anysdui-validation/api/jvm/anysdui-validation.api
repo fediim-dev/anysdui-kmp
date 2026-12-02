@@ -1,0 +1,1866 @@
+public final class dev/fediim/anysdui/validation/AgentThemeResult : java/lang/Enum {
+	public static final field APPLIED Ldev/fediim/anysdui/validation/AgentThemeResult;
+	public static final field NO_SUCH_SURFACE Ldev/fediim/anysdui/validation/AgentThemeResult;
+	public static final field REFUSED_BY_POLICY Ldev/fediim/anysdui/validation/AgentThemeResult;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/validation/AgentThemeResult;
+	public static fun values ()[Ldev/fediim/anysdui/validation/AgentThemeResult;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/validation/AnysduiInternalApi : java/lang/annotation/Annotation {
+}
+
+public final class dev/fediim/anysdui/validation/BorderSpec {
+	public fun <init> (FLdev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/BrushSpec;)V
+	public synthetic fun <init> (FLdev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/BrushSpec;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun component2 ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun component3 ()Ldev/fediim/anysdui/validation/BrushSpec;
+	public final fun copy (FLdev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/BrushSpec;)Ldev/fediim/anysdui/validation/BorderSpec;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/BorderSpec;FLdev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/BrushSpec;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/BorderSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBrush ()Ldev/fediim/anysdui/validation/BrushSpec;
+	public final fun getColor ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun getWidth ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/BrushSpec {
+}
+
+public final class dev/fediim/anysdui/validation/BrushSpec$CustomShader : dev/fediim/anysdui/validation/BrushSpec {
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/validation/BrushSpec;Ljava/util/Map;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/validation/BrushSpec;Ljava/util/Map;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/validation/BrushSpec;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/validation/BrushSpec;Ljava/util/Map;Ljava/util/Map;)Ldev/fediim/anysdui/validation/BrushSpec$CustomShader;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/BrushSpec$CustomShader;Ljava/lang/String;Ldev/fediim/anysdui/validation/BrushSpec;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/BrushSpec$CustomShader;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColorUniforms ()Ljava/util/Map;
+	public final fun getFallback ()Ldev/fediim/anysdui/validation/BrushSpec;
+	public final fun getFloatUniforms ()Ljava/util/Map;
+	public final fun getSource ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/BrushSpec$LinearGradient : dev/fediim/anysdui/validation/BrushSpec {
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/Float;
+	public final fun component4 ()Ljava/lang/Float;
+	public final fun component5 ()Ljava/lang/Float;
+	public final fun component6 ()Ljava/lang/Float;
+	public final fun component7 ()Ljava/lang/Float;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;)Ldev/fediim/anysdui/validation/BrushSpec$LinearGradient;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/BrushSpec$LinearGradient;Ljava/util/List;Ljava/util/List;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/BrushSpec$LinearGradient;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAngleDegrees ()Ljava/lang/Float;
+	public final fun getColors ()Ljava/util/List;
+	public final fun getEndX ()Ljava/lang/Float;
+	public final fun getEndY ()Ljava/lang/Float;
+	public final fun getStartX ()Ljava/lang/Float;
+	public final fun getStartY ()Ljava/lang/Float;
+	public final fun getStops ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/BrushSpec$MeshGradient : dev/fediim/anysdui/validation/BrushSpec {
+	public fun <init> (IILjava/util/List;Ljava/util/List;Z)V
+	public synthetic fun <init> (IILjava/util/List;Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Z
+	public final fun copy (IILjava/util/List;Ljava/util/List;Z)Ldev/fediim/anysdui/validation/BrushSpec$MeshGradient;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/BrushSpec$MeshGradient;IILjava/util/List;Ljava/util/List;ZILjava/lang/Object;)Ldev/fediim/anysdui/validation/BrushSpec$MeshGradient;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBicubic ()Z
+	public final fun getColors ()Ljava/util/List;
+	public final fun getColumns ()I
+	public final fun getPositions ()Ljava/util/List;
+	public final fun getRows ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/BrushSpec$RadialGradient : dev/fediim/anysdui/validation/BrushSpec {
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/Float;
+	public final fun component4 ()Ljava/lang/Float;
+	public final fun component5 ()Ljava/lang/Float;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;)Ldev/fediim/anysdui/validation/BrushSpec$RadialGradient;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/BrushSpec$RadialGradient;Ljava/util/List;Ljava/util/List;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/BrushSpec$RadialGradient;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCenterX ()Ljava/lang/Float;
+	public final fun getCenterY ()Ljava/lang/Float;
+	public final fun getColors ()Ljava/util/List;
+	public final fun getRadius ()Ljava/lang/Float;
+	public final fun getStops ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/BrushSpec$Shader : dev/fediim/anysdui/validation/BrushSpec {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;FLdev/fediim/anysdui/validation/ColorSpec;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;FLdev/fediim/anysdui/validation/ColorSpec;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()F
+	public final fun component5 ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;FLdev/fediim/anysdui/validation/ColorSpec;)Ldev/fediim/anysdui/validation/BrushSpec$Shader;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/BrushSpec$Shader;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;FLdev/fediim/anysdui/validation/ColorSpec;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/BrushSpec$Shader;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColors ()Ljava/util/List;
+	public final fun getFallback ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun getPreset ()Ljava/lang/String;
+	public final fun getSpeed ()F
+	public final fun getUniforms ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/BrushSpec$Solid : dev/fediim/anysdui/validation/BrushSpec {
+	public fun <init> (Ldev/fediim/anysdui/validation/ColorSpec;)V
+	public final fun component1 ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun copy (Ldev/fediim/anysdui/validation/ColorSpec;)Ldev/fediim/anysdui/validation/BrushSpec$Solid;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/BrushSpec$Solid;Ldev/fediim/anysdui/validation/ColorSpec;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/BrushSpec$Solid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/BrushSpec$SweepGradient : dev/fediim/anysdui/validation/BrushSpec {
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Float;Ljava/lang/Float;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Float;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/Float;
+	public final fun component4 ()Ljava/lang/Float;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/lang/Float;Ljava/lang/Float;)Ldev/fediim/anysdui/validation/BrushSpec$SweepGradient;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/BrushSpec$SweepGradient;Ljava/util/List;Ljava/util/List;Ljava/lang/Float;Ljava/lang/Float;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/BrushSpec$SweepGradient;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCenterX ()Ljava/lang/Float;
+	public final fun getCenterY ()Ljava/lang/Float;
+	public final fun getColors ()Ljava/util/List;
+	public final fun getStops ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/CallableFrom : java/lang/Enum {
+	public static final field AGENT_ONLY Ldev/fediim/anysdui/validation/CallableFrom;
+	public static final field RENDERER_ONLY Ldev/fediim/anysdui/validation/CallableFrom;
+	public static final field RENDERER_OR_AGENT Ldev/fediim/anysdui/validation/CallableFrom;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/validation/CallableFrom;
+	public static fun values ()[Ldev/fediim/anysdui/validation/CallableFrom;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/CatalogIdentity {
+	public abstract fun getCatalogId ()Ljava/lang/String;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/validation/CatalogIdentity$DefaultImpls {
+	public static fun getSupportedCatalogIds (Ldev/fediim/anysdui/validation/CatalogIdentity;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/validation/CatalogRegistration {
+	public static final field Companion Ldev/fediim/anysdui/validation/CatalogRegistration$Companion;
+	public fun <init> (Ldev/fediim/anysdui/validation/CatalogIdentity;Ldev/fediim/anysdui/validation/CatalogValidator;)V
+	public final fun component1 ()Ldev/fediim/anysdui/validation/CatalogIdentity;
+	public final fun component2 ()Ldev/fediim/anysdui/validation/CatalogValidator;
+	public final fun copy (Ldev/fediim/anysdui/validation/CatalogIdentity;Ldev/fediim/anysdui/validation/CatalogValidator;)Ldev/fediim/anysdui/validation/CatalogRegistration;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/CatalogRegistration;Ldev/fediim/anysdui/validation/CatalogIdentity;Ldev/fediim/anysdui/validation/CatalogValidator;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/CatalogRegistration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCatalogId ()Ljava/lang/String;
+	public final fun getRenderer ()Ldev/fediim/anysdui/validation/CatalogIdentity;
+	public final fun getValidator ()Ldev/fediim/anysdui/validation/CatalogValidator;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/CatalogRegistration$Companion {
+	public final fun checkPrecedence (Ldev/fediim/anysdui/validation/CatalogIdentity;Ldev/fediim/anysdui/validation/SduiValidator;)V
+	public final fun toValidator (Ljava/util/List;)Ldev/fediim/anysdui/validation/SduiValidator;
+}
+
+public final class dev/fediim/anysdui/validation/CatalogRegistrationKt {
+	public static final fun toValidator (Ljava/util/List;)Ldev/fediim/anysdui/validation/SduiValidator;
+}
+
+public final class dev/fediim/anysdui/validation/CatalogResolution$Resolved : dev/fediim/anysdui/validation/CatalogResolution {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/validation/CatalogResolution$Resolved;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/CatalogResolution$Resolved;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/CatalogResolution$Resolved;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCatalogId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/CatalogResolution$Unresolved : dev/fediim/anysdui/validation/CatalogResolution {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/validation/CatalogResolution$Unresolved;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/CatalogResolution$Unresolved;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/CatalogResolution$Unresolved;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetailCode ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getPathSuffix ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/CatalogValidator : dev/fediim/anysdui/validation/SduiValidator {
+	public static final field Companion Ldev/fediim/anysdui/validation/CatalogValidator$Companion;
+	public static final field MAX_MODIFIER_OPS I
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun canValidate (Ljava/lang/String;)Z
+	public fun childReferenceField (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public fun childReferences (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/List;
+	public final fun getCatalogId ()Ljava/lang/String;
+	public final fun getColorTokens ()Ljava/util/Set;
+	public final fun getComponents ()Ljava/util/Map;
+	public final fun getDefs ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getIconTokens ()Ljava/util/Set;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+	public final fun getTypographyTokens ()Ljava/util/Set;
+	public final fun validateBrushRef (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun validateBrushRef$default (Ldev/fediim/anysdui/validation/CatalogValidator;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public final fun validateColorRef (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun validateColorRef$default (Ldev/fediim/anysdui/validation/CatalogValidator;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public fun validateComponent (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Ljava/util/List;
+	public final fun validateDimenRef (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun validateDimenRef$default (Ldev/fediim/anysdui/validation/CatalogValidator;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public final fun validateElevationRef (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun validateElevationRef$default (Ldev/fediim/anysdui/validation/CatalogValidator;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public final fun validateIconRef (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun validateIconRef$default (Ldev/fediim/anysdui/validation/CatalogValidator;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public final fun validateShapeRef (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun validateShapeRef$default (Ldev/fediim/anysdui/validation/CatalogValidator;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public final fun validateTextStyleOverride (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun validateTextStyleOverride$default (Ldev/fediim/anysdui/validation/CatalogValidator;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public fun validateTree (Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/validation/ValidationMode;Ljava/lang/String;)Ldev/fediim/anysdui/validation/ValidationResult;
+	public final fun validateTypographyRef (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun validateTypographyRef$default (Ldev/fediim/anysdui/validation/CatalogValidator;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public fun valueProperties (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/Set;
+}
+
+public final class dev/fediim/anysdui/validation/CatalogValidator$Companion {
+	public final fun fromJsonObject (Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/validation/CatalogValidator;
+	public static synthetic fun fromJsonObject$default (Ldev/fediim/anysdui/validation/CatalogValidator$Companion;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/CatalogValidator;
+	public final fun fromJsonString (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/validation/CatalogValidator;
+	public static synthetic fun fromJsonString$default (Ldev/fediim/anysdui/validation/CatalogValidator$Companion;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/CatalogValidator;
+	public final fun getDECLARED_MODIFIER_OPS ()Ljava/util/Set;
+	public final fun validateThemeSpec (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun validateThemeSpec$default (Ldev/fediim/anysdui/validation/CatalogValidator$Companion;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/validation/CatalogValidator$ComponentDefinition {
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/util/Set;Ljava/util/List;Ljava/util/List;Ljava/util/Set;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/util/Set;Ljava/util/List;Ljava/util/List;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/Set;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/Set;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;Ljava/util/Set;Ljava/util/List;Ljava/util/List;Ljava/util/Set;)Ldev/fediim/anysdui/validation/CatalogValidator$ComponentDefinition;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/CatalogValidator$ComponentDefinition;Ljava/lang/String;Ljava/util/Map;Ljava/util/Set;Ljava/util/List;Ljava/util/List;Ljava/util/Set;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/CatalogValidator$ComponentDefinition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowedChildren ()Ljava/util/List;
+	public final fun getAllowedParents ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOwnEnvelopeKeys ()Ljava/util/Set;
+	public final fun getProperties ()Ljava/util/Map;
+	public final fun getRequired ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/CatalogValidator$PropertyDefinition {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/validation/CatalogValidator$PropertyDefinition;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/CatalogValidator$PropertyDefinition;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/CatalogValidator$PropertyDefinition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnumValues ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRef ()Ljava/lang/String;
+	public final fun getSchema ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/CatalogValidatorKt {
+	public static final fun validateThemeSpec (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun validateThemeSpec$default (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/validation/CheckResult {
+	public fun <init> (ZLjava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/validation/CheckSeverity;)V
+	public synthetic fun <init> (ZLjava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/validation/CheckSeverity;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ldev/fediim/anysdui/validation/CheckSeverity;
+	public final fun copy (ZLjava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/validation/CheckSeverity;)Ldev/fediim/anysdui/validation/CheckResult;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/CheckResult;ZLjava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/validation/CheckSeverity;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/CheckResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getSeverity ()Ldev/fediim/anysdui/validation/CheckSeverity;
+	public fun hashCode ()I
+	public final fun isValid ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/CheckScope {
+	public fun getRegexBudget ()Ldev/fediim/anysdui/validation/RegexStepBudget;
+	public abstract fun refusesText (Ljava/lang/String;)Z
+	public abstract fun requiringAgentAnswers (Lkotlin/jvm/functions/Function0;)Z
+	public abstract fun resolveValue (Lkotlinx/serialization/json/JsonElement;)Lkotlinx/serialization/json/JsonElement;
+}
+
+public final class dev/fediim/anysdui/validation/CheckScope$DefaultImpls {
+	public static fun getRegexBudget (Ldev/fediim/anysdui/validation/CheckScope;)Ldev/fediim/anysdui/validation/RegexStepBudget;
+}
+
+public final class dev/fediim/anysdui/validation/CheckSeverity : java/lang/Enum {
+	public static final field ERROR Ldev/fediim/anysdui/validation/CheckSeverity;
+	public static final field INFO Ldev/fediim/anysdui/validation/CheckSeverity;
+	public static final field WARNING Ldev/fediim/anysdui/validation/CheckSeverity;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/validation/CheckSeverity;
+	public static fun values ()[Ldev/fediim/anysdui/validation/CheckSeverity;
+}
+
+public final class dev/fediim/anysdui/validation/ChecksEvaluator {
+	public static final field INSTANCE Ldev/fediim/anysdui/validation/ChecksEvaluator;
+	public final fun evaluateCondition (Lkotlinx/serialization/json/JsonElement;Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/validation/CheckScope;)Z
+	public final fun evaluateFunctionCall (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/validation/CheckScope;)Z
+	public final fun evaluateRule (Lkotlinx/serialization/json/JsonElement;Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/validation/CheckScope;)Ldev/fediim/anysdui/validation/CheckResult;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/ColorSpec {
+}
+
+public final class dev/fediim/anysdui/validation/ColorSpec$Literal : dev/fediim/anysdui/validation/ColorSpec {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Ldev/fediim/anysdui/validation/ColorSpec$Literal;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ColorSpec$Literal;IILjava/lang/Object;)Ldev/fediim/anysdui/validation/ColorSpec$Literal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgb ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ColorSpec$Token : dev/fediim/anysdui/validation/ColorSpec {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Float;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Float;
+	public final fun copy (Ljava/lang/String;Ljava/lang/Float;)Ldev/fediim/anysdui/validation/ColorSpec$Token;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ColorSpec$Token;Ljava/lang/String;Ljava/lang/Float;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ColorSpec$Token;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlpha ()Ljava/lang/Float;
+	public final fun getToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ColorToken {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/validation/ColorToken;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ColorToken;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ColorToken;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDark ()Ljava/lang/String;
+	public final fun getLight ()Ljava/lang/String;
+	public final fun getRef ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ComponentIntegrityKt {
+	public static final fun isComponentIdentifier (Ljava/lang/String;)Z
+	public static final fun strictGraphErrors (Ldev/fediim/anysdui/validation/SduiValidator;Ljava/util/Map;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public static final fun strictMessageErrors (Ljava/util/List;Ljava/lang/String;)Ljava/util/List;
+}
+
+public class dev/fediim/anysdui/validation/ComponentNode {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public final fun get (Ljava/lang/String;)Lkotlinx/serialization/json/JsonElement;
+	public final fun getComponent ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getProps ()Lkotlinx/serialization/json/JsonObject;
+}
+
+public final class dev/fediim/anysdui/validation/ComponentOverrideSpec {
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/validation/ComponentStyleSpec;Ljava/util/Map;Ljava/util/Map;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/validation/ComponentStyleSpec;Ljava/util/Map;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/validation/ComponentStyleSpec;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (Ldev/fediim/anysdui/validation/ComponentStyleSpec;Ljava/util/Map;Ljava/util/Map;)Ldev/fediim/anysdui/validation/ComponentOverrideSpec;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ComponentOverrideSpec;Ldev/fediim/anysdui/validation/ComponentStyleSpec;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ComponentOverrideSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefaults ()Ldev/fediim/anysdui/validation/ComponentStyleSpec;
+	public final fun getStates ()Ljava/util/Map;
+	public final fun getVariants ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ComponentStyleSpec {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/validation/ModifierOrder;)V
+	public synthetic fun <init> (Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/validation/ModifierOrder;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component4 ()Ldev/fediim/anysdui/validation/ModifierOrder;
+	public final fun copy (Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/validation/ModifierOrder;)Ldev/fediim/anysdui/validation/ComponentStyleSpec;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ComponentStyleSpec;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/validation/ModifierOrder;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ComponentStyleSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getModifier ()Ljava/util/List;
+	public final fun getModifierOrder ()Ldev/fediim/anysdui/validation/ModifierOrder;
+	public final fun getProperties ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getStateLayer ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/CompositeCatalogValidator : dev/fediim/anysdui/validation/SduiValidator {
+	public static final field Companion Ldev/fediim/anysdui/validation/CompositeCatalogValidator$Companion;
+	public fun <init> (Ljava/util/List;)V
+	public fun canValidate (Ljava/lang/String;)Z
+	public fun childReferenceField (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public fun childReferences (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/List;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+	public final fun getValidators ()Ljava/util/List;
+	public fun validateComponent (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Ljava/util/List;
+	public fun validateTree (Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/validation/ValidationMode;Ljava/lang/String;)Ldev/fediim/anysdui/validation/ValidationResult;
+	public fun valueProperties (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/Set;
+}
+
+public final class dev/fediim/anysdui/validation/CompositeCatalogValidator$Companion {
+	public final fun of ([Ldev/fediim/anysdui/validation/CatalogValidator;)Ldev/fediim/anysdui/validation/CompositeCatalogValidator;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/DimenSpec {
+}
+
+public final class dev/fediim/anysdui/validation/DimenSpec$Literal : dev/fediim/anysdui/validation/DimenSpec {
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Ldev/fediim/anysdui/validation/DimenSpec$Literal;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/DimenSpec$Literal;FILjava/lang/Object;)Ldev/fediim/anysdui/validation/DimenSpec$Literal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/DimenSpec$Token : dev/fediim/anysdui/validation/DimenSpec {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/validation/DimenSpec$Token;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/DimenSpec$Token;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/DimenSpec$Token;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/DimenToken {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Float;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Float;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Float;Ljava/lang/String;)Ldev/fediim/anysdui/validation/DimenToken;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/DimenToken;Ljava/lang/Float;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/DimenToken;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRef ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/Float;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/EffectiveComponentNode : dev/fediim/anysdui/validation/ComponentNode {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/validation/ComponentNode;Ljava/util/Set;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/validation/ComponentNode;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getActiveStates ()Ljava/util/Set;
+	public final fun getRawNode ()Ldev/fediim/anysdui/validation/ComponentNode;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/ElevationSpec {
+}
+
+public final class dev/fediim/anysdui/validation/ElevationSpec$Literal : dev/fediim/anysdui/validation/ElevationSpec {
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Ldev/fediim/anysdui/validation/ElevationSpec$Literal;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ElevationSpec$Literal;FILjava/lang/Object;)Ldev/fediim/anysdui/validation/ElevationSpec$Literal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ElevationSpec$Token : dev/fediim/anysdui/validation/ElevationSpec {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ElevationSpec$Token;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ElevationSpec$Token;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ElevationSpec$Token;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ElevationToken {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Float;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Float;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Float;Ljava/lang/String;)Ldev/fediim/anysdui/validation/ElevationToken;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ElevationToken;Ljava/lang/Float;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ElevationToken;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRef ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/Float;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ExpressionPart$Call : dev/fediim/anysdui/validation/ExpressionPart {
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;)Ldev/fediim/anysdui/validation/ExpressionPart$Call;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ExpressionPart$Call;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ExpressionPart$Call;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgs ()Ljava/util/Map;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ExpressionPart$Literal : dev/fediim/anysdui/validation/ExpressionPart {
+	public fun <init> (Lkotlinx/serialization/json/JsonPrimitive;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonPrimitive;
+	public final fun copy (Lkotlinx/serialization/json/JsonPrimitive;)Ldev/fediim/anysdui/validation/ExpressionPart$Literal;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ExpressionPart$Literal;Lkotlinx/serialization/json/JsonPrimitive;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ExpressionPart$Literal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Lkotlinx/serialization/json/JsonPrimitive;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ExpressionPart$Path : dev/fediim/anysdui/validation/ExpressionPart {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ExpressionPart$Path;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ExpressionPart$Path;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ExpressionPart$Path;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/FunctionHost {
+	public abstract fun applyAgentMode (Ljava/lang/String;Ldev/fediim/anysdui/validation/ThemeMode;)Ldev/fediim/anysdui/validation/AgentThemeResult;
+	public abstract fun applyAgentTheme (Ljava/lang/String;Ldev/fediim/anysdui/validation/ThemeSpec;)Ldev/fediim/anysdui/validation/AgentThemeResult;
+	public abstract fun getMaxThemeChars ()I
+	public abstract fun getModel3dController (Ljava/lang/String;)Ldev/fediim/anysdui/validation/Model3dCameraController;
+	public abstract fun getThemePolicy ()Ldev/fediim/anysdui/validation/ThemePolicy;
+	public abstract fun offerUrlHandOff (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/fediim/anysdui/validation/FunctionRegistry {
+	public static final field Companion Ldev/fediim/anysdui/validation/FunctionRegistry$Companion;
+	public fun <init> ()V
+	public final fun get (Ljava/lang/String;)Ldev/fediim/anysdui/validation/RegisteredFunction;
+	public final fun register (Ldev/fediim/anysdui/validation/RegisteredFunction;)V
+	public final fun register (Ldev/fediim/anysdui/validation/RegisteredFunction;Ljava/util/Set;)V
+}
+
+public final class dev/fediim/anysdui/validation/FunctionRegistry$Companion {
+	public final fun default (Lkotlin/jvm/functions/Function1;)Ldev/fediim/anysdui/validation/FunctionRegistry;
+	public static synthetic fun default$default (Ldev/fediim/anysdui/validation/FunctionRegistry$Companion;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/FunctionRegistry;
+}
+
+public final class dev/fediim/anysdui/validation/JsonDepthGuardKt {
+	public static final field MAX_JSON_DEPTH I
+	public static final fun exceedsJsonDepth (Ljava/lang/String;I)Z
+	public static synthetic fun exceedsJsonDepth$default (Ljava/lang/String;IILjava/lang/Object;)Z
+}
+
+public abstract interface class dev/fediim/anysdui/validation/Model3dCameraController {
+	public abstract fun frameContent ()V
+	public abstract fun resetCamera ()V
+	public abstract fun setCamera (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;)V
+}
+
+public abstract interface class dev/fediim/anysdui/validation/ModifierOp {
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Align : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ModifierOp$Align;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Align;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Align;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlignment ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$AlignHorizontally : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ModifierOp$AlignHorizontally;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$AlignHorizontally;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$AlignHorizontally;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlignment ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$AlignVertically : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ModifierOp$AlignVertically;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$AlignVertically;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$AlignVertically;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlignment ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Alpha : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Ldev/fediim/anysdui/validation/ModifierOp$Alpha;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Alpha;FILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Alpha;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlpha ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$AspectRatio : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (FZ)V
+	public synthetic fun <init> (FZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun component2 ()Z
+	public final fun copy (FZ)Ldev/fediim/anysdui/validation/ModifierOp$AspectRatio;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$AspectRatio;FZILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$AspectRatio;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMatchHeightConstraintsFirst ()Z
+	public final fun getRatio ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Background : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/validation/ColorSpec;)V
+	public fun <init> (Ldev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/BrushSpec;Ldev/fediim/anysdui/validation/ShapeSpec;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/BrushSpec;Ldev/fediim/anysdui/validation/ShapeSpec;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun component2 ()Ldev/fediim/anysdui/validation/BrushSpec;
+	public final fun component3 ()Ldev/fediim/anysdui/validation/ShapeSpec;
+	public final fun copy (Ldev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/BrushSpec;Ldev/fediim/anysdui/validation/ShapeSpec;)Ldev/fediim/anysdui/validation/ModifierOp$Background;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Background;Ldev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/BrushSpec;Ldev/fediim/anysdui/validation/ShapeSpec;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Background;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBrush ()Ldev/fediim/anysdui/validation/BrushSpec;
+	public final fun getColor ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun getShape ()Ldev/fediim/anysdui/validation/ShapeSpec;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Border : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (FLdev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/BrushSpec;Ldev/fediim/anysdui/validation/ShapeSpec;)V
+	public synthetic fun <init> (FLdev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/BrushSpec;Ldev/fediim/anysdui/validation/ShapeSpec;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun component2 ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun component3 ()Ldev/fediim/anysdui/validation/BrushSpec;
+	public final fun component4 ()Ldev/fediim/anysdui/validation/ShapeSpec;
+	public final fun copy (FLdev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/BrushSpec;Ldev/fediim/anysdui/validation/ShapeSpec;)Ldev/fediim/anysdui/validation/ModifierOp$Border;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Border;FLdev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/BrushSpec;Ldev/fediim/anysdui/validation/ShapeSpec;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Border;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBrush ()Ldev/fediim/anysdui/validation/BrushSpec;
+	public final fun getColor ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun getShape ()Ldev/fediim/anysdui/validation/ShapeSpec;
+	public final fun getWidth ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Clickable : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (Lkotlinx/serialization/json/JsonObject;)V
+	public fun <init> (Lkotlinx/serialization/json/JsonObject;ZLjava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Lkotlinx/serialization/json/JsonObject;ZLjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Lkotlinx/serialization/json/JsonObject;ZLjava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/validation/ModifierOp$Clickable;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Clickable;Lkotlinx/serialization/json/JsonObject;ZLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Clickable;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAction ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getEnabled ()Z
+	public final fun getIndication ()Ljava/lang/String;
+	public final fun getRole ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Clip : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (Ldev/fediim/anysdui/validation/ShapeSpec;)V
+	public final fun component1 ()Ldev/fediim/anysdui/validation/ShapeSpec;
+	public final fun copy (Ldev/fediim/anysdui/validation/ShapeSpec;)Ldev/fediim/anysdui/validation/ModifierOp$Clip;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Clip;Ldev/fediim/anysdui/validation/ShapeSpec;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Clip;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getShape ()Ldev/fediim/anysdui/validation/ShapeSpec;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public class dev/fediim/anysdui/validation/ModifierOp$FillMaxHeight : dev/fediim/anysdui/validation/ModifierOp {
+	public static final field Companion Ldev/fediim/anysdui/validation/ModifierOp$FillMaxHeight$Companion;
+	public fun <init> ()V
+	public fun <init> (F)V
+	public synthetic fun <init> (FILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFraction ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$FillMaxHeight$Companion : dev/fediim/anysdui/validation/ModifierOp$FillMaxHeight {
+	public final fun invoke (F)Ldev/fediim/anysdui/validation/ModifierOp$FillMaxHeight;
+	public static synthetic fun invoke$default (Ldev/fediim/anysdui/validation/ModifierOp$FillMaxHeight$Companion;FILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$FillMaxHeight;
+}
+
+public class dev/fediim/anysdui/validation/ModifierOp$FillMaxSize : dev/fediim/anysdui/validation/ModifierOp {
+	public static final field Companion Ldev/fediim/anysdui/validation/ModifierOp$FillMaxSize$Companion;
+	public fun <init> ()V
+	public fun <init> (F)V
+	public synthetic fun <init> (FILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFraction ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$FillMaxSize$Companion : dev/fediim/anysdui/validation/ModifierOp$FillMaxSize {
+	public final fun invoke (F)Ldev/fediim/anysdui/validation/ModifierOp$FillMaxSize;
+	public static synthetic fun invoke$default (Ldev/fediim/anysdui/validation/ModifierOp$FillMaxSize$Companion;FILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$FillMaxSize;
+}
+
+public class dev/fediim/anysdui/validation/ModifierOp$FillMaxWidth : dev/fediim/anysdui/validation/ModifierOp {
+	public static final field Companion Ldev/fediim/anysdui/validation/ModifierOp$FillMaxWidth$Companion;
+	public fun <init> ()V
+	public fun <init> (F)V
+	public synthetic fun <init> (FILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFraction ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$FillMaxWidth$Companion : dev/fediim/anysdui/validation/ModifierOp$FillMaxWidth {
+	public final fun invoke (F)Ldev/fediim/anysdui/validation/ModifierOp$FillMaxWidth;
+	public static synthetic fun invoke$default (Ldev/fediim/anysdui/validation/ModifierOp$FillMaxWidth$Companion;FILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$FillMaxWidth;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$GraphicsLayer : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> ()V
+	public fun <init> (FFFFFFFFLdev/fediim/anysdui/validation/ElevationSpec;Ldev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/ColorSpec;FFFLdev/fediim/anysdui/validation/ShapeSpec;ZLjava/lang/String;)V
+	public synthetic fun <init> (FFFFFFFFLdev/fediim/anysdui/validation/ElevationSpec;Ldev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/ColorSpec;FFFLdev/fediim/anysdui/validation/ShapeSpec;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun component10 ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun component11 ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun component12 ()F
+	public final fun component13 ()F
+	public final fun component14 ()F
+	public final fun component15 ()Ldev/fediim/anysdui/validation/ShapeSpec;
+	public final fun component16 ()Z
+	public final fun component17 ()Ljava/lang/String;
+	public final fun component2 ()F
+	public final fun component3 ()F
+	public final fun component4 ()F
+	public final fun component5 ()F
+	public final fun component6 ()F
+	public final fun component7 ()F
+	public final fun component8 ()F
+	public final fun component9 ()Ldev/fediim/anysdui/validation/ElevationSpec;
+	public final fun copy (FFFFFFFFLdev/fediim/anysdui/validation/ElevationSpec;Ldev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/ColorSpec;FFFLdev/fediim/anysdui/validation/ShapeSpec;ZLjava/lang/String;)Ldev/fediim/anysdui/validation/ModifierOp$GraphicsLayer;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$GraphicsLayer;FFFFFFFFLdev/fediim/anysdui/validation/ElevationSpec;Ldev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/ColorSpec;FFFLdev/fediim/anysdui/validation/ShapeSpec;ZLjava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$GraphicsLayer;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlpha ()F
+	public final fun getAmbientShadowColor ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun getCameraDistance ()F
+	public final fun getClip ()Z
+	public final fun getCompositingStrategy ()Ljava/lang/String;
+	public final fun getRotationX ()F
+	public final fun getRotationY ()F
+	public final fun getRotationZ ()F
+	public final fun getScaleX ()F
+	public final fun getScaleY ()F
+	public final fun getShadowElevation ()Ldev/fediim/anysdui/validation/ElevationSpec;
+	public final fun getShape ()Ldev/fediim/anysdui/validation/ShapeSpec;
+	public final fun getSpotShadowColor ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun getTransformOriginX ()F
+	public final fun getTransformOriginY ()F
+	public final fun getTranslationX ()F
+	public final fun getTranslationY ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Offset : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> ()V
+	public fun <init> (FF)V
+	public synthetic fun <init> (FFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun copy (FF)Ldev/fediim/anysdui/validation/ModifierOp$Offset;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Offset;FFILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Offset;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getX ()F
+	public final fun getY ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Padding : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;)V
+	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Float;
+	public final fun component2 ()Ljava/lang/Float;
+	public final fun component3 ()Ljava/lang/Float;
+	public final fun component4 ()Ljava/lang/Float;
+	public final fun component5 ()Ljava/lang/Float;
+	public final fun component6 ()Ljava/lang/Float;
+	public final fun component7 ()Ljava/lang/Float;
+	public final fun copy (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;)Ldev/fediim/anysdui/validation/ModifierOp$Padding;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Padding;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Padding;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAll ()Ljava/lang/Float;
+	public final fun getBottom ()Ljava/lang/Float;
+	public final fun getEnd ()Ljava/lang/Float;
+	public final fun getHorizontal ()Ljava/lang/Float;
+	public final fun getStart ()Ljava/lang/Float;
+	public final fun getTop ()Ljava/lang/Float;
+	public final fun getVertical ()Ljava/lang/Float;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Rotate : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Ldev/fediim/anysdui/validation/ModifierOp$Rotate;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Rotate;FILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Rotate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDegrees ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Scale : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> ()V
+	public fun <init> (FF)V
+	public synthetic fun <init> (FFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun copy (FF)Ldev/fediim/anysdui/validation/ModifierOp$Scale;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Scale;FFILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Scale;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getScaleX ()F
+	public final fun getScaleY ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Shadow : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (Ldev/fediim/anysdui/validation/ElevationSpec;Ldev/fediim/anysdui/validation/ShapeSpec;ZLdev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/ColorSpec;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/validation/ElevationSpec;Ldev/fediim/anysdui/validation/ShapeSpec;ZLdev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/ColorSpec;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/validation/ElevationSpec;
+	public final fun component2 ()Ldev/fediim/anysdui/validation/ShapeSpec;
+	public final fun component3 ()Z
+	public final fun component4 ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun component5 ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun copy (Ldev/fediim/anysdui/validation/ElevationSpec;Ldev/fediim/anysdui/validation/ShapeSpec;ZLdev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/ColorSpec;)Ldev/fediim/anysdui/validation/ModifierOp$Shadow;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Shadow;Ldev/fediim/anysdui/validation/ElevationSpec;Ldev/fediim/anysdui/validation/ShapeSpec;ZLdev/fediim/anysdui/validation/ColorSpec;Ldev/fediim/anysdui/validation/ColorSpec;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Shadow;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAmbientColor ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun getClip ()Z
+	public final fun getElevation ()Ldev/fediim/anysdui/validation/ElevationSpec;
+	public final fun getShape ()Ldev/fediim/anysdui/validation/ShapeSpec;
+	public final fun getSpotColor ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Size : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Float;Ljava/lang/Float;)V
+	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Float;
+	public final fun component2 ()Ljava/lang/Float;
+	public final fun copy (Ljava/lang/Float;Ljava/lang/Float;)Ldev/fediim/anysdui/validation/ModifierOp$Size;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Size;Ljava/lang/Float;Ljava/lang/Float;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Size;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeight ()Ljava/lang/Float;
+	public final fun getWidth ()Ljava/lang/Float;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$SizeIn : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;)V
+	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Float;
+	public final fun component2 ()Ljava/lang/Float;
+	public final fun component3 ()Ljava/lang/Float;
+	public final fun component4 ()Ljava/lang/Float;
+	public final fun copy (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;)Ldev/fediim/anysdui/validation/ModifierOp$SizeIn;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$SizeIn;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$SizeIn;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxHeight ()Ljava/lang/Float;
+	public final fun getMaxWidth ()Ljava/lang/Float;
+	public final fun getMinHeight ()Ljava/lang/Float;
+	public final fun getMinWidth ()Ljava/lang/Float;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$TestTag : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ModifierOp$TestTag;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$TestTag;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$TestTag;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTag ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Unknown : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ModifierOp$Unknown;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Unknown;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Unknown;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$Weight : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (FZ)V
+	public final fun component1 ()F
+	public final fun component2 ()Z
+	public final fun copy (FZ)Ldev/fediim/anysdui/validation/ModifierOp$Weight;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$Weight;FZILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$Weight;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFill ()Z
+	public final fun getWeight ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$WrapContentHeight : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/lang/String;Z)Ldev/fediim/anysdui/validation/ModifierOp$WrapContentHeight;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$WrapContentHeight;Ljava/lang/String;ZILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$WrapContentHeight;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlign ()Ljava/lang/String;
+	public final fun getUnbounded ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$WrapContentSize : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/lang/String;Z)Ldev/fediim/anysdui/validation/ModifierOp$WrapContentSize;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$WrapContentSize;Ljava/lang/String;ZILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$WrapContentSize;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlign ()Ljava/lang/String;
+	public final fun getUnbounded ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$WrapContentWidth : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/lang/String;Z)Ldev/fediim/anysdui/validation/ModifierOp$WrapContentWidth;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$WrapContentWidth;Ljava/lang/String;ZILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$WrapContentWidth;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlign ()Ljava/lang/String;
+	public final fun getUnbounded ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOp$ZIndex : dev/fediim/anysdui/validation/ModifierOp {
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Ldev/fediim/anysdui/validation/ModifierOp$ZIndex;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModifierOp$ZIndex;FILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModifierOp$ZIndex;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getZ ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOpsKt {
+	public static final fun decodeBorderSpec (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Ldev/fediim/anysdui/validation/BorderSpec;
+	public static final fun decodeBorderSpec (Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/validation/BorderSpec;
+	public static final fun decodeBrushSpec (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Ldev/fediim/anysdui/validation/BrushSpec;
+	public static final fun decodeBrushSpec (Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/validation/BrushSpec;
+	public static final fun decodeColorSpec (Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/validation/ColorSpec;
+	public static final fun decodeDimenSpec (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Ldev/fediim/anysdui/validation/DimenSpec;
+	public static final fun decodeDimenSpec (Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/validation/DimenSpec;
+	public static final fun decodeElevationSpec (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Ldev/fediim/anysdui/validation/ElevationSpec;
+	public static final fun decodeElevationSpec (Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/validation/ElevationSpec;
+	public static final fun decodeModifierOps (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Ljava/lang/Object;
+	public static final fun decodeModifierOps (Lkotlinx/serialization/json/JsonElement;)Ljava/lang/Object;
+	public static final fun decodeShapeSpec (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Ldev/fediim/anysdui/validation/ShapeSpec;
+	public static final fun decodeShapeSpec (Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/validation/ShapeSpec;
+	public static final fun decodeTextStyleSpec (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Ldev/fediim/anysdui/validation/TextStyleSpec;
+	public static final fun decodeTextStyleSpec (Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/validation/TextStyleSpec;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOrder : java/lang/Enum {
+	public static final field APPEND Ldev/fediim/anysdui/validation/ModifierOrder;
+	public static final field Companion Ldev/fediim/anysdui/validation/ModifierOrder$Companion;
+	public static final field OUTER_BEFORE_PADDING Ldev/fediim/anysdui/validation/ModifierOrder;
+	public static final field PREPEND Ldev/fediim/anysdui/validation/ModifierOrder;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWireName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ModifierOrder;
+	public static fun values ()[Ldev/fediim/anysdui/validation/ModifierOrder;
+}
+
+public final class dev/fediim/anysdui/validation/ModifierOrder$Companion {
+	public final fun fromWireName (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ModifierOrder;
+}
+
+public final class dev/fediim/anysdui/validation/MotionComponentSpec {
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/validation/MotionTransition;Ljava/util/Map;Ldev/fediim/anysdui/validation/MotionEnterExit;Ldev/fediim/anysdui/validation/MotionEnterExit;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/validation/MotionTransition;Ljava/util/Map;Ldev/fediim/anysdui/validation/MotionEnterExit;Ldev/fediim/anysdui/validation/MotionEnterExit;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/validation/MotionTransition;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ldev/fediim/anysdui/validation/MotionEnterExit;
+	public final fun component4 ()Ldev/fediim/anysdui/validation/MotionEnterExit;
+	public final fun copy (Ldev/fediim/anysdui/validation/MotionTransition;Ljava/util/Map;Ldev/fediim/anysdui/validation/MotionEnterExit;Ldev/fediim/anysdui/validation/MotionEnterExit;)Ldev/fediim/anysdui/validation/MotionComponentSpec;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/MotionComponentSpec;Ldev/fediim/anysdui/validation/MotionTransition;Ljava/util/Map;Ldev/fediim/anysdui/validation/MotionEnterExit;Ldev/fediim/anysdui/validation/MotionEnterExit;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/MotionComponentSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnter ()Ldev/fediim/anysdui/validation/MotionEnterExit;
+	public final fun getExit ()Ldev/fediim/anysdui/validation/MotionEnterExit;
+	public final fun getStates ()Ljava/util/Map;
+	public final fun getTransition ()Ldev/fediim/anysdui/validation/MotionTransition;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/MotionDurationToken {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Integer;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Integer;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Integer;Ljava/lang/String;)Ldev/fediim/anysdui/validation/MotionDurationToken;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/MotionDurationToken;Ljava/lang/Integer;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/MotionDurationToken;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMillis ()Ljava/lang/Integer;
+	public final fun getRef ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/MotionEasingToken {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Ljava/lang/String;)Ldev/fediim/anysdui/validation/MotionEasingToken;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/MotionEasingToken;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/MotionEasingToken;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCubic ()Ljava/util/List;
+	public final fun getRef ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/MotionEnterExit {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/validation/MotionTransition;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ldev/fediim/anysdui/validation/MotionTransition;
+	public final fun copy (Ljava/util/List;Ldev/fediim/anysdui/validation/MotionTransition;)Ldev/fediim/anysdui/validation/MotionEnterExit;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/MotionEnterExit;Ljava/util/List;Ldev/fediim/anysdui/validation/MotionTransition;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/MotionEnterExit;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPresets ()Ljava/util/List;
+	public final fun getTransition ()Ldev/fediim/anysdui/validation/MotionTransition;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/MotionPreset {
+}
+
+public final class dev/fediim/anysdui/validation/MotionPreset$Expand : dev/fediim/anysdui/validation/MotionPreset {
+	public static final field INSTANCE Ldev/fediim/anysdui/validation/MotionPreset$Expand;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/MotionPreset$Fade : dev/fediim/anysdui/validation/MotionPreset {
+	public static final field INSTANCE Ldev/fediim/anysdui/validation/MotionPreset$Fade;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/MotionPreset$Scale : dev/fediim/anysdui/validation/MotionPreset {
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Ldev/fediim/anysdui/validation/MotionPreset$Scale;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/MotionPreset$Scale;FILjava/lang/Object;)Ldev/fediim/anysdui/validation/MotionPreset$Scale;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/MotionPreset$Shrink : dev/fediim/anysdui/validation/MotionPreset {
+	public static final field INSTANCE Ldev/fediim/anysdui/validation/MotionPreset$Shrink;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/MotionPreset$Slide : dev/fediim/anysdui/validation/MotionPreset {
+	public fun <init> (Ldev/fediim/anysdui/validation/SlideDirection;F)V
+	public final fun component1 ()Ldev/fediim/anysdui/validation/SlideDirection;
+	public final fun component2 ()F
+	public final fun copy (Ldev/fediim/anysdui/validation/SlideDirection;F)Ldev/fediim/anysdui/validation/MotionPreset$Slide;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/MotionPreset$Slide;Ldev/fediim/anysdui/validation/SlideDirection;FILjava/lang/Object;)Ldev/fediim/anysdui/validation/MotionPreset$Slide;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDirection ()Ldev/fediim/anysdui/validation/SlideDirection;
+	public final fun getDistance ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/MotionSpringToken {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Float;
+	public final fun component2 ()Ljava/lang/Float;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;)Ldev/fediim/anysdui/validation/MotionSpringToken;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/MotionSpringToken;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/MotionSpringToken;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDampingRatio ()Ljava/lang/Float;
+	public final fun getRef ()Ljava/lang/String;
+	public final fun getStiffness ()Ljava/lang/Float;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/MotionTransition {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/validation/MotionTransition;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/MotionTransition;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/MotionTransition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDuration ()Ljava/lang/String;
+	public final fun getEasing ()Ljava/lang/String;
+	public final fun getSpring ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/RegexStepBudget$Companion {
+}
+
+public final class dev/fediim/anysdui/validation/RegisteredFunction {
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/validation/CallableFrom;Ljava/lang/String;ZLdev/fediim/anysdui/validation/SduiFunctionHandler;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/validation/CallableFrom;Ljava/lang/String;ZLdev/fediim/anysdui/validation/SduiFunctionHandler;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/validation/CallableFrom;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun component5 ()Ldev/fediim/anysdui/validation/SduiFunctionHandler;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/validation/CallableFrom;Ljava/lang/String;ZLdev/fediim/anysdui/validation/SduiFunctionHandler;)Ldev/fediim/anysdui/validation/RegisteredFunction;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/RegisteredFunction;Ljava/lang/String;Ldev/fediim/anysdui/validation/CallableFrom;Ljava/lang/String;ZLdev/fediim/anysdui/validation/SduiFunctionHandler;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/RegisteredFunction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCallableFrom ()Ldev/fediim/anysdui/validation/CallableFrom;
+	public final fun getHandler ()Ldev/fediim/anysdui/validation/SduiFunctionHandler;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRequiresUserActivation ()Z
+	public final fun getReturnType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/SafeRegex$Verdict {
+}
+
+public final class dev/fediim/anysdui/validation/SafeRegex$Verdict$Accepted : dev/fediim/anysdui/validation/SafeRegex$Verdict {
+	public fun <init> (Ldev/fediim/anysdui/validation/A2uiRegex;)V
+	public final fun getRegex ()Ldev/fediim/anysdui/validation/A2uiRegex;
+}
+
+public final class dev/fediim/anysdui/validation/SafeRegex$Verdict$Rejected : dev/fediim/anysdui/validation/SafeRegex$Verdict {
+	public fun <init> (Ldev/fediim/anysdui/validation/RegexRejection;)V
+	public final fun component1 ()Ldev/fediim/anysdui/validation/RegexRejection;
+	public final fun copy (Ldev/fediim/anysdui/validation/RegexRejection;)Ldev/fediim/anysdui/validation/SafeRegex$Verdict$Rejected;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/SafeRegex$Verdict$Rejected;Ldev/fediim/anysdui/validation/RegexRejection;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/SafeRegex$Verdict$Rejected;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRejection ()Ldev/fediim/anysdui/validation/RegexRejection;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public class dev/fediim/anysdui/validation/SduiDecodeException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAllowed ()Ljava/lang/String;
+	public final fun getToken ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/SduiDiagnostics {
+	public static final field INSTANCE Ldev/fediim/anysdui/validation/SduiDiagnostics;
+	public final fun getHandler ()Lkotlin/jvm/functions/Function1;
+	public final fun report (Ljava/lang/String;)V
+	public final fun setHandler (Lkotlin/jvm/functions/Function1;)V
+	public final fun unresolvedToken (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public abstract interface class dev/fediim/anysdui/validation/SduiFunctionHandler {
+	public abstract fun invoke (Lkotlinx/serialization/json/JsonObject;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/SduiValidator {
+	public fun canValidate (Ljava/lang/String;)Z
+	public fun childReferenceField (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun childReferenceField$default (Ldev/fediim/anysdui/validation/SduiValidator;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public fun childReferences (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun childReferences$default (Ldev/fediim/anysdui/validation/SduiValidator;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public abstract fun getSupportedCatalogIds ()Ljava/util/List;
+	public abstract fun validateComponent (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun validateComponent$default (Ldev/fediim/anysdui/validation/SduiValidator;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public abstract fun validateTree (Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/validation/ValidationMode;Ljava/lang/String;)Ldev/fediim/anysdui/validation/ValidationResult;
+	public static synthetic fun validateTree$default (Ldev/fediim/anysdui/validation/SduiValidator;Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/validation/ValidationMode;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ValidationResult;
+	public fun valueProperties (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/Set;
+	public static synthetic fun valueProperties$default (Ldev/fediim/anysdui/validation/SduiValidator;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/Set;
+}
+
+public final class dev/fediim/anysdui/validation/SduiValidator$DefaultImpls {
+	public static fun canValidate (Ldev/fediim/anysdui/validation/SduiValidator;Ljava/lang/String;)Z
+	public static fun childReferenceField (Ldev/fediim/anysdui/validation/SduiValidator;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun childReferenceField$default (Ldev/fediim/anysdui/validation/SduiValidator;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public static fun childReferences (Ldev/fediim/anysdui/validation/SduiValidator;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun childReferences$default (Ldev/fediim/anysdui/validation/SduiValidator;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public static synthetic fun validateComponent$default (Ldev/fediim/anysdui/validation/SduiValidator;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public static synthetic fun validateTree$default (Ldev/fediim/anysdui/validation/SduiValidator;Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/validation/ValidationMode;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ValidationResult;
+	public static fun valueProperties (Ldev/fediim/anysdui/validation/SduiValidator;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/Set;
+	public static synthetic fun valueProperties$default (Ldev/fediim/anysdui/validation/SduiValidator;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/Set;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/ShapeSpec {
+}
+
+public final class dev/fediim/anysdui/validation/ShapeSpec$Circle : dev/fediim/anysdui/validation/ShapeSpec {
+	public static final field INSTANCE Ldev/fediim/anysdui/validation/ShapeSpec$Circle;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ShapeSpec$Rectangle : dev/fediim/anysdui/validation/ShapeSpec {
+	public static final field INSTANCE Ldev/fediim/anysdui/validation/ShapeSpec$Rectangle;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ShapeSpec$RoundedCorner : dev/fediim/anysdui/validation/ShapeSpec {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;)V
+	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Float;
+	public final fun component2 ()Ljava/lang/Float;
+	public final fun component3 ()Ljava/lang/Float;
+	public final fun component4 ()Ljava/lang/Float;
+	public final fun component5 ()Ljava/lang/Float;
+	public final fun copy (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;)Ldev/fediim/anysdui/validation/ShapeSpec$RoundedCorner;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ShapeSpec$RoundedCorner;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ShapeSpec$RoundedCorner;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAll ()Ljava/lang/Float;
+	public final fun getBottomEnd ()Ljava/lang/Float;
+	public final fun getBottomStart ()Ljava/lang/Float;
+	public final fun getTopEnd ()Ljava/lang/Float;
+	public final fun getTopStart ()Ljava/lang/Float;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ShapeSpec$Token : dev/fediim/anysdui/validation/ShapeSpec {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ShapeSpec$Token;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ShapeSpec$Token;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ShapeSpec$Token;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ShapeToken {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Float;
+	public final fun component2 ()Ljava/lang/Float;
+	public final fun component3 ()Ljava/lang/Float;
+	public final fun component4 ()Ljava/lang/Float;
+	public final fun component5 ()Ljava/lang/Float;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;)Ldev/fediim/anysdui/validation/ShapeToken;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ShapeToken;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ShapeToken;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAll ()Ljava/lang/Float;
+	public final fun getBottomEnd ()Ljava/lang/Float;
+	public final fun getBottomStart ()Ljava/lang/Float;
+	public final fun getRef ()Ljava/lang/String;
+	public final fun getTopEnd ()Ljava/lang/Float;
+	public final fun getTopStart ()Ljava/lang/Float;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/SlideDirection : java/lang/Enum {
+	public static final field Companion Ldev/fediim/anysdui/validation/SlideDirection$Companion;
+	public static final field DOWN Ldev/fediim/anysdui/validation/SlideDirection;
+	public static final field END Ldev/fediim/anysdui/validation/SlideDirection;
+	public static final field START Ldev/fediim/anysdui/validation/SlideDirection;
+	public static final field UP Ldev/fediim/anysdui/validation/SlideDirection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWireName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/validation/SlideDirection;
+	public static fun values ()[Ldev/fediim/anysdui/validation/SlideDirection;
+}
+
+public final class dev/fediim/anysdui/validation/SlideDirection$Companion {
+	public final fun fromWireName (Ljava/lang/String;)Ldev/fediim/anysdui/validation/SlideDirection;
+}
+
+public final class dev/fediim/anysdui/validation/StateLayers {
+	public fun <init> ()V
+	public fun <init> (FFFFFF)V
+	public synthetic fun <init> (FFFFFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun component3 ()F
+	public final fun component4 ()F
+	public final fun component5 ()F
+	public final fun component6 ()F
+	public final fun copy (FFFFFF)Ldev/fediim/anysdui/validation/StateLayers;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/StateLayers;FFFFFFILjava/lang/Object;)Ldev/fediim/anysdui/validation/StateLayers;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDisabledContainer ()F
+	public final fun getDisabledContent ()F
+	public final fun getDragged ()F
+	public final fun getFocused ()F
+	public final fun getHovered ()F
+	public final fun getPressed ()F
+	public fun hashCode ()I
+	public final fun opacityFor (Ldev/fediim/anysdui/protocol/SduiState;)F
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/TextStyleSpec {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/validation/ColorSpec;Ljava/lang/Float;Ljava/lang/Integer;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/validation/ColorSpec;Ljava/lang/Float;Ljava/lang/Integer;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun component3 ()Ljava/lang/Float;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun component5 ()Ljava/lang/Float;
+	public final fun component6 ()Ljava/lang/Float;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/validation/ColorSpec;Ljava/lang/Float;Ljava/lang/Integer;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/validation/TextStyleSpec;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/TextStyleSpec;Ljava/lang/String;Ldev/fediim/anysdui/validation/ColorSpec;Ljava/lang/Float;Ljava/lang/Integer;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/TextStyleSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBase ()Ljava/lang/String;
+	public final fun getColor ()Ldev/fediim/anysdui/validation/ColorSpec;
+	public final fun getFontFamily ()Ljava/lang/String;
+	public final fun getFontSize ()Ljava/lang/Float;
+	public final fun getFontWeight ()Ljava/lang/Integer;
+	public final fun getLetterSpacing ()Ljava/lang/Float;
+	public final fun getLineHeight ()Ljava/lang/Float;
+	public final fun getTextAlign ()Ljava/lang/String;
+	public final fun getTextDecoration ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ThemeMode : java/lang/Enum {
+	public static final field Companion Ldev/fediim/anysdui/validation/ThemeMode$Companion;
+	public static final field DARK Ldev/fediim/anysdui/validation/ThemeMode;
+	public static final field LIGHT Ldev/fediim/anysdui/validation/ThemeMode;
+	public static final field SYSTEM Ldev/fediim/anysdui/validation/ThemeMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ThemeMode;
+	public static fun values ()[Ldev/fediim/anysdui/validation/ThemeMode;
+}
+
+public final class dev/fediim/anysdui/validation/ThemeMode$Companion {
+	public final fun fromString (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ThemeMode;
+}
+
+public final class dev/fediim/anysdui/validation/ThemeMotion {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ldev/fediim/anysdui/validation/MotionTransition;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ldev/fediim/anysdui/validation/MotionTransition;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ldev/fediim/anysdui/validation/MotionTransition;
+	public final fun component5 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ldev/fediim/anysdui/validation/MotionTransition;Ljava/util/Map;)Ldev/fediim/anysdui/validation/ThemeMotion;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ThemeMotion;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ldev/fediim/anysdui/validation/MotionTransition;Ljava/util/Map;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ThemeMotion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getComponents ()Ljava/util/Map;
+	public final fun getDefaultTransition ()Ldev/fediim/anysdui/validation/MotionTransition;
+	public final fun getDurations ()Ljava/util/Map;
+	public final fun getEasings ()Ljava/util/Map;
+	public final fun getSprings ()Ljava/util/Map;
+	public fun hashCode ()I
+	public final fun mergeWith (Ldev/fediim/anysdui/validation/ThemeMotion;)Ldev/fediim/anysdui/validation/ThemeMotion;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ThemePolicy : java/lang/Enum {
+	public static final field AGENT_WINS Ldev/fediim/anysdui/validation/ThemePolicy;
+	public static final field HOST_ONLY Ldev/fediim/anysdui/validation/ThemePolicy;
+	public static final field MERGE Ldev/fediim/anysdui/validation/ThemePolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ThemePolicy;
+	public static fun values ()[Ldev/fediim/anysdui/validation/ThemePolicy;
+}
+
+public final class dev/fediim/anysdui/validation/ThemeSpec {
+	public static final field Companion Ldev/fediim/anysdui/validation/ThemeSpec$Companion;
+	public static final field MAX_ALIAS_HOPS I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/validation/ThemeMode;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ldev/fediim/anysdui/validation/StateLayers;Ljava/util/Map;Ldev/fediim/anysdui/validation/ThemeMotion;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/validation/ThemeMode;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ldev/fediim/anysdui/validation/StateLayers;Ljava/util/Map;Ldev/fediim/anysdui/validation/ThemeMotion;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/Map;
+	public final fun component11 ()Ldev/fediim/anysdui/validation/ThemeMotion;
+	public final fun component2 ()Ldev/fediim/anysdui/validation/ThemeMode;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun component5 ()Ljava/util/Map;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun component7 ()Ljava/util/Map;
+	public final fun component8 ()Ljava/util/Map;
+	public final fun component9 ()Ldev/fediim/anysdui/validation/StateLayers;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/validation/ThemeMode;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ldev/fediim/anysdui/validation/StateLayers;Ljava/util/Map;Ldev/fediim/anysdui/validation/ThemeMotion;)Ldev/fediim/anysdui/validation/ThemeSpec;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ThemeSpec;Ljava/lang/String;Ldev/fediim/anysdui/validation/ThemeMode;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ldev/fediim/anysdui/validation/StateLayers;Ljava/util/Map;Ldev/fediim/anysdui/validation/ThemeMotion;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ThemeSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColors ()Ljava/util/Map;
+	public final fun getComponents ()Ljava/util/Map;
+	public final fun getElevation ()Ljava/util/Map;
+	public final fun getFontFamilies ()Ljava/util/Map;
+	public final fun getMode ()Ldev/fediim/anysdui/validation/ThemeMode;
+	public final fun getMotion ()Ldev/fediim/anysdui/validation/ThemeMotion;
+	public final fun getSchemaVersion ()Ljava/lang/String;
+	public final fun getShapes ()Ljava/util/Map;
+	public final fun getSpacing ()Ljava/util/Map;
+	public final fun getStateLayers ()Ldev/fediim/anysdui/validation/StateLayers;
+	public final fun getTypography ()Ljava/util/Map;
+	public final fun hasStateOverrides (Ljava/lang/String;)Z
+	public fun hashCode ()I
+	public final fun mergeWith (Ldev/fediim/anysdui/validation/ThemeSpec;)Ldev/fediim/anysdui/validation/ThemeSpec;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ThemeSpec$Companion {
+}
+
+public final class dev/fediim/anysdui/validation/ThemeSpecKt {
+	public static final fun decodeComponentOverrideSpec (Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/validation/ComponentOverrideSpec;
+	public static final fun decodeComponentStyleSpec (Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/validation/ComponentStyleSpec;
+	public static final fun decodeThemeSpec (Lkotlinx/serialization/json/JsonElement;)Ljava/lang/Object;
+	public static final fun encodeComponentOverrideSpec (Ldev/fediim/anysdui/validation/ComponentOverrideSpec;)Lkotlinx/serialization/json/JsonObject;
+	public static final fun encodeComponentStyleSpec (Ldev/fediim/anysdui/validation/ComponentStyleSpec;)Lkotlinx/serialization/json/JsonObject;
+	public static final fun encodeThemeSpec (Ldev/fediim/anysdui/validation/ThemeSpec;)Lkotlinx/serialization/json/JsonObject;
+	public static final fun resolveStateLayerBackgroundOp (Ldev/fediim/anysdui/protocol/SduiState;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/validation/StateLayers;)Lkotlinx/serialization/json/JsonObject;
+	public static synthetic fun resolveStateLayerBackgroundOp$default (Ldev/fediim/anysdui/protocol/SduiState;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/validation/StateLayers;ILjava/lang/Object;)Lkotlinx/serialization/json/JsonObject;
+}
+
+public final class dev/fediim/anysdui/validation/TypographyToken {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/Float;Ljava/lang/Integer;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Float;Ljava/lang/Integer;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Float;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Ljava/lang/Float;
+	public final fun component5 ()Ljava/lang/Float;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/Float;Ljava/lang/Integer;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;)Ldev/fediim/anysdui/validation/TypographyToken;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/TypographyToken;Ljava/lang/String;Ljava/lang/Float;Ljava/lang/Integer;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/TypographyToken;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFontFamily ()Ljava/lang/String;
+	public final fun getFontSize ()Ljava/lang/Float;
+	public final fun getFontWeight ()Ljava/lang/Integer;
+	public final fun getLetterSpacing ()Ljava/lang/Float;
+	public final fun getLineHeight ()Ljava/lang/Float;
+	public final fun getRef ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/UrlHandOffHostKt {
+	public static final fun urlHandOffHost (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/UrlHandOffResult : java/lang/Enum {
+	public static final field ANOTHER_WAITING Ldev/fediim/anysdui/validation/UrlHandOffResult;
+	public static final field NO_USER_ACTIVATION Ldev/fediim/anysdui/validation/UrlHandOffResult;
+	public static final field OFFERED Ldev/fediim/anysdui/validation/UrlHandOffResult;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/validation/UrlHandOffResult;
+	public static fun values ()[Ldev/fediim/anysdui/validation/UrlHandOffResult;
+}
+
+public final class dev/fediim/anysdui/validation/ValidationConfig {
+	public fun <init> ()V
+	public fun <init> (ZZ)V
+	public synthetic fun <init> (ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun copy (ZZ)Ldev/fediim/anysdui/validation/ValidationConfig;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ValidationConfig;ZZILjava/lang/Object;)Ldev/fediim/anysdui/validation/ValidationConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowDanglingReferences ()Z
+	public final fun getAllowOrphanComponents ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ValidationLimitsKt {
+	public static final field MAX_COMPONENT_NESTING_DEPTH I
+}
+
+public final class dev/fediim/anysdui/validation/ValidationMode : java/lang/Enum {
+	public static final field LENIENT Ldev/fediim/anysdui/validation/ValidationMode;
+	public static final field STRICT Ldev/fediim/anysdui/validation/ValidationMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ValidationMode;
+	public static fun values ()[Ldev/fediim/anysdui/validation/ValidationMode;
+}
+
+public final class dev/fediim/anysdui/validation/ValidationResult {
+	public fun <init> (ZLjava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (ZLjava/util/List;Ljava/util/List;)Ldev/fediim/anysdui/validation/ValidationResult;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ValidationResult;ZLjava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ValidationResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrors ()Ljava/util/List;
+	public final fun getValidComponents ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isValid ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/XrOffsetDp {
+	public fun <init> ()V
+	public fun <init> (FFF)V
+	public synthetic fun <init> (FFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun component3 ()F
+	public final fun copy (FFF)Ldev/fediim/anysdui/validation/XrOffsetDp;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/XrOffsetDp;FFFILjava/lang/Object;)Ldev/fediim/anysdui/validation/XrOffsetDp;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getX ()F
+	public final fun getY ()F
+	public final fun getZ ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/XrPanelSpec {
+	public static final field Companion Ldev/fediim/anysdui/validation/XrPanelSpec$Companion;
+	public static final field DEFAULT_HEIGHT_DP I
+	public static final field DEFAULT_WIDTH_DP I
+	public static final field MAX_DIMENSION_DP I
+	public static final field MAX_OFFSET_DP F
+	public static final field MIN_DIMENSION_DP I
+	public static final field MIN_OFFSET_DP F
+	public fun <init> ()V
+	public fun <init> (IILdev/fediim/anysdui/validation/XrOffsetDp;ZZLdev/fediim/anysdui/validation/XrPassthroughPolicy;)V
+	public synthetic fun <init> (IILdev/fediim/anysdui/validation/XrOffsetDp;ZZLdev/fediim/anysdui/validation/XrPassthroughPolicy;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()Ldev/fediim/anysdui/validation/XrOffsetDp;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Ldev/fediim/anysdui/validation/XrPassthroughPolicy;
+	public final fun copy (IILdev/fediim/anysdui/validation/XrOffsetDp;ZZLdev/fediim/anysdui/validation/XrPassthroughPolicy;)Ldev/fediim/anysdui/validation/XrPanelSpec;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/XrPanelSpec;IILdev/fediim/anysdui/validation/XrOffsetDp;ZZLdev/fediim/anysdui/validation/XrPassthroughPolicy;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/XrPanelSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeightDp ()I
+	public final fun getMovable ()Z
+	public final fun getOffsetDp ()Ldev/fediim/anysdui/validation/XrOffsetDp;
+	public final fun getPassthrough ()Ldev/fediim/anysdui/validation/XrPassthroughPolicy;
+	public final fun getResizable ()Z
+	public final fun getWidthDp ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/XrPanelSpec$Companion {
+}
+
+public final class dev/fediim/anysdui/validation/XrPanelSpecKt {
+	public static final fun decodeXrPanelSpec (Lkotlinx/serialization/json/JsonObject;)Ljava/lang/Object;
+	public static final fun validateXrPanelSpec (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun validateXrPanelSpec$default (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/validation/XrPassthroughPolicy : java/lang/Enum {
+	public static final field DISABLED Ldev/fediim/anysdui/validation/XrPassthroughPolicy;
+	public static final field INHERIT Ldev/fediim/anysdui/validation/XrPassthroughPolicy;
+	public static final field PREFERRED Ldev/fediim/anysdui/validation/XrPassthroughPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/validation/XrPassthroughPolicy;
+	public static fun values ()[Ldev/fediim/anysdui/validation/XrPassthroughPolicy;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/RcCatalog {
+	public static final field Companion Ldev/fediim/anysdui/validation/catalog/RcCatalog$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun componentMetadata (Ljava/lang/String;)Lkotlinx/serialization/json/JsonObject;
+	public final fun derive (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)Ldev/fediim/anysdui/validation/catalog/RcCatalog;
+	public static synthetic fun derive$default (Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/catalog/RcCatalog;
+	public final fun getCatalogId ()Ljava/lang/String;
+	public final fun getComponents ()Ljava/util/Map;
+	public final fun getDeclaredProtocolVersion ()Ljava/lang/String;
+	public final fun getDefinitions ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getFunctions ()Ljava/util/Map;
+	public final fun getInstructions ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getProtocolVersion ()Ljava/lang/String;
+	public final fun getSchemaId ()Ljava/lang/String;
+	public final fun getTheme ()Lkotlinx/serialization/json/JsonObject;
+	public final fun toSchema ()Lkotlinx/serialization/json/JsonObject;
+	public final fun validationSchema ()Lkotlinx/serialization/json/JsonObject;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/RcCatalog$Companion {
+	public final fun fromJson (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/validation/catalog/RcCatalog;
+	public static synthetic fun fromJson$default (Ldev/fediim/anysdui/validation/catalog/RcCatalog$Companion;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/catalog/RcCatalog;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/catalog/RcCatalog$Entry {
+	public abstract fun getName ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/RcCatalog$Entry$Add : dev/fediim/anysdui/validation/catalog/RcCatalog$Entry {
+	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/validation/catalog/RcCatalog$Entry$Add;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/catalog/RcCatalog$Entry$Add;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/catalog/RcCatalog$Entry$Add;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public final fun getSchema ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/RcCatalog$Entry$Keep : dev/fediim/anysdui/validation/catalog/RcCatalog$Entry {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/validation/catalog/RcCatalog$Entry$Keep;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/catalog/RcCatalog$Entry$Keep;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/catalog/RcCatalog$Entry$Keep;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public class dev/fediim/anysdui/validation/catalog/RcCatalogException : java/lang/IllegalArgumentException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class dev/fediim/anysdui/validation/catalog/RcCatalogMetadataException : dev/fediim/anysdui/validation/catalog/RcCatalogException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$AllOf : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public fun <init> (Ljava/util/List;Z)V
+	public synthetic fun <init> (Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getClosedObject ()Z
+	public final fun getMembers ()Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$AnyFunction : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public static final field INSTANCE Ldev/fediim/anysdui/validation/catalog/SchemaType$AnyFunction;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$AnyValue : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public static final field INSTANCE Ldev/fediim/anysdui/validation/catalog/SchemaType$AnyValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$ArrayOf : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/validation/catalog/SchemaType;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/validation/catalog/SchemaType;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getItems ()Ldev/fediim/anysdui/validation/catalog/SchemaType;
+	public final fun getMinItems ()Ljava/lang/Integer;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$Const : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getValue ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$Described : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public fun <init> (Ldev/fediim/anysdui/validation/catalog/SchemaType;Ljava/lang/String;)V
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getType ()Ldev/fediim/anysdui/validation/catalog/SchemaType;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$EnumOf : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getValues ()Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$FormatsWhenString : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getFormats ()Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$MapOf : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public fun <init> (Ldev/fediim/anysdui/validation/catalog/SchemaType;)V
+	public final fun getValues ()Ldev/fediim/anysdui/validation/catalog/SchemaType;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$ObjectOf : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/validation/catalog/Closure;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/validation/catalog/Closure;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAtLeastOneOf ()Ljava/util/List;
+	public final fun getClosure ()Ldev/fediim/anysdui/validation/catalog/Closure;
+	public final fun getProperties ()Ljava/util/List;
+	public final fun getReturnType ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$OneOf : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getOptions ()Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$PlainObject : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public static final field INSTANCE Ldev/fediim/anysdui/validation/catalog/SchemaType$PlainObject;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$Primitive : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFormat ()Ljava/lang/String;
+	public final fun getMinimum ()Ljava/lang/Integer;
+	public final fun getType ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/SchemaType$Ref : dev/fediim/anysdui/validation/catalog/SchemaType {
+	public fun <init> (Ldev/fediim/anysdui/validation/catalog/TypeDef;Z)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/validation/catalog/TypeDef;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDef ()Ldev/fediim/anysdui/validation/catalog/TypeDef;
+	public final fun getInheritsDescription ()Z
+}
+

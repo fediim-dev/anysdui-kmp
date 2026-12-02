@@ -1,0 +1,1358 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <anysdui-kmp:anysdui-protocol>
+final enum class dev.fediim.anysdui.protocol/AnysduiPlatform : kotlin/Enum<dev.fediim.anysdui.protocol/AnysduiPlatform> { // dev.fediim.anysdui.protocol/AnysduiPlatform|null[0]
+    enum entry ANDROID // dev.fediim.anysdui.protocol/AnysduiPlatform.ANDROID|null[0]
+    enum entry DESKTOP // dev.fediim.anysdui.protocol/AnysduiPlatform.DESKTOP|null[0]
+    enum entry IOS // dev.fediim.anysdui.protocol/AnysduiPlatform.IOS|null[0]
+    enum entry WEB // dev.fediim.anysdui.protocol/AnysduiPlatform.WEB|null[0]
+
+    final val entries // dev.fediim.anysdui.protocol/AnysduiPlatform.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.protocol/AnysduiPlatform> // dev.fediim.anysdui.protocol/AnysduiPlatform.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val wireValue // dev.fediim.anysdui.protocol/AnysduiPlatform.wireValue|{}wireValue[0]
+        final fun <get-wireValue>(): kotlin/String // dev.fediim.anysdui.protocol/AnysduiPlatform.wireValue.<get-wireValue>|<get-wireValue>(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.protocol/AnysduiPlatform // dev.fediim.anysdui.protocol/AnysduiPlatform.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.protocol/AnysduiPlatform> // dev.fediim.anysdui.protocol/AnysduiPlatform.values|values#static(){}[0]
+
+    final object Companion { // dev.fediim.anysdui.protocol/AnysduiPlatform.Companion|null[0]
+        final const val KEY // dev.fediim.anysdui.protocol/AnysduiPlatform.Companion.KEY|{}KEY[0]
+            final fun <get-KEY>(): kotlin/String // dev.fediim.anysdui.protocol/AnysduiPlatform.Companion.KEY.<get-KEY>|<get-KEY>(){}[0]
+
+        final fun fromJson(kotlinx.serialization.json/JsonElement?): dev.fediim.anysdui.protocol/AnysduiPlatform? // dev.fediim.anysdui.protocol/AnysduiPlatform.Companion.fromJson|fromJson(kotlinx.serialization.json.JsonElement?){}[0]
+    }
+}
+
+final enum class dev.fediim.anysdui.protocol/ReservedKeyFault : kotlin/Enum<dev.fediim.anysdui.protocol/ReservedKeyFault> { // dev.fediim.anysdui.protocol/ReservedKeyFault|null[0]
+    enum entry BOTH_RESERVED_KEYS // dev.fediim.anysdui.protocol/ReservedKeyFault.BOTH_RESERVED_KEYS|null[0]
+    enum entry CALL_WITH_OTHER_KEYS // dev.fediim.anysdui.protocol/ReservedKeyFault.CALL_WITH_OTHER_KEYS|null[0]
+    enum entry PATH_WITH_OTHER_KEYS // dev.fediim.anysdui.protocol/ReservedKeyFault.PATH_WITH_OTHER_KEYS|null[0]
+    enum entry UNKNOWN_KEY // dev.fediim.anysdui.protocol/ReservedKeyFault.UNKNOWN_KEY|null[0]
+
+    final val entries // dev.fediim.anysdui.protocol/ReservedKeyFault.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.protocol/ReservedKeyFault> // dev.fediim.anysdui.protocol/ReservedKeyFault.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.protocol/ReservedKeyFault // dev.fediim.anysdui.protocol/ReservedKeyFault.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.protocol/ReservedKeyFault> // dev.fediim.anysdui.protocol/ReservedKeyFault.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.protocol/SduiState : kotlin/Enum<dev.fediim.anysdui.protocol/SduiState> { // dev.fediim.anysdui.protocol/SduiState|null[0]
+    enum entry CHECKED // dev.fediim.anysdui.protocol/SduiState.CHECKED|null[0]
+    enum entry DISABLED // dev.fediim.anysdui.protocol/SduiState.DISABLED|null[0]
+    enum entry DRAGGED // dev.fediim.anysdui.protocol/SduiState.DRAGGED|null[0]
+    enum entry ERROR // dev.fediim.anysdui.protocol/SduiState.ERROR|null[0]
+    enum entry EXPANDED // dev.fediim.anysdui.protocol/SduiState.EXPANDED|null[0]
+    enum entry FOCUSED // dev.fediim.anysdui.protocol/SduiState.FOCUSED|null[0]
+    enum entry HOVERED // dev.fediim.anysdui.protocol/SduiState.HOVERED|null[0]
+    enum entry LOADING // dev.fediim.anysdui.protocol/SduiState.LOADING|null[0]
+    enum entry PRESSED // dev.fediim.anysdui.protocol/SduiState.PRESSED|null[0]
+    enum entry READ_ONLY // dev.fediim.anysdui.protocol/SduiState.READ_ONLY|null[0]
+    enum entry SELECTED // dev.fediim.anysdui.protocol/SduiState.SELECTED|null[0]
+
+    final val entries // dev.fediim.anysdui.protocol/SduiState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.protocol/SduiState> // dev.fediim.anysdui.protocol/SduiState.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val wireName // dev.fediim.anysdui.protocol/SduiState.wireName|{}wireName[0]
+        final fun <get-wireName>(): kotlin/String // dev.fediim.anysdui.protocol/SduiState.wireName.<get-wireName>|<get-wireName>(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.protocol/SduiState // dev.fediim.anysdui.protocol/SduiState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.protocol/SduiState> // dev.fediim.anysdui.protocol/SduiState.values|values#static(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // dev.fediim.anysdui.protocol/SduiState.Companion|null[0]
+        final fun fromWireName(kotlin/String?): dev.fediim.anysdui.protocol/SduiState? // dev.fediim.anysdui.protocol/SduiState.Companion.fromWireName|fromWireName(kotlin.String?){}[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/SduiState> // dev.fediim.anysdui.protocol/SduiState.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // dev.fediim.anysdui.protocol/SduiState.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+sealed interface dev.fediim.anysdui.protocol/A2uiError : dev.fediim.anysdui.protocol/A2uiMessage { // dev.fediim.anysdui.protocol/A2uiError|null[0]
+    abstract val code // dev.fediim.anysdui.protocol/A2uiError.code|{}code[0]
+        abstract fun <get-code>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.code.<get-code>|<get-code>(){}[0]
+    abstract val message // dev.fediim.anysdui.protocol/A2uiError.message|{}message[0]
+        abstract fun <get-message>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.message.<get-message>|<get-message>(){}[0]
+
+    final class FunctionCall : dev.fediim.anysdui.protocol/A2uiError { // dev.fediim.anysdui.protocol/A2uiError.FunctionCall|null[0]
+        constructor <init>(kotlin/String, kotlin/String, kotlin/String) // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
+
+        final val code // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.code|{}code[0]
+            final fun <get-code>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.code.<get-code>|<get-code>(){}[0]
+        final val functionCallId // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.functionCallId|{}functionCallId[0]
+            final fun <get-functionCallId>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.functionCallId.<get-functionCallId>|<get-functionCallId>(){}[0]
+        final val message // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.message|{}message[0]
+            final fun <get-message>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.message.<get-message>|<get-message>(){}[0]
+        final val version // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.version|{}version[0]
+            final fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.version.<get-version>|<get-version>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.component1|component1(){}[0]
+        final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.component2|component2(){}[0]
+        final fun component3(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.component3|component3(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/A2uiError.FunctionCall // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.copy|copy(kotlin.String;kotlin.String;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.FunctionCall.toString|toString(){}[0]
+    }
+
+    final class Surface : dev.fediim.anysdui.protocol/A2uiError { // dev.fediim.anysdui.protocol/A2uiError.Surface|null[0]
+        constructor <init>(kotlin/String, kotlin/String, kotlin/String) // dev.fediim.anysdui.protocol/A2uiError.Surface.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
+
+        final val code // dev.fediim.anysdui.protocol/A2uiError.Surface.code|{}code[0]
+            final fun <get-code>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Surface.code.<get-code>|<get-code>(){}[0]
+        final val message // dev.fediim.anysdui.protocol/A2uiError.Surface.message|{}message[0]
+            final fun <get-message>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Surface.message.<get-message>|<get-message>(){}[0]
+        final val surfaceId // dev.fediim.anysdui.protocol/A2uiError.Surface.surfaceId|{}surfaceId[0]
+            final fun <get-surfaceId>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Surface.surfaceId.<get-surfaceId>|<get-surfaceId>(){}[0]
+        final val version // dev.fediim.anysdui.protocol/A2uiError.Surface.version|{}version[0]
+            final fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Surface.version.<get-version>|<get-version>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Surface.component1|component1(){}[0]
+        final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Surface.component2|component2(){}[0]
+        final fun component3(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Surface.component3|component3(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/A2uiError.Surface // dev.fediim.anysdui.protocol/A2uiError.Surface.copy|copy(kotlin.String;kotlin.String;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/A2uiError.Surface.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/A2uiError.Surface.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Surface.toString|toString(){}[0]
+    }
+
+    final class Validation : dev.fediim.anysdui.protocol/A2uiError { // dev.fediim.anysdui.protocol/A2uiError.Validation|null[0]
+        constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String = ..., kotlin/String? = ...) // dev.fediim.anysdui.protocol/A2uiError.Validation.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String?){}[0]
+
+        final val code // dev.fediim.anysdui.protocol/A2uiError.Validation.code|{}code[0]
+            final fun <get-code>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Validation.code.<get-code>|<get-code>(){}[0]
+        final val detailCode // dev.fediim.anysdui.protocol/A2uiError.Validation.detailCode|{}detailCode[0]
+            final fun <get-detailCode>(): kotlin/String? // dev.fediim.anysdui.protocol/A2uiError.Validation.detailCode.<get-detailCode>|<get-detailCode>(){}[0]
+        final val message // dev.fediim.anysdui.protocol/A2uiError.Validation.message|{}message[0]
+            final fun <get-message>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Validation.message.<get-message>|<get-message>(){}[0]
+        final val path // dev.fediim.anysdui.protocol/A2uiError.Validation.path|{}path[0]
+            final fun <get-path>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Validation.path.<get-path>|<get-path>(){}[0]
+        final val surfaceId // dev.fediim.anysdui.protocol/A2uiError.Validation.surfaceId|{}surfaceId[0]
+            final fun <get-surfaceId>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Validation.surfaceId.<get-surfaceId>|<get-surfaceId>(){}[0]
+        final val version // dev.fediim.anysdui.protocol/A2uiError.Validation.version|{}version[0]
+            final fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Validation.version.<get-version>|<get-version>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Validation.component1|component1(){}[0]
+        final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Validation.component2|component2(){}[0]
+        final fun component3(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Validation.component3|component3(){}[0]
+        final fun component4(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Validation.component4|component4(){}[0]
+        final fun component5(): kotlin/String? // dev.fediim.anysdui.protocol/A2uiError.Validation.component5|component5(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String? = ...): dev.fediim.anysdui.protocol/A2uiError.Validation // dev.fediim.anysdui.protocol/A2uiError.Validation.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/A2uiError.Validation.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/A2uiError.Validation.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Validation.toString|toString(){}[0]
+    }
+
+    final object Companion { // dev.fediim.anysdui.protocol/A2uiError.Companion|null[0]
+        final const val CATALOG_ERROR // dev.fediim.anysdui.protocol/A2uiError.Companion.CATALOG_ERROR|{}CATALOG_ERROR[0]
+            final fun <get-CATALOG_ERROR>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.CATALOG_ERROR.<get-CATALOG_ERROR>|<get-CATALOG_ERROR>(){}[0]
+        final const val CATALOG_NOT_FOUND // dev.fediim.anysdui.protocol/A2uiError.Companion.CATALOG_NOT_FOUND|{}CATALOG_NOT_FOUND[0]
+            final fun <get-CATALOG_NOT_FOUND>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.CATALOG_NOT_FOUND.<get-CATALOG_NOT_FOUND>|<get-CATALOG_NOT_FOUND>(){}[0]
+        final const val CATALOG_UNRESOLVED // dev.fediim.anysdui.protocol/A2uiError.Companion.CATALOG_UNRESOLVED|{}CATALOG_UNRESOLVED[0]
+            final fun <get-CATALOG_UNRESOLVED>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.CATALOG_UNRESOLVED.<get-CATALOG_UNRESOLVED>|<get-CATALOG_UNRESOLVED>(){}[0]
+        final const val CIRCULAR_REFERENCE // dev.fediim.anysdui.protocol/A2uiError.Companion.CIRCULAR_REFERENCE|{}CIRCULAR_REFERENCE[0]
+            final fun <get-CIRCULAR_REFERENCE>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.CIRCULAR_REFERENCE.<get-CIRCULAR_REFERENCE>|<get-CIRCULAR_REFERENCE>(){}[0]
+        final const val CYCLIC_REFERENCE // dev.fediim.anysdui.protocol/A2uiError.Companion.CYCLIC_REFERENCE|{}CYCLIC_REFERENCE[0]
+            final fun <get-CYCLIC_REFERENCE>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.CYCLIC_REFERENCE.<get-CYCLIC_REFERENCE>|<get-CYCLIC_REFERENCE>(){}[0]
+        final const val DANGLING_REFERENCE // dev.fediim.anysdui.protocol/A2uiError.Companion.DANGLING_REFERENCE|{}DANGLING_REFERENCE[0]
+            final fun <get-DANGLING_REFERENCE>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.DANGLING_REFERENCE.<get-DANGLING_REFERENCE>|<get-DANGLING_REFERENCE>(){}[0]
+        final const val DATA_ERROR // dev.fediim.anysdui.protocol/A2uiError.Companion.DATA_ERROR|{}DATA_ERROR[0]
+            final fun <get-DATA_ERROR>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.DATA_ERROR.<get-DATA_ERROR>|<get-DATA_ERROR>(){}[0]
+        final const val DATA_WRITE_REJECTED // dev.fediim.anysdui.protocol/A2uiError.Companion.DATA_WRITE_REJECTED|{}DATA_WRITE_REJECTED[0]
+            final fun <get-DATA_WRITE_REJECTED>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.DATA_WRITE_REJECTED.<get-DATA_WRITE_REJECTED>|<get-DATA_WRITE_REJECTED>(){}[0]
+        final const val DUPLICATE_COMPONENT_ID // dev.fediim.anysdui.protocol/A2uiError.Companion.DUPLICATE_COMPONENT_ID|{}DUPLICATE_COMPONENT_ID[0]
+            final fun <get-DUPLICATE_COMPONENT_ID>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.DUPLICATE_COMPONENT_ID.<get-DUPLICATE_COMPONENT_ID>|<get-DUPLICATE_COMPONENT_ID>(){}[0]
+        final const val EXECUTION_ERROR // dev.fediim.anysdui.protocol/A2uiError.Companion.EXECUTION_ERROR|{}EXECUTION_ERROR[0]
+            final fun <get-EXECUTION_ERROR>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.EXECUTION_ERROR.<get-EXECUTION_ERROR>|<get-EXECUTION_ERROR>(){}[0]
+        final const val EXPRESSION_ERROR // dev.fediim.anysdui.protocol/A2uiError.Companion.EXPRESSION_ERROR|{}EXPRESSION_ERROR[0]
+            final fun <get-EXPRESSION_ERROR>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.EXPRESSION_ERROR.<get-EXPRESSION_ERROR>|<get-EXPRESSION_ERROR>(){}[0]
+        final const val INTEGRITY_ERROR // dev.fediim.anysdui.protocol/A2uiError.Companion.INTEGRITY_ERROR|{}INTEGRITY_ERROR[0]
+            final fun <get-INTEGRITY_ERROR>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.INTEGRITY_ERROR.<get-INTEGRITY_ERROR>|<get-INTEGRITY_ERROR>(){}[0]
+        final const val INVALID_ACTION // dev.fediim.anysdui.protocol/A2uiError.Companion.INVALID_ACTION|{}INVALID_ACTION[0]
+            final fun <get-INVALID_ACTION>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.INVALID_ACTION.<get-INVALID_ACTION>|<get-INVALID_ACTION>(){}[0]
+        final const val INVALID_FUNCTION_CALL // dev.fediim.anysdui.protocol/A2uiError.Companion.INVALID_FUNCTION_CALL|{}INVALID_FUNCTION_CALL[0]
+            final fun <get-INVALID_FUNCTION_CALL>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.INVALID_FUNCTION_CALL.<get-INVALID_FUNCTION_CALL>|<get-INVALID_FUNCTION_CALL>(){}[0]
+        final const val INVALID_VALUE // dev.fediim.anysdui.protocol/A2uiError.Companion.INVALID_VALUE|{}INVALID_VALUE[0]
+            final fun <get-INVALID_VALUE>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.INVALID_VALUE.<get-INVALID_VALUE>|<get-INVALID_VALUE>(){}[0]
+        final const val MISSING_FIELD // dev.fediim.anysdui.protocol/A2uiError.Companion.MISSING_FIELD|{}MISSING_FIELD[0]
+            final fun <get-MISSING_FIELD>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.MISSING_FIELD.<get-MISSING_FIELD>|<get-MISSING_FIELD>(){}[0]
+        final const val ORPHANED_COMPONENT // dev.fediim.anysdui.protocol/A2uiError.Companion.ORPHANED_COMPONENT|{}ORPHANED_COMPONENT[0]
+            final fun <get-ORPHANED_COMPONENT>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.ORPHANED_COMPONENT.<get-ORPHANED_COMPONENT>|<get-ORPHANED_COMPONENT>(){}[0]
+        final const val RECURSION_LIMIT // dev.fediim.anysdui.protocol/A2uiError.Companion.RECURSION_LIMIT|{}RECURSION_LIMIT[0]
+            final fun <get-RECURSION_LIMIT>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.RECURSION_LIMIT.<get-RECURSION_LIMIT>|<get-RECURSION_LIMIT>(){}[0]
+        final const val RECURSION_LIMIT_EXCEEDED // dev.fediim.anysdui.protocol/A2uiError.Companion.RECURSION_LIMIT_EXCEEDED|{}RECURSION_LIMIT_EXCEEDED[0]
+            final fun <get-RECURSION_LIMIT_EXCEEDED>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.RECURSION_LIMIT_EXCEEDED.<get-RECURSION_LIMIT_EXCEEDED>|<get-RECURSION_LIMIT_EXCEEDED>(){}[0]
+        final const val SELF_REFERENCE // dev.fediim.anysdui.protocol/A2uiError.Companion.SELF_REFERENCE|{}SELF_REFERENCE[0]
+            final fun <get-SELF_REFERENCE>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.SELF_REFERENCE.<get-SELF_REFERENCE>|<get-SELF_REFERENCE>(){}[0]
+        final const val SURFACE_NOT_FOUND // dev.fediim.anysdui.protocol/A2uiError.Companion.SURFACE_NOT_FOUND|{}SURFACE_NOT_FOUND[0]
+            final fun <get-SURFACE_NOT_FOUND>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.SURFACE_NOT_FOUND.<get-SURFACE_NOT_FOUND>|<get-SURFACE_NOT_FOUND>(){}[0]
+        final const val TYPE_MISMATCH // dev.fediim.anysdui.protocol/A2uiError.Companion.TYPE_MISMATCH|{}TYPE_MISMATCH[0]
+            final fun <get-TYPE_MISMATCH>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.TYPE_MISMATCH.<get-TYPE_MISMATCH>|<get-TYPE_MISMATCH>(){}[0]
+        final const val UNALLOWED_CHILD // dev.fediim.anysdui.protocol/A2uiError.Companion.UNALLOWED_CHILD|{}UNALLOWED_CHILD[0]
+            final fun <get-UNALLOWED_CHILD>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.UNALLOWED_CHILD.<get-UNALLOWED_CHILD>|<get-UNALLOWED_CHILD>(){}[0]
+        final const val UNALLOWED_PARENT // dev.fediim.anysdui.protocol/A2uiError.Companion.UNALLOWED_PARENT|{}UNALLOWED_PARENT[0]
+            final fun <get-UNALLOWED_PARENT>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.UNALLOWED_PARENT.<get-UNALLOWED_PARENT>|<get-UNALLOWED_PARENT>(){}[0]
+        final const val UNKNOWN_COMPONENT_TYPE // dev.fediim.anysdui.protocol/A2uiError.Companion.UNKNOWN_COMPONENT_TYPE|{}UNKNOWN_COMPONENT_TYPE[0]
+            final fun <get-UNKNOWN_COMPONENT_TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.UNKNOWN_COMPONENT_TYPE.<get-UNKNOWN_COMPONENT_TYPE>|<get-UNKNOWN_COMPONENT_TYPE>(){}[0]
+        final const val VALIDATION_FAILED // dev.fediim.anysdui.protocol/A2uiError.Companion.VALIDATION_FAILED|{}VALIDATION_FAILED[0]
+            final fun <get-VALIDATION_FAILED>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiError.Companion.VALIDATION_FAILED.<get-VALIDATION_FAILED>|<get-VALIDATION_FAILED>(){}[0]
+
+        final val VALIDATION_CODES // dev.fediim.anysdui.protocol/A2uiError.Companion.VALIDATION_CODES|{}VALIDATION_CODES[0]
+            final fun <get-VALIDATION_CODES>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.protocol/A2uiError.Companion.VALIDATION_CODES.<get-VALIDATION_CODES>|<get-VALIDATION_CODES>(){}[0]
+    }
+}
+
+sealed interface dev.fediim.anysdui.protocol/A2uiMessage { // dev.fediim.anysdui.protocol/A2uiMessage|null[0]
+    abstract val version // dev.fediim.anysdui.protocol/A2uiMessage.version|{}version[0]
+        abstract fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessage.version.<get-version>|<get-version>(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // dev.fediim.anysdui.protocol/A2uiMessage.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/A2uiMessage> // dev.fediim.anysdui.protocol/A2uiMessage.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // dev.fediim.anysdui.protocol/A2uiMessage.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+sealed interface dev.fediim.anysdui.protocol/BrushRef { // dev.fediim.anysdui.protocol/BrushRef|null[0]
+    abstract val colors // dev.fediim.anysdui.protocol/BrushRef.colors|{}colors[0]
+        abstract fun <get-colors>(): kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef> // dev.fediim.anysdui.protocol/BrushRef.colors.<get-colors>|<get-colors>(){}[0]
+    abstract val stops // dev.fediim.anysdui.protocol/BrushRef.stops|{}stops[0]
+        abstract fun <get-stops>(): kotlin.collections/List<kotlin/Double>? // dev.fediim.anysdui.protocol/BrushRef.stops.<get-stops>|<get-stops>(){}[0]
+    abstract val type // dev.fediim.anysdui.protocol/BrushRef.type|{}type[0]
+        abstract fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.type.<get-type>|<get-type>(){}[0]
+
+    final class LinearGradient : dev.fediim.anysdui.protocol/BrushRef { // dev.fediim.anysdui.protocol/BrushRef.LinearGradient|null[0]
+        constructor <init>(kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef>, kotlin.collections/List<kotlin/Double>? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/String = ...) // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.protocol.ColorRef>;kotlin.collections.List<kotlin.Double>?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.String){}[0]
+
+        final val angleDegrees // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.angleDegrees|{}angleDegrees[0]
+            final fun <get-angleDegrees>(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.angleDegrees.<get-angleDegrees>|<get-angleDegrees>(){}[0]
+        final val colors // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.colors|{}colors[0]
+            final fun <get-colors>(): kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef> // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.colors.<get-colors>|<get-colors>(){}[0]
+        final val endX // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.endX|{}endX[0]
+            final fun <get-endX>(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.endX.<get-endX>|<get-endX>(){}[0]
+        final val endY // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.endY|{}endY[0]
+            final fun <get-endY>(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.endY.<get-endY>|<get-endY>(){}[0]
+        final val startX // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.startX|{}startX[0]
+            final fun <get-startX>(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.startX.<get-startX>|<get-startX>(){}[0]
+        final val startY // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.startY|{}startY[0]
+            final fun <get-startY>(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.startY.<get-startY>|<get-startY>(){}[0]
+        final val stops // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.stops|{}stops[0]
+            final fun <get-stops>(): kotlin.collections/List<kotlin/Double>? // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.stops.<get-stops>|<get-stops>(){}[0]
+        final val type // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.type|{}type[0]
+            final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.type.<get-type>|<get-type>(){}[0]
+
+        final fun component1(): kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef> // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.component1|component1(){}[0]
+        final fun component2(): kotlin.collections/List<kotlin/Double>? // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.component2|component2(){}[0]
+        final fun component3(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.component3|component3(){}[0]
+        final fun component4(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.component4|component4(){}[0]
+        final fun component5(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.component5|component5(){}[0]
+        final fun component6(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.component6|component6(){}[0]
+        final fun component7(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.component7|component7(){}[0]
+        final fun component8(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.component8|component8(){}[0]
+        final fun copy(kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef> = ..., kotlin.collections/List<kotlin/Double>? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/BrushRef.LinearGradient // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.copy|copy(kotlin.collections.List<dev.fediim.anysdui.protocol.ColorRef>;kotlin.collections.List<kotlin.Double>?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/BrushRef.LinearGradient> { // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/BrushRef.LinearGradient // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/BrushRef.LinearGradient) // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.BrushRef.LinearGradient){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.Companion|null[0]
+            final const val TYPE // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.Companion.TYPE|{}TYPE[0]
+                final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+            final val $childSerializers // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.Companion.$childSerializers|{}$childSerializers[0]
+
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/BrushRef.LinearGradient> // dev.fediim.anysdui.protocol/BrushRef.LinearGradient.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final class RadialGradient : dev.fediim.anysdui.protocol/BrushRef { // dev.fediim.anysdui.protocol/BrushRef.RadialGradient|null[0]
+        constructor <init>(kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef>, kotlin.collections/List<kotlin/Double>? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/String = ...) // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.protocol.ColorRef>;kotlin.collections.List<kotlin.Double>?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.String){}[0]
+
+        final val centerX // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.centerX|{}centerX[0]
+            final fun <get-centerX>(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.centerX.<get-centerX>|<get-centerX>(){}[0]
+        final val centerY // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.centerY|{}centerY[0]
+            final fun <get-centerY>(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.centerY.<get-centerY>|<get-centerY>(){}[0]
+        final val colors // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.colors|{}colors[0]
+            final fun <get-colors>(): kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef> // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.colors.<get-colors>|<get-colors>(){}[0]
+        final val radius // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.radius|{}radius[0]
+            final fun <get-radius>(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.radius.<get-radius>|<get-radius>(){}[0]
+        final val stops // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.stops|{}stops[0]
+            final fun <get-stops>(): kotlin.collections/List<kotlin/Double>? // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.stops.<get-stops>|<get-stops>(){}[0]
+        final val type // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.type|{}type[0]
+            final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.type.<get-type>|<get-type>(){}[0]
+
+        final fun component1(): kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef> // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.component1|component1(){}[0]
+        final fun component2(): kotlin.collections/List<kotlin/Double>? // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.component2|component2(){}[0]
+        final fun component3(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.component3|component3(){}[0]
+        final fun component4(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.component4|component4(){}[0]
+        final fun component5(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.component5|component5(){}[0]
+        final fun component6(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.component6|component6(){}[0]
+        final fun copy(kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef> = ..., kotlin.collections/List<kotlin/Double>? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/BrushRef.RadialGradient // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.copy|copy(kotlin.collections.List<dev.fediim.anysdui.protocol.ColorRef>;kotlin.collections.List<kotlin.Double>?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/BrushRef.RadialGradient> { // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/BrushRef.RadialGradient // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/BrushRef.RadialGradient) // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.BrushRef.RadialGradient){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.Companion|null[0]
+            final const val TYPE // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.Companion.TYPE|{}TYPE[0]
+                final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+            final val $childSerializers // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.Companion.$childSerializers|{}$childSerializers[0]
+
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/BrushRef.RadialGradient> // dev.fediim.anysdui.protocol/BrushRef.RadialGradient.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final class Solid : dev.fediim.anysdui.protocol/BrushRef { // dev.fediim.anysdui.protocol/BrushRef.Solid|null[0]
+        constructor <init>(dev.fediim.anysdui.protocol/ColorRef, kotlin/String = ...) // dev.fediim.anysdui.protocol/BrushRef.Solid.<init>|<init>(dev.fediim.anysdui.protocol.ColorRef;kotlin.String){}[0]
+
+        final val color // dev.fediim.anysdui.protocol/BrushRef.Solid.color|{}color[0]
+            final fun <get-color>(): dev.fediim.anysdui.protocol/ColorRef // dev.fediim.anysdui.protocol/BrushRef.Solid.color.<get-color>|<get-color>(){}[0]
+        final val colors // dev.fediim.anysdui.protocol/BrushRef.Solid.colors|{}colors[0]
+            final fun <get-colors>(): kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef> // dev.fediim.anysdui.protocol/BrushRef.Solid.colors.<get-colors>|<get-colors>(){}[0]
+        final val stops // dev.fediim.anysdui.protocol/BrushRef.Solid.stops|{}stops[0]
+            final fun <get-stops>(): kotlin.collections/List<kotlin/Double>? // dev.fediim.anysdui.protocol/BrushRef.Solid.stops.<get-stops>|<get-stops>(){}[0]
+        final val type // dev.fediim.anysdui.protocol/BrushRef.Solid.type|{}type[0]
+            final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.Solid.type.<get-type>|<get-type>(){}[0]
+
+        final fun component1(): dev.fediim.anysdui.protocol/ColorRef // dev.fediim.anysdui.protocol/BrushRef.Solid.component1|component1(){}[0]
+        final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.Solid.component2|component2(){}[0]
+        final fun copy(dev.fediim.anysdui.protocol/ColorRef = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/BrushRef.Solid // dev.fediim.anysdui.protocol/BrushRef.Solid.copy|copy(dev.fediim.anysdui.protocol.ColorRef;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/BrushRef.Solid.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/BrushRef.Solid.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.Solid.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/BrushRef.Solid> { // dev.fediim.anysdui.protocol/BrushRef.Solid.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/BrushRef.Solid.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/BrushRef.Solid.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/BrushRef.Solid.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/BrushRef.Solid // dev.fediim.anysdui.protocol/BrushRef.Solid.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/BrushRef.Solid) // dev.fediim.anysdui.protocol/BrushRef.Solid.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.BrushRef.Solid){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/BrushRef.Solid.Companion|null[0]
+            final const val TYPE // dev.fediim.anysdui.protocol/BrushRef.Solid.Companion.TYPE|{}TYPE[0]
+                final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.Solid.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/BrushRef.Solid> // dev.fediim.anysdui.protocol/BrushRef.Solid.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final class SweepGradient : dev.fediim.anysdui.protocol/BrushRef { // dev.fediim.anysdui.protocol/BrushRef.SweepGradient|null[0]
+        constructor <init>(kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef>, kotlin.collections/List<kotlin/Double>? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/String = ...) // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.protocol.ColorRef>;kotlin.collections.List<kotlin.Double>?;kotlin.Double?;kotlin.Double?;kotlin.String){}[0]
+
+        final val centerX // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.centerX|{}centerX[0]
+            final fun <get-centerX>(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.centerX.<get-centerX>|<get-centerX>(){}[0]
+        final val centerY // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.centerY|{}centerY[0]
+            final fun <get-centerY>(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.centerY.<get-centerY>|<get-centerY>(){}[0]
+        final val colors // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.colors|{}colors[0]
+            final fun <get-colors>(): kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef> // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.colors.<get-colors>|<get-colors>(){}[0]
+        final val stops // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.stops|{}stops[0]
+            final fun <get-stops>(): kotlin.collections/List<kotlin/Double>? // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.stops.<get-stops>|<get-stops>(){}[0]
+        final val type // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.type|{}type[0]
+            final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.type.<get-type>|<get-type>(){}[0]
+
+        final fun component1(): kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef> // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.component1|component1(){}[0]
+        final fun component2(): kotlin.collections/List<kotlin/Double>? // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.component2|component2(){}[0]
+        final fun component3(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.component3|component3(){}[0]
+        final fun component4(): kotlin/Double? // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.component4|component4(){}[0]
+        final fun component5(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.component5|component5(){}[0]
+        final fun copy(kotlin.collections/List<dev.fediim.anysdui.protocol/ColorRef> = ..., kotlin.collections/List<kotlin/Double>? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/BrushRef.SweepGradient // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.copy|copy(kotlin.collections.List<dev.fediim.anysdui.protocol.ColorRef>;kotlin.collections.List<kotlin.Double>?;kotlin.Double?;kotlin.Double?;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/BrushRef.SweepGradient> { // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/BrushRef.SweepGradient // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/BrushRef.SweepGradient) // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.BrushRef.SweepGradient){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.Companion|null[0]
+            final const val TYPE // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.Companion.TYPE|{}TYPE[0]
+                final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+            final val $childSerializers // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.Companion.$childSerializers|{}$childSerializers[0]
+
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/BrushRef.SweepGradient> // dev.fediim.anysdui.protocol/BrushRef.SweepGradient.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // dev.fediim.anysdui.protocol/BrushRef.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/BrushRef> // dev.fediim.anysdui.protocol/BrushRef.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // dev.fediim.anysdui.protocol/BrushRef.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+sealed interface dev.fediim.anysdui.protocol/ComponentAction { // dev.fediim.anysdui.protocol/ComponentAction|null[0]
+    final class Event : dev.fediim.anysdui.protocol/ComponentAction { // dev.fediim.anysdui.protocol/ComponentAction.Event|null[0]
+        constructor <init>(kotlin/String, kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement> = ..., kotlinx.serialization.json/JsonElement? = ...) // dev.fediim.anysdui.protocol/ComponentAction.Event.<init>|<init>(kotlin.String;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonElement>;kotlinx.serialization.json.JsonElement?){}[0]
+
+        final val context // dev.fediim.anysdui.protocol/ComponentAction.Event.context|{}context[0]
+            final fun <get-context>(): kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement> // dev.fediim.anysdui.protocol/ComponentAction.Event.context.<get-context>|<get-context>(){}[0]
+        final val name // dev.fediim.anysdui.protocol/ComponentAction.Event.name|{}name[0]
+            final fun <get-name>(): kotlin/String // dev.fediim.anysdui.protocol/ComponentAction.Event.name.<get-name>|<get-name>(){}[0]
+        final val userMessage // dev.fediim.anysdui.protocol/ComponentAction.Event.userMessage|{}userMessage[0]
+            final fun <get-userMessage>(): kotlinx.serialization.json/JsonElement? // dev.fediim.anysdui.protocol/ComponentAction.Event.userMessage.<get-userMessage>|<get-userMessage>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/ComponentAction.Event.component1|component1(){}[0]
+        final fun component2(): kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement> // dev.fediim.anysdui.protocol/ComponentAction.Event.component2|component2(){}[0]
+        final fun component3(): kotlinx.serialization.json/JsonElement? // dev.fediim.anysdui.protocol/ComponentAction.Event.component3|component3(){}[0]
+        final fun copy(kotlin/String = ..., kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement> = ..., kotlinx.serialization.json/JsonElement? = ...): dev.fediim.anysdui.protocol/ComponentAction.Event // dev.fediim.anysdui.protocol/ComponentAction.Event.copy|copy(kotlin.String;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonElement>;kotlinx.serialization.json.JsonElement?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/ComponentAction.Event.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/ComponentAction.Event.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/ComponentAction.Event.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/ComponentAction.Event> { // dev.fediim.anysdui.protocol/ComponentAction.Event.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/ComponentAction.Event.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/ComponentAction.Event.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/ComponentAction.Event.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/ComponentAction.Event // dev.fediim.anysdui.protocol/ComponentAction.Event.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/ComponentAction.Event) // dev.fediim.anysdui.protocol/ComponentAction.Event.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.ComponentAction.Event){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/ComponentAction.Event.Companion|null[0]
+            final val $childSerializers // dev.fediim.anysdui.protocol/ComponentAction.Event.Companion.$childSerializers|{}$childSerializers[0]
+
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ComponentAction.Event> // dev.fediim.anysdui.protocol/ComponentAction.Event.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final class LocalFunction : dev.fediim.anysdui.protocol/ComponentAction { // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction|null[0]
+        constructor <init>(kotlin/String, kotlinx.serialization.json/JsonObject = ...) // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.<init>|<init>(kotlin.String;kotlinx.serialization.json.JsonObject){}[0]
+
+        final val args // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.args|{}args[0]
+            final fun <get-args>(): kotlinx.serialization.json/JsonObject // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.args.<get-args>|<get-args>(){}[0]
+        final val call // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.call|{}call[0]
+            final fun <get-call>(): kotlin/String // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.call.<get-call>|<get-call>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.component1|component1(){}[0]
+        final fun component2(): kotlinx.serialization.json/JsonObject // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlinx.serialization.json/JsonObject = ...): dev.fediim.anysdui.protocol/ComponentAction.LocalFunction // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.copy|copy(kotlin.String;kotlinx.serialization.json.JsonObject){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/ComponentAction.LocalFunction> { // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/ComponentAction.LocalFunction // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/ComponentAction.LocalFunction) // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.ComponentAction.LocalFunction){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.Companion|null[0]
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ComponentAction.LocalFunction> // dev.fediim.anysdui.protocol/ComponentAction.LocalFunction.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // dev.fediim.anysdui.protocol/ComponentAction.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ComponentAction> // dev.fediim.anysdui.protocol/ComponentAction.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // dev.fediim.anysdui.protocol/ComponentAction.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+sealed interface dev.fediim.anysdui.protocol/DimenRef { // dev.fediim.anysdui.protocol/DimenRef|null[0]
+    final class Literal : dev.fediim.anysdui.protocol/DimenRef { // dev.fediim.anysdui.protocol/DimenRef.Literal|null[0]
+        constructor <init>(kotlin/Double) // dev.fediim.anysdui.protocol/DimenRef.Literal.<init>|<init>(kotlin.Double){}[0]
+
+        final val value // dev.fediim.anysdui.protocol/DimenRef.Literal.value|{}value[0]
+            final fun <get-value>(): kotlin/Double // dev.fediim.anysdui.protocol/DimenRef.Literal.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): kotlin/Double // dev.fediim.anysdui.protocol/DimenRef.Literal.component1|component1(){}[0]
+        final fun copy(kotlin/Double = ...): dev.fediim.anysdui.protocol/DimenRef.Literal // dev.fediim.anysdui.protocol/DimenRef.Literal.copy|copy(kotlin.Double){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/DimenRef.Literal.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/DimenRef.Literal.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/DimenRef.Literal.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/DimenRef.Literal> { // dev.fediim.anysdui.protocol/DimenRef.Literal.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/DimenRef.Literal.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/DimenRef.Literal.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/DimenRef.Literal.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/DimenRef.Literal // dev.fediim.anysdui.protocol/DimenRef.Literal.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/DimenRef.Literal) // dev.fediim.anysdui.protocol/DimenRef.Literal.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.DimenRef.Literal){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/DimenRef.Literal.Companion|null[0]
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/DimenRef.Literal> // dev.fediim.anysdui.protocol/DimenRef.Literal.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final class Token : dev.fediim.anysdui.protocol/DimenRef { // dev.fediim.anysdui.protocol/DimenRef.Token|null[0]
+        constructor <init>(kotlin/String, kotlin/String = ...) // dev.fediim.anysdui.protocol/DimenRef.Token.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+        final val type // dev.fediim.anysdui.protocol/DimenRef.Token.type|{}type[0]
+            final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/DimenRef.Token.type.<get-type>|<get-type>(){}[0]
+        final val value // dev.fediim.anysdui.protocol/DimenRef.Token.value|{}value[0]
+            final fun <get-value>(): kotlin/String // dev.fediim.anysdui.protocol/DimenRef.Token.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/DimenRef.Token.component1|component1(){}[0]
+        final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/DimenRef.Token.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/DimenRef.Token // dev.fediim.anysdui.protocol/DimenRef.Token.copy|copy(kotlin.String;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/DimenRef.Token.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/DimenRef.Token.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/DimenRef.Token.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/DimenRef.Token> { // dev.fediim.anysdui.protocol/DimenRef.Token.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/DimenRef.Token.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/DimenRef.Token.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/DimenRef.Token.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/DimenRef.Token // dev.fediim.anysdui.protocol/DimenRef.Token.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/DimenRef.Token) // dev.fediim.anysdui.protocol/DimenRef.Token.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.DimenRef.Token){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/DimenRef.Token.Companion|null[0]
+            final const val TYPE // dev.fediim.anysdui.protocol/DimenRef.Token.Companion.TYPE|{}TYPE[0]
+                final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/DimenRef.Token.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/DimenRef.Token> // dev.fediim.anysdui.protocol/DimenRef.Token.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // dev.fediim.anysdui.protocol/DimenRef.Companion|null[0]
+        final fun dp(kotlin/Number): dev.fediim.anysdui.protocol/DimenRef // dev.fediim.anysdui.protocol/DimenRef.Companion.dp|dp(kotlin.Number){}[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/DimenRef> // dev.fediim.anysdui.protocol/DimenRef.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // dev.fediim.anysdui.protocol/DimenRef.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+        final fun token(kotlin/String): dev.fediim.anysdui.protocol/DimenRef // dev.fediim.anysdui.protocol/DimenRef.Companion.token|token(kotlin.String){}[0]
+    }
+}
+
+sealed interface dev.fediim.anysdui.protocol/ElevationRef { // dev.fediim.anysdui.protocol/ElevationRef|null[0]
+    final class Literal : dev.fediim.anysdui.protocol/ElevationRef { // dev.fediim.anysdui.protocol/ElevationRef.Literal|null[0]
+        constructor <init>(kotlin/Double) // dev.fediim.anysdui.protocol/ElevationRef.Literal.<init>|<init>(kotlin.Double){}[0]
+
+        final val value // dev.fediim.anysdui.protocol/ElevationRef.Literal.value|{}value[0]
+            final fun <get-value>(): kotlin/Double // dev.fediim.anysdui.protocol/ElevationRef.Literal.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): kotlin/Double // dev.fediim.anysdui.protocol/ElevationRef.Literal.component1|component1(){}[0]
+        final fun copy(kotlin/Double = ...): dev.fediim.anysdui.protocol/ElevationRef.Literal // dev.fediim.anysdui.protocol/ElevationRef.Literal.copy|copy(kotlin.Double){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/ElevationRef.Literal.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/ElevationRef.Literal.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/ElevationRef.Literal.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/ElevationRef.Literal> { // dev.fediim.anysdui.protocol/ElevationRef.Literal.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/ElevationRef.Literal.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/ElevationRef.Literal.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/ElevationRef.Literal.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/ElevationRef.Literal // dev.fediim.anysdui.protocol/ElevationRef.Literal.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/ElevationRef.Literal) // dev.fediim.anysdui.protocol/ElevationRef.Literal.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.ElevationRef.Literal){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/ElevationRef.Literal.Companion|null[0]
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ElevationRef.Literal> // dev.fediim.anysdui.protocol/ElevationRef.Literal.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final class Token : dev.fediim.anysdui.protocol/ElevationRef { // dev.fediim.anysdui.protocol/ElevationRef.Token|null[0]
+        constructor <init>(kotlin/String, kotlin/String = ...) // dev.fediim.anysdui.protocol/ElevationRef.Token.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+        final val type // dev.fediim.anysdui.protocol/ElevationRef.Token.type|{}type[0]
+            final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/ElevationRef.Token.type.<get-type>|<get-type>(){}[0]
+        final val value // dev.fediim.anysdui.protocol/ElevationRef.Token.value|{}value[0]
+            final fun <get-value>(): kotlin/String // dev.fediim.anysdui.protocol/ElevationRef.Token.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/ElevationRef.Token.component1|component1(){}[0]
+        final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/ElevationRef.Token.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/ElevationRef.Token // dev.fediim.anysdui.protocol/ElevationRef.Token.copy|copy(kotlin.String;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/ElevationRef.Token.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/ElevationRef.Token.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/ElevationRef.Token.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/ElevationRef.Token> { // dev.fediim.anysdui.protocol/ElevationRef.Token.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/ElevationRef.Token.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/ElevationRef.Token.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/ElevationRef.Token.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/ElevationRef.Token // dev.fediim.anysdui.protocol/ElevationRef.Token.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/ElevationRef.Token) // dev.fediim.anysdui.protocol/ElevationRef.Token.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.ElevationRef.Token){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/ElevationRef.Token.Companion|null[0]
+            final const val TYPE // dev.fediim.anysdui.protocol/ElevationRef.Token.Companion.TYPE|{}TYPE[0]
+                final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/ElevationRef.Token.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ElevationRef.Token> // dev.fediim.anysdui.protocol/ElevationRef.Token.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // dev.fediim.anysdui.protocol/ElevationRef.Companion|null[0]
+        final fun dp(kotlin/Number): dev.fediim.anysdui.protocol/ElevationRef // dev.fediim.anysdui.protocol/ElevationRef.Companion.dp|dp(kotlin.Number){}[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ElevationRef> // dev.fediim.anysdui.protocol/ElevationRef.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // dev.fediim.anysdui.protocol/ElevationRef.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+        final fun token(kotlin/String): dev.fediim.anysdui.protocol/ElevationRef // dev.fediim.anysdui.protocol/ElevationRef.Companion.token|token(kotlin.String){}[0]
+    }
+}
+
+sealed interface dev.fediim.anysdui.protocol/FunctionResult { // dev.fediim.anysdui.protocol/FunctionResult|null[0]
+    final class Failure : dev.fediim.anysdui.protocol/FunctionResult { // dev.fediim.anysdui.protocol/FunctionResult.Failure|null[0]
+        constructor <init>(kotlin/String, kotlin/String) // dev.fediim.anysdui.protocol/FunctionResult.Failure.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+        final val code // dev.fediim.anysdui.protocol/FunctionResult.Failure.code|{}code[0]
+            final fun <get-code>(): kotlin/String // dev.fediim.anysdui.protocol/FunctionResult.Failure.code.<get-code>|<get-code>(){}[0]
+        final val message // dev.fediim.anysdui.protocol/FunctionResult.Failure.message|{}message[0]
+            final fun <get-message>(): kotlin/String // dev.fediim.anysdui.protocol/FunctionResult.Failure.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/FunctionResult.Failure.component1|component1(){}[0]
+        final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/FunctionResult.Failure.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/FunctionResult.Failure // dev.fediim.anysdui.protocol/FunctionResult.Failure.copy|copy(kotlin.String;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/FunctionResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/FunctionResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/FunctionResult.Failure.toString|toString(){}[0]
+    }
+
+    final class Value : dev.fediim.anysdui.protocol/FunctionResult { // dev.fediim.anysdui.protocol/FunctionResult.Value|null[0]
+        constructor <init>(kotlinx.serialization.json/JsonElement) // dev.fediim.anysdui.protocol/FunctionResult.Value.<init>|<init>(kotlinx.serialization.json.JsonElement){}[0]
+
+        final val value // dev.fediim.anysdui.protocol/FunctionResult.Value.value|{}value[0]
+            final fun <get-value>(): kotlinx.serialization.json/JsonElement // dev.fediim.anysdui.protocol/FunctionResult.Value.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): kotlinx.serialization.json/JsonElement // dev.fediim.anysdui.protocol/FunctionResult.Value.component1|component1(){}[0]
+        final fun copy(kotlinx.serialization.json/JsonElement = ...): dev.fediim.anysdui.protocol/FunctionResult.Value // dev.fediim.anysdui.protocol/FunctionResult.Value.copy|copy(kotlinx.serialization.json.JsonElement){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/FunctionResult.Value.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/FunctionResult.Value.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/FunctionResult.Value.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.fediim.anysdui.protocol/ShapeRef { // dev.fediim.anysdui.protocol/ShapeRef|null[0]
+    abstract val type // dev.fediim.anysdui.protocol/ShapeRef.type|{}type[0]
+        abstract fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.type.<get-type>|<get-type>(){}[0]
+
+    final class Circle : dev.fediim.anysdui.protocol/ShapeRef { // dev.fediim.anysdui.protocol/ShapeRef.Circle|null[0]
+        constructor <init>(kotlin/String = ...) // dev.fediim.anysdui.protocol/ShapeRef.Circle.<init>|<init>(kotlin.String){}[0]
+
+        final val type // dev.fediim.anysdui.protocol/ShapeRef.Circle.type|{}type[0]
+            final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Circle.type.<get-type>|<get-type>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Circle.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): dev.fediim.anysdui.protocol/ShapeRef.Circle // dev.fediim.anysdui.protocol/ShapeRef.Circle.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/ShapeRef.Circle.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/ShapeRef.Circle.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Circle.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/ShapeRef.Circle> { // dev.fediim.anysdui.protocol/ShapeRef.Circle.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/ShapeRef.Circle.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/ShapeRef.Circle.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/ShapeRef.Circle.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/ShapeRef.Circle // dev.fediim.anysdui.protocol/ShapeRef.Circle.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/ShapeRef.Circle) // dev.fediim.anysdui.protocol/ShapeRef.Circle.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.ShapeRef.Circle){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/ShapeRef.Circle.Companion|null[0]
+            final const val TYPE // dev.fediim.anysdui.protocol/ShapeRef.Circle.Companion.TYPE|{}TYPE[0]
+                final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Circle.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ShapeRef.Circle> // dev.fediim.anysdui.protocol/ShapeRef.Circle.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final class Rectangle : dev.fediim.anysdui.protocol/ShapeRef { // dev.fediim.anysdui.protocol/ShapeRef.Rectangle|null[0]
+        constructor <init>(kotlin/String = ...) // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.<init>|<init>(kotlin.String){}[0]
+
+        final val type // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.type|{}type[0]
+            final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.type.<get-type>|<get-type>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): dev.fediim.anysdui.protocol/ShapeRef.Rectangle // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/ShapeRef.Rectangle> { // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/ShapeRef.Rectangle // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/ShapeRef.Rectangle) // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.ShapeRef.Rectangle){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.Companion|null[0]
+            final const val TYPE // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.Companion.TYPE|{}TYPE[0]
+                final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ShapeRef.Rectangle> // dev.fediim.anysdui.protocol/ShapeRef.Rectangle.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final class RoundedCorner : dev.fediim.anysdui.protocol/ShapeRef { // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner|null[0]
+        constructor <init>(kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/String = ...) // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.<init>|<init>(kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.String){}[0]
+
+        final val all // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.all|{}all[0]
+            final fun <get-all>(): kotlin/Double? // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.all.<get-all>|<get-all>(){}[0]
+        final val bottomEnd // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.bottomEnd|{}bottomEnd[0]
+            final fun <get-bottomEnd>(): kotlin/Double? // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.bottomEnd.<get-bottomEnd>|<get-bottomEnd>(){}[0]
+        final val bottomStart // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.bottomStart|{}bottomStart[0]
+            final fun <get-bottomStart>(): kotlin/Double? // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.bottomStart.<get-bottomStart>|<get-bottomStart>(){}[0]
+        final val topEnd // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.topEnd|{}topEnd[0]
+            final fun <get-topEnd>(): kotlin/Double? // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.topEnd.<get-topEnd>|<get-topEnd>(){}[0]
+        final val topStart // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.topStart|{}topStart[0]
+            final fun <get-topStart>(): kotlin/Double? // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.topStart.<get-topStart>|<get-topStart>(){}[0]
+        final val type // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.type|{}type[0]
+            final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.type.<get-type>|<get-type>(){}[0]
+
+        final fun component1(): kotlin/Double? // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.component1|component1(){}[0]
+        final fun component2(): kotlin/Double? // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.component2|component2(){}[0]
+        final fun component3(): kotlin/Double? // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.component3|component3(){}[0]
+        final fun component4(): kotlin/Double? // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.component4|component4(){}[0]
+        final fun component5(): kotlin/Double? // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.component5|component5(){}[0]
+        final fun component6(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.component6|component6(){}[0]
+        final fun copy(kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.copy|copy(kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner> { // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner) // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.ShapeRef.RoundedCorner){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.Companion|null[0]
+            final const val TYPE // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.Companion.TYPE|{}TYPE[0]
+                final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner> // dev.fediim.anysdui.protocol/ShapeRef.RoundedCorner.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final class Token : dev.fediim.anysdui.protocol/ShapeRef { // dev.fediim.anysdui.protocol/ShapeRef.Token|null[0]
+        constructor <init>(kotlin/String, kotlin/String = ...) // dev.fediim.anysdui.protocol/ShapeRef.Token.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+        final val type // dev.fediim.anysdui.protocol/ShapeRef.Token.type|{}type[0]
+            final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Token.type.<get-type>|<get-type>(){}[0]
+        final val value // dev.fediim.anysdui.protocol/ShapeRef.Token.value|{}value[0]
+            final fun <get-value>(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Token.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Token.component1|component1(){}[0]
+        final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Token.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/ShapeRef.Token // dev.fediim.anysdui.protocol/ShapeRef.Token.copy|copy(kotlin.String;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/ShapeRef.Token.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/ShapeRef.Token.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Token.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/ShapeRef.Token> { // dev.fediim.anysdui.protocol/ShapeRef.Token.$serializer|null[0]
+            final val descriptor // dev.fediim.anysdui.protocol/ShapeRef.Token.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/ShapeRef.Token.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/ShapeRef.Token.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/ShapeRef.Token // dev.fediim.anysdui.protocol/ShapeRef.Token.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/ShapeRef.Token) // dev.fediim.anysdui.protocol/ShapeRef.Token.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.ShapeRef.Token){}[0]
+        }
+
+        final object Companion { // dev.fediim.anysdui.protocol/ShapeRef.Token.Companion|null[0]
+            final const val TYPE // dev.fediim.anysdui.protocol/ShapeRef.Token.Companion.TYPE|{}TYPE[0]
+                final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/ShapeRef.Token.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+            final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ShapeRef.Token> // dev.fediim.anysdui.protocol/ShapeRef.Token.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // dev.fediim.anysdui.protocol/ShapeRef.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ShapeRef> // dev.fediim.anysdui.protocol/ShapeRef.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // dev.fediim.anysdui.protocol/ShapeRef.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+final class dev.fediim.anysdui.protocol/A2uiDecodeException : kotlinx.serialization/SerializationException { // dev.fediim.anysdui.protocol/A2uiDecodeException|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String) // dev.fediim.anysdui.protocol/A2uiDecodeException.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
+
+    final val detailCode // dev.fediim.anysdui.protocol/A2uiDecodeException.detailCode|{}detailCode[0]
+        final fun <get-detailCode>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiDecodeException.detailCode.<get-detailCode>|<get-detailCode>(){}[0]
+    final val path // dev.fediim.anysdui.protocol/A2uiDecodeException.path|{}path[0]
+        final fun <get-path>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiDecodeException.path.<get-path>|<get-path>(){}[0]
+}
+
+final class dev.fediim.anysdui.protocol/A2uiMetadata { // dev.fediim.anysdui.protocol/A2uiMetadata|null[0]
+    constructor <init>(kotlinx.serialization.json/JsonObject? = ...) // dev.fediim.anysdui.protocol/A2uiMetadata.<init>|<init>(kotlinx.serialization.json.JsonObject?){}[0]
+
+    final val extensions // dev.fediim.anysdui.protocol/A2uiMetadata.extensions|{}extensions[0]
+        final fun <get-extensions>(): kotlinx.serialization.json/JsonObject? // dev.fediim.anysdui.protocol/A2uiMetadata.extensions.<get-extensions>|<get-extensions>(){}[0]
+
+    final fun component1(): kotlinx.serialization.json/JsonObject? // dev.fediim.anysdui.protocol/A2uiMetadata.component1|component1(){}[0]
+    final fun copy(kotlinx.serialization.json/JsonObject? = ...): dev.fediim.anysdui.protocol/A2uiMetadata // dev.fediim.anysdui.protocol/A2uiMetadata.copy|copy(kotlinx.serialization.json.JsonObject?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/A2uiMetadata.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/A2uiMetadata.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMetadata.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/A2uiMetadata> { // dev.fediim.anysdui.protocol/A2uiMetadata.$serializer|null[0]
+        final val descriptor // dev.fediim.anysdui.protocol/A2uiMetadata.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/A2uiMetadata.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/A2uiMetadata.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/A2uiMetadata // dev.fediim.anysdui.protocol/A2uiMetadata.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/A2uiMetadata) // dev.fediim.anysdui.protocol/A2uiMetadata.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.A2uiMetadata){}[0]
+    }
+
+    final object Companion { // dev.fediim.anysdui.protocol/A2uiMetadata.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/A2uiMetadata> // dev.fediim.anysdui.protocol/A2uiMetadata.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class dev.fediim.anysdui.protocol/Action : dev.fediim.anysdui.protocol/A2uiMessage { // dev.fediim.anysdui.protocol/Action|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String, kotlinx.serialization.json/JsonObject = ..., kotlin/String? = ..., dev.fediim.anysdui.protocol/A2uiMetadata? = ...) // dev.fediim.anysdui.protocol/Action.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlinx.serialization.json.JsonObject;kotlin.String?;dev.fediim.anysdui.protocol.A2uiMetadata?){}[0]
+
+    final val context // dev.fediim.anysdui.protocol/Action.context|{}context[0]
+        final fun <get-context>(): kotlinx.serialization.json/JsonObject // dev.fediim.anysdui.protocol/Action.context.<get-context>|<get-context>(){}[0]
+    final val metadata // dev.fediim.anysdui.protocol/Action.metadata|{}metadata[0]
+        final fun <get-metadata>(): dev.fediim.anysdui.protocol/A2uiMetadata? // dev.fediim.anysdui.protocol/Action.metadata.<get-metadata>|<get-metadata>(){}[0]
+    final val name // dev.fediim.anysdui.protocol/Action.name|{}name[0]
+        final fun <get-name>(): kotlin/String // dev.fediim.anysdui.protocol/Action.name.<get-name>|<get-name>(){}[0]
+    final val sourceComponentId // dev.fediim.anysdui.protocol/Action.sourceComponentId|{}sourceComponentId[0]
+        final fun <get-sourceComponentId>(): kotlin/String // dev.fediim.anysdui.protocol/Action.sourceComponentId.<get-sourceComponentId>|<get-sourceComponentId>(){}[0]
+    final val surfaceId // dev.fediim.anysdui.protocol/Action.surfaceId|{}surfaceId[0]
+        final fun <get-surfaceId>(): kotlin/String // dev.fediim.anysdui.protocol/Action.surfaceId.<get-surfaceId>|<get-surfaceId>(){}[0]
+    final val timestamp // dev.fediim.anysdui.protocol/Action.timestamp|{}timestamp[0]
+        final fun <get-timestamp>(): kotlin/String // dev.fediim.anysdui.protocol/Action.timestamp.<get-timestamp>|<get-timestamp>(){}[0]
+    final val userMessage // dev.fediim.anysdui.protocol/Action.userMessage|{}userMessage[0]
+        final fun <get-userMessage>(): kotlin/String? // dev.fediim.anysdui.protocol/Action.userMessage.<get-userMessage>|<get-userMessage>(){}[0]
+    final val version // dev.fediim.anysdui.protocol/Action.version|{}version[0]
+        final fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/Action.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/Action.component1|component1(){}[0]
+    final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/Action.component2|component2(){}[0]
+    final fun component3(): kotlin/String // dev.fediim.anysdui.protocol/Action.component3|component3(){}[0]
+    final fun component4(): kotlin/String // dev.fediim.anysdui.protocol/Action.component4|component4(){}[0]
+    final fun component5(): kotlinx.serialization.json/JsonObject // dev.fediim.anysdui.protocol/Action.component5|component5(){}[0]
+    final fun component6(): kotlin/String? // dev.fediim.anysdui.protocol/Action.component6|component6(){}[0]
+    final fun component7(): dev.fediim.anysdui.protocol/A2uiMetadata? // dev.fediim.anysdui.protocol/Action.component7|component7(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlinx.serialization.json/JsonObject = ..., kotlin/String? = ..., dev.fediim.anysdui.protocol/A2uiMetadata? = ...): dev.fediim.anysdui.protocol/Action // dev.fediim.anysdui.protocol/Action.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlinx.serialization.json.JsonObject;kotlin.String?;dev.fediim.anysdui.protocol.A2uiMetadata?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/Action.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/Action.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/Action.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/Action> { // dev.fediim.anysdui.protocol/Action.$serializer|null[0]
+        final val descriptor // dev.fediim.anysdui.protocol/Action.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/Action.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/Action.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/Action // dev.fediim.anysdui.protocol/Action.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/Action) // dev.fediim.anysdui.protocol/Action.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.Action){}[0]
+    }
+
+    final object Companion { // dev.fediim.anysdui.protocol/Action.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/Action> // dev.fediim.anysdui.protocol/Action.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class dev.fediim.anysdui.protocol/AgentFunctionResponse : dev.fediim.anysdui.protocol/A2uiMessage { // dev.fediim.anysdui.protocol/AgentFunctionResponse|null[0]
+    constructor <init>(kotlin/String, dev.fediim.anysdui.protocol/FunctionResult) // dev.fediim.anysdui.protocol/AgentFunctionResponse.<init>|<init>(kotlin.String;dev.fediim.anysdui.protocol.FunctionResult){}[0]
+
+    final val functionCallId // dev.fediim.anysdui.protocol/AgentFunctionResponse.functionCallId|{}functionCallId[0]
+        final fun <get-functionCallId>(): kotlin/String // dev.fediim.anysdui.protocol/AgentFunctionResponse.functionCallId.<get-functionCallId>|<get-functionCallId>(){}[0]
+    final val result // dev.fediim.anysdui.protocol/AgentFunctionResponse.result|{}result[0]
+        final fun <get-result>(): dev.fediim.anysdui.protocol/FunctionResult // dev.fediim.anysdui.protocol/AgentFunctionResponse.result.<get-result>|<get-result>(){}[0]
+    final val version // dev.fediim.anysdui.protocol/AgentFunctionResponse.version|{}version[0]
+        final fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/AgentFunctionResponse.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/AgentFunctionResponse.component1|component1(){}[0]
+    final fun component2(): dev.fediim.anysdui.protocol/FunctionResult // dev.fediim.anysdui.protocol/AgentFunctionResponse.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., dev.fediim.anysdui.protocol/FunctionResult = ...): dev.fediim.anysdui.protocol/AgentFunctionResponse // dev.fediim.anysdui.protocol/AgentFunctionResponse.copy|copy(kotlin.String;dev.fediim.anysdui.protocol.FunctionResult){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/AgentFunctionResponse.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/AgentFunctionResponse.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/AgentFunctionResponse.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.protocol/CallAgentFunction : dev.fediim.anysdui.protocol/A2uiMessage { // dev.fediim.anysdui.protocol/CallAgentFunction|null[0]
+    constructor <init>(kotlin/String, kotlin/String, dev.fediim.anysdui.protocol/FunctionInvocation) // dev.fediim.anysdui.protocol/CallAgentFunction.<init>|<init>(kotlin.String;kotlin.String;dev.fediim.anysdui.protocol.FunctionInvocation){}[0]
+
+    final val callFunction // dev.fediim.anysdui.protocol/CallAgentFunction.callFunction|{}callFunction[0]
+        final fun <get-callFunction>(): dev.fediim.anysdui.protocol/FunctionInvocation // dev.fediim.anysdui.protocol/CallAgentFunction.callFunction.<get-callFunction>|<get-callFunction>(){}[0]
+    final val functionCallId // dev.fediim.anysdui.protocol/CallAgentFunction.functionCallId|{}functionCallId[0]
+        final fun <get-functionCallId>(): kotlin/String // dev.fediim.anysdui.protocol/CallAgentFunction.functionCallId.<get-functionCallId>|<get-functionCallId>(){}[0]
+    final val surfaceId // dev.fediim.anysdui.protocol/CallAgentFunction.surfaceId|{}surfaceId[0]
+        final fun <get-surfaceId>(): kotlin/String // dev.fediim.anysdui.protocol/CallAgentFunction.surfaceId.<get-surfaceId>|<get-surfaceId>(){}[0]
+    final val version // dev.fediim.anysdui.protocol/CallAgentFunction.version|{}version[0]
+        final fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/CallAgentFunction.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/CallAgentFunction.component1|component1(){}[0]
+    final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/CallAgentFunction.component2|component2(){}[0]
+    final fun component3(): dev.fediim.anysdui.protocol/FunctionInvocation // dev.fediim.anysdui.protocol/CallAgentFunction.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., dev.fediim.anysdui.protocol/FunctionInvocation = ...): dev.fediim.anysdui.protocol/CallAgentFunction // dev.fediim.anysdui.protocol/CallAgentFunction.copy|copy(kotlin.String;kotlin.String;dev.fediim.anysdui.protocol.FunctionInvocation){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/CallAgentFunction.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/CallAgentFunction.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/CallAgentFunction.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.protocol/CallRendererFunction : dev.fediim.anysdui.protocol/A2uiMessage { // dev.fediim.anysdui.protocol/CallRendererFunction|null[0]
+    constructor <init>(kotlin/String, dev.fediim.anysdui.protocol/FunctionInvocation, kotlin/String? = ...) // dev.fediim.anysdui.protocol/CallRendererFunction.<init>|<init>(kotlin.String;dev.fediim.anysdui.protocol.FunctionInvocation;kotlin.String?){}[0]
+
+    final val callFunction // dev.fediim.anysdui.protocol/CallRendererFunction.callFunction|{}callFunction[0]
+        final fun <get-callFunction>(): dev.fediim.anysdui.protocol/FunctionInvocation // dev.fediim.anysdui.protocol/CallRendererFunction.callFunction.<get-callFunction>|<get-callFunction>(){}[0]
+    final val functionCallId // dev.fediim.anysdui.protocol/CallRendererFunction.functionCallId|{}functionCallId[0]
+        final fun <get-functionCallId>(): kotlin/String // dev.fediim.anysdui.protocol/CallRendererFunction.functionCallId.<get-functionCallId>|<get-functionCallId>(){}[0]
+    final val surfaceId // dev.fediim.anysdui.protocol/CallRendererFunction.surfaceId|{}surfaceId[0]
+        final fun <get-surfaceId>(): kotlin/String? // dev.fediim.anysdui.protocol/CallRendererFunction.surfaceId.<get-surfaceId>|<get-surfaceId>(){}[0]
+    final val version // dev.fediim.anysdui.protocol/CallRendererFunction.version|{}version[0]
+        final fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/CallRendererFunction.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/CallRendererFunction.component1|component1(){}[0]
+    final fun component2(): dev.fediim.anysdui.protocol/FunctionInvocation // dev.fediim.anysdui.protocol/CallRendererFunction.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // dev.fediim.anysdui.protocol/CallRendererFunction.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., dev.fediim.anysdui.protocol/FunctionInvocation = ..., kotlin/String? = ...): dev.fediim.anysdui.protocol/CallRendererFunction // dev.fediim.anysdui.protocol/CallRendererFunction.copy|copy(kotlin.String;dev.fediim.anysdui.protocol.FunctionInvocation;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/CallRendererFunction.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/CallRendererFunction.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/CallRendererFunction.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.protocol/ColorRef { // dev.fediim.anysdui.protocol/ColorRef|null[0]
+    constructor <init>(kotlin/String = ..., kotlin/String, kotlin/Double? = ...) // dev.fediim.anysdui.protocol/ColorRef.<init>|<init>(kotlin.String;kotlin.String;kotlin.Double?){}[0]
+
+    final val alpha // dev.fediim.anysdui.protocol/ColorRef.alpha|{}alpha[0]
+        final fun <get-alpha>(): kotlin/Double? // dev.fediim.anysdui.protocol/ColorRef.alpha.<get-alpha>|<get-alpha>(){}[0]
+    final val type // dev.fediim.anysdui.protocol/ColorRef.type|{}type[0]
+        final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/ColorRef.type.<get-type>|<get-type>(){}[0]
+    final val value // dev.fediim.anysdui.protocol/ColorRef.value|{}value[0]
+        final fun <get-value>(): kotlin/String // dev.fediim.anysdui.protocol/ColorRef.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/ColorRef.component1|component1(){}[0]
+    final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/ColorRef.component2|component2(){}[0]
+    final fun component3(): kotlin/Double? // dev.fediim.anysdui.protocol/ColorRef.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/Double? = ...): dev.fediim.anysdui.protocol/ColorRef // dev.fediim.anysdui.protocol/ColorRef.copy|copy(kotlin.String;kotlin.String;kotlin.Double?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/ColorRef.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/ColorRef.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/ColorRef.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/ColorRef> { // dev.fediim.anysdui.protocol/ColorRef.$serializer|null[0]
+        final val descriptor // dev.fediim.anysdui.protocol/ColorRef.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/ColorRef.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/ColorRef.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/ColorRef // dev.fediim.anysdui.protocol/ColorRef.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/ColorRef) // dev.fediim.anysdui.protocol/ColorRef.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.ColorRef){}[0]
+    }
+
+    final object Companion { // dev.fediim.anysdui.protocol/ColorRef.Companion|null[0]
+        final const val TYPE // dev.fediim.anysdui.protocol/ColorRef.Companion.TYPE|{}TYPE[0]
+            final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/ColorRef.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ColorRef> // dev.fediim.anysdui.protocol/ColorRef.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class dev.fediim.anysdui.protocol/CreateSurface : dev.fediim.anysdui.protocol/A2uiMessage { // dev.fediim.anysdui.protocol/CreateSurface|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/Boolean = ..., kotlin.collections/List<kotlinx.serialization.json/JsonObject>? = ..., kotlinx.serialization.json/JsonObject? = ..., dev.fediim.anysdui.protocol/A2uiMetadata? = ...) // dev.fediim.anysdui.protocol/CreateSurface.<init>|<init>(kotlin.String;kotlin.String?;kotlin.Boolean;kotlin.collections.List<kotlinx.serialization.json.JsonObject>?;kotlinx.serialization.json.JsonObject?;dev.fediim.anysdui.protocol.A2uiMetadata?){}[0]
+
+    final val catalogId // dev.fediim.anysdui.protocol/CreateSurface.catalogId|{}catalogId[0]
+        final fun <get-catalogId>(): kotlin/String? // dev.fediim.anysdui.protocol/CreateSurface.catalogId.<get-catalogId>|<get-catalogId>(){}[0]
+    final val components // dev.fediim.anysdui.protocol/CreateSurface.components|{}components[0]
+        final fun <get-components>(): kotlin.collections/List<kotlinx.serialization.json/JsonObject>? // dev.fediim.anysdui.protocol/CreateSurface.components.<get-components>|<get-components>(){}[0]
+    final val dataModel // dev.fediim.anysdui.protocol/CreateSurface.dataModel|{}dataModel[0]
+        final fun <get-dataModel>(): kotlinx.serialization.json/JsonObject? // dev.fediim.anysdui.protocol/CreateSurface.dataModel.<get-dataModel>|<get-dataModel>(){}[0]
+    final val metadata // dev.fediim.anysdui.protocol/CreateSurface.metadata|{}metadata[0]
+        final fun <get-metadata>(): dev.fediim.anysdui.protocol/A2uiMetadata? // dev.fediim.anysdui.protocol/CreateSurface.metadata.<get-metadata>|<get-metadata>(){}[0]
+    final val sendDataModel // dev.fediim.anysdui.protocol/CreateSurface.sendDataModel|{}sendDataModel[0]
+        final fun <get-sendDataModel>(): kotlin/Boolean // dev.fediim.anysdui.protocol/CreateSurface.sendDataModel.<get-sendDataModel>|<get-sendDataModel>(){}[0]
+    final val surfaceId // dev.fediim.anysdui.protocol/CreateSurface.surfaceId|{}surfaceId[0]
+        final fun <get-surfaceId>(): kotlin/String // dev.fediim.anysdui.protocol/CreateSurface.surfaceId.<get-surfaceId>|<get-surfaceId>(){}[0]
+    final val version // dev.fediim.anysdui.protocol/CreateSurface.version|{}version[0]
+        final fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/CreateSurface.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/CreateSurface.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // dev.fediim.anysdui.protocol/CreateSurface.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean // dev.fediim.anysdui.protocol/CreateSurface.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/List<kotlinx.serialization.json/JsonObject>? // dev.fediim.anysdui.protocol/CreateSurface.component4|component4(){}[0]
+    final fun component5(): kotlinx.serialization.json/JsonObject? // dev.fediim.anysdui.protocol/CreateSurface.component5|component5(){}[0]
+    final fun component6(): dev.fediim.anysdui.protocol/A2uiMetadata? // dev.fediim.anysdui.protocol/CreateSurface.component6|component6(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/Boolean = ..., kotlin.collections/List<kotlinx.serialization.json/JsonObject>? = ..., kotlinx.serialization.json/JsonObject? = ..., dev.fediim.anysdui.protocol/A2uiMetadata? = ...): dev.fediim.anysdui.protocol/CreateSurface // dev.fediim.anysdui.protocol/CreateSurface.copy|copy(kotlin.String;kotlin.String?;kotlin.Boolean;kotlin.collections.List<kotlinx.serialization.json.JsonObject>?;kotlinx.serialization.json.JsonObject?;dev.fediim.anysdui.protocol.A2uiMetadata?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/CreateSurface.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/CreateSurface.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/CreateSurface.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/CreateSurface> { // dev.fediim.anysdui.protocol/CreateSurface.$serializer|null[0]
+        final val descriptor // dev.fediim.anysdui.protocol/CreateSurface.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/CreateSurface.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/CreateSurface.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/CreateSurface // dev.fediim.anysdui.protocol/CreateSurface.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/CreateSurface) // dev.fediim.anysdui.protocol/CreateSurface.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.CreateSurface){}[0]
+    }
+
+    final object Companion { // dev.fediim.anysdui.protocol/CreateSurface.Companion|null[0]
+        final const val ANYSDUI_THEME // dev.fediim.anysdui.protocol/CreateSurface.Companion.ANYSDUI_THEME|{}ANYSDUI_THEME[0]
+            final fun <get-ANYSDUI_THEME>(): kotlin/String // dev.fediim.anysdui.protocol/CreateSurface.Companion.ANYSDUI_THEME.<get-ANYSDUI_THEME>|<get-ANYSDUI_THEME>(){}[0]
+        final const val ANYSDUI_XR_PANEL // dev.fediim.anysdui.protocol/CreateSurface.Companion.ANYSDUI_XR_PANEL|{}ANYSDUI_XR_PANEL[0]
+            final fun <get-ANYSDUI_XR_PANEL>(): kotlin/String // dev.fediim.anysdui.protocol/CreateSurface.Companion.ANYSDUI_XR_PANEL.<get-ANYSDUI_XR_PANEL>|<get-ANYSDUI_XR_PANEL>(){}[0]
+
+        final val $childSerializers // dev.fediim.anysdui.protocol/CreateSurface.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/CreateSurface> // dev.fediim.anysdui.protocol/CreateSurface.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class dev.fediim.anysdui.protocol/DeleteSurface : dev.fediim.anysdui.protocol/A2uiMessage { // dev.fediim.anysdui.protocol/DeleteSurface|null[0]
+    constructor <init>(kotlin/String) // dev.fediim.anysdui.protocol/DeleteSurface.<init>|<init>(kotlin.String){}[0]
+
+    final val surfaceId // dev.fediim.anysdui.protocol/DeleteSurface.surfaceId|{}surfaceId[0]
+        final fun <get-surfaceId>(): kotlin/String // dev.fediim.anysdui.protocol/DeleteSurface.surfaceId.<get-surfaceId>|<get-surfaceId>(){}[0]
+    final val version // dev.fediim.anysdui.protocol/DeleteSurface.version|{}version[0]
+        final fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/DeleteSurface.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/DeleteSurface.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): dev.fediim.anysdui.protocol/DeleteSurface // dev.fediim.anysdui.protocol/DeleteSurface.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/DeleteSurface.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/DeleteSurface.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/DeleteSurface.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/DeleteSurface> { // dev.fediim.anysdui.protocol/DeleteSurface.$serializer|null[0]
+        final val descriptor // dev.fediim.anysdui.protocol/DeleteSurface.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/DeleteSurface.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/DeleteSurface.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/DeleteSurface // dev.fediim.anysdui.protocol/DeleteSurface.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/DeleteSurface) // dev.fediim.anysdui.protocol/DeleteSurface.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.DeleteSurface){}[0]
+    }
+
+    final object Companion { // dev.fediim.anysdui.protocol/DeleteSurface.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/DeleteSurface> // dev.fediim.anysdui.protocol/DeleteSurface.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class dev.fediim.anysdui.protocol/FunctionInvocation { // dev.fediim.anysdui.protocol/FunctionInvocation|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlinx.serialization.json/JsonObject = ...) // dev.fediim.anysdui.protocol/FunctionInvocation.<init>|<init>(kotlin.String;kotlin.String?;kotlinx.serialization.json.JsonObject){}[0]
+
+    final val args // dev.fediim.anysdui.protocol/FunctionInvocation.args|{}args[0]
+        final fun <get-args>(): kotlinx.serialization.json/JsonObject // dev.fediim.anysdui.protocol/FunctionInvocation.args.<get-args>|<get-args>(){}[0]
+    final val call // dev.fediim.anysdui.protocol/FunctionInvocation.call|{}call[0]
+        final fun <get-call>(): kotlin/String // dev.fediim.anysdui.protocol/FunctionInvocation.call.<get-call>|<get-call>(){}[0]
+    final val catalogId // dev.fediim.anysdui.protocol/FunctionInvocation.catalogId|{}catalogId[0]
+        final fun <get-catalogId>(): kotlin/String? // dev.fediim.anysdui.protocol/FunctionInvocation.catalogId.<get-catalogId>|<get-catalogId>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/FunctionInvocation.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // dev.fediim.anysdui.protocol/FunctionInvocation.component2|component2(){}[0]
+    final fun component3(): kotlinx.serialization.json/JsonObject // dev.fediim.anysdui.protocol/FunctionInvocation.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlinx.serialization.json/JsonObject = ...): dev.fediim.anysdui.protocol/FunctionInvocation // dev.fediim.anysdui.protocol/FunctionInvocation.copy|copy(kotlin.String;kotlin.String?;kotlinx.serialization.json.JsonObject){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/FunctionInvocation.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/FunctionInvocation.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/FunctionInvocation.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.protocol/IconRef { // dev.fediim.anysdui.protocol/IconRef|null[0]
+    constructor <init>(kotlin/String = ..., kotlin/String) // dev.fediim.anysdui.protocol/IconRef.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val type // dev.fediim.anysdui.protocol/IconRef.type|{}type[0]
+        final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/IconRef.type.<get-type>|<get-type>(){}[0]
+    final val value // dev.fediim.anysdui.protocol/IconRef.value|{}value[0]
+        final fun <get-value>(): kotlin/String // dev.fediim.anysdui.protocol/IconRef.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/IconRef.component1|component1(){}[0]
+    final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/IconRef.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/IconRef // dev.fediim.anysdui.protocol/IconRef.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/IconRef.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/IconRef.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/IconRef.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/IconRef> { // dev.fediim.anysdui.protocol/IconRef.$serializer|null[0]
+        final val descriptor // dev.fediim.anysdui.protocol/IconRef.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/IconRef.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/IconRef.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/IconRef // dev.fediim.anysdui.protocol/IconRef.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/IconRef) // dev.fediim.anysdui.protocol/IconRef.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.IconRef){}[0]
+    }
+
+    final object Companion { // dev.fediim.anysdui.protocol/IconRef.Companion|null[0]
+        final const val TYPE // dev.fediim.anysdui.protocol/IconRef.Companion.TYPE|{}TYPE[0]
+            final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/IconRef.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/IconRef> // dev.fediim.anysdui.protocol/IconRef.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class dev.fediim.anysdui.protocol/RendererFunctionResponse : dev.fediim.anysdui.protocol/A2uiMessage { // dev.fediim.anysdui.protocol/RendererFunctionResponse|null[0]
+    constructor <init>(kotlin/String, dev.fediim.anysdui.protocol/FunctionResult) // dev.fediim.anysdui.protocol/RendererFunctionResponse.<init>|<init>(kotlin.String;dev.fediim.anysdui.protocol.FunctionResult){}[0]
+
+    final val functionCallId // dev.fediim.anysdui.protocol/RendererFunctionResponse.functionCallId|{}functionCallId[0]
+        final fun <get-functionCallId>(): kotlin/String // dev.fediim.anysdui.protocol/RendererFunctionResponse.functionCallId.<get-functionCallId>|<get-functionCallId>(){}[0]
+    final val result // dev.fediim.anysdui.protocol/RendererFunctionResponse.result|{}result[0]
+        final fun <get-result>(): dev.fediim.anysdui.protocol/FunctionResult // dev.fediim.anysdui.protocol/RendererFunctionResponse.result.<get-result>|<get-result>(){}[0]
+    final val version // dev.fediim.anysdui.protocol/RendererFunctionResponse.version|{}version[0]
+        final fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/RendererFunctionResponse.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/RendererFunctionResponse.component1|component1(){}[0]
+    final fun component2(): dev.fediim.anysdui.protocol/FunctionResult // dev.fediim.anysdui.protocol/RendererFunctionResponse.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., dev.fediim.anysdui.protocol/FunctionResult = ...): dev.fediim.anysdui.protocol/RendererFunctionResponse // dev.fediim.anysdui.protocol/RendererFunctionResponse.copy|copy(kotlin.String;dev.fediim.anysdui.protocol.FunctionResult){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/RendererFunctionResponse.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/RendererFunctionResponse.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/RendererFunctionResponse.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.protocol/TextStyleOverride { // dev.fediim.anysdui.protocol/TextStyleOverride|null[0]
+    constructor <init>(dev.fediim.anysdui.protocol/TypographyRef? = ..., dev.fediim.anysdui.protocol/ColorRef? = ..., kotlin/Double? = ..., kotlin/Int? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Int? = ..., kotlin/String? = ...) // dev.fediim.anysdui.protocol/TextStyleOverride.<init>|<init>(dev.fediim.anysdui.protocol.TypographyRef?;dev.fediim.anysdui.protocol.ColorRef?;kotlin.Double?;kotlin.Int?;kotlin.Double?;kotlin.Double?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Int?;kotlin.String?){}[0]
+
+    final val base // dev.fediim.anysdui.protocol/TextStyleOverride.base|{}base[0]
+        final fun <get-base>(): dev.fediim.anysdui.protocol/TypographyRef? // dev.fediim.anysdui.protocol/TextStyleOverride.base.<get-base>|<get-base>(){}[0]
+    final val color // dev.fediim.anysdui.protocol/TextStyleOverride.color|{}color[0]
+        final fun <get-color>(): dev.fediim.anysdui.protocol/ColorRef? // dev.fediim.anysdui.protocol/TextStyleOverride.color.<get-color>|<get-color>(){}[0]
+    final val fontFamily // dev.fediim.anysdui.protocol/TextStyleOverride.fontFamily|{}fontFamily[0]
+        final fun <get-fontFamily>(): kotlin/String? // dev.fediim.anysdui.protocol/TextStyleOverride.fontFamily.<get-fontFamily>|<get-fontFamily>(){}[0]
+    final val fontSize // dev.fediim.anysdui.protocol/TextStyleOverride.fontSize|{}fontSize[0]
+        final fun <get-fontSize>(): kotlin/Double? // dev.fediim.anysdui.protocol/TextStyleOverride.fontSize.<get-fontSize>|<get-fontSize>(){}[0]
+    final val fontWeight // dev.fediim.anysdui.protocol/TextStyleOverride.fontWeight|{}fontWeight[0]
+        final fun <get-fontWeight>(): kotlin/Int? // dev.fediim.anysdui.protocol/TextStyleOverride.fontWeight.<get-fontWeight>|<get-fontWeight>(){}[0]
+    final val letterSpacing // dev.fediim.anysdui.protocol/TextStyleOverride.letterSpacing|{}letterSpacing[0]
+        final fun <get-letterSpacing>(): kotlin/Double? // dev.fediim.anysdui.protocol/TextStyleOverride.letterSpacing.<get-letterSpacing>|<get-letterSpacing>(){}[0]
+    final val lineHeight // dev.fediim.anysdui.protocol/TextStyleOverride.lineHeight|{}lineHeight[0]
+        final fun <get-lineHeight>(): kotlin/Double? // dev.fediim.anysdui.protocol/TextStyleOverride.lineHeight.<get-lineHeight>|<get-lineHeight>(){}[0]
+    final val maxLines // dev.fediim.anysdui.protocol/TextStyleOverride.maxLines|{}maxLines[0]
+        final fun <get-maxLines>(): kotlin/Int? // dev.fediim.anysdui.protocol/TextStyleOverride.maxLines.<get-maxLines>|<get-maxLines>(){}[0]
+    final val overflow // dev.fediim.anysdui.protocol/TextStyleOverride.overflow|{}overflow[0]
+        final fun <get-overflow>(): kotlin/String? // dev.fediim.anysdui.protocol/TextStyleOverride.overflow.<get-overflow>|<get-overflow>(){}[0]
+    final val textAlign // dev.fediim.anysdui.protocol/TextStyleOverride.textAlign|{}textAlign[0]
+        final fun <get-textAlign>(): kotlin/String? // dev.fediim.anysdui.protocol/TextStyleOverride.textAlign.<get-textAlign>|<get-textAlign>(){}[0]
+    final val textDecoration // dev.fediim.anysdui.protocol/TextStyleOverride.textDecoration|{}textDecoration[0]
+        final fun <get-textDecoration>(): kotlin/String? // dev.fediim.anysdui.protocol/TextStyleOverride.textDecoration.<get-textDecoration>|<get-textDecoration>(){}[0]
+
+    final fun component1(): dev.fediim.anysdui.protocol/TypographyRef? // dev.fediim.anysdui.protocol/TextStyleOverride.component1|component1(){}[0]
+    final fun component10(): kotlin/Int? // dev.fediim.anysdui.protocol/TextStyleOverride.component10|component10(){}[0]
+    final fun component11(): kotlin/String? // dev.fediim.anysdui.protocol/TextStyleOverride.component11|component11(){}[0]
+    final fun component2(): dev.fediim.anysdui.protocol/ColorRef? // dev.fediim.anysdui.protocol/TextStyleOverride.component2|component2(){}[0]
+    final fun component3(): kotlin/Double? // dev.fediim.anysdui.protocol/TextStyleOverride.component3|component3(){}[0]
+    final fun component4(): kotlin/Int? // dev.fediim.anysdui.protocol/TextStyleOverride.component4|component4(){}[0]
+    final fun component5(): kotlin/Double? // dev.fediim.anysdui.protocol/TextStyleOverride.component5|component5(){}[0]
+    final fun component6(): kotlin/Double? // dev.fediim.anysdui.protocol/TextStyleOverride.component6|component6(){}[0]
+    final fun component7(): kotlin/String? // dev.fediim.anysdui.protocol/TextStyleOverride.component7|component7(){}[0]
+    final fun component8(): kotlin/String? // dev.fediim.anysdui.protocol/TextStyleOverride.component8|component8(){}[0]
+    final fun component9(): kotlin/String? // dev.fediim.anysdui.protocol/TextStyleOverride.component9|component9(){}[0]
+    final fun copy(dev.fediim.anysdui.protocol/TypographyRef? = ..., dev.fediim.anysdui.protocol/ColorRef? = ..., kotlin/Double? = ..., kotlin/Int? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Int? = ..., kotlin/String? = ...): dev.fediim.anysdui.protocol/TextStyleOverride // dev.fediim.anysdui.protocol/TextStyleOverride.copy|copy(dev.fediim.anysdui.protocol.TypographyRef?;dev.fediim.anysdui.protocol.ColorRef?;kotlin.Double?;kotlin.Int?;kotlin.Double?;kotlin.Double?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Int?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/TextStyleOverride.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/TextStyleOverride.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/TextStyleOverride.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/TextStyleOverride> { // dev.fediim.anysdui.protocol/TextStyleOverride.$serializer|null[0]
+        final val descriptor // dev.fediim.anysdui.protocol/TextStyleOverride.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/TextStyleOverride.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/TextStyleOverride.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/TextStyleOverride // dev.fediim.anysdui.protocol/TextStyleOverride.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/TextStyleOverride) // dev.fediim.anysdui.protocol/TextStyleOverride.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.TextStyleOverride){}[0]
+    }
+
+    final object Companion { // dev.fediim.anysdui.protocol/TextStyleOverride.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/TextStyleOverride> // dev.fediim.anysdui.protocol/TextStyleOverride.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class dev.fediim.anysdui.protocol/TypographyRef { // dev.fediim.anysdui.protocol/TypographyRef|null[0]
+    constructor <init>(kotlin/String = ..., kotlin/String) // dev.fediim.anysdui.protocol/TypographyRef.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val type // dev.fediim.anysdui.protocol/TypographyRef.type|{}type[0]
+        final fun <get-type>(): kotlin/String // dev.fediim.anysdui.protocol/TypographyRef.type.<get-type>|<get-type>(){}[0]
+    final val value // dev.fediim.anysdui.protocol/TypographyRef.value|{}value[0]
+        final fun <get-value>(): kotlin/String // dev.fediim.anysdui.protocol/TypographyRef.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/TypographyRef.component1|component1(){}[0]
+    final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/TypographyRef.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): dev.fediim.anysdui.protocol/TypographyRef // dev.fediim.anysdui.protocol/TypographyRef.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/TypographyRef.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/TypographyRef.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/TypographyRef.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/TypographyRef> { // dev.fediim.anysdui.protocol/TypographyRef.$serializer|null[0]
+        final val descriptor // dev.fediim.anysdui.protocol/TypographyRef.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/TypographyRef.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/TypographyRef.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/TypographyRef // dev.fediim.anysdui.protocol/TypographyRef.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/TypographyRef) // dev.fediim.anysdui.protocol/TypographyRef.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.TypographyRef){}[0]
+    }
+
+    final object Companion { // dev.fediim.anysdui.protocol/TypographyRef.Companion|null[0]
+        final const val TYPE // dev.fediim.anysdui.protocol/TypographyRef.Companion.TYPE|{}TYPE[0]
+            final fun <get-TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/TypographyRef.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/TypographyRef> // dev.fediim.anysdui.protocol/TypographyRef.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class dev.fediim.anysdui.protocol/UpdateComponents : dev.fediim.anysdui.protocol/A2uiMessage { // dev.fediim.anysdui.protocol/UpdateComponents|null[0]
+    constructor <init>(kotlin/String, kotlin.collections/List<kotlinx.serialization.json/JsonObject>) // dev.fediim.anysdui.protocol/UpdateComponents.<init>|<init>(kotlin.String;kotlin.collections.List<kotlinx.serialization.json.JsonObject>){}[0]
+
+    final val components // dev.fediim.anysdui.protocol/UpdateComponents.components|{}components[0]
+        final fun <get-components>(): kotlin.collections/List<kotlinx.serialization.json/JsonObject> // dev.fediim.anysdui.protocol/UpdateComponents.components.<get-components>|<get-components>(){}[0]
+    final val surfaceId // dev.fediim.anysdui.protocol/UpdateComponents.surfaceId|{}surfaceId[0]
+        final fun <get-surfaceId>(): kotlin/String // dev.fediim.anysdui.protocol/UpdateComponents.surfaceId.<get-surfaceId>|<get-surfaceId>(){}[0]
+    final val version // dev.fediim.anysdui.protocol/UpdateComponents.version|{}version[0]
+        final fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/UpdateComponents.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/UpdateComponents.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<kotlinx.serialization.json/JsonObject> // dev.fediim.anysdui.protocol/UpdateComponents.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin.collections/List<kotlinx.serialization.json/JsonObject> = ...): dev.fediim.anysdui.protocol/UpdateComponents // dev.fediim.anysdui.protocol/UpdateComponents.copy|copy(kotlin.String;kotlin.collections.List<kotlinx.serialization.json.JsonObject>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/UpdateComponents.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/UpdateComponents.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/UpdateComponents.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/UpdateComponents> { // dev.fediim.anysdui.protocol/UpdateComponents.$serializer|null[0]
+        final val descriptor // dev.fediim.anysdui.protocol/UpdateComponents.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/UpdateComponents.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/UpdateComponents.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/UpdateComponents // dev.fediim.anysdui.protocol/UpdateComponents.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/UpdateComponents) // dev.fediim.anysdui.protocol/UpdateComponents.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.UpdateComponents){}[0]
+    }
+
+    final object Companion { // dev.fediim.anysdui.protocol/UpdateComponents.Companion|null[0]
+        final val $childSerializers // dev.fediim.anysdui.protocol/UpdateComponents.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/UpdateComponents> // dev.fediim.anysdui.protocol/UpdateComponents.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class dev.fediim.anysdui.protocol/UpdateDataModel : dev.fediim.anysdui.protocol/A2uiMessage { // dev.fediim.anysdui.protocol/UpdateDataModel|null[0]
+    constructor <init>(kotlin/String, kotlin/String = ..., kotlinx.serialization.json/JsonElement) // dev.fediim.anysdui.protocol/UpdateDataModel.<init>|<init>(kotlin.String;kotlin.String;kotlinx.serialization.json.JsonElement){}[0]
+
+    final val path // dev.fediim.anysdui.protocol/UpdateDataModel.path|{}path[0]
+        final fun <get-path>(): kotlin/String // dev.fediim.anysdui.protocol/UpdateDataModel.path.<get-path>|<get-path>(){}[0]
+    final val surfaceId // dev.fediim.anysdui.protocol/UpdateDataModel.surfaceId|{}surfaceId[0]
+        final fun <get-surfaceId>(): kotlin/String // dev.fediim.anysdui.protocol/UpdateDataModel.surfaceId.<get-surfaceId>|<get-surfaceId>(){}[0]
+    final val value // dev.fediim.anysdui.protocol/UpdateDataModel.value|{}value[0]
+        final fun <get-value>(): kotlinx.serialization.json/JsonElement // dev.fediim.anysdui.protocol/UpdateDataModel.value.<get-value>|<get-value>(){}[0]
+    final val version // dev.fediim.anysdui.protocol/UpdateDataModel.version|{}version[0]
+        final fun <get-version>(): kotlin/String // dev.fediim.anysdui.protocol/UpdateDataModel.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.protocol/UpdateDataModel.component1|component1(){}[0]
+    final fun component2(): kotlin/String // dev.fediim.anysdui.protocol/UpdateDataModel.component2|component2(){}[0]
+    final fun component3(): kotlinx.serialization.json/JsonElement // dev.fediim.anysdui.protocol/UpdateDataModel.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlinx.serialization.json/JsonElement = ...): dev.fediim.anysdui.protocol/UpdateDataModel // dev.fediim.anysdui.protocol/UpdateDataModel.copy|copy(kotlin.String;kotlin.String;kotlinx.serialization.json.JsonElement){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.protocol/UpdateDataModel.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.protocol/UpdateDataModel.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.protocol/UpdateDataModel.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.fediim.anysdui.protocol/UpdateDataModel> { // dev.fediim.anysdui.protocol/UpdateDataModel.$serializer|null[0]
+        final val descriptor // dev.fediim.anysdui.protocol/UpdateDataModel.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/UpdateDataModel.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.fediim.anysdui.protocol/UpdateDataModel.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/UpdateDataModel // dev.fediim.anysdui.protocol/UpdateDataModel.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/UpdateDataModel) // dev.fediim.anysdui.protocol/UpdateDataModel.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.UpdateDataModel){}[0]
+    }
+
+    final object Companion { // dev.fediim.anysdui.protocol/UpdateDataModel.Companion|null[0]
+        final const val ROOT_PATH // dev.fediim.anysdui.protocol/UpdateDataModel.Companion.ROOT_PATH|{}ROOT_PATH[0]
+            final fun <get-ROOT_PATH>(): kotlin/String // dev.fediim.anysdui.protocol/UpdateDataModel.Companion.ROOT_PATH.<get-ROOT_PATH>|<get-ROOT_PATH>(){}[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/UpdateDataModel> // dev.fediim.anysdui.protocol/UpdateDataModel.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final object dev.fediim.anysdui.protocol/A2uiMessageSerializer : kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/A2uiMessage> { // dev.fediim.anysdui.protocol/A2uiMessageSerializer|null[0]
+    final const val KEY_ACTION // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_ACTION|{}KEY_ACTION[0]
+        final fun <get-KEY_ACTION>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_ACTION.<get-KEY_ACTION>|<get-KEY_ACTION>(){}[0]
+    final const val KEY_AGENT_FUNCTION_RESPONSE // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_AGENT_FUNCTION_RESPONSE|{}KEY_AGENT_FUNCTION_RESPONSE[0]
+        final fun <get-KEY_AGENT_FUNCTION_RESPONSE>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_AGENT_FUNCTION_RESPONSE.<get-KEY_AGENT_FUNCTION_RESPONSE>|<get-KEY_AGENT_FUNCTION_RESPONSE>(){}[0]
+    final const val KEY_ARGS // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_ARGS|{}KEY_ARGS[0]
+        final fun <get-KEY_ARGS>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_ARGS.<get-KEY_ARGS>|<get-KEY_ARGS>(){}[0]
+    final const val KEY_BINDING_PATH // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_BINDING_PATH|{}KEY_BINDING_PATH[0]
+        final fun <get-KEY_BINDING_PATH>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_BINDING_PATH.<get-KEY_BINDING_PATH>|<get-KEY_BINDING_PATH>(){}[0]
+    final const val KEY_CALL // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_CALL|{}KEY_CALL[0]
+        final fun <get-KEY_CALL>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_CALL.<get-KEY_CALL>|<get-KEY_CALL>(){}[0]
+    final const val KEY_CALL_AGENT_FUNCTION // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_CALL_AGENT_FUNCTION|{}KEY_CALL_AGENT_FUNCTION[0]
+        final fun <get-KEY_CALL_AGENT_FUNCTION>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_CALL_AGENT_FUNCTION.<get-KEY_CALL_AGENT_FUNCTION>|<get-KEY_CALL_AGENT_FUNCTION>(){}[0]
+    final const val KEY_CALL_FUNCTION // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_CALL_FUNCTION|{}KEY_CALL_FUNCTION[0]
+        final fun <get-KEY_CALL_FUNCTION>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_CALL_FUNCTION.<get-KEY_CALL_FUNCTION>|<get-KEY_CALL_FUNCTION>(){}[0]
+    final const val KEY_CALL_RENDERER_FUNCTION // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_CALL_RENDERER_FUNCTION|{}KEY_CALL_RENDERER_FUNCTION[0]
+        final fun <get-KEY_CALL_RENDERER_FUNCTION>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_CALL_RENDERER_FUNCTION.<get-KEY_CALL_RENDERER_FUNCTION>|<get-KEY_CALL_RENDERER_FUNCTION>(){}[0]
+    final const val KEY_CATALOG_ID // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_CATALOG_ID|{}KEY_CATALOG_ID[0]
+        final fun <get-KEY_CATALOG_ID>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_CATALOG_ID.<get-KEY_CATALOG_ID>|<get-KEY_CATALOG_ID>(){}[0]
+    final const val KEY_CREATE_SURFACE // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_CREATE_SURFACE|{}KEY_CREATE_SURFACE[0]
+        final fun <get-KEY_CREATE_SURFACE>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_CREATE_SURFACE.<get-KEY_CREATE_SURFACE>|<get-KEY_CREATE_SURFACE>(){}[0]
+    final const val KEY_DELETE_SURFACE // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_DELETE_SURFACE|{}KEY_DELETE_SURFACE[0]
+        final fun <get-KEY_DELETE_SURFACE>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_DELETE_SURFACE.<get-KEY_DELETE_SURFACE>|<get-KEY_DELETE_SURFACE>(){}[0]
+    final const val KEY_ERROR // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_ERROR|{}KEY_ERROR[0]
+        final fun <get-KEY_ERROR>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_ERROR.<get-KEY_ERROR>|<get-KEY_ERROR>(){}[0]
+    final const val KEY_FUNCTION_CALL_ID // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_FUNCTION_CALL_ID|{}KEY_FUNCTION_CALL_ID[0]
+        final fun <get-KEY_FUNCTION_CALL_ID>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_FUNCTION_CALL_ID.<get-KEY_FUNCTION_CALL_ID>|<get-KEY_FUNCTION_CALL_ID>(){}[0]
+    final const val KEY_RENDERER_FUNCTION_RESPONSE // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_RENDERER_FUNCTION_RESPONSE|{}KEY_RENDERER_FUNCTION_RESPONSE[0]
+        final fun <get-KEY_RENDERER_FUNCTION_RESPONSE>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_RENDERER_FUNCTION_RESPONSE.<get-KEY_RENDERER_FUNCTION_RESPONSE>|<get-KEY_RENDERER_FUNCTION_RESPONSE>(){}[0]
+    final const val KEY_SURFACE_ID // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_SURFACE_ID|{}KEY_SURFACE_ID[0]
+        final fun <get-KEY_SURFACE_ID>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_SURFACE_ID.<get-KEY_SURFACE_ID>|<get-KEY_SURFACE_ID>(){}[0]
+    final const val KEY_UPDATE_COMPONENTS // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_UPDATE_COMPONENTS|{}KEY_UPDATE_COMPONENTS[0]
+        final fun <get-KEY_UPDATE_COMPONENTS>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_UPDATE_COMPONENTS.<get-KEY_UPDATE_COMPONENTS>|<get-KEY_UPDATE_COMPONENTS>(){}[0]
+    final const val KEY_UPDATE_DATA_MODEL // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_UPDATE_DATA_MODEL|{}KEY_UPDATE_DATA_MODEL[0]
+        final fun <get-KEY_UPDATE_DATA_MODEL>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_UPDATE_DATA_MODEL.<get-KEY_UPDATE_DATA_MODEL>|<get-KEY_UPDATE_DATA_MODEL>(){}[0]
+    final const val KEY_VALUE // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_VALUE|{}KEY_VALUE[0]
+        final fun <get-KEY_VALUE>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_VALUE.<get-KEY_VALUE>|<get-KEY_VALUE>(){}[0]
+    final const val KEY_VERSION // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_VERSION|{}KEY_VERSION[0]
+        final fun <get-KEY_VERSION>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.KEY_VERSION.<get-KEY_VERSION>|<get-KEY_VERSION>(){}[0]
+    final const val VALUE_VERSION // dev.fediim.anysdui.protocol/A2uiMessageSerializer.VALUE_VERSION|{}VALUE_VERSION[0]
+        final fun <get-VALUE_VERSION>(): kotlin/String // dev.fediim.anysdui.protocol/A2uiMessageSerializer.VALUE_VERSION.<get-VALUE_VERSION>|<get-VALUE_VERSION>(){}[0]
+
+    final val descriptor // dev.fediim.anysdui.protocol/A2uiMessageSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/A2uiMessageSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/A2uiMessage // dev.fediim.anysdui.protocol/A2uiMessageSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/A2uiMessage) // dev.fediim.anysdui.protocol/A2uiMessageSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.A2uiMessage){}[0]
+}
+
+final object dev.fediim.anysdui.protocol/BrushRefSerializer : kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/BrushRef> { // dev.fediim.anysdui.protocol/BrushRefSerializer|null[0]
+    final val descriptor // dev.fediim.anysdui.protocol/BrushRefSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/BrushRefSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/BrushRef // dev.fediim.anysdui.protocol/BrushRefSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/BrushRef) // dev.fediim.anysdui.protocol/BrushRefSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.BrushRef){}[0]
+}
+
+final object dev.fediim.anysdui.protocol/DimenRefSerializer : kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/DimenRef> { // dev.fediim.anysdui.protocol/DimenRefSerializer|null[0]
+    final val descriptor // dev.fediim.anysdui.protocol/DimenRefSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/DimenRefSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/DimenRef // dev.fediim.anysdui.protocol/DimenRefSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/DimenRef) // dev.fediim.anysdui.protocol/DimenRefSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.DimenRef){}[0]
+}
+
+final object dev.fediim.anysdui.protocol/ElevationRefSerializer : kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ElevationRef> { // dev.fediim.anysdui.protocol/ElevationRefSerializer|null[0]
+    final val descriptor // dev.fediim.anysdui.protocol/ElevationRefSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/ElevationRefSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/ElevationRef // dev.fediim.anysdui.protocol/ElevationRefSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/ElevationRef) // dev.fediim.anysdui.protocol/ElevationRefSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.ElevationRef){}[0]
+}
+
+final object dev.fediim.anysdui.protocol/ShapeRefSerializer : kotlinx.serialization/KSerializer<dev.fediim.anysdui.protocol/ShapeRef> { // dev.fediim.anysdui.protocol/ShapeRefSerializer|null[0]
+    final val descriptor // dev.fediim.anysdui.protocol/ShapeRefSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.fediim.anysdui.protocol/ShapeRefSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.fediim.anysdui.protocol/ShapeRef // dev.fediim.anysdui.protocol/ShapeRefSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, dev.fediim.anysdui.protocol/ShapeRef) // dev.fediim.anysdui.protocol/ShapeRefSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.fediim.anysdui.protocol.ShapeRef){}[0]
+}
+
+final const val dev.fediim.anysdui.protocol/A2UI_MEDIA_TYPE // dev.fediim.anysdui.protocol/A2UI_MEDIA_TYPE|{}A2UI_MEDIA_TYPE[0]
+    final fun <get-A2UI_MEDIA_TYPE>(): kotlin/String // dev.fediim.anysdui.protocol/A2UI_MEDIA_TYPE.<get-A2UI_MEDIA_TYPE>|<get-A2UI_MEDIA_TYPE>(){}[0]
+
+final val dev.fediim.anysdui.protocol/A2uiJson // dev.fediim.anysdui.protocol/A2uiJson|{}A2uiJson[0]
+    final fun <get-A2uiJson>(): kotlinx.serialization.json/Json // dev.fediim.anysdui.protocol/A2uiJson.<get-A2uiJson>|<get-A2uiJson>(){}[0]
+final val dev.fediim.anysdui.protocol/A2uiPrettyJson // dev.fediim.anysdui.protocol/A2uiPrettyJson|{}A2uiPrettyJson[0]
+    final fun <get-A2uiPrettyJson>(): kotlinx.serialization.json/Json // dev.fediim.anysdui.protocol/A2uiPrettyJson.<get-A2uiPrettyJson>|<get-A2uiPrettyJson>(){}[0]
+
+final fun dev.fediim.anysdui.protocol/isUnknownReservedKey(kotlin/String): kotlin/Boolean // dev.fediim.anysdui.protocol/isUnknownReservedKey|isUnknownReservedKey(kotlin.String){}[0]
+final fun dev.fediim.anysdui.protocol/reservedKeyFault(kotlinx.serialization.json/JsonObject): dev.fediim.anysdui.protocol/ReservedKeyFault? // dev.fediim.anysdui.protocol/reservedKeyFault|reservedKeyFault(kotlinx.serialization.json.JsonObject){}[0]
+final fun dev.fediim.anysdui.protocol/unescapeReservedKeys(kotlinx.serialization.json/JsonObject): kotlinx.serialization.json/JsonObject // dev.fediim.anysdui.protocol/unescapeReservedKeys|unescapeReservedKeys(kotlinx.serialization.json.JsonObject){}[0]

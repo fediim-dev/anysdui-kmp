@@ -1,0 +1,84 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "themed",
+            "catalogId": "urn:anysdui:compose-foundation:1.12.0",
+            "metadata": {
+                "extensions": {
+                    "anysdui_theme": {
+                        "mode": "light",
+                        "colors": {
+                            "white": {
+                                "light": "#FFFFFFFF",
+                                "dark": "#FF1E1E1E"
+                            },
+                            "black": {
+                                "light": "#FF000000",
+                                "dark": "#FFFFFFFF"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "themed",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Column",
+                    "content": [
+                        "plain",
+                        "dark_panel"
+                    ]
+                },
+                {
+                    "id": "plain",
+                    "component": "BasicText",
+                    "text": "Follows the surface theme"
+                },
+                {
+                    "id": "dark_panel",
+                    "component": "ThemeScope",
+                    "theme": {
+                        "mode": "dark"
+                    },
+                    "child": "panel"
+                },
+                {
+                    "id": "panel",
+                    "component": "Box",
+                    "modifier": [
+                        {
+                            "type": "background",
+                            "color": {
+                                "type": "color",
+                                "value": "white"
+                            }
+                        },
+                        {
+                            "type": "padding",
+                            "all": 16
+                        }
+                    ],
+                    "content": [
+                        "panel_text"
+                    ]
+                },
+                {
+                    "id": "panel_text",
+                    "component": "BasicText",
+                    "text": "Dark inside the scope",
+                    "color": {
+                        "type": "color",
+                        "value": "black"
+                    }
+                }
+            ]
+        }
+    }
+]

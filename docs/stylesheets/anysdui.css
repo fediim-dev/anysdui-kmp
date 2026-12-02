@@ -1,0 +1,379 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&display=swap");
+
+/* fediim design-system tokens, copied by value. */
+[data-md-color-scheme="slate"] {
+  --fd-bg-canvas: #1a1a1a;
+  --fd-bg-nav: #1e1e1e;
+  --fd-bg-card: #1f1f1f;
+  --fd-bg-sunken: #232323;
+  --fd-bg-hover: #2c2c2c;
+  --fd-border-default: #333333;
+  --fd-border-control: #707070;
+  --fd-text-strong: #f1f1f1;
+  --fd-text-primary: #e3e3e3;
+  --fd-text-secondary: #a8a8a8;
+  --fd-accent: #8ab4f8;
+  --fd-focus-ring: #8ab4f8;
+  --fd-accent-soft: #1f2a44;
+  --fd-success: #6dd58c;
+  --fd-success-soft: #16311f;
+  --fd-warning: #fdae6b;
+  --fd-warning-soft: #3a2614;
+  --fd-critical: #f28b82;
+  --fd-critical-soft: #3b1d1d;
+  --fd-action-primary: #e3e3e3;
+  --fd-on-action-primary: #1a1a1a;
+}
+
+[data-md-color-scheme="default"] {
+  --fd-bg-canvas: #ffffff;
+  --fd-bg-nav: #f7f7f7;
+  --fd-bg-card: #ffffff;
+  --fd-bg-sunken: #efefef;
+  --fd-bg-hover: #ebebeb;
+  --fd-border-default: #e3e3e3;
+  --fd-border-control: #858585;
+  --fd-text-strong: #111111;
+  --fd-text-primary: #1f1f1f;
+  --fd-text-secondary: #5c5c5c;
+  --fd-accent: #0b57d0;
+  --fd-focus-ring: #0b57d0;
+  --fd-accent-soft: #e8f0fe;
+  --fd-success: #146c2e;
+  --fd-success-soft: #e6f4ea;
+  --fd-warning: #8a3b00;
+  --fd-warning-soft: #fff0e0;
+  --fd-critical: #b3261e;
+  --fd-critical-soft: #fce8e6;
+  --fd-action-primary: #1f1f1f;
+  --fd-on-action-primary: #ffffff;
+}
+
+/* Map the tokens onto Material's variables. */
+[data-md-color-scheme="slate"],
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: var(--fd-bg-canvas);
+  --md-default-bg-color--light: var(--fd-bg-nav);
+  --md-default-fg-color: var(--fd-text-primary);
+  --md-default-fg-color--light: var(--fd-text-secondary);
+  --md-default-fg-color--lighter: var(--fd-text-secondary);
+  --md-default-fg-color--lightest: var(--fd-border-default);
+  --md-typeset-color: var(--fd-text-primary);
+  --md-typeset-a-color: var(--fd-accent);
+  --md-typeset-table-color: var(--fd-border-default);
+  --md-primary-fg-color: var(--fd-bg-nav);
+  --md-primary-fg-color--light: var(--fd-bg-nav);
+  --md-primary-fg-color--dark: var(--fd-bg-nav);
+  --md-primary-bg-color: var(--fd-text-strong);
+  --md-primary-bg-color--light: var(--fd-text-secondary);
+  --md-accent-fg-color: var(--fd-accent);
+  --md-accent-fg-color--transparent: var(--fd-accent-soft);
+  --md-accent-bg-color: var(--fd-on-action-primary);
+  --md-code-bg-color: var(--fd-bg-sunken);
+  --md-code-fg-color: var(--fd-text-primary);
+  --md-footer-bg-color: var(--fd-bg-nav);
+  --md-footer-bg-color--dark: var(--fd-bg-nav);
+  --md-footer-fg-color: var(--fd-text-strong);
+  --md-footer-fg-color--light: var(--fd-text-secondary);
+  --md-footer-fg-color--lighter: var(--fd-text-secondary);
+}
+
+:root {
+  --md-code-font: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Type: sizes in px so wide viewports do not scale them. */
+/* line-height 1.5 gives 16/24 body text and scales in smaller children. */
+.md-typeset {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.md-typeset h1 {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 400;
+  color: var(--fd-text-strong);
+}
+
+.md-typeset h2 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  color: var(--fd-text-strong);
+}
+
+.md-typeset h3 {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--fd-text-strong);
+}
+
+/* Header and tabs. */
+/* Sticky tabs sit inside the header, so only the header draws the line. */
+.md-header,
+.md-header--shadow {
+  background-color: var(--fd-bg-nav);
+  border-bottom: 1px solid var(--fd-border-default);
+  box-shadow: none;
+}
+
+.md-tabs {
+  background-color: var(--fd-bg-nav);
+}
+
+.md-search__input {
+  background-color: var(--fd-bg-sunken);
+  border: 1px solid var(--fd-border-control);
+  border-radius: 12px;
+}
+
+/* Material marks the active tab on the item, not the link. */
+.md-tabs__item--active .md-tabs__link {
+  color: var(--fd-text-strong);
+  border-bottom: 2px solid var(--fd-accent);
+}
+
+/* Left nav and table of contents. */
+/* On wide screens the scroll wrapper is the full-height column; below that the sidebar is the drawer. */
+.md-sidebar--primary .md-sidebar__scrollwrap {
+  background-color: var(--fd-bg-nav);
+  border-right: 1px solid var(--fd-border-default);
+}
+
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary {
+    background-color: var(--fd-bg-nav);
+  }
+}
+
+.md-nav__item--section > .md-nav__link {
+  font-size: 12px;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: var(--fd-text-secondary);
+}
+
+.md-nav__link {
+  border-radius: 12px;
+}
+
+/* Every left-nav link gets the same inset, so the active pill does not shift the text.
+   Wide screens only: the drawer keeps Material's larger touch targets. */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav__link {
+    padding: 4px 8px;
+  }
+}
+
+/* Outranks Material's .md-nav__item .md-nav__link--active (0,2,0). */
+.md-sidebar--primary .md-nav__item .md-nav__link--active {
+  background-color: var(--fd-bg-hover);
+  color: var(--fd-text-strong);
+}
+
+/* With navigation.sections Material lifts the active top-level item and paints it bg-canvas. */
+.md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+  background: var(--fd-bg-hover);
+  box-shadow: none;
+}
+
+/* TOC: a straight inset bar that does not shift the text. */
+.md-sidebar--secondary .md-nav__item .md-nav__link--active {
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: inset 2px 0 0 var(--fd-accent);
+}
+
+/* Callouts: soft grounds, no border, shadow or side bar. */
+/* Types without a fediim status colour keep a neutral ground. */
+.md-typeset .admonition,
+.md-typeset details {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+  background-color: var(--fd-bg-sunken);
+}
+
+/* Matches the specificity of Material's per-type title rules (.md-typeset .note>.admonition-title). */
+.md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
+  background-color: transparent;
+}
+
+.md-typeset .note {
+  background-color: var(--fd-accent-soft);
+}
+
+.md-typeset .tip {
+  background-color: var(--fd-success-soft);
+}
+
+.md-typeset .warning {
+  background-color: var(--fd-warning-soft);
+}
+
+.md-typeset .danger {
+  background-color: var(--fd-critical-soft);
+}
+
+.md-typeset .note > .admonition-title:before,
+.md-typeset .note > summary:before {
+  background-color: var(--fd-accent);
+}
+
+.md-typeset .tip > .admonition-title:before,
+.md-typeset .tip > summary:before {
+  background-color: var(--fd-success);
+}
+
+.md-typeset .warning > .admonition-title:before,
+.md-typeset .warning > summary:before {
+  background-color: var(--fd-warning);
+}
+
+.md-typeset .danger > .admonition-title:before,
+.md-typeset .danger > summary:before {
+  background-color: var(--fd-critical);
+}
+
+/* Radii: 16 cards, tables and code blocks; 12 buttons; 8 badges. */
+/* The code ground is drawn by pre>code, so the radius goes there. */
+.md-typeset .grid.cards > ul > li,
+.md-typeset table:not([class]),
+.md-typeset pre > code {
+  border-radius: 16px;
+}
+
+.md-typeset .highlight span.filename {
+  border-radius: 16px 16px 0 0;
+}
+
+.md-typeset .highlight span.filename + pre > code {
+  border-radius: 0 0 16px 16px;
+}
+
+.md-typeset .grid.cards > ul > li {
+  background-color: var(--fd-bg-card);
+  border: 1px solid var(--fd-border-default);
+}
+
+.md-typeset .md-button {
+  border-radius: 12px;
+}
+
+.md-typeset .md-tag {
+  border-radius: 8px;
+}
+
+/* Focus ring. */
+/* Material's polyfill class rules (.md-typeset a.focus-visible etc.) set a 4px offset; match their specificity. */
+:focus-visible,
+.md-typeset a.focus-visible,
+.md-nav__link.focus-visible,
+.md-pagination__link.focus-visible,
+.md-typeset summary.focus-visible {
+  outline: 2px solid var(--fd-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Hero band on the home page. */
+.fd-hero {
+  background-color: var(--fd-bg-nav);
+  border-bottom: 1px solid var(--fd-border-default);
+}
+
+.fd-hero__inner {
+  padding: 48px 16px;
+}
+
+.fd-hero__logo {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.fd-hero__title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 400;
+  color: var(--fd-text-strong);
+}
+
+.fd-hero__lede {
+  margin: 8px 0 24px;
+  color: var(--fd-text-secondary);
+}
+
+/* .md-typeset prefix outranks Material's link colour (.md-typeset a). */
+.md-typeset .fd-hero__button,
+.md-typeset .fd-hero__button:hover,
+.md-typeset .fd-hero__button:focus {
+  display: inline-block;
+  padding: 8px 24px;
+  border-radius: 12px;
+  background-color: var(--fd-action-primary);
+  color: var(--fd-on-action-primary);
+  font-weight: 500;
+}
+
+/* Weight cap: nothing above 600. Selectors copied verbatim from Material's stylesheet. */
+.highlight span.filename,
+.md-annotation__index [data-md-annotation-id],
+.md-draft,
+.md-feedback__title,
+.md-header__topic:first-child,
+.md-nav--primary .md-nav__title[for=__drawer],
+.md-nav__item--section>.md-nav__link,
+.md-nav__title,
+.md-pagination,
+.md-post__title,
+.md-search-result .md-typeset h2,
+.md-tooltip--inline,
+.md-typeset .admonition-title,
+.md-typeset summary,
+.md-typeset .footnote-ref,
+.md-typeset .md-annotation-list li:before,
+.md-typeset .md-author--more,
+.md-typeset .md-button,
+.md-typeset .md-tag,
+.md-typeset .tabbed-labels>label,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6,
+.md-typeset table:not([class]) th,
+[role=tooltip]>.md-tooltip2__inner,
+strong,
+b {
+  font-weight: 600;
+}
+
+/* Live gallery: a 16:9 box holding a clip, swapped for the live viewer on click. */
+.live-gallery {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  background: var(--md-code-bg-color);
+}
+
+.live-gallery video,
+.live-gallery iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+.live-gallery button {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  cursor: pointer;
+}

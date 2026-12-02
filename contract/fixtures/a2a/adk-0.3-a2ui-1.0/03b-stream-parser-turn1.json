@@ -1,0 +1,402 @@
+{
+  "parser": "DirectJsonStreamParserV10",
+  "chunkSize": 16,
+  "parts": [
+    {
+      "kind": "text",
+      "text": "Here is the sign"
+    },
+    {
+      "kind": "text",
+      "text": "-up form.\n"
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "createSurface": {
+          "surfaceId": "spike_form",
+          "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "loading_"
+              ]
+            },
+            {
+              "id": "loading_",
+              "component": "Row",
+              "children": []
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "loading_title",
+                "loading_email"
+              ]
+            },
+            {
+              "id": "loading_title",
+              "component": "Row",
+              "children": []
+            },
+            {
+              "id": "loading_email",
+              "component": "Row",
+              "children": []
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "loading_title",
+                "loading_email",
+                "loading_submit"
+              ]
+            },
+            {
+              "id": "loading_title",
+              "component": "Row",
+              "children": []
+            },
+            {
+              "id": "loading_email",
+              "component": "Row",
+              "children": []
+            },
+            {
+              "id": "loading_submit",
+              "component": "Row",
+              "children": []
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "title",
+                "loading_email",
+                "loading_submit"
+              ]
+            },
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Join"
+            },
+            {
+              "id": "loading_email",
+              "component": "Row",
+              "children": []
+            },
+            {
+              "id": "loading_submit",
+              "component": "Row",
+              "children": []
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "title",
+                "loading_email",
+                "loading_submit"
+              ]
+            },
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Join the beta"
+            },
+            {
+              "id": "loading_email",
+              "component": "Row",
+              "children": []
+            },
+            {
+              "id": "loading_submit",
+              "component": "Row",
+              "children": []
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "email",
+              "component": "TextField",
+              "label": ""
+            },
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "title",
+                "email",
+                "loading_submit"
+              ]
+            },
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Join the beta"
+            },
+            {
+              "id": "loading_submit",
+              "component": "Row",
+              "children": []
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "email",
+              "component": "TextField",
+              "label": "Email",
+              "value": {
+                "path": "/form/email"
+              }
+            },
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "title",
+                "email",
+                "loading_submit"
+              ]
+            },
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Join the beta"
+            },
+            {
+              "id": "loading_submit",
+              "component": "Row",
+              "children": []
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "email",
+              "component": "TextField",
+              "label": "Email",
+              "value": {
+                "path": "/form/email"
+              }
+            },
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "title",
+                "email",
+                "submit"
+              ]
+            },
+            {
+              "id": "submit",
+              "component": "Button",
+              "child": "submit_label",
+              "action": {
+                "event": {
+                  "name": "submit"
+                }
+              }
+            },
+            {
+              "id": "submit_label",
+              "component": "Text",
+              "text": "Submit"
+            },
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Join the beta"
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "email",
+              "component": "TextField",
+              "label": "Email",
+              "value": {
+                "path": "/form/email"
+              }
+            },
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "title",
+                "email",
+                "submit"
+              ]
+            },
+            {
+              "id": "submit",
+              "component": "Button",
+              "child": "submit_label",
+              "action": {
+                "event": {
+                  "name": "submit",
+                  "context": {
+                    "email": {
+                      "path": "/form/email"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "submit_label",
+              "component": "Text",
+              "text": "Submit"
+            },
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Join the beta"
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateDataModel": {
+          "surfaceId": "spike_form",
+          "path": "/form",
+          "value": {
+            "email": ""
+          }
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    }
+  ],
+  "error": null
+}

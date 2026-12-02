@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "gallery_theming_light",
+    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "DsCard",
+        "content": [
+          "col"
+        ]
+      },
+      {
+        "id": "col",
+        "component": "DsColumn",
+        "content": [
+          "title",
+          "btn"
+        ]
+      },
+      {
+        "id": "title",
+        "component": "DsText",
+        "text": "Themed surface"
+      },
+      {
+        "id": "btn",
+        "component": "DsButton",
+        "onClick": {
+          "event": {
+            "name": "noop"
+          }
+        },
+        "content": [
+          "btn_text"
+        ]
+      },
+      {
+        "id": "btn_text",
+        "component": "DsText",
+        "text": "Themed button"
+      }
+    ],
+    "metadata": {
+      "extensions": {
+        "anysdui_theme": {
+          "mode": "light",
+          "colors": {
+            "primary": "#1B5E20"
+          }
+        }
+      }
+    }
+  }
+}

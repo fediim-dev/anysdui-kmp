@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "gallery_charts",
+    "catalogId": "urn:anysdui:compose-charts:1.0.0",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "LineChart",
+        "series": {
+          "@path": "/sales/series"
+        },
+        "xLabels": {
+          "@path": "/sales/months"
+        },
+        "label": "Monthly sales by region",
+        "modifier": [
+          {
+            "type": "fillMaxWidth"
+          },
+          {
+            "type": "size",
+            "height": 220
+          }
+        ],
+        "onPointSelected": {
+          "event": {
+            "name": "point_selected"
+          }
+        }
+      }
+    ],
+    "dataModel": {
+      "sales": {
+        "months": [
+          "Jan",
+          "Feb",
+          "Mar"
+        ],
+        "series": [
+          {
+            "name": "North",
+            "values": [
+              12,
+              15,
+              11
+            ]
+          },
+          {
+            "name": "South",
+            "values": [
+              8,
+              9,
+              14
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

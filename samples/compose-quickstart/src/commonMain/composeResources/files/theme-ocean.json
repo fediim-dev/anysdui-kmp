@@ -1,0 +1,89 @@
+{
+    "schemaVersion": "1.0.0",
+    "colors": {
+        "primary": {
+            "light": "#00668B",
+            "dark": "#7CD0FF"
+        },
+        "onPrimary": {
+            "light": "#FFFFFF",
+            "dark": "#00344A"
+        },
+        "primaryContainer": {
+            "light": "#C3E8FF",
+            "dark": "#004C6A"
+        },
+        "onPrimaryContainer": {
+            "light": "#001E2C",
+            "dark": "#C3E8FF"
+        },
+        "secondary": {
+            "light": "#4E616D",
+            "dark": "#B5C9D7"
+        },
+        "onSecondary": {
+            "light": "#FFFFFF",
+            "dark": "#20333E"
+        },
+        "background": {
+            "light": "#FBFCFE",
+            "dark": "#191C1E"
+        },
+        "onBackground": {
+            "light": "#191C1E",
+            "dark": "#E1E2E5"
+        },
+        "surface": {
+            "light": "#FBFCFE",
+            "dark": "#191C1E"
+        },
+        "onSurface": {
+            "light": "#191C1E",
+            "dark": "#E1E2E5"
+        },
+        "surfaceVariant": {
+            "light": "#DCE3E9",
+            "dark": "#40484D"
+        },
+        "onSurfaceVariant": {
+            "light": "#40484D",
+            "dark": "#C0C8CD"
+        }
+    },
+    "typography": {
+        "headlineSmall": {
+            "fontFamily": "sans-serif",
+            "fontSize": 24.0,
+            "fontWeight": 600,
+            "lineHeight": 31.920002
+        },
+        "titleMedium": {
+            "fontFamily": "sans-serif",
+            "fontSize": 16.0,
+            "fontWeight": 500,
+            "lineHeight": 24.0
+        },
+        "bodyMedium": {
+            "fontFamily": "sans-serif",
+            "fontSize": 14.0,
+            "fontWeight": 400,
+            "lineHeight": 20.019999
+        },
+        "labelLarge": {
+            "fontFamily": "sans-serif",
+            "fontSize": 14.0,
+            "fontWeight": 500,
+            "lineHeight": 20.019999
+        }
+    },
+    "shapes": {
+        "small": 8.0,
+        "medium": 12.0,
+        "large": 16.0
+    },
+    "spacing": {
+        "small": 8.0,
+        "medium": 16.0,
+        "large": 24.0
+    }
+}

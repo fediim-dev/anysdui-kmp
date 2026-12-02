@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "surf_profile",
+    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "DsCard",
+        "content": [
+          "column_1"
+        ]
+      },
+      {
+        "id": "column_1",
+        "component": "DsColumn",
+        "content": [
+          "text_name",
+          "text_email",
+          "row_1"
+        ]
+      },
+      {
+        "id": "text_name",
+        "component": "DsText",
+        "text": {
+          "@path": "/user/name"
+        }
+      },
+      {
+        "id": "text_email",
+        "component": "DsText",
+        "text": {
+          "@path": "/user/email"
+        }
+      },
+      {
+        "id": "row_1",
+        "component": "DsRow",
+        "content": [
+          "btn_increment"
+        ]
+      },
+      {
+        "id": "btn_increment",
+        "component": "DsButton",
+        "onClick": {
+          "event": {
+            "name": "increment"
+          }
+        },
+        "content": [
+          "btn_text"
+        ]
+      },
+      {
+        "id": "btn_text",
+        "component": "DsText",
+        "text": {
+          "@path": "/counter/value"
+        }
+      }
+    ],
+    "dataModel": {
+      "user": {
+        "name": "Ada",
+        "email": "ada@example.com"
+      },
+      "counter": {
+        "value": 0
+      }
+    }
+  }
+}

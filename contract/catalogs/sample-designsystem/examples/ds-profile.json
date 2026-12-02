@@ -1,0 +1,174 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "profile",
+            "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "profile",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "DsCard",
+                    "content": [
+                        "profile_column"
+                    ]
+                },
+                {
+                    "id": "profile_column",
+                    "component": "DsColumn",
+                    "spacing": 12,
+                    "modifier": [
+                        {
+                            "type": "padding",
+                            "all": 16
+                        }
+                    ],
+                    "content": [
+                        "profile_header",
+                        "profile_bio",
+                        "profile_name_field",
+                        "profile_actions"
+                    ]
+                },
+                {
+                    "id": "profile_header",
+                    "component": "DsRow",
+                    "spacing": 8,
+                    "verticalAlignment": "centerVertically",
+                    "content": [
+                        "profile_icon",
+                        "profile_title"
+                    ]
+                },
+                {
+                    "id": "profile_icon",
+                    "component": "DsIcon",
+                    "icon": {
+                        "type": "icon",
+                        "value": "user"
+                    },
+                    "tint": {
+                        "type": "color",
+                        "value": "primary"
+                    }
+                },
+                {
+                    "id": "profile_title",
+                    "component": "DsText",
+                    "text": {
+                        "@path": "/profile/name"
+                    },
+                    "style": {
+                        "type": "typography",
+                        "value": "title"
+                    }
+                },
+                {
+                    "id": "profile_bio",
+                    "component": "DsText",
+                    "text": {
+                        "@path": "/profile/bio"
+                    },
+                    "style": {
+                        "type": "typography",
+                        "value": "body"
+                    },
+                    "color": {
+                        "type": "color",
+                        "value": "onSurface"
+                    }
+                },
+                {
+                    "id": "profile_name_field",
+                    "component": "DsTextField",
+                    "label": "Display name",
+                    "value": {
+                        "@path": "/profile/draftName"
+                    },
+                    "placeholder": "Your name"
+                },
+                {
+                    "id": "profile_actions",
+                    "component": "DsRow",
+                    "spacing": 8,
+                    "horizontalArrangement": "end",
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        }
+                    ],
+                    "content": [
+                        "discard_button",
+                        "save_button"
+                    ]
+                },
+                {
+                    "id": "discard_button",
+                    "component": "DsButton",
+                    "variant": "ghost",
+                    "onClick": {
+                        "event": {
+                            "name": "discard_profile"
+                        }
+                    },
+                    "content": [
+                        "discard_label"
+                    ]
+                },
+                {
+                    "id": "discard_label",
+                    "component": "DsText",
+                    "text": "Discard",
+                    "style": {
+                        "type": "typography",
+                        "value": "button"
+                    }
+                },
+                {
+                    "id": "save_button",
+                    "component": "DsButton",
+                    "variant": "primary",
+                    "onClick": {
+                        "event": {
+                            "name": "save_profile",
+                            "context": {
+                                "name": {
+                                    "@path": "/profile/draftName"
+                                }
+                            }
+                        }
+                    },
+                    "content": [
+                        "save_label"
+                    ]
+                },
+                {
+                    "id": "save_label",
+                    "component": "DsText",
+                    "text": "Save",
+                    "style": {
+                        "type": "typography",
+                        "value": "button"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "profile",
+            "path": "/profile",
+            "value": {
+                "name": "Ada Lovelace",
+                "draftName": "Ada Lovelace",
+                "bio": "Writes about engines and numbers."
+            }
+        }
+    }
+]

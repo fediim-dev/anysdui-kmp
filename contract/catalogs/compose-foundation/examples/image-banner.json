@@ -1,0 +1,94 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "banner",
+            "catalogId": "urn:anysdui:compose-foundation:1.12.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "banner",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Box",
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        },
+                        {
+                            "type": "background",
+                            "color": {
+                                "type": "color",
+                                "value": "lightGray"
+                            }
+                        },
+                        {
+                            "type": "padding",
+                            "all": 16
+                        }
+                    ],
+                    "content": [
+                        "banner_column"
+                    ]
+                },
+                {
+                    "id": "banner_column",
+                    "component": "Column",
+                    "spacing": 8,
+                    "content": [
+                        "banner_image",
+                        "banner_title",
+                        "banner_subtitle"
+                    ]
+                },
+                {
+                    "id": "banner_image",
+                    "component": "Image",
+                    "image": {
+                        "type": "icon",
+                        "value": "dummy"
+                    },
+                    "modifier": [
+                        {
+                            "type": "size",
+                            "width": 64,
+                            "height": 64
+                        }
+                    ]
+                },
+                {
+                    "id": "banner_title",
+                    "component": "BasicText",
+                    "text": {
+                        "@path": "/banner/title"
+                    }
+                },
+                {
+                    "id": "banner_subtitle",
+                    "component": "BasicText",
+                    "text": {
+                        "@path": "/banner/subtitle"
+                    },
+                    "color": {
+                        "type": "color",
+                        "value": "darkGray"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "banner",
+            "path": "/banner",
+            "value": {
+                "title": "Spring sale",
+                "subtitle": "Save 20% until Friday."
+            }
+        }
+    }
+]

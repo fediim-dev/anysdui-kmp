@@ -1,0 +1,44 @@
+{
+  "parser": "DirectJsonStreamParserV09",
+  "chunkSize": 16,
+  "parts": [
+    {
+      "kind": "text",
+      "text": "Here is the sign"
+    },
+    {
+      "kind": "text",
+      "text": "-up form.\n"
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "createSurface": {
+          "surfaceId": "spike_form",
+          "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateDataModel": {
+          "surfaceId": "spike_form",
+          "path": "/form",
+          "value": {
+            "email": ""
+          }
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    }
+  ],
+  "error": null
+}

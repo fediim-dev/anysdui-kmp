@@ -1,0 +1,48 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "stats",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "stats",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoSegmentedControl",
+                    "options": [
+                        {
+                            "label": "Day",
+                            "value": "day"
+                        },
+                        {
+                            "label": "Week",
+                            "value": "week"
+                        },
+                        {
+                            "label": "Month",
+                            "value": "month"
+                        }
+                    ],
+                    "value": {
+                        "@path": "/stats/range"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "stats",
+            "path": "/stats",
+            "value": {
+                "range": "week"
+            }
+        }
+    }
+]

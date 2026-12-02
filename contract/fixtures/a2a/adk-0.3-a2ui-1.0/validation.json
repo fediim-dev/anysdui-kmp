@@ -1,0 +1,441 @@
+{
+  "schemas": {
+    "agent_to_renderer": "contract/a2ui/agent_to_renderer.json",
+    "renderer_to_agent": "contract/a2ui/renderer_to_agent.json",
+    "catalog.json": "contract/a2ui/basic_catalog.json (end-to-end)"
+  },
+  "files": {
+    "00-agent-card.json": {
+      "verdict": "n/a (no A2UI message)"
+    },
+    "01-user-text.no-experiment.request.json": {
+      "verdict": "n/a (no A2UI message)"
+    },
+    "01-user-text.no-experiment.sse.jsonl": {
+      "verdict": "n/a (no A2UI message)",
+      "againstScript": [
+        {
+          "type": "createSurface",
+          "status": "missing"
+        },
+        {
+          "type": "updateComponents",
+          "status": "missing"
+        },
+        {
+          "type": "updateDataModel",
+          "status": "missing"
+        }
+      ],
+      "delivery": "incomplete"
+    },
+    "01-user-text.request.json": {
+      "verdict": "n/a (no A2UI message)"
+    },
+    "01-user-text.session-state.request.json": {
+      "verdict": "n/a (no A2UI message)"
+    },
+    "01-user-text.session-state.sse.jsonl": {
+      "verdict": "n/a (no A2UI message)",
+      "againstScript": [
+        {
+          "type": "createSurface",
+          "status": "missing"
+        },
+        {
+          "type": "updateComponents",
+          "status": "missing"
+        },
+        {
+          "type": "updateDataModel",
+          "status": "missing"
+        }
+      ],
+      "delivery": "incomplete"
+    },
+    "01-user-text.sse.jsonl": {
+      "mimeTypes": [
+        "application/json+a2ui"
+      ],
+      "messageCount": 6,
+      "messages": [
+        {
+          "type": "createSurface",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateDataModel",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "createSurface",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateDataModel",
+          "direction": "agent_to_renderer",
+          "errors": []
+        }
+      ],
+      "verdict": "valid",
+      "againstScript": [
+        {
+          "type": "createSurface",
+          "status": "delivered verbatim"
+        },
+        {
+          "type": "updateComponents",
+          "status": "delivered verbatim"
+        },
+        {
+          "type": "updateDataModel",
+          "status": "delivered verbatim"
+        }
+      ],
+      "extraMessages": [],
+      "delivery": "complete"
+    },
+    "02-action.no-experiment.request.json": {
+      "messages": [
+        {
+          "type": "action",
+          "direction": "renderer_to_agent",
+          "errors": []
+        }
+      ],
+      "verdict": "valid"
+    },
+    "02-action.no-experiment.sse.jsonl": {
+      "verdict": "n/a (no A2UI message)",
+      "againstScript": [
+        {
+          "type": "updateComponents",
+          "status": "missing"
+        }
+      ],
+      "delivery": "incomplete"
+    },
+    "02-action.request.json": {
+      "messages": [
+        {
+          "type": "action",
+          "direction": "renderer_to_agent",
+          "errors": []
+        }
+      ],
+      "verdict": "valid"
+    },
+    "02-action.session-state.request.json": {
+      "messages": [
+        {
+          "type": "action",
+          "direction": "renderer_to_agent",
+          "errors": []
+        }
+      ],
+      "verdict": "valid"
+    },
+    "02-action.session-state.sse.jsonl": {
+      "mimeTypes": [
+        "application/json+a2ui"
+      ],
+      "messageCount": 2,
+      "messages": [
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        }
+      ],
+      "verdict": "valid",
+      "againstScript": [
+        {
+          "type": "updateComponents",
+          "status": "delivered verbatim"
+        }
+      ],
+      "extraMessages": [],
+      "delivery": "complete"
+    },
+    "02-action.sse.jsonl": {
+      "mimeTypes": [
+        "application/json+a2ui"
+      ],
+      "messageCount": 2,
+      "messages": [
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        }
+      ],
+      "verdict": "valid",
+      "againstScript": [
+        {
+          "type": "updateComponents",
+          "status": "delivered verbatim"
+        }
+      ],
+      "extraMessages": [],
+      "delivery": "complete"
+    },
+    "03-stream-parser-turn1.json": {
+      "mimeTypes": [
+        "application/a2ui+json"
+      ],
+      "messageCount": 2,
+      "messages": [
+        {
+          "type": "createSurface",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateDataModel",
+          "direction": "agent_to_renderer",
+          "errors": []
+        }
+      ],
+      "verdict": "valid",
+      "againstScript": [
+        {
+          "type": "createSurface",
+          "status": "delivered verbatim"
+        },
+        {
+          "type": "updateComponents",
+          "status": "missing"
+        },
+        {
+          "type": "updateDataModel",
+          "status": "delivered verbatim"
+        }
+      ],
+      "extraMessages": [],
+      "delivery": "incomplete"
+    },
+    "03b-stream-parser-turn1.json": {
+      "mimeTypes": [
+        "application/a2ui+json"
+      ],
+      "messageCount": 11,
+      "messages": [
+        {
+          "type": "createSurface",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateDataModel",
+          "direction": "agent_to_renderer",
+          "errors": []
+        }
+      ],
+      "verdict": "valid",
+      "againstScript": [
+        {
+          "type": "createSurface",
+          "status": "delivered verbatim"
+        },
+        {
+          "type": "updateComponents",
+          "status": "delivered (components reordered)"
+        },
+        {
+          "type": "updateDataModel",
+          "status": "delivered verbatim"
+        }
+      ],
+      "extraMessages": [
+        "updateComponents: root(Column), loading_(Row)",
+        "updateComponents: root(Column), loading_title(Row), loading_email(Row)",
+        "updateComponents: root(Column), loading_title(Row), loading_email(Row), loading_submit(Row)",
+        "updateComponents: root(Column), title(Text: \"Join\"), loading_email(Row), loading_submit(Row)",
+        "updateComponents: root(Column), title(Text: \"Join the beta\"), loading_email(Row), loading_submit(Row)",
+        "updateComponents: email(TextField), root(Column), title(Text: \"Join the beta\"), loading_submit(Row)",
+        "updateComponents: email(TextField), root(Column), title(Text: \"Join the beta\"), loading_submit(Row)",
+        "updateComponents: email(TextField), root(Column), submit(Button), submit_label(Text: \"Submit\"), title(Text: \"Join the beta\")"
+      ],
+      "delivery": "complete + extras"
+    },
+    "04-stream-parser-turn2.json": {
+      "verdict": "n/a (no A2UI message)",
+      "againstScript": [
+        {
+          "type": "updateComponents",
+          "status": "missing"
+        }
+      ],
+      "delivery": "incomplete"
+    },
+    "04b-stream-parser-turn2.json": {
+      "mimeTypes": [
+        "application/a2ui+json"
+      ],
+      "messageCount": 5,
+      "messages": [
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "updateComponents",
+          "direction": "agent_to_renderer",
+          "errors": []
+        }
+      ],
+      "verdict": "valid",
+      "againstScript": [
+        {
+          "type": "updateComponents",
+          "status": "delivered verbatim"
+        }
+      ],
+      "extraMessages": [
+        "updateComponents: root(Column), loading_(Row)",
+        "updateComponents: root(Column), title(Text: \"Join the beta\")",
+        "updateComponents: root(Column), title(Text: \"Thanks,\")",
+        "updateComponents: root(Column), title(Text: \"Thanks, you are on the l\")"
+      ],
+      "delivery": "complete + extras"
+    },
+    "05-stream-parser-unexercised-types.json": {
+      "kind": "offline check",
+      "messages": [
+        {
+          "type": "createSurface",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "callRendererFunction",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "agentFunctionResponse",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "deleteSurface",
+          "direction": "agent_to_renderer",
+          "errors": []
+        }
+      ],
+      "yieldedUnchanged": true,
+      "verdict": "valid"
+    },
+    "05b-stream-parser-unexercised-types.json": {
+      "kind": "offline check",
+      "messages": [
+        {
+          "type": "createSurface",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "callRendererFunction",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "agentFunctionResponse",
+          "direction": "agent_to_renderer",
+          "errors": []
+        },
+        {
+          "type": "deleteSurface",
+          "direction": "agent_to_renderer",
+          "errors": []
+        }
+      ],
+      "yieldedUnchanged": true,
+      "verdict": "valid"
+    }
+  }
+}

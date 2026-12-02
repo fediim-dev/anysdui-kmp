@@ -1,0 +1,56 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "budget",
+            "catalogId": "urn:anysdui:compose-charts:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "budget",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "PieChart",
+                    "slices": {
+                        "@path": "/budget/slices"
+                    },
+                    "label": "Budget by category",
+                    "donut": true,
+                    "modifier": [
+                        {
+                            "type": "size",
+                            "width": 220,
+                            "height": 220
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "budget",
+            "path": "/budget",
+            "value": {
+                "slices": [
+                    {
+                        "label": "Rent",
+                        "value": 1200
+                    },
+                    {
+                        "label": "Food",
+                        "value": 450
+                    },
+                    {
+                        "label": "Travel",
+                        "value": 200
+                    }
+                ]
+            }
+        }
+    }
+]

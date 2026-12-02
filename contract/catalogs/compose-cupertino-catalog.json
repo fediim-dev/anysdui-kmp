@@ -1,0 +1,2436 @@
+{
+    "$defs": {
+        "anyComponent": {
+            "oneOf": [
+                {
+                    "$ref": "#/components/CupertinoActivityIndicator"
+                },
+                {
+                    "$ref": "#/components/CupertinoAlertDialog"
+                },
+                {
+                    "$ref": "#/components/CupertinoBadge"
+                },
+                {
+                    "$ref": "#/components/CupertinoBadgedBox"
+                },
+                {
+                    "$ref": "#/components/CupertinoButton"
+                },
+                {
+                    "$ref": "#/components/CupertinoChip"
+                },
+                {
+                    "$ref": "#/components/CupertinoFloatingButton"
+                },
+                {
+                    "$ref": "#/components/CupertinoListRow"
+                },
+                {
+                    "$ref": "#/components/CupertinoModalSidebar"
+                },
+                {
+                    "$ref": "#/components/CupertinoMultiSegmentedControl"
+                },
+                {
+                    "$ref": "#/components/CupertinoNavigationBar"
+                },
+                {
+                    "$ref": "#/components/CupertinoProgressView"
+                },
+                {
+                    "$ref": "#/components/CupertinoPullDownMenu"
+                },
+                {
+                    "$ref": "#/components/CupertinoPullDownMenuItem"
+                },
+                {
+                    "$ref": "#/components/CupertinoScaffold"
+                },
+                {
+                    "$ref": "#/components/CupertinoSegmentedControl"
+                },
+                {
+                    "$ref": "#/components/CupertinoSheet"
+                },
+                {
+                    "$ref": "#/components/CupertinoSidebar"
+                },
+                {
+                    "$ref": "#/components/CupertinoSidebarItem"
+                },
+                {
+                    "$ref": "#/components/CupertinoSlider"
+                },
+                {
+                    "$ref": "#/components/CupertinoSwitch"
+                },
+                {
+                    "$ref": "#/components/CupertinoTabBar"
+                },
+                {
+                    "$ref": "#/components/CupertinoTabBarItem"
+                },
+                {
+                    "$ref": "#/components/CupertinoToast"
+                },
+                {
+                    "$ref": "#/components/CupertinoToastHost"
+                },
+                {
+                    "$ref": "#/components/CupertinoToolbar"
+                },
+                {
+                    "$ref": "#/components/CupertinoTooltip"
+                },
+                {
+                    "$ref": "#/components/CupertinoTooltipBox"
+                }
+            ]
+        },
+        "anyFunction": {
+            "oneOf": [
+                {
+                    "$ref": "#/functions/and"
+                },
+                {
+                    "$ref": "#/functions/email"
+                },
+                {
+                    "$ref": "#/functions/formatCurrency"
+                },
+                {
+                    "$ref": "#/functions/formatDate"
+                },
+                {
+                    "$ref": "#/functions/formatNumber"
+                },
+                {
+                    "$ref": "#/functions/formatString"
+                },
+                {
+                    "$ref": "#/functions/length"
+                },
+                {
+                    "$ref": "#/functions/not"
+                },
+                {
+                    "$ref": "#/functions/numeric"
+                },
+                {
+                    "$ref": "#/functions/openUrl"
+                },
+                {
+                    "$ref": "#/functions/or"
+                },
+                {
+                    "$ref": "#/functions/pluralize"
+                },
+                {
+                    "$ref": "#/functions/regex"
+                },
+                {
+                    "$ref": "#/functions/required"
+                },
+                {
+                    "$ref": "#/functions/setTheme"
+                },
+                {
+                    "$ref": "#/functions/setThemeMode"
+                }
+            ]
+        }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "catalogId": "urn:anysdui:compose-cupertino:1.0.0",
+    "components": {
+        "CupertinoActivityIndicator": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "animating": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the indicator spins; a stopped indicator is hidden.",
+                            "x-default": "true"
+                        },
+                        "component": {
+                            "const": "CupertinoActivityIndicator"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the indicator."
+                        }
+                    },
+                    "required": [
+                        "component"
+                    ]
+                }
+            ],
+            "description": "An iOS-style spinning activity indicator.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "animating": {
+                    "@path": "/loading/busy"
+                },
+                "component": "CupertinoActivityIndicator",
+                "id": "root"
+            }
+        },
+        "CupertinoAlertDialog": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "cancelLabel": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "default": "Cancel",
+                            "description": "The text of the cancelling button.",
+                            "x-default": "\"Cancel\""
+                        },
+                        "component": {
+                            "const": "CupertinoAlertDialog"
+                        },
+                        "confirmLabel": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The text of the confirming button."
+                        },
+                        "destructive": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "Whether the confirming button is drawn as destructive (red).",
+                            "x-default": "false"
+                        },
+                        "message": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The alert message."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the trigger; the alert itself exists only while it is open."
+                        },
+                        "onCancel": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action executed when the user cancels.",
+                            "x-default": "{}"
+                        },
+                        "onConfirm": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action executed when the user confirms.",
+                            "x-default": "{}"
+                        },
+                        "title": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The alert title."
+                        },
+                        "trigger": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "The component that opens the alert when tapped."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "confirmLabel",
+                        "message",
+                        "title",
+                        "trigger"
+                    ]
+                }
+            ],
+            "description": "An iOS-style alert with a title, a message and two buttons, opened by tapping its trigger.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "cancelLabel": "Cancel",
+                "component": "CupertinoAlertDialog",
+                "confirmLabel": "Delete",
+                "destructive": true,
+                "id": "root",
+                "message": "This cannot be undone.",
+                "onConfirm": {
+                    "event": {
+                        "name": "delete_confirmed"
+                    }
+                },
+                "title": "Delete note?",
+                "trigger": "delete_button"
+            },
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoBadge": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoBadge"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the badge."
+                        },
+                        "text": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The badge text, such as a count; omit for a dot."
+                        }
+                    },
+                    "required": [
+                        "component"
+                    ]
+                }
+            ],
+            "description": "An iOS-style badge: a red dot, or a short text on a red capsule.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoBadge",
+                "id": "root",
+                "text": "3"
+            },
+            "x-invariants": [
+                "Never draws outside its own bounds. Absent, blank or unreadable text gives the dot; longer text is cut to 8 characters. The text is readable by screen readers; the dot has none. The badge takes no `enabled`; it has no input."
+            ]
+        },
+        "CupertinoBadgedBox": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "badge": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id of the badge, usually a CupertinoBadge."
+                        },
+                        "component": {
+                            "const": "CupertinoBadgedBox"
+                        },
+                        "content": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id of the component the badge sits on."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the box."
+                        }
+                    },
+                    "required": [
+                        "badge",
+                        "component",
+                        "content"
+                    ]
+                }
+            ],
+            "description": "A component with a badge on its top-end corner.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "badge": "dot",
+                "component": "CupertinoBadgedBox",
+                "content": "inbox",
+                "id": "root"
+            },
+            "x-invariants": [
+                "Never draws outside its bounds, and clips a content that does. The box is the content plus half the badge on the top and end sides, so the badge is centred on the content's top-end corner and drawn on top of it. Neither slot reacts to pointers beyond its own content, so the content stays tappable. The box takes no `enabled`; input belongs to the content."
+            ]
+        },
+        "CupertinoButton": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoButton"
+                        },
+                        "enabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the button accepts taps.",
+                            "x-default": "true"
+                        },
+                        "filled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "Whether the button has a filled background instead of plain tinted text.",
+                            "x-default": "false"
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The button text."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the button."
+                        },
+                        "onClick": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action executed when the user taps the button."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "onClick"
+                    ]
+                }
+            ],
+            "description": "An iOS-style text button.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoButton",
+                "filled": true,
+                "id": "root",
+                "label": "Continue",
+                "onClick": {
+                    "event": {
+                        "name": "continue_tapped"
+                    }
+                }
+            },
+            "x-stateSupport": [
+                "disabled",
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoChip": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoChip"
+                        },
+                        "enabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the chip accepts taps.",
+                            "x-default": "true"
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The chip text."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the chip."
+                        },
+                        "onClick": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action executed when the user taps the chip."
+                        },
+                        "style": {
+                            "default": "assist",
+                            "description": "How the chip is drawn.",
+                            "enum": [
+                                "assist",
+                                "input",
+                                "suggestion"
+                            ],
+                            "x-default": "dev.fediim.anysdui.compose.cupertino.CupertinoChipStyle.Assist",
+                            "x-enumDescriptions": {
+                                "assist": "A filled capsule with the label in the tint colour.",
+                                "input": "A filled capsule with the label in the label colour and a drawn x after it.",
+                                "suggestion": "An outlined capsule with no fill and the label in the label colour."
+                            }
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "onClick"
+                    ]
+                }
+            ],
+            "description": "An iOS-style chip: a small capsule button with a label.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoChip",
+                "id": "root",
+                "label": "Sounds good",
+                "onClick": {
+                    "event": {
+                        "name": "reply_tapped"
+                    }
+                },
+                "style": "suggestion"
+            },
+            "x-invariants": [
+                "Every style is one button with one action: a tap anywhere on the chip runs onClick, and the label is its only text. The x of the input style is drawn only; it is not a second target, so the agent sends the removal event from onClick. The chip is 32 dp tall; it is narrower than its parent with a short label and no wider than its parent with a long one."
+            ],
+            "x-stateSupport": [
+                "disabled",
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoFloatingButton": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoFloatingButton"
+                        },
+                        "enabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the button accepts taps.",
+                            "x-default": "true"
+                        },
+                        "icon": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id drawn instead of the label; omit to draw the label.",
+                            "x-default": "{}"
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The button text, or the description of icon."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the button."
+                        },
+                        "onClick": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action executed when the user taps the button."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "onClick"
+                    ]
+                }
+            ],
+            "description": "An iOS-style round action button: a 56 dp circle in the tint colour with a label or an icon.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoFloatingButton",
+                "id": "root",
+                "label": "Add",
+                "onClick": {
+                    "event": {
+                        "name": "add_tapped"
+                    }
+                }
+            },
+            "x-invariants": [
+                "It draws where it is placed and never floats itself; put it in a layout from another catalog to place it at a corner. It draws no shadow. It is 56 dp square. Without icon the label is drawn; with icon only the icon is drawn and the label becomes its description for screen readers. It is exposed to screen readers as a button. Which of the two is drawn is read from the server-driven node; called from Kotlin outside a surface, the icon slot is drawn (empty by default) and the label is only its description."
+            ],
+            "x-stateSupport": [
+                "disabled",
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoListRow": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoListRow"
+                        },
+                        "leading": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id drawn before the text, such as an icon.",
+                            "x-default": "{}"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the row."
+                        },
+                        "subtitle": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The second line under the title. Omit it or leave it blank for a title only row."
+                        },
+                        "title": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The row title."
+                        },
+                        "trailing": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id drawn after the text, such as a switch.",
+                            "x-default": "{}"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "title"
+                    ]
+                }
+            ],
+            "description": "An iOS-style list row: an optional leading component, a one-line title with an optional one-line subtitle under it, and an optional trailing component, on a full-width line.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoListRow",
+                "id": "root",
+                "subtitle": "Home network",
+                "title": "Wi-Fi",
+                "trailing": "toggle"
+            },
+            "x-invariants": [
+                "At least 44 dp tall, as wide as its parent, never draws outside its bounds. Title and subtitle are cut at one line each. A blank or missing subtitle draws no second line. The row is not interactive and takes no `enabled`; put a CupertinoButton in trailing or leading for an action, which keeps its own role and `enabled`."
+            ]
+        },
+        "CupertinoModalSidebar": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "closeLabel": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The description of the scrim button that closes the sidebar; blank gives Close sidebar."
+                        },
+                        "component": {
+                            "const": "CupertinoModalSidebar"
+                        },
+                        "content": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id of the page behind the panel."
+                        },
+                        "gesturesEnabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether swipes move the panel; the scrim, the dismiss action and, on a bound or local modal, the keys still close it. With no `open` and this false, the sidebar cannot be opened.",
+                            "x-default": "true"
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The name screen readers announce for the open panel; blank gives Sidebar."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the modal."
+                        },
+                        "onDismissRequest": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action handler executed when the user asks to close the sidebar.",
+                            "x-default": "{}"
+                        },
+                        "open": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "description": "Whether the sidebar is open. Omit it for a sidebar that keeps its own state; bind it with a path so the sidebar follows and writes that boolean.",
+                            "x-twoWay": true
+                        },
+                        "sidebar": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id of the panel, usually a CupertinoSidebar."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content",
+                        "sidebar"
+                    ]
+                }
+            ],
+            "description": "An iOS-style modal sidebar: a panel that slides over the content from the start edge, with a scrim between them.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoModalSidebar",
+                "content": "menu",
+                "id": "root",
+                "onDismissRequest": {
+                    "event": {
+                        "name": "sidebar_dismissed"
+                    }
+                },
+                "open": {
+                    "@path": "/nav/open"
+                },
+                "sidebar": "bar"
+            },
+            "x-invariants": [
+                "Needs a bounded height: in a parent that gives none, such as a vertically scrolling column, it shows an error box. Stays inside its own bounds. open has three modes. Absent, the modal keeps its own state: it starts closed and opens on a swipe to the end. A `{\"@path\"}` binding makes the data model the state: the modal follows it, and a swipe or a close writes it. A literal boolean is shown as given and never moved by the user.",
+                "A close by the user (scrim, swipe, Escape or Back key, or the screen reader dismiss action) on a bound or local modal closes it, then sends onDismissRequest once. On a literal modal only the scrim and the screen reader dismiss action send the event: the keys are not handled and a swipe does nothing. A tap on an item of the `sidebar` slot closes the modal without an event. While open, the panel takes focus; the content and its focus, taps and screen reader nodes are blocked, and the closed panel is not part of the tree. Motion follows the surface's reduced motion setting. A swipe moves the panel with the finger; released at about half or further it settles open, otherwise closed."
+            ],
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoMultiSegmentedControl": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoMultiSegmentedControl"
+                        },
+                        "enabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the control accepts input; a literal `value` stays disabled whatever this says.",
+                            "x-default": "true"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the control."
+                        },
+                        "onClick": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action executed after a tap has written the new list.",
+                            "x-default": "{}"
+                        },
+                        "options": {
+                            "description": "The segments, each a label and a stable value. At most 6 are drawn.",
+                            "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "label": {
+                                        "$ref": "common_types.json#/$defs/DynamicString",
+                                        "description": "The segment text."
+                                    },
+                                    "value": {
+                                        "description": "The stable value of this segment.",
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "label",
+                                    "value"
+                                ],
+                                "type": "object"
+                            },
+                            "maxItems": 6,
+                            "minItems": 2,
+                            "type": "array"
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicStringList",
+                            "description": "The values of the selected segments. Bind it to a list of strings in the data model so a tap writes back.",
+                            "x-twoWay": true
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "options",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "An iOS-style segmented control where any number of segments are selected.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoMultiSegmentedControl",
+                "id": "root",
+                "onClick": {
+                    "event": {
+                        "context": {
+                            "toppings": {
+                                "@path": "/pizza/toppings"
+                            }
+                        },
+                        "name": "toppings_changed"
+                    }
+                },
+                "options": [
+                    {
+                        "label": "Cheese",
+                        "value": "cheese"
+                    },
+                    {
+                        "label": "Ham",
+                        "value": "ham"
+                    },
+                    {
+                        "label": "Olives",
+                        "value": "olives"
+                    }
+                ],
+                "value": {
+                    "@path": "/pizza/toppings"
+                }
+            },
+            "x-invariants": [
+                "A tap adds the segment's value to the list at value, or removes it when present, keeping the order of the rest and dropping duplicates, then runs onClick. Deselecting the last writes an empty list. A value that is not a `{\"@path\"}` binding is shown but disabled, whatever enabled says, and writes and sends nothing. Items of the list that are not strings are dropped on a write; a single string reads as a list of one; any other value reads as no selection. A key with no segment stays in the list. Each segment is exposed to screen readers as a checkbox with its on or off state. At most 6 segments are drawn."
+            ],
+            "x-stateSupport": [
+                "disabled",
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoNavigationBar": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoNavigationBar"
+                        },
+                        "largeTitle": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "Whether the title is drawn large, start-aligned, in a row under the bar.",
+                            "x-default": "false"
+                        },
+                        "leading": {
+                            "$ref": "common_types.json#/$defs/ChildList",
+                            "description": "Components at the start of the bar, such as a back button.",
+                            "x-default": "{}"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the bar."
+                        },
+                        "title": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The bar title."
+                        },
+                        "trailing": {
+                            "$ref": "common_types.json#/$defs/ChildList",
+                            "description": "Components at the end of the bar, such as a done button.",
+                            "x-default": "{}"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "title"
+                    ]
+                }
+            ],
+            "description": "An iOS-style navigation bar: a centred title between leading and trailing components, or a large start-aligned title under them.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoNavigationBar",
+                "id": "root",
+                "title": "Settings",
+                "trailing": [
+                    "done"
+                ]
+            },
+            "x-invariants": [
+                "Opaque, draws its own system-bar inset inside its background, and never draws outside its bounds. The title never overlaps a slot: it is centred when it fits and ends between the slots otherwise. The large title stays expanded; it does not collapse on scroll. The title is exposed as a heading. The bar takes no `enabled`; input belongs to the children."
+            ]
+        },
+        "CupertinoProgressView": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoProgressView"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the bar."
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "description": "The progress from 0 to 1; outside it is clamped. Omit it, or bind a path that holds no number yet, for an indeterminate bar."
+                        }
+                    },
+                    "required": [
+                        "component"
+                    ]
+                }
+            ],
+            "description": "An iOS-style progress bar: a thin track with a tinted fill from the start edge.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoProgressView",
+                "id": "root",
+                "value": {
+                    "@path": "/upload/progress"
+                }
+            },
+            "x-invariants": [
+                "4 dp tall and as wide as its parent, mirrored in a right-to-left layout. A number value is clamped into 0..1, drawn at once without animation, and exposed to screen readers as the progress in that range. Anything else, absent or a binding that holds no JSON number, is indeterminate: a segment sweeps across the track, and stands still in the middle under reduced motion. The bar is not interactive and takes neither `enabled` nor a label."
+            ]
+        },
+        "CupertinoPullDownMenu": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoPullDownMenu"
+                        },
+                        "content": {
+                            "$ref": "common_types.json#/$defs/ChildList",
+                            "description": "The menu items, from top to bottom; use CupertinoPullDownMenuItem."
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The name screen readers announce for the open panel; blank gives Menu."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the trigger."
+                        },
+                        "onDismissRequest": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action handler executed when the user closes the menu without choosing an item.",
+                            "x-default": "{}"
+                        },
+                        "open": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "description": "Whether the menu is open. Omit it for a menu that keeps its own state; bind it with a path so the menu follows and writes that boolean.",
+                            "x-twoWay": true
+                        },
+                        "trigger": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id that opens the menu when tapped."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content",
+                        "trigger"
+                    ]
+                }
+            ],
+            "description": "An iOS-style pull-down menu: a panel of items that opens beside its trigger.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoPullDownMenu",
+                "content": [
+                    "copy",
+                    "delete"
+                ],
+                "id": "root",
+                "trigger": "more"
+            },
+            "x-invariants": [
+                "Closed, it is its trigger and nothing else. Open, the panel overlaps what is around it and stays inside the window. open has three modes. Absent, the menu keeps its own state: it starts closed and a tap on the trigger opens it. A `{\"@path\"}` binding makes the data model the state: a tap on the trigger writes true and a close writes false. A literal boolean is shown as given and never moved by the user."
+            ],
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoPullDownMenuItem": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoPullDownMenuItem"
+                        },
+                        "enabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the item accepts input.",
+                            "x-default": "true"
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The item text."
+                        },
+                        "leadingIcon": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id drawn before the label.",
+                            "x-default": "{}"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the item."
+                        },
+                        "onClick": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action executed when the user taps the item."
+                        },
+                        "trailingIcon": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id drawn after the label.",
+                            "x-default": "{}"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "onClick"
+                    ]
+                }
+            ],
+            "description": "One item of a CupertinoPullDownMenu: an optional icon before and after a one-line label.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoPullDownMenuItem",
+                "id": "share",
+                "label": "Share",
+                "leadingIcon": "busy",
+                "onClick": {
+                    "event": {
+                        "name": "share"
+                    }
+                }
+            },
+            "x-invariants": [
+                "A tap runs onClick and closes the menu without a dismiss event. At least 44 dp tall and as wide as the menu. The item is exposed to screen readers as a button with its label. A disabled item is drawn at half opacity and takes no input. Outside a CupertinoPullDownMenu it shows an error box."
+            ],
+            "x-stateSupport": [
+                "disabled",
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoScaffold": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "bottomBar": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id of the bar at the bottom, usually a CupertinoToolbar or CupertinoTabBar; omit for none.",
+                            "x-default": "{}"
+                        },
+                        "component": {
+                            "const": "CupertinoScaffold"
+                        },
+                        "content": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id of the page content."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the scaffold."
+                        },
+                        "topBar": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id of the bar at the top, usually a CupertinoNavigationBar; omit for none.",
+                            "x-default": "{}"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content"
+                    ]
+                }
+            ],
+            "description": "An iOS-style screen frame: an optional navigation bar on top, an optional toolbar below, and the page content between them.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "bottomBar": "tools",
+                "component": "CupertinoScaffold",
+                "content": "wifi",
+                "id": "root",
+                "topBar": "bar"
+            },
+            "x-invariants": [
+                "Content is laid out between the bars, never under them, and clipped to its box, so a tall content never covers a bar or its actions. Needs a bounded height: in a parent that gives none, such as a vertically scrolling column, it shows an error box instead. Where a bar is absent, the content pads the system-bar inset on that side. If the bars are taller than the scaffold, the top bar wins, then the bottom bar, and the content gets no height."
+            ]
+        },
+        "CupertinoSegmentedControl": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoSegmentedControl"
+                        },
+                        "enabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the control accepts input; a literal `value` stays disabled whatever this says.",
+                            "x-default": "true"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the control."
+                        },
+                        "options": {
+                            "description": "The segments, each a label and a stable value. At most 6 are drawn.",
+                            "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "label": {
+                                        "$ref": "common_types.json#/$defs/DynamicString",
+                                        "description": "The segment text."
+                                    },
+                                    "value": {
+                                        "description": "The stable value of this segment.",
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "label",
+                                    "value"
+                                ],
+                                "type": "object"
+                            },
+                            "maxItems": 6,
+                            "minItems": 2,
+                            "type": "array"
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The value of the selected segment. Bind it to a string in the data model so a tap writes back."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "options",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "An iOS-style segmented control: a row of mutually exclusive segments.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoSegmentedControl",
+                "id": "root",
+                "options": [
+                    {
+                        "label": "Day",
+                        "value": "day"
+                    },
+                    {
+                        "label": "Week",
+                        "value": "week"
+                    },
+                    {
+                        "label": "Month",
+                        "value": "month"
+                    }
+                ],
+                "value": {
+                    "@path": "/stats/range"
+                }
+            },
+            "x-stateSupport": [
+                "disabled"
+            ]
+        },
+        "CupertinoSheet": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "closeLabel": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The description of the scrim button that closes the sheet; blank gives Close sheet."
+                        },
+                        "component": {
+                            "const": "CupertinoSheet"
+                        },
+                        "content": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id of the page behind the panel.",
+                            "x-default": "{}"
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The name screen readers announce for the open panel; blank gives Sheet."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the sheet."
+                        },
+                        "onDismissRequest": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action handler executed when the user asks to close the sheet.",
+                            "x-default": "{}"
+                        },
+                        "open": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "description": "Whether the sheet is open. Omit it for a sheet that keeps its own state; bind it with a path so the sheet follows and writes that boolean.",
+                            "x-twoWay": true
+                        },
+                        "sheet": {
+                            "$ref": "common_types.json#/$defs/ChildList",
+                            "description": "The panel's components, from top to bottom."
+                        },
+                        "showDragHandle": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether a drag handle is drawn at the top of the panel.",
+                            "x-default": "true"
+                        },
+                        "trigger": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id that opens the sheet when tapped.",
+                            "x-default": "{}"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "sheet"
+                    ]
+                }
+            ],
+            "description": "An iOS-style sheet: a panel that slides up over the content from the bottom edge, with a scrim between them.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoSheet",
+                "id": "root",
+                "open": {
+                    "@path": "/ui/sheet"
+                },
+                "sheet": [
+                    "copy_row"
+                ],
+                "trigger": "share_button"
+            },
+            "x-invariants": [
+                "Needs a bounded height: in a parent that gives none, such as a vertically scrolling column, it shows an error box. Stays inside its own bounds. It opens from its trigger or from its data; a swipe cannot open it. open has three modes. Absent, the sheet keeps its own state and starts closed. A `{\"@path\"}` binding makes the data model the state. A literal boolean is shown as given and never moved by the user."
+            ],
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoSidebar": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "compact": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "Whether the sidebar is narrow and each item shows its icon above its label.",
+                            "x-default": "false"
+                        },
+                        "component": {
+                            "const": "CupertinoSidebar"
+                        },
+                        "content": {
+                            "$ref": "common_types.json#/$defs/ChildList",
+                            "description": "The sidebar items, from top to bottom; use CupertinoSidebarItem."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the sidebar."
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The key of the selected item. Bind it to a string in the data model so a tap writes back."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "An iOS-style sidebar: a column of items down the start edge, one selected.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoSidebar",
+                "content": [
+                    "home",
+                    "inbox"
+                ],
+                "id": "root",
+                "value": {
+                    "@path": "/nav/page"
+                }
+            },
+            "x-invariants": [
+                "Opaque, with a hairline on its end edge, 320 dp wide, or 80 dp when compact, and as tall as its parent; in a parent narrower than that it takes the parent's width. It never draws outside its bounds. Under a bounded height the items scroll; under an unbounded height, such as a scrolling parent, they are all shown. A tap on an item stores its key in `value`, then runs the item's action. A literal `value` disables every item. The sidebar takes no `enabled`; input belongs to the items. Its items are exposed to screen readers as one selectable group."
+            ]
+        },
+        "CupertinoSidebarItem": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoSidebarItem"
+                        },
+                        "enabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the item accepts input; a literal sidebar `value` disables it whatever this says.",
+                            "x-default": "true"
+                        },
+                        "icon": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id drawn before or above the label; omit for a label only item.",
+                            "x-default": "{}"
+                        },
+                        "key": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The value the sidebar's `value` holds while this item is selected."
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The item text."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the item."
+                        },
+                        "onClick": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action executed after a tap stores the key.",
+                            "x-default": "{}"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "key",
+                        "label"
+                    ]
+                }
+            ],
+            "description": "One item of a CupertinoSidebar: an optional icon and a one-line label.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoSidebarItem",
+                "icon": "unread",
+                "id": "inbox",
+                "key": "inbox",
+                "label": "Inbox",
+                "onClick": {
+                    "event": {
+                        "name": "inbox_tapped"
+                    }
+                }
+            },
+            "x-invariants": [
+                "Selected when the sidebar's `value` equals key; the selected item is drawn on a tint-coloured rounded fill with a contrasting label. A tap stores key in the sidebar's `value`, closes the CupertinoModalSidebar around it, if any, then runs onClick. At least 44 dp tall and as wide as the sidebar. In a compact sidebar the icon sits above the label; otherwise before it. The item is exposed to screen readers as a tab with its label and its selected state. Outside a CupertinoSidebar it shows an error box. A child from another catalog in icon draws its own colour."
+            ],
+            "x-stateSupport": [
+                "disabled",
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoSlider": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoSlider"
+                        },
+                        "enabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the control accepts input; a literal `value` stays disabled whatever this says.",
+                            "x-default": "true"
+                        },
+                        "max": {
+                            "description": "The highest value.",
+                            "type": "number"
+                        },
+                        "min": {
+                            "default": 0,
+                            "description": "The lowest value.",
+                            "type": "number"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the slider."
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "description": "The current value. Bind it to a number in the data model so a drag writes back."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "max",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "An iOS-style slider over a number range.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoSlider",
+                "id": "root",
+                "max": 100,
+                "min": 0,
+                "value": {
+                    "@path": "/player/volume"
+                }
+            },
+            "x-stateSupport": [
+                "disabled"
+            ]
+        },
+        "CupertinoSwitch": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoSwitch"
+                        },
+                        "enabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the control accepts input; a literal `value` stays disabled whatever this says.",
+                            "x-default": "true"
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The text shown next to the switch."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the switch."
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "description": "Whether the switch is on. Bind it to a boolean in the data model so a tap writes back."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "An iOS-style on/off switch with a label.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoSwitch",
+                "id": "root",
+                "label": "Wi-Fi",
+                "value": {
+                    "@path": "/settings/wifi"
+                }
+            },
+            "x-stateSupport": [
+                "disabled"
+            ]
+        },
+        "CupertinoTabBar": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoTabBar"
+                        },
+                        "content": {
+                            "$ref": "common_types.json#/$defs/ChildList",
+                            "description": "The tab items, from start to end; use CupertinoTabBarItem."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the bar."
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The key of the selected item. Bind it to a string in the data model so a tap writes back."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "An iOS-style tab bar at the bottom of a screen: tab items in equal cells, one selected.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoTabBar",
+                "content": [
+                    "home",
+                    "inbox"
+                ],
+                "id": "root",
+                "value": {
+                    "@path": "/nav/page"
+                }
+            },
+            "x-invariants": [
+                "Opaque, draws its own system-bar inset inside its background, and never draws outside its bounds. Items get equal cells that meet exactly, so none overlaps another; many items get narrow cells and ellipsised labels. A tap on an item stores its key in `value`, then runs the item's action. A literal `value` disables every item. The bar takes no `enabled`; input belongs to the items."
+            ]
+        },
+        "CupertinoTabBarItem": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoTabBarItem"
+                        },
+                        "enabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the item accepts input; a literal bar `value` disables it whatever this says.",
+                            "x-default": "true"
+                        },
+                        "icon": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id drawn above the label; omit for a label only item.",
+                            "x-default": "{}"
+                        },
+                        "key": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The value the bar's `value` holds while this item is selected."
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The text under the icon."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the item."
+                        },
+                        "onClick": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action executed after a tap stores the key.",
+                            "x-default": "{}"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "key",
+                        "label"
+                    ]
+                }
+            ],
+            "description": "One tab of a CupertinoTabBar: an optional icon above a one-line label.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoTabBarItem",
+                "icon": "unread",
+                "id": "inbox",
+                "key": "inbox",
+                "label": "Inbox",
+                "onClick": {
+                    "event": {
+                        "name": "inbox_tapped"
+                    }
+                }
+            },
+            "x-invariants": [
+                "Selected when the bar's `value` equals key; the label is drawn in the tint colour when selected and in the secondary label colour otherwise. A tap stores key in the bar's `value` and then runs onClick. The item is exposed to screen readers as a tab with its label and its selected state. Outside a CupertinoTabBar it shows an error box. A child from another catalog in icon draws its own colour; the selection is shown by the label only."
+            ],
+            "x-stateSupport": [
+                "disabled",
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoToast": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "actionLabel": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The label of the action; omit or leave blank for a toast without one."
+                        },
+                        "component": {
+                            "const": "CupertinoToast"
+                        },
+                        "message": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The text of the toast."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the toast."
+                        },
+                        "onAction": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action executed when the action is tapped.",
+                            "x-default": "{}"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "message"
+                    ]
+                }
+            ],
+            "description": "An iOS-style toast: a short message strip with an optional action, drawn where it is placed.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "actionLabel": "Undo",
+                "component": "CupertinoToast",
+                "id": "root",
+                "message": "Message deleted",
+                "onAction": {
+                    "event": {
+                        "name": "undo_tapped"
+                    }
+                }
+            },
+            "x-invariants": [
+                "Stateless: it never hides itself and has no timeout. To show a message that goes away by itself, use a CupertinoToastHost. The message takes at most two lines. The action is exposed to screen readers as a button with its label; a blank actionLabel draws no action. The toast takes no `enabled`; send no toast rather than a disabled one."
+            ],
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoToastHost": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "actionLabel": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The label of the action; omit or leave blank for a toast without one."
+                        },
+                        "component": {
+                            "const": "CupertinoToastHost"
+                        },
+                        "content": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id of the page the toast is drawn over; omit for none.",
+                            "x-default": "{}"
+                        },
+                        "duration": {
+                            "default": "short",
+                            "description": "How long the toast stays.",
+                            "enum": [
+                                "short",
+                                "long",
+                                "indefinite"
+                            ],
+                            "x-default": "dev.fediim.anysdui.compose.cupertino.CupertinoToastDuration.Short",
+                            "x-enumDescriptions": {
+                                "indefinite": "Until the action is tapped, the toast is dismissed or the message path is cleared.",
+                                "long": "Ten seconds.",
+                                "short": "Four seconds."
+                            }
+                        },
+                        "message": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "Text to show. Bind it with a path: the host shows what is written there and clears it when the toast ends.",
+                            "x-twoWay": true
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the host."
+                        },
+                        "onAction": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action executed when the action was tapped, after the path was cleared.",
+                            "x-default": "{}"
+                        },
+                        "onDismiss": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action executed when the toast timed out or was dismissed, after the path was cleared.",
+                            "x-default": "{}"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "message"
+                    ]
+                }
+            ],
+            "description": "An iOS-style toast host: shows the message written to its `message` path as a toast at the bottom of its box, and reports how it ended.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoToastHost",
+                "content": "save",
+                "id": "root",
+                "message": {
+                    "@path": "/toast/message"
+                }
+            },
+            "x-invariants": [
+                "Wrap the page with it, usually as the `content` of a CupertinoScaffold, where the toast sits above the bottom bar. With a content the host fills a bounded height and takes the page's height in an unbounded one; it can push siblings in a column. Without one it draws where placed and takes space only while a toast shows. One toast at a time, 16 dp from the bottom and sides, over the content without moving it; a tap on the toast's blank area reaches the page behind. It does not pad the home indicator.",
+                "A non-empty message is shown. When the toast ends on its own (the duration ran out, the action was tapped or a screen reader dismissed it) the host writes an empty string to a bound `message` first, then sends onAction or onDismiss; write the next message after that. A different message written while one is shown replaces it, restarts the timer, and writes and sends nothing. An empty message shows nothing and removes a shown one without an event. A literal message is shown once, then hidden with one onDismiss or onAction; it can never be cleared, so bind it.",
+                "CupertinoToastDuration.Short is 4 s and Long 10 s, or the platform's recommended timeout where it gives one, so a screen reader user can reach the action. onAction is not marked as a user gesture, so a function that needs a user activation does not run from it. The toast is announced politely and has a dismiss action. The host takes no `enabled`."
+            ],
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "CupertinoToolbar": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "actions": {
+                            "$ref": "common_types.json#/$defs/ChildList",
+                            "description": "Components of the toolbar, spread from start to end."
+                        },
+                        "component": {
+                            "const": "CupertinoToolbar"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the toolbar."
+                        }
+                    },
+                    "required": [
+                        "actions",
+                        "component"
+                    ]
+                }
+            ],
+            "description": "An iOS-style toolbar: a row of action components spread across the width, at the bottom of a screen.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "actions": [
+                    "share",
+                    "delete"
+                ],
+                "component": "CupertinoToolbar",
+                "id": "root"
+            },
+            "x-invariants": [
+                "Opaque, draws its own system-bar inset inside its background, and never draws outside its bounds; actions that do not fit are cut. The toolbar takes no `enabled`; input belongs to the children."
+            ]
+        },
+        "CupertinoTooltip": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "action": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id of the action below the text, such as a CupertinoButton; omit for none.",
+                            "x-default": "{}"
+                        },
+                        "component": {
+                            "const": "CupertinoTooltip"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the tooltip."
+                        },
+                        "text": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The tooltip text."
+                        },
+                        "title": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The heading above the text; omit or leave blank for none."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "text"
+                    ]
+                }
+            ],
+            "description": "An iOS-style tooltip panel: an optional heading, a text and an optional action below it.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "action": "learn",
+                "component": "CupertinoTooltip",
+                "id": "tip",
+                "text": "Keeps your files up to date on every device.",
+                "title": "Sync"
+            },
+            "x-invariants": [
+                "Must be the `tooltip` of a CupertinoTooltipBox; anywhere else it shows an error box naming that box. At most 280 dp wide. With an action the box keeps the tooltip until a tap outside it. A blank title draws no heading. The tooltip takes no `enabled`; input belongs to the action."
+            ]
+        },
+        "CupertinoTooltipBox": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CupertinoTooltipBox"
+                        },
+                        "content": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id that the tooltip points at."
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The name screen readers announce for the box; blank gives Show tooltip. It names the tooltip, not the child."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the box."
+                        },
+                        "tooltip": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "Component id of the tooltip, a CupertinoTooltip."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content",
+                        "tooltip"
+                    ]
+                }
+            ],
+            "description": "An iOS-style tooltip box: wraps content and shows tooltip beside it on a long press, on mouse hover or on keyboard focus.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "CupertinoTooltipBox",
+                "content": "save",
+                "id": "root",
+                "label": "About saving",
+                "tooltip": "tip"
+            },
+            "x-invariants": [
+                "tooltip must be a CupertinoTooltip; one anywhere outside the tooltip slot of a box shows an error box naming it. A tooltip is local to the renderer: it has no `open` property and no event. A tooltip without an `action` hides after a short time, on hover exit and when focus leaves. One with an `action` stays until a tap outside it or its dismiss action, and focus does not show it. It opens above the box when it fits, else below, kept inside the window, and overlaps what is around it. A long press does not run a clickable child's own action. The box itself is exposed to screen readers as a button named label with a long-click action that shows the tooltip; a clickable child stays a separate node, so name the tooltip, not the child. A child that takes no focus shows no tooltip by keyboard. A tooltip in a leaving list child is closed. The box takes no `enabled`; input belongs to the children."
+            ]
+        }
+    },
+    "description": "iOS-style controls drawn with Compose foundation on every platform.",
+    "functions": {
+        "and": {
+            "description": "Performs a logical AND operation on a list of boolean values.",
+            "properties": {
+                "@call": {
+                    "const": "and"
+                },
+                "args": {
+                    "properties": {
+                        "values": {
+                            "description": "The list of boolean values to evaluate.",
+                            "items": {
+                                "$ref": "common_types.json#/$defs/DynamicBoolean"
+                            },
+                            "minItems": 2,
+                            "type": "array"
+                        }
+                    },
+                    "required": [
+                        "values"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "email": {
+            "description": "Checks that the value is a valid email address.",
+            "properties": {
+                "@call": {
+                    "const": "email"
+                },
+                "args": {
+                    "properties": {
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The string to check as an email address."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "formatCurrency": {
+            "description": "Formats a number as a currency string.",
+            "properties": {
+                "@call": {
+                    "const": "formatCurrency"
+                },
+                "args": {
+                    "properties": {
+                        "currency": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The ISO 4217 currency code (e.g., 'USD', 'EUR')."
+                        },
+                        "decimals": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
+                        },
+                        "grouping": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "description": "The monetary amount."
+                        }
+                    },
+                    "required": [
+                        "currency",
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatDate": {
+            "description": "Formats a timestamp into a string using a pattern.",
+            "properties": {
+                "@call": {
+                    "const": "formatDate"
+                },
+                "args": {
+                    "properties": {
+                        "format": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "A Unicode TR35 date pattern string.\n\nToken Reference:\n- Year: 'yy' (26), 'yyyy' (2026)\n- Month: 'M' (1), 'MM' (01), 'MMM' (Jan), 'MMMM' (January)\n- Day: 'd' (1), 'dd' (01), 'E' (Tue), 'EEEE' (Tuesday)\n- Hour (12h): 'h' (1-12), 'hh' (01-12) - requires 'a' for AM/PM\n- Hour (24h): 'H' (0-23), 'HH' (00-23) - Military Time\n- Minute: 'mm' (00-59)\n- Second: 'ss' (00-59)\n- Period: 'a' (AM/PM)\n\nExamples:\n- 'MMM dd, yyyy' -> 'Jan 16, 2026'\n- 'HH:mm' -> '14:30' (Military)\n- 'h:mm a' -> '2:30 PM'\n- 'EEEE, d MMMM' -> 'Friday, 16 January'"
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicValue",
+                            "description": "The date to format."
+                        }
+                    },
+                    "required": [
+                        "format",
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatNumber": {
+            "description": "Formats a number with the specified grouping and decimal precision.",
+            "properties": {
+                "@call": {
+                    "const": "formatNumber"
+                },
+                "args": {
+                    "properties": {
+                        "decimals": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
+                        },
+                        "grouping": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "description": "The number to format."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatString": {
+            "description": "Performs string interpolation of data model values and other functions in the catalog functions list and returns the resulting string. The value string can contain interpolated expressions in the `${expression}` format. Supported expression types include: JSON Pointer paths to the data model (e.g., `${/absolute/path}` or `${relative/path}`), and renderer-side function calls (e.g., `${now()}`). Function arguments must be named (e.g., `${formatDate(value:${/currentDate}, format:'MM-dd')}`). To include a literal `${` sequence, escape it as `\\${`. An expression can also be a literal: a quoted string (`'text'` or `\"text\"`), a number (e.g., `-3.14`), `true` or `false`.",
+            "properties": {
+                "@call": {
+                    "const": "formatString"
+                },
+                "args": {
+                    "properties": {
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The template: text with embedded `${expression}` parts, where an expression is a JSON Pointer path, a literal (quoted string, number, `true` or `false`) or a function call with named arguments. Expressions nest, and `\\${` is a literal `${`."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "length": {
+            "description": "Checks string length constraints.",
+            "properties": {
+                "@call": {
+                    "const": "length"
+                },
+                "args": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "min"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "max"
+                            ]
+                        }
+                    ],
+                    "properties": {
+                        "max": {
+                            "description": "The maximum allowed length.",
+                            "minimum": 0,
+                            "type": "integer"
+                        },
+                        "min": {
+                            "description": "The minimum allowed length.",
+                            "minimum": 0,
+                            "type": "integer"
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The string whose length is checked."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "not": {
+            "description": "Performs a logical NOT operation on a boolean value.",
+            "properties": {
+                "@call": {
+                    "const": "not"
+                },
+                "args": {
+                    "properties": {
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "description": "The boolean value to negate."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "numeric": {
+            "description": "Checks numeric range constraints.",
+            "properties": {
+                "@call": {
+                    "const": "numeric"
+                },
+                "args": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "min"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "max"
+                            ]
+                        }
+                    ],
+                    "properties": {
+                        "max": {
+                            "description": "The maximum allowed value.",
+                            "type": "number"
+                        },
+                        "min": {
+                            "description": "The minimum allowed value.",
+                            "type": "number"
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "description": "The number whose range is checked."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "openUrl": {
+            "allowedCallers": "rendererOnly",
+            "description": "Opens the specified URL in a browser or handler (requires user activation). This function has no return value.",
+            "properties": {
+                "@call": {
+                    "const": "openUrl"
+                },
+                "args": {
+                    "properties": {
+                        "url": {
+                            "description": "The URL to open.",
+                            "oneOf": [
+                                {
+                                    "format": "uri",
+                                    "type": "string"
+                                },
+                                {
+                                    "$ref": "common_types.json#/$defs/DataBinding"
+                                },
+                                {
+                                    "$ref": "common_types.json#/$defs/FunctionCall"
+                                }
+                            ]
+                        }
+                    },
+                    "required": [
+                        "url"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "requiresUserActivation": true,
+            "returnType": "void",
+            "type": "object"
+        },
+        "or": {
+            "description": "Performs a logical OR operation on a list of boolean values.",
+            "properties": {
+                "@call": {
+                    "const": "or"
+                },
+                "args": {
+                    "properties": {
+                        "values": {
+                            "description": "The list of boolean values to evaluate.",
+                            "items": {
+                                "$ref": "common_types.json#/$defs/DynamicBoolean"
+                            },
+                            "minItems": 2,
+                            "type": "array"
+                        }
+                    },
+                    "required": [
+                        "values"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "pluralize": {
+            "description": "Returns a localized string based on the Common Locale Data Repository (CLDR) plural category of the count (zero, one, two, few, many, other). Requires an 'other' fallback. For English, just use 'one' and 'other'.",
+            "properties": {
+                "@call": {
+                    "const": "pluralize"
+                },
+                "args": {
+                    "properties": {
+                        "few": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "String for the 'few' category (e.g., small groups in Slavic languages)."
+                        },
+                        "many": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "String for the 'many' category (e.g., large groups in various languages)."
+                        },
+                        "one": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "String for the 'one' category (e.g., 1 item)."
+                        },
+                        "other": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The default/fallback string (used for general plural cases)."
+                        },
+                        "two": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "String for the 'two' category (used in Arabic, Welsh, etc.)."
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "description": "The numeric value used to determine the plural category."
+                        },
+                        "zero": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "String for the 'zero' category (e.g., 0 items)."
+                        }
+                    },
+                    "required": [
+                        "value",
+                        "other"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "regex": {
+            "description": "Checks that the value matches a regular expression string.",
+            "properties": {
+                "@call": {
+                    "const": "regex"
+                },
+                "args": {
+                    "properties": {
+                        "pattern": {
+                            "description": "The regular expression to search for in the value. Uses the A2UI regex dialect: a portable subset of ECMAScript pattern syntax in Unicode mode with no flags. Matching is case-sensitive, '.' excludes line terminators, and '^' and '$' match only at the ends of the value. Backreferences, lookbehind, named groups and '\\p{...}' are not allowed. Patterns longer than 256 code points or that could backtrack catastrophically are rejected.",
+                            "type": "string"
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The string to test against the pattern."
+                        }
+                    },
+                    "required": [
+                        "value",
+                        "pattern"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "required": {
+            "description": "Checks that the value is not null, undefined, or empty.",
+            "properties": {
+                "@call": {
+                    "const": "required"
+                },
+                "args": {
+                    "properties": {
+                        "value": {
+                            "description": "The value to check."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "setTheme": {
+            "allowedCallers": "agentOnly",
+            "description": "Sets or updates the active theme on the target surface.",
+            "properties": {
+                "@call": {
+                    "const": "setTheme"
+                },
+                "args": {
+                    "properties": {
+                        "surfaceId": {
+                            "description": "Optional target surface ID. Defaults to current surface.",
+                            "type": "string"
+                        },
+                        "theme": {
+                            "$ref": "anysdui_types.compose-cupertino.json#/$defs/ThemeSpec",
+                            "description": "The ThemeSpec to apply."
+                        }
+                    },
+                    "required": [
+                        "theme"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "requiresUserActivation": false,
+            "returnType": "void",
+            "type": "object"
+        },
+        "setThemeMode": {
+            "allowedCallers": "agentOnly",
+            "description": "Switches the theme mode of the target surface between light, dark, or system.",
+            "properties": {
+                "@call": {
+                    "const": "setThemeMode"
+                },
+                "args": {
+                    "properties": {
+                        "mode": {
+                            "description": "Target theme mode: 'light', 'dark', or 'system'.",
+                            "enum": [
+                                "light",
+                                "dark",
+                                "system"
+                            ],
+                            "type": "string"
+                        },
+                        "surfaceId": {
+                            "description": "Optional target surface ID. Defaults to current surface.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "mode"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "requiresUserActivation": false,
+            "returnType": "void",
+            "type": "object"
+        }
+    },
+    "instructions": "Bind a control's current value with {\"@path\": \"/settings/wifi\"} so user input writes back to the data model; send initial values in updateDataModel. Use CupertinoAlertDialog for a confirm-or-cancel question. Tapping a trigger child opens an alert, menu or sheet and also runs the trigger's own action. Mix these with basic components only where no Cupertino counterpart exists. A segmented control draws at most 6 segments. Send enabled: false to disable any control or item with an enabled property: it takes no input. CupertinoScaffold frames a screen: topBar takes a CupertinoNavigationBar, bottomBar a CupertinoToolbar or CupertinoTabBar and content the page; it needs a bounded height. CupertinoTabBar lists CupertinoTabBarItem and CupertinoSidebar lists CupertinoSidebarItem children; each binds value with @path and a tap stores the item's key. Other bars hold CupertinoButton actions. CupertinoModalSidebar and CupertinoSheet also need a bounded height; they slide a sidebar or sheet list over content; bind open with @path. CupertinoPullDownMenu lists CupertinoPullDownMenuItem children. Bind CupertinoToastHost message with @path.",
+    "protocolVersion": "1.0",
+    "title": "Cupertino"
+}

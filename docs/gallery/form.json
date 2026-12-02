@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "gallery_form",
+    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "DsCard",
+        "content": [
+          "col"
+        ]
+      },
+      {
+        "id": "col",
+        "component": "DsColumn",
+        "content": [
+          "field",
+          "btn",
+          "status"
+        ]
+      },
+      {
+        "id": "field",
+        "component": "DsTextField",
+        "label": "Email",
+        "value": {
+          "@path": "/form/email"
+        }
+      },
+      {
+        "id": "btn",
+        "component": "DsButton",
+        "onClick": {
+          "event": {
+            "name": "submitForm",
+            "context": {
+              "email": {
+                "@path": "/form/email"
+              }
+            }
+          }
+        },
+        "content": [
+          "btn_text"
+        ]
+      },
+      {
+        "id": "btn_text",
+        "component": "DsText",
+        "text": "Submit"
+      },
+      {
+        "id": "status",
+        "component": "DsText",
+        "text": {
+          "@path": "/form/status"
+        }
+      }
+    ],
+    "dataModel": {
+      "form": {
+        "email": "ada@example.com",
+        "status": "Submitted"
+      }
+    }
+  }
+}

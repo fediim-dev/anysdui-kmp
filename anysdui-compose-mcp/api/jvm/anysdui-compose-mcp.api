@@ -1,0 +1,24 @@
+public final class dev/fediim/anysdui/compose/mcp/McpAppKt {
+	public static final fun McpApp (Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonArray;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/fediim/anysdui/compose/mcp/McpCatalog {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/compose/mcp/McpCatalog;
+}
+
+public final class dev/fediim/anysdui/compose/mcp/McpDataFunctionsKt {
+	public static final fun registerMcpDataFunctions (Ldev/fediim/anysdui/validation/FunctionRegistry;)Ldev/fediim/anysdui/validation/FunctionRegistry;
+}
+
+public final class dev/fediim/anysdui/compose/mcp/anysdui/generated/ComposeMcpRenderer : dev/fediim/anysdui/runtime/CatalogRenderer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/compose/mcp/anysdui/generated/ComposeMcpRenderer;
+	public fun Render (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;Landroidx/compose/runtime/Composer;I)V
+	public fun canRender (Ljava/lang/String;)Z
+	public fun getCatalogId ()Ljava/lang/String;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+	public fun getSupportedComponentNames ()Ljava/util/Set;
+	public fun isReady (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;)Z
+}
+

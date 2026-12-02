@@ -1,0 +1,190 @@
+{
+  "id": 2,
+  "result": {
+    "id": "task-uuid",
+    "status": {
+      "state": "TASK_STATE_COMPLETED",
+      "message": {
+        "messageId": "task-uuid-TASK_STATE_COMPLETED",
+        "role": "ROLE_AGENT",
+        "parts": [
+          {
+            "text": "Here is the counter."
+          }
+        ],
+        "contextId": "context-uuid",
+        "taskId": "task-uuid"
+      },
+      "timestamp": "2026-09-28T12:00:00Z"
+    },
+    "contextId": "context-uuid",
+    "artifacts": [
+      {
+        "artifactId": "a2ui-1",
+        "parts": [
+          {
+            "data": [
+              {
+                "version": "1.0",
+                "createSurface": {
+                  "surfaceId": "surf_profile",
+                  "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+                  "sendDataModel": false,
+                  "dataModel": {
+                    "user": {
+                      "name": "Ada Lovelace",
+                      "email": "ada@example.com"
+                    },
+                    "counter": {
+                      "value": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "mimeType": "application/a2ui+json"
+            },
+            "mediaType": "application/a2ui+json"
+          }
+        ]
+      },
+      {
+        "artifactId": "a2ui-2",
+        "parts": [
+          {
+            "data": [
+              {
+                "version": "1.0",
+                "updateComponents": {
+                  "surfaceId": "surf_profile",
+                  "components": [
+                    {
+                      "id": "card_1",
+                      "component": "DsCard",
+                      "content": [
+                        "column_1"
+                      ]
+                    },
+                    {
+                      "id": "column_1",
+                      "component": "DsColumn",
+                      "content": [
+                        "text_name",
+                        "text_email",
+                        "text_counter",
+                        "row_1"
+                      ]
+                    },
+                    {
+                      "id": "text_name",
+                      "component": "DsText",
+                      "text": {
+                        "@path": "/user/name"
+                      }
+                    },
+                    {
+                      "id": "text_email",
+                      "component": "DsText",
+                      "text": {
+                        "@path": "/user/email"
+                      }
+                    },
+                    {
+                      "id": "text_counter",
+                      "component": "DsText",
+                      "text": {
+                        "@call": "formatString",
+                        "args": {
+                          "value": "Count: ${/counter/value}",
+                          "format": "Count: ${/counter/value}"
+                        }
+                      }
+                    },
+                    {
+                      "id": "row_1",
+                      "component": "DsRow",
+                      "content": [
+                        "btn_increment",
+                        "btn_reset"
+                      ]
+                    },
+                    {
+                      "id": "btn_increment",
+                      "component": "DsButton",
+                      "onClick": {
+                        "event": {
+                          "name": "increment",
+                          "context": {
+                            "value": {
+                              "@path": "/counter/value"
+                            }
+                          }
+                        }
+                      },
+                      "content": [
+                        "btn_increment_text"
+                      ]
+                    },
+                    {
+                      "id": "btn_increment_text",
+                      "component": "DsText",
+                      "text": "Increment"
+                    },
+                    {
+                      "id": "btn_reset",
+                      "component": "DsButton",
+                      "variant": "ghost",
+                      "onClick": {
+                        "event": {
+                          "name": "reset"
+                        }
+                      },
+                      "content": [
+                        "btn_reset_text"
+                      ]
+                    },
+                    {
+                      "id": "btn_reset_text",
+                      "component": "DsText",
+                      "text": "Reset"
+                    }
+                  ]
+                }
+              }
+            ],
+            "metadata": {
+              "mimeType": "application/a2ui+json"
+            },
+            "mediaType": "application/a2ui+json"
+          }
+        ]
+      }
+    ],
+    "history": [
+      {
+        "messageId": "msg-1",
+        "role": "ROLE_USER",
+        "parts": [
+          {
+            "text": "counter"
+          }
+        ],
+        "contextId": "context-uuid",
+        "taskId": "task-uuid"
+      },
+      {
+        "messageId": "task-uuid-TASK_STATE_COMPLETED",
+        "role": "ROLE_AGENT",
+        "parts": [
+          {
+            "text": "Here is the counter."
+          }
+        ],
+        "contextId": "context-uuid",
+        "taskId": "task-uuid"
+      }
+    ]
+  },
+  "jsonrpc": "2.0"
+}

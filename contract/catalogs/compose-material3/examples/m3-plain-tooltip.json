@@ -1,0 +1,33 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "doc",
+            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "doc",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "M3TooltipBox",
+                    "tooltip": "tip",
+                    "content": "save"
+                },
+                {
+                    "id": "tip",
+                    "component": "M3PlainTooltip",
+                    "text": "Save the file"
+                },
+                {
+                    "id": "save",
+                    "component": "M3Text",
+                    "text": "Save"
+                }
+            ]
+        }
+    }
+]

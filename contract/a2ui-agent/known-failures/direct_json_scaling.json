@@ -1,0 +1,6 @@
+{
+  "test_scaling_stream_components_healed_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  }
+}

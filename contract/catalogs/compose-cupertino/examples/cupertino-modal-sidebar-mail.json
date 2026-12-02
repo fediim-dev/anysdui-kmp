@@ -1,0 +1,68 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "mail_modal",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "mail_modal",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoModalSidebar",
+                    "open": {
+                        "@path": "/nav/open"
+                    },
+                    "onDismissRequest": {
+                        "event": {
+                            "name": "sidebar_dismissed"
+                        }
+                    },
+                    "sidebar": "bar",
+                    "content": "menu"
+                },
+                {
+                    "id": "bar",
+                    "component": "CupertinoSidebar",
+                    "value": {
+                        "@path": "/nav/page"
+                    },
+                    "content": [
+                        "inbox"
+                    ]
+                },
+                {
+                    "id": "inbox",
+                    "component": "CupertinoSidebarItem",
+                    "key": "inbox",
+                    "label": "Inbox"
+                },
+                {
+                    "id": "menu",
+                    "component": "CupertinoButton",
+                    "label": "Menu",
+                    "onClick": {
+                        "event": {
+                            "name": "menu_tapped"
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "mail_modal",
+            "path": "/nav",
+            "value": {
+                "open": false,
+                "page": "inbox"
+            }
+        }
+    }
+]

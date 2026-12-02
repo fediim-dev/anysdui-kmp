@@ -1,0 +1,50 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "sections_bar",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "sections_bar",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoTabBar",
+                    "value": {
+                        "@path": "/nav/page"
+                    },
+                    "content": [
+                        "home",
+                        "inbox"
+                    ]
+                },
+                {
+                    "id": "home",
+                    "component": "CupertinoTabBarItem",
+                    "key": "home",
+                    "label": "Home"
+                },
+                {
+                    "id": "inbox",
+                    "component": "CupertinoTabBarItem",
+                    "key": "inbox",
+                    "label": "Inbox"
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "sections_bar",
+            "path": "/nav",
+            "value": {
+                "page": "home"
+            }
+        }
+    }
+]

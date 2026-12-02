@@ -1,0 +1,33 @@
+{
+  "jsonrpc": "2.0",
+  "id": "b12adbda-4539-4cb8-9114-3ab6c936aaf9",
+  "method": "message/stream",
+  "params": {
+    "message": {
+      "kind": "message",
+      "role": "user",
+      "messageId": "6cde8a54-7143-4bbc-ae7c-dd0d8df90e63",
+      "contextId": "3e0c5dcd-7fef-41fd-9dd7-d57526c3cc1f",
+      "parts": [
+        {
+          "kind": "data",
+          "data": {
+            "version": "1.0",
+            "action": {
+              "name": "submit",
+              "surfaceId": "spike_form",
+              "sourceComponentId": "submit",
+              "timestamp": "2026-09-28T12:00:00Z",
+              "context": {
+                "email": "ada@example.com"
+              }
+            }
+          },
+          "metadata": {
+            "mimeType": "application/a2ui+json"
+          }
+        }
+      ]
+    }
+  }
+}

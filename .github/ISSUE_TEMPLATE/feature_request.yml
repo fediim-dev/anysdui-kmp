@@ -1,0 +1,51 @@
+name: Feature Request
+description: Propose a new feature, component capability, or improvement for AnySDUI
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting an improvement to AnySDUI! Please describe the use case and desired public API or protocol behavior below.
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Target Area / Module
+      description: Which area of the SDK does this feature primarily belong to?
+      options:
+        - Core Runtime / DataModel / SurfaceHost
+        - A2UI Wire Protocol / Validation / SafeRegex
+        - KSP Code Generation (`@SduiCatalog` / `@SduiComponent`)
+        - Transport / A2A / Agent SDK
+        - Compose Catalogs (Foundation, Material, Material3, Basic, Cupertino)
+        - Specialized Catalogs (Charts, Markdown, Media, 3D, XR, MCP)
+        - Testing / Tooling (`anysdui-compose-testing`, `anysdui-theme-import`)
+        - Documentation / Samples
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement & Use Case
+      description: What problem are you trying to solve, and why does it matter for server-driven UI workflows?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design / API
+      description: Describe the Kotlin API, A2UI component schema, or behavior you envision.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: What workarounds or alternative designs have you considered?
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Additional Context
+      options:
+        - label: This introduces a public API change (may require ABI dump updates)
+        - label: I am willing to open a pull request under the Apache 2.0 terms in CONTRIBUTING.md

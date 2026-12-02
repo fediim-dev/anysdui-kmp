@@ -1,0 +1,50 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "sections_sidebar",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "sections_sidebar",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoSidebar",
+                    "value": {
+                        "@path": "/nav/page"
+                    },
+                    "content": [
+                        "home",
+                        "inbox"
+                    ]
+                },
+                {
+                    "id": "home",
+                    "component": "CupertinoSidebarItem",
+                    "key": "home",
+                    "label": "Home"
+                },
+                {
+                    "id": "inbox",
+                    "component": "CupertinoSidebarItem",
+                    "key": "inbox",
+                    "label": "Inbox"
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "sections_sidebar",
+            "path": "/nav",
+            "value": {
+                "page": "home"
+            }
+        }
+    }
+]

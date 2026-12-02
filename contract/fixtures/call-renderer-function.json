@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "callRendererFunction": {
+    "functionCallId": "fc_1",
+    "callFunction": {
+      "@call": "setThemeMode",
+      "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+      "args": {
+        "mode": "dark"
+      }
+    }
+  }
+}

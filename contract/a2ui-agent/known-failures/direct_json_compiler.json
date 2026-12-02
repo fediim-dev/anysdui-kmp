@@ -1,0 +1,14 @@
+{
+  "test_compile_json_other_protocol_version_is_a_validation_error": {
+    "issue": 820,
+    "reason": "standing deviation, to be stated in RFC-0008: the case expects ValidationError; a block whose envelope has another or no protocol version cannot be decoded, so the parser refuses it as A2uiParseException before any validation, through the processor too"
+  },
+  "test_compile_json_missing_version_is_a_validation_error": {
+    "issue": 820,
+    "reason": "standing deviation, to be stated in RFC-0008: the case expects ValidationError; a block whose envelope has another or no protocol version cannot be decoded, so the parser refuses it as A2uiParseException before any validation, through the processor too"
+  },
+  "test_compile_json_smart_quotes_normalised": {
+    "issue": 820,
+    "reason": "Standing deviation, to be stated in RFC-0008: curly quotes are not read as string delimiters, because a model cannot escape one inside a value and text echoed into a curly-quoted value could then add keys of its own (security review of PR #850). The block is refused as A2uiParseException."
+  }
+}

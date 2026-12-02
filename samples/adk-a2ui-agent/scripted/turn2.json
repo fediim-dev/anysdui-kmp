@@ -1,0 +1,25 @@
+{
+  "text": "Thanks, you are on the list.",
+  "messages": [
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "spike_form",
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "title"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "Thanks, you are on the list"
+          }
+        ]
+      }
+    }
+  ]
+}

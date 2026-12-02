@@ -1,0 +1,2578 @@
+public final class dev/fediim/anysdui/a2a/A2aAgentConnection {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Lio/ktor/client/engine/HttpClientEngine;Ldev/fediim/anysdui/a2a/A2aLimits;ZLdev/fediim/anysdui/a2a/A2aCredentials;Ljava/util/Map;Ldev/fediim/anysdui/protocol/AnysduiPlatform;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Lio/ktor/client/engine/HttpClientEngine;Ldev/fediim/anysdui/a2a/A2aLimits;ZLdev/fediim/anysdui/a2a/A2aCredentials;Ljava/util/Map;Ldev/fediim/anysdui/protocol/AnysduiPlatform;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun connect (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class dev/fediim/anysdui/a2a/A2aAuthScheme {
+	public abstract fun getName ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aAuthScheme$ApiKey : dev/fediim/anysdui/a2a/A2aAuthScheme {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/A2aAuthScheme$ApiKey;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/A2aAuthScheme$ApiKey;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/A2aAuthScheme$ApiKey;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeaderName ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aAuthScheme$Bearer : dev/fediim/anysdui/a2a/A2aAuthScheme {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/a2a/A2aAuthScheme$Bearer;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/A2aAuthScheme$Bearer;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/A2aAuthScheme$Bearer;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/fediim/anysdui/a2a/A2aCredentials {
+	public abstract fun secretFor (Ldev/fediim/anysdui/a2a/A2aAuthScheme;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aError {
+	public static final field $stable I
+	public fun <init> (Ldev/fediim/anysdui/a2a/A2aErrorKind;Ljava/lang/String;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/A2aErrorKind;Ljava/lang/String;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun copy (Ldev/fediim/anysdui/a2a/A2aErrorKind;Ljava/lang/String;Ljava/lang/Integer;)Ldev/fediim/anysdui/a2a/A2aError;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/A2aError;Ldev/fediim/anysdui/a2a/A2aErrorKind;Ljava/lang/String;Ljava/lang/Integer;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/A2aError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKind ()Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getRpcCode ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aErrorKind : java/lang/Enum {
+	public static final field CREDENTIALS Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field HTTP_STATUS Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field INSECURE_TRANSPORT Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field INVALID_A2UI_MESSAGE Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field INVALID_HEADER Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field INVALID_ORIGIN Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field MALFORMED Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field OUTBOUND_TOO_LARGE Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field QUEUE_FULL Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field RATE_EXCEEDED Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field REDIRECT Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field RPC_ERROR Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field STREAM_LOST Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field TIMEOUT Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field TOO_DEEP Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field TOO_LARGE Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field TOO_MANY_PARTS Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field UNREACHABLE Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static final field UNSUPPORTED_AGENT Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/a2a/A2aErrorKind;
+	public static fun values ()[Ldev/fediim/anysdui/a2a/A2aErrorKind;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aException : java/lang/Exception {
+	public static final field $stable I
+	public fun <init> (Ldev/fediim/anysdui/a2a/A2aError;)V
+	public final fun getError ()Ldev/fediim/anysdui/a2a/A2aError;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aLimits {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (IIIIIIIIIIJJJII)V
+	public synthetic fun <init> (IIIIIIIIIIJJJIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component10 ()I
+	public final fun component11 ()J
+	public final fun component12 ()J
+	public final fun component13 ()J
+	public final fun component14 ()I
+	public final fun component15 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun component9 ()I
+	public final fun copy (IIIIIIIIIIJJJII)Ldev/fediim/anysdui/a2a/A2aLimits;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/A2aLimits;IIIIIIIIIIJJJIIILjava/lang/Object;)Ldev/fediim/anysdui/a2a/A2aLimits;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConnectTimeoutMs ()J
+	public final fun getMaxA2uiMessageBytes ()I
+	public final fun getMaxBodyBytes ()I
+	public final fun getMaxBytesPerSecond ()I
+	public final fun getMaxCardBytes ()I
+	public final fun getMaxEventBytes ()I
+	public final fun getMaxJsonDepth ()I
+	public final fun getMaxLineBytes ()I
+	public final fun getMaxMessagesPerSecond ()I
+	public final fun getMaxOutboundBytes ()I
+	public final fun getMaxPartsPerMessage ()I
+	public final fun getMaxQueuedOutbound ()I
+	public final fun getMaxResubscribeAttempts ()I
+	public final fun getReadTimeoutMs ()J
+	public final fun getSseIdleTimeoutMs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aSession {
+	public static final field $stable I
+	public final fun cancel (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun close ()V
+	public final fun getA2uiExtensionUri ()Ljava/lang/String;
+	public final fun getAgentCatalogIds ()Ljava/util/List;
+	public final fun getEvents ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getNegotiatedVersion ()Ldev/fediim/anysdui/a2a/A2aVersion;
+	public final fun sendA2ui (Ljava/util/List;Ljava/util/Map;)V
+	public static synthetic fun sendA2ui$default (Ldev/fediim/anysdui/a2a/A2aSession;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)V
+	public final fun sendText (Ljava/lang/String;Ljava/util/Map;)V
+	public static synthetic fun sendText$default (Ldev/fediim/anysdui/a2a/A2aSession;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)V
+}
+
+public abstract interface class dev/fediim/anysdui/a2a/A2aSessionEvent {
+}
+
+public final class dev/fediim/anysdui/a2a/A2aSessionEvent$A2ui : dev/fediim/anysdui/a2a/A2aSessionEvent {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Ldev/fediim/anysdui/a2a/A2aSessionEvent$A2ui;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/A2aSessionEvent$A2ui;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/A2aSessionEvent$A2ui;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessages ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aSessionEvent$Failed : dev/fediim/anysdui/a2a/A2aSessionEvent {
+	public static final field $stable I
+	public fun <init> (Ldev/fediim/anysdui/a2a/A2aError;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/A2aError;
+	public final fun copy (Ldev/fediim/anysdui/a2a/A2aError;)Ldev/fediim/anysdui/a2a/A2aSessionEvent$Failed;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/A2aSessionEvent$Failed;Ldev/fediim/anysdui/a2a/A2aError;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/A2aSessionEvent$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/fediim/anysdui/a2a/A2aError;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aSessionEvent$TaskState : dev/fediim/anysdui/a2a/A2aSessionEvent {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/a2a/A2aTaskState;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/A2aTaskState;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/a2a/A2aTaskState;)Ldev/fediim/anysdui/a2a/A2aSessionEvent$TaskState;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/A2aSessionEvent$TaskState;Ljava/lang/String;Ldev/fediim/anysdui/a2a/A2aTaskState;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/A2aSessionEvent$TaskState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getState ()Ldev/fediim/anysdui/a2a/A2aTaskState;
+	public final fun getTaskId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aSessionEvent$Text : dev/fediim/anysdui/a2a/A2aSessionEvent {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/a2a/A2aSessionEvent$Text;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/A2aSessionEvent$Text;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/A2aSessionEvent$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aSessionEvent$TurnEnded : dev/fediim/anysdui/a2a/A2aSessionEvent {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/A2aSessionEvent$TurnEnded;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aTaskState : java/lang/Enum {
+	public static final field AUTH_REQUIRED Ldev/fediim/anysdui/a2a/A2aTaskState;
+	public static final field CANCELED Ldev/fediim/anysdui/a2a/A2aTaskState;
+	public static final field COMPLETED Ldev/fediim/anysdui/a2a/A2aTaskState;
+	public static final field FAILED Ldev/fediim/anysdui/a2a/A2aTaskState;
+	public static final field INPUT_REQUIRED Ldev/fediim/anysdui/a2a/A2aTaskState;
+	public static final field REJECTED Ldev/fediim/anysdui/a2a/A2aTaskState;
+	public static final field SUBMITTED Ldev/fediim/anysdui/a2a/A2aTaskState;
+	public static final field UNKNOWN Ldev/fediim/anysdui/a2a/A2aTaskState;
+	public static final field WORKING Ldev/fediim/anysdui/a2a/A2aTaskState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/a2a/A2aTaskState;
+	public static fun values ()[Ldev/fediim/anysdui/a2a/A2aTaskState;
+}
+
+public final class dev/fediim/anysdui/a2a/A2aTransport : dev/fediim/anysdui/runtime/SduiTransport, java/lang/AutoCloseable {
+	public static final field $stable I
+	public fun <init> (Ldev/fediim/anysdui/a2a/A2aSession;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/A2aSession;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public fun getIncoming ()Lkotlinx/coroutines/flow/Flow;
+	public fun send (Ldev/fediim/anysdui/protocol/A2uiMessage;)V
+	public final fun sendText (Ljava/lang/String;)V
+}
+
+public final class dev/fediim/anysdui/a2a/A2aVersion : java/lang/Enum {
+	public static final field V0_3 Ldev/fediim/anysdui/a2a/A2aVersion;
+	public static final field V1_0 Ldev/fediim/anysdui/a2a/A2aVersion;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/a2a/A2aVersion;
+	public static fun values ()[Ldev/fediim/anysdui/a2a/A2aVersion;
+}
+
+public final class dev/fediim/anysdui/a2a/model/A2aCommonKt {
+	public static final fun getA2aJson ()Lkotlinx/serialization/json/Json;
+}
+
+public final class dev/fediim/anysdui/a2a/model/A2aErrorCodes {
+	public static final field $stable I
+	public static final field CONTENT_TYPE_NOT_SUPPORTED I
+	public static final field EXTENDED_AGENT_CARD_NOT_CONFIGURED I
+	public static final field EXTENSION_SUPPORT_REQUIRED I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/A2aErrorCodes;
+	public static final field INTERNAL_ERROR I
+	public static final field INVALID_AGENT_RESPONSE I
+	public static final field INVALID_PARAMS I
+	public static final field INVALID_REQUEST I
+	public static final field METHOD_NOT_FOUND I
+	public static final field PARSE_ERROR I
+	public static final field PUSH_NOTIFICATION_NOT_SUPPORTED I
+	public static final field TASK_NOT_CANCELABLE I
+	public static final field TASK_NOT_FOUND I
+	public static final field UNSUPPORTED_OPERATION I
+	public static final field VERSION_NOT_SUPPORTED I
+}
+
+public final class dev/fediim/anysdui/a2a/model/A2aMethodsV03 {
+	public static final field $stable I
+	public static final field CANCEL_TASK Ljava/lang/String;
+	public static final field GET_AUTHENTICATED_EXTENDED_CARD Ljava/lang/String;
+	public static final field GET_TASK Ljava/lang/String;
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/A2aMethodsV03;
+	public static final field RESUBSCRIBE Ljava/lang/String;
+	public static final field SEND_MESSAGE Ljava/lang/String;
+	public static final field STREAM_MESSAGE Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/model/A2aMethodsV10 {
+	public static final field $stable I
+	public static final field CANCEL_TASK Ljava/lang/String;
+	public static final field GET_EXTENDED_AGENT_CARD Ljava/lang/String;
+	public static final field GET_TASK Ljava/lang/String;
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/A2aMethodsV10;
+	public static final field SEND_MESSAGE Ljava/lang/String;
+	public static final field SEND_STREAMING_MESSAGE Ljava/lang/String;
+	public static final field SUBSCRIBE_TO_TASK Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/model/A2uiAgentParams {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Z)V
+	public synthetic fun <init> (Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/util/List;Z)Ldev/fediim/anysdui/a2a/model/A2uiAgentParams;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/A2uiAgentParams;Ljava/util/List;ZILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/A2uiAgentParams;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAcceptsInlineCatalogs ()Z
+	public final fun getSupportedCatalogIds ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/model/A2uiExtensionKt {
+	public static final field A2UI_EXTENSION_BASE_URI Ljava/lang/String;
+	public static final field A2UI_RENDERER_CAPABILITIES_KEY Ljava/lang/String;
+	public static final field A2UI_RENDERER_DATA_MODEL_KEY Ljava/lang/String;
+	public static final field A2UI_VERSION Ljava/lang/String;
+	public static final fun a2uiAgentExtension (Ljava/util/List;ZLjava/lang/String;)Ldev/fediim/anysdui/a2a/model/AgentExtension;
+	public static synthetic fun a2uiAgentExtension$default (Ljava/util/List;ZLjava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/AgentExtension;
+	public static final fun a2uiAgentParams (Ldev/fediim/anysdui/a2a/model/AgentExtension;)Ldev/fediim/anysdui/a2a/model/A2uiAgentParams;
+	public static final fun a2uiExtensionUri (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun a2uiExtensionVersion (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun a2uiRendererCapabilities (Ljava/util/List;Ljava/util/List;)Lkotlinx/serialization/json/JsonObject;
+	public static synthetic fun a2uiRendererCapabilities$default (Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lkotlinx/serialization/json/JsonObject;
+	public static final fun a2uiRendererDataModel (Ljava/util/Map;)Lkotlinx/serialization/json/JsonObject;
+	public static final fun selectNewestA2uiExtension (Ljava/util/Collection;Ljava/util/Collection;)Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/model/A2uiPartsKt {
+	public static final field A2A_METADATA_MIME_TYPE_KEY Ljava/lang/String;
+	public static final field A2UI_DEPRECATED_MEDIA_TYPE Ljava/lang/String;
+	public static final fun a2uiPartV10 (Ljava/util/List;)Ldev/fediim/anysdui/a2a/model/PartV10;
+	public static final fun a2uiPartsV03 (Ljava/util/List;)Ljava/util/List;
+	public static final fun decodeA2uiPayload (Lkotlinx/serialization/json/JsonElement;)Ljava/util/List;
+	public static final fun isA2uiPart (Ldev/fediim/anysdui/a2a/model/PartV03;)Z
+	public static final fun isA2uiPart (Ldev/fediim/anysdui/a2a/model/PartV10;)Z
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentCapabilitiesV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Boolean;
+	public final fun component2 ()Ljava/lang/Boolean;
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/util/List;)Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExtensions ()Ljava/util/List;
+	public final fun getPushNotifications ()Ljava/lang/Boolean;
+	public final fun getStateTransitionHistory ()Ljava/lang/Boolean;
+	public final fun getStreaming ()Ljava/lang/Boolean;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/AgentCapabilitiesV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentCapabilitiesV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentCapabilitiesV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/util/List;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/util/List;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Boolean;
+	public final fun component2 ()Ljava/lang/Boolean;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/util/List;Ljava/lang/Boolean;)Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/util/List;Ljava/lang/Boolean;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExtendedAgentCard ()Ljava/lang/Boolean;
+	public final fun getExtensions ()Ljava/util/List;
+	public final fun getPushNotifications ()Ljava/lang/Boolean;
+	public final fun getStreaming ()Ljava/lang/Boolean;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/AgentCapabilitiesV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentCapabilitiesV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentCardSignature {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/AgentCardSignature$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/a2a/model/AgentCardSignature;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/AgentCardSignature;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/AgentCardSignature;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeader ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getProtected ()Ljava/lang/String;
+	public final fun getSignature ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/AgentCardSignature$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/AgentCardSignature$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/AgentCardSignature;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/AgentCardSignature;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentCardSignature$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentCardV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/AgentCardV03$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ldev/fediim/anysdui/a2a/model/AgentProvider;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ldev/fediim/anysdui/a2a/model/AgentProvider;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Ljava/util/List;
+	public final fun component12 ()Ldev/fediim/anysdui/a2a/model/AgentProvider;
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component14 ()Ljava/lang/String;
+	public final fun component15 ()Ljava/util/Map;
+	public final fun component16 ()Ljava/util/List;
+	public final fun component17 ()Ljava/util/List;
+	public final fun component18 ()Ljava/lang/Boolean;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ldev/fediim/anysdui/a2a/model/AgentProvider;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;)Ldev/fediim/anysdui/a2a/model/AgentCardV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/AgentCardV03;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ldev/fediim/anysdui/a2a/model/AgentProvider;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/AgentCardV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdditionalInterfaces ()Ljava/util/List;
+	public final fun getCapabilities ()Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV03;
+	public final fun getDefaultInputModes ()Ljava/util/List;
+	public final fun getDefaultOutputModes ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getDocumentationUrl ()Ljava/lang/String;
+	public final fun getIconUrl ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPreferredTransport ()Ljava/lang/String;
+	public final fun getProtocolVersion ()Ljava/lang/String;
+	public final fun getProvider ()Ldev/fediim/anysdui/a2a/model/AgentProvider;
+	public final fun getSecurity ()Ljava/util/List;
+	public final fun getSecuritySchemes ()Ljava/util/Map;
+	public final fun getSignatures ()Ljava/util/List;
+	public final fun getSkills ()Ljava/util/List;
+	public final fun getSupportsAuthenticatedExtendedCard ()Ljava/lang/Boolean;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/AgentCardV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/AgentCardV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/AgentCardV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/AgentCardV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentCardV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentCardV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/AgentCardV10$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/a2a/model/AgentProvider;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/a2a/model/AgentProvider;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component12 ()Ljava/util/Map;
+	public final fun component13 ()Ljava/util/List;
+	public final fun component14 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Ldev/fediim/anysdui/a2a/model/AgentProvider;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/a2a/model/AgentProvider;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/util/List;)Ldev/fediim/anysdui/a2a/model/AgentCardV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/AgentCardV10;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/a2a/model/AgentProvider;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/AgentCardV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCapabilities ()Ldev/fediim/anysdui/a2a/model/AgentCapabilitiesV10;
+	public final fun getDefaultInputModes ()Ljava/util/List;
+	public final fun getDefaultOutputModes ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getDocumentationUrl ()Ljava/lang/String;
+	public final fun getIconUrl ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getProvider ()Ldev/fediim/anysdui/a2a/model/AgentProvider;
+	public final fun getSecurityRequirements ()Ljava/util/List;
+	public final fun getSecuritySchemes ()Ljava/util/Map;
+	public final fun getSignatures ()Ljava/util/List;
+	public final fun getSkills ()Ljava/util/List;
+	public final fun getSupportedInterfaces ()Ljava/util/List;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/AgentCardV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/AgentCardV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/AgentCardV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/AgentCardV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentCardV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentExtension {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/AgentExtension$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun component4 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/a2a/model/AgentExtension;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/AgentExtension;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/AgentExtension;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getParams ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getRequired ()Ljava/lang/Boolean;
+	public final fun getUri ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/AgentExtension$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/AgentExtension$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/AgentExtension;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/AgentExtension;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentExtension$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentInterfaceV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/AgentInterfaceV03$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/AgentInterfaceV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/AgentInterfaceV03;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/AgentInterfaceV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTransport ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/AgentInterfaceV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/AgentInterfaceV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/AgentInterfaceV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/AgentInterfaceV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentInterfaceV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentInterfaceV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/AgentInterfaceV10$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/AgentInterfaceV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/AgentInterfaceV10;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/AgentInterfaceV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProtocolBinding ()Ljava/lang/String;
+	public final fun getProtocolVersion ()Ljava/lang/String;
+	public final fun getTenant ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/AgentInterfaceV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/AgentInterfaceV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/AgentInterfaceV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/AgentInterfaceV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentInterfaceV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentProvider {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/AgentProvider$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/AgentProvider;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/AgentProvider;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/AgentProvider;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOrganization ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/AgentProvider$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/AgentProvider$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/AgentProvider;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/AgentProvider;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentProvider$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentSkillV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/AgentSkillV03$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Ldev/fediim/anysdui/a2a/model/AgentSkillV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/AgentSkillV03;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/AgentSkillV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getExamples ()Ljava/util/List;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInputModes ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOutputModes ()Ljava/util/List;
+	public final fun getSecurity ()Ljava/util/List;
+	public final fun getTags ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/AgentSkillV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/AgentSkillV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/AgentSkillV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/AgentSkillV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentSkillV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentSkillV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/AgentSkillV10$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Ldev/fediim/anysdui/a2a/model/AgentSkillV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/AgentSkillV10;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/AgentSkillV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getExamples ()Ljava/util/List;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInputModes ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOutputModes ()Ljava/util/List;
+	public final fun getSecurityRequirements ()Ljava/util/List;
+	public final fun getTags ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/AgentSkillV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/AgentSkillV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/AgentSkillV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/AgentSkillV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/AgentSkillV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getLocation ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/ArtifactV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/ArtifactV03$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;)Ldev/fediim/anysdui/a2a/model/ArtifactV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/ArtifactV03;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/ArtifactV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArtifactId ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getExtensions ()Ljava/util/List;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getParts ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/ArtifactV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/ArtifactV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/ArtifactV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/ArtifactV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/ArtifactV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/ArtifactV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/ArtifactV10$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;)Ldev/fediim/anysdui/a2a/model/ArtifactV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/ArtifactV10;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/ArtifactV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArtifactId ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getExtensions ()Ljava/util/List;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getParts ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/ArtifactV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/ArtifactV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/ArtifactV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/ArtifactV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/ArtifactV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/CancelTaskRequestV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/CancelTaskRequestV10$Companion;
+	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/CancelTaskRequestV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/CancelTaskRequestV10;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/CancelTaskRequestV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getTenant ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/CancelTaskRequestV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/CancelTaskRequestV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/CancelTaskRequestV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/CancelTaskRequestV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/CancelTaskRequestV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/FileV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/FileV03$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/FileV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/FileV03;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/FileV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()Ljava/lang/String;
+	public final fun getMimeType ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getUri ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/FileV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/FileV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/FileV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/FileV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/FileV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/GetTaskRequestV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/GetTaskRequestV10$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/GetTaskRequestV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/GetTaskRequestV10;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/GetTaskRequestV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHistoryLength ()Ljava/lang/Integer;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getTenant ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/GetTaskRequestV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/GetTaskRequestV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/GetTaskRequestV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/GetTaskRequestV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/GetTaskRequestV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBearerFormat ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getScheme ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/JsonRpcError {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/JsonRpcError$Companion;
+	public fun <init> (ILjava/lang/String;Lkotlinx/serialization/json/JsonElement;)V
+	public synthetic fun <init> (ILjava/lang/String;Lkotlinx/serialization/json/JsonElement;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun copy (ILjava/lang/String;Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/a2a/model/JsonRpcError;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/JsonRpcError;ILjava/lang/String;Lkotlinx/serialization/json/JsonElement;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/JsonRpcError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()I
+	public final fun getData ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/JsonRpcError$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/JsonRpcError$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/JsonRpcError;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/JsonRpcError;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/JsonRpcError$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/JsonRpcKt {
+	public static final field JSON_RPC_VERSION Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/model/JsonRpcRequest {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/JsonRpcRequest$Companion;
+	public fun <init> (Lkotlinx/serialization/json/JsonPrimitive;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;)V
+	public synthetic fun <init> (Lkotlinx/serialization/json/JsonPrimitive;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonPrimitive;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Lkotlinx/serialization/json/JsonPrimitive;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/JsonRpcRequest;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/JsonRpcRequest;Lkotlinx/serialization/json/JsonPrimitive;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/JsonRpcRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Lkotlinx/serialization/json/JsonPrimitive;
+	public final fun getJsonrpc ()Ljava/lang/String;
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getParams ()Lkotlinx/serialization/json/JsonElement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/JsonRpcRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/JsonRpcRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/JsonRpcRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/JsonRpcRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/JsonRpcRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/JsonRpcResponse {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/JsonRpcResponse$Companion;
+	public fun <init> ()V
+	public fun <init> (Lkotlinx/serialization/json/JsonPrimitive;Lkotlinx/serialization/json/JsonElement;Ldev/fediim/anysdui/a2a/model/JsonRpcError;Ljava/lang/String;)V
+	public synthetic fun <init> (Lkotlinx/serialization/json/JsonPrimitive;Lkotlinx/serialization/json/JsonElement;Ldev/fediim/anysdui/a2a/model/JsonRpcError;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonPrimitive;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component3 ()Ldev/fediim/anysdui/a2a/model/JsonRpcError;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Lkotlinx/serialization/json/JsonPrimitive;Lkotlinx/serialization/json/JsonElement;Ldev/fediim/anysdui/a2a/model/JsonRpcError;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/JsonRpcResponse;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/JsonRpcResponse;Lkotlinx/serialization/json/JsonPrimitive;Lkotlinx/serialization/json/JsonElement;Ldev/fediim/anysdui/a2a/model/JsonRpcError;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/JsonRpcResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/fediim/anysdui/a2a/model/JsonRpcError;
+	public final fun getId ()Lkotlinx/serialization/json/JsonPrimitive;
+	public final fun getJsonrpc ()Ljava/lang/String;
+	public final fun getResult ()Lkotlinx/serialization/json/JsonElement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/JsonRpcResponse$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/JsonRpcResponse$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/JsonRpcResponse;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/JsonRpcResponse;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/JsonRpcResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/MessageSendConfigurationV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Integer;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Integer;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/Boolean;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Integer;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Integer;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAcceptedOutputModes ()Ljava/util/List;
+	public final fun getBlocking ()Ljava/lang/Boolean;
+	public final fun getHistoryLength ()Ljava/lang/Integer;
+	public final fun getPushNotificationConfig ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/MessageSendConfigurationV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/MessageSendConfigurationV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/MessageSendParamsV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/MessageSendParamsV03$Companion;
+	public fun <init> (Ldev/fediim/anysdui/a2a/model/MessageV03;Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/model/MessageV03;Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/model/MessageV03;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ldev/fediim/anysdui/a2a/model/MessageV03;Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/a2a/model/MessageSendParamsV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/MessageSendParamsV03;Ldev/fediim/anysdui/a2a/model/MessageV03;Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/MessageSendParamsV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfiguration ()Ldev/fediim/anysdui/a2a/model/MessageSendConfigurationV03;
+	public final fun getMessage ()Ldev/fediim/anysdui/a2a/model/MessageV03;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/MessageSendParamsV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/MessageSendParamsV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/MessageSendParamsV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/MessageSendParamsV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/MessageSendParamsV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/MessageV03 : dev/fediim/anysdui/a2a/model/ResultV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/MessageV03$Companion;
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/RoleV03;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/RoleV03;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/model/RoleV03;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/RoleV03;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/MessageV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/MessageV03;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/RoleV03;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/MessageV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContextId ()Ljava/lang/String;
+	public final fun getExtensions ()Ljava/util/List;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getMessageId ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getParts ()Ljava/util/List;
+	public final fun getReferenceTaskIds ()Ljava/util/List;
+	public final fun getRole ()Ldev/fediim/anysdui/a2a/model/RoleV03;
+	public final fun getTaskId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/MessageV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/MessageV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/MessageV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/MessageV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/MessageV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/MessageV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/MessageV10$Companion;
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/RoleV10;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/RoleV10;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/model/RoleV10;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/RoleV10;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;Ljava/util/List;)Ldev/fediim/anysdui/a2a/model/MessageV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/MessageV10;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/RoleV10;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/MessageV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContextId ()Ljava/lang/String;
+	public final fun getExtensions ()Ljava/util/List;
+	public final fun getMessageId ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getParts ()Ljava/util/List;
+	public final fun getReferenceTaskIds ()Ljava/util/List;
+	public final fun getRole ()Ldev/fediim/anysdui/a2a/model/RoleV10;
+	public final fun getTaskId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/MessageV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/MessageV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/MessageV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/MessageV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/MessageV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10$Companion;
+	public fun <init> (Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getFlows ()Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10;
+	public final fun getOauth2MetadataUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/OAuthFlow {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/OAuthFlow$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/Map;
+	public final fun component6 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Boolean;)Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Boolean;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthorizationUrl ()Ljava/lang/String;
+	public final fun getDeviceAuthorizationUrl ()Ljava/lang/String;
+	public final fun getPkceRequired ()Ljava/lang/Boolean;
+	public final fun getRefreshUrl ()Ljava/lang/String;
+	public final fun getScopes ()Ljava/util/Map;
+	public final fun getTokenUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/OAuthFlow$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/OAuthFlow$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/OAuthFlow;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/OAuthFlow$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/OAuthFlowsV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03$Companion;
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun component3 ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun component4 ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun copy (Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;)Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthorizationCode ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun getClientCredentials ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun getImplicit ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun getPassword ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/OAuthFlowsV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/OAuthFlowsV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/OAuthFlowsV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10$Companion;
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun component3 ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun component4 ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun component5 ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun copy (Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;)Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;Ldev/fediim/anysdui/a2a/model/OAuthFlow;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthorizationCode ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun getClientCredentials ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun getDeviceCode ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun getImplicit ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public final fun getPassword ()Ldev/fediim/anysdui/a2a/model/OAuthFlow;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/OAuthFlowsV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/OAuthFlowsV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/OAuthFlowsV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getOpenIdConnectUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class dev/fediim/anysdui/a2a/model/PartV03 {
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/PartV03$Companion;
+	public abstract fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+}
+
+public final class dev/fediim/anysdui/a2a/model/PartV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/PartV03$Data : dev/fediim/anysdui/a2a/model/PartV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/PartV03$Data$Companion;
+	public fun <init> (Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
+	public synthetic fun <init> (Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/PartV03$Data;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/PartV03$Data;Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/PartV03$Data;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getKind ()Ljava/lang/String;
+	public fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/PartV03$Data$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/PartV03$Data$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/PartV03$Data;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/PartV03$Data;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/PartV03$Data$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/PartV03$File : dev/fediim/anysdui/a2a/model/PartV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/PartV03$File$Companion;
+	public fun <init> (Ldev/fediim/anysdui/a2a/model/FileV03;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/model/FileV03;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/model/FileV03;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ldev/fediim/anysdui/a2a/model/FileV03;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/PartV03$File;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/PartV03$File;Ldev/fediim/anysdui/a2a/model/FileV03;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/PartV03$File;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFile ()Ldev/fediim/anysdui/a2a/model/FileV03;
+	public final fun getKind ()Ljava/lang/String;
+	public fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/PartV03$File$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/PartV03$File$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/PartV03$File;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/PartV03$File;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/PartV03$File$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/PartV03$Text : dev/fediim/anysdui/a2a/model/PartV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/PartV03$Text$Companion;
+	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/PartV03$Text;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/PartV03$Text;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/PartV03$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKind ()Ljava/lang/String;
+	public fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/PartV03$Text$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/PartV03$Text$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/PartV03$Text;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/PartV03$Text;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/PartV03$Text$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/PartV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/PartV10$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component5 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/PartV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/PartV10;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/PartV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getFilename ()Ljava/lang/String;
+	public final fun getMediaType ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getRaw ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/PartV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/PartV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/PartV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/PartV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/PartV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class dev/fediim/anysdui/a2a/model/ResultV03 {
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/ResultV03$Companion;
+}
+
+public final class dev/fediim/anysdui/a2a/model/ResultV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/RoleV03 : java/lang/Enum {
+	public static final field AGENT Ldev/fediim/anysdui/a2a/model/RoleV03;
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/RoleV03$Companion;
+	public static final field USER Ldev/fediim/anysdui/a2a/model/RoleV03;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/RoleV03;
+	public static fun values ()[Ldev/fediim/anysdui/a2a/model/RoleV03;
+}
+
+public final class dev/fediim/anysdui/a2a/model/RoleV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/RoleV10 : java/lang/Enum {
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/RoleV10$Companion;
+	public static final field ROLE_AGENT Ldev/fediim/anysdui/a2a/model/RoleV10;
+	public static final field ROLE_UNSPECIFIED Ldev/fediim/anysdui/a2a/model/RoleV10;
+	public static final field ROLE_USER Ldev/fediim/anysdui/a2a/model/RoleV10;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/RoleV10;
+	public static fun values ()[Ldev/fediim/anysdui/a2a/model/RoleV10;
+}
+
+public final class dev/fediim/anysdui/a2a/model/RoleV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecurityRequirementV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/SecurityRequirementV10$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Ldev/fediim/anysdui/a2a/model/SecurityRequirementV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/SecurityRequirementV10;Ljava/util/Map;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/SecurityRequirementV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSchemes ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/SecurityRequirementV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/SecurityRequirementV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/SecurityRequirementV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/SecurityRequirementV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecurityRequirementV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class dev/fediim/anysdui/a2a/model/SecuritySchemeV03 {
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$Companion;
+	public abstract fun getDescription ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$ApiKey : dev/fediim/anysdui/a2a/model/SecuritySchemeV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$ApiKey$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$ApiKey;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$ApiKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$ApiKey;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDescription ()Ljava/lang/String;
+	public final fun getLocation ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$ApiKey$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$ApiKey$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$ApiKey;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$ApiKey;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$ApiKey$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$Http : dev/fediim/anysdui/a2a/model/SecuritySchemeV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$Http$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$Http;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$Http;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$Http;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBearerFormat ()Ljava/lang/String;
+	public fun getDescription ()Ljava/lang/String;
+	public final fun getScheme ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$Http$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$Http$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$Http;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$Http;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$Http$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$MutualTls : dev/fediim/anysdui/a2a/model/SecuritySchemeV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$MutualTls$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$MutualTls;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$MutualTls;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$MutualTls;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDescription ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$MutualTls$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$MutualTls$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$MutualTls;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$MutualTls;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$MutualTls$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$OAuth2 : dev/fediim/anysdui/a2a/model/SecuritySchemeV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OAuth2$Companion;
+	public fun <init> (Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OAuth2;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OAuth2;Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OAuth2;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDescription ()Ljava/lang/String;
+	public final fun getFlows ()Ldev/fediim/anysdui/a2a/model/OAuthFlowsV03;
+	public final fun getOauth2MetadataUrl ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$OAuth2$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OAuth2$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OAuth2;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OAuth2;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$OAuth2$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$OpenIdConnect : dev/fediim/anysdui/a2a/model/SecuritySchemeV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OpenIdConnect$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OpenIdConnect;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OpenIdConnect;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OpenIdConnect;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDescription ()Ljava/lang/String;
+	public final fun getOpenIdConnectUrl ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$OpenIdConnect$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OpenIdConnect$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OpenIdConnect;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/SecuritySchemeV03$OpenIdConnect;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV03$OpenIdConnect$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/SecuritySchemeV10$Companion;
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10;
+	public final fun component3 ()Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10;
+	public final fun component4 ()Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10;
+	public final fun component5 ()Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10;
+	public final fun copy (Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/SecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10;Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApiKeySecurityScheme ()Ldev/fediim/anysdui/a2a/model/ApiKeySecuritySchemeV10;
+	public final fun getHttpAuthSecurityScheme ()Ldev/fediim/anysdui/a2a/model/HttpAuthSecuritySchemeV10;
+	public final fun getMtlsSecurityScheme ()Ldev/fediim/anysdui/a2a/model/MtlsSecuritySchemeV10;
+	public final fun getOauth2SecurityScheme ()Ldev/fediim/anysdui/a2a/model/OAuth2SecuritySchemeV10;
+	public final fun getOpenIdConnectSecurityScheme ()Ldev/fediim/anysdui/a2a/model/OpenIdConnectSecuritySchemeV10;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/SecuritySchemeV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/SecuritySchemeV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/SecuritySchemeV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/SecuritySchemeV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SecuritySchemeV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SendMessageConfigurationV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/Integer;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Integer;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun component4 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/util/List;Ljava/lang/Integer;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAcceptedOutputModes ()Ljava/util/List;
+	public final fun getHistoryLength ()Ljava/lang/Integer;
+	public final fun getReturnImmediately ()Ljava/lang/Boolean;
+	public final fun getTaskPushNotificationConfig ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/SendMessageConfigurationV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SendMessageConfigurationV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SendMessageRequestV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/SendMessageRequestV10$Companion;
+	public fun <init> (Ldev/fediim/anysdui/a2a/model/MessageV10;Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/model/MessageV10;Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/model/MessageV10;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ldev/fediim/anysdui/a2a/model/MessageV10;Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/SendMessageRequestV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/SendMessageRequestV10;Ldev/fediim/anysdui/a2a/model/MessageV10;Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/SendMessageRequestV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfiguration ()Ldev/fediim/anysdui/a2a/model/SendMessageConfigurationV10;
+	public final fun getMessage ()Ldev/fediim/anysdui/a2a/model/MessageV10;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getTenant ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/SendMessageRequestV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/SendMessageRequestV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/SendMessageRequestV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/SendMessageRequestV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SendMessageRequestV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SendMessageResponseV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/SendMessageResponseV10$Companion;
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/a2a/model/TaskV10;Ldev/fediim/anysdui/a2a/model/MessageV10;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/model/TaskV10;Ldev/fediim/anysdui/a2a/model/MessageV10;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/model/TaskV10;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/model/MessageV10;
+	public final fun copy (Ldev/fediim/anysdui/a2a/model/TaskV10;Ldev/fediim/anysdui/a2a/model/MessageV10;)Ldev/fediim/anysdui/a2a/model/SendMessageResponseV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/SendMessageResponseV10;Ldev/fediim/anysdui/a2a/model/TaskV10;Ldev/fediim/anysdui/a2a/model/MessageV10;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/SendMessageResponseV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ldev/fediim/anysdui/a2a/model/MessageV10;
+	public final fun getTask ()Ldev/fediim/anysdui/a2a/model/TaskV10;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/SendMessageResponseV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/SendMessageResponseV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/SendMessageResponseV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/SendMessageResponseV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SendMessageResponseV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/StreamResponseV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/StreamResponseV10$Companion;
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/a2a/model/TaskV10;Ldev/fediim/anysdui/a2a/model/MessageV10;Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10;Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/model/TaskV10;Ldev/fediim/anysdui/a2a/model/MessageV10;Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10;Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/model/TaskV10;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/model/MessageV10;
+	public final fun component3 ()Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10;
+	public final fun component4 ()Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10;
+	public final fun copy (Ldev/fediim/anysdui/a2a/model/TaskV10;Ldev/fediim/anysdui/a2a/model/MessageV10;Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10;Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10;)Ldev/fediim/anysdui/a2a/model/StreamResponseV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/StreamResponseV10;Ldev/fediim/anysdui/a2a/model/TaskV10;Ldev/fediim/anysdui/a2a/model/MessageV10;Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10;Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/StreamResponseV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArtifactUpdate ()Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10;
+	public final fun getMessage ()Ldev/fediim/anysdui/a2a/model/MessageV10;
+	public final fun getStatusUpdate ()Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10;
+	public final fun getTask ()Ldev/fediim/anysdui/a2a/model/TaskV10;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/StreamResponseV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/StreamResponseV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/StreamResponseV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/StreamResponseV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/StreamResponseV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/StringListV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/StringListV10$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Ldev/fediim/anysdui/a2a/model/StringListV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/StringListV10;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/StringListV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getList ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/StringListV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/StringListV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/StringListV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/StringListV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/StringListV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SubscribeToTaskRequestV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/SubscribeToTaskRequestV10$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/SubscribeToTaskRequestV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/SubscribeToTaskRequestV10;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/SubscribeToTaskRequestV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getTenant ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/SubscribeToTaskRequestV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/SubscribeToTaskRequestV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/SubscribeToTaskRequestV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/SubscribeToTaskRequestV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/SubscribeToTaskRequestV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV03 : dev/fediim/anysdui/a2a/model/ResultV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV03$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/ArtifactV03;Ljava/lang/Boolean;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/ArtifactV03;Ljava/lang/Boolean;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/fediim/anysdui/a2a/model/ArtifactV03;
+	public final fun component4 ()Ljava/lang/Boolean;
+	public final fun component5 ()Ljava/lang/Boolean;
+	public final fun component6 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/ArtifactV03;Ljava/lang/Boolean;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV03;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/ArtifactV03;Ljava/lang/Boolean;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAppend ()Ljava/lang/Boolean;
+	public final fun getArtifact ()Ldev/fediim/anysdui/a2a/model/ArtifactV03;
+	public final fun getContextId ()Ljava/lang/String;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getLastChunk ()Ljava/lang/Boolean;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getTaskId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/ArtifactV10;Ljava/lang/Boolean;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/ArtifactV10;Ljava/lang/Boolean;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/fediim/anysdui/a2a/model/ArtifactV10;
+	public final fun component4 ()Ljava/lang/Boolean;
+	public final fun component5 ()Ljava/lang/Boolean;
+	public final fun component6 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/ArtifactV10;Ljava/lang/Boolean;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/ArtifactV10;Ljava/lang/Boolean;Ljava/lang/Boolean;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAppend ()Ljava/lang/Boolean;
+	public final fun getArtifact ()Ldev/fediim/anysdui/a2a/model/ArtifactV10;
+	public final fun getContextId ()Ljava/lang/String;
+	public final fun getLastChunk ()Ljava/lang/Boolean;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getTaskId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskArtifactUpdateEventV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskIdParamsV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/TaskIdParamsV03$Companion;
+	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/a2a/model/TaskIdParamsV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/TaskIdParamsV03;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/TaskIdParamsV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/TaskIdParamsV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/TaskIdParamsV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/TaskIdParamsV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/TaskIdParamsV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskIdParamsV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskQueryParamsV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/TaskQueryParamsV03$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/Integer;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Integer;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/Integer;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/a2a/model/TaskQueryParamsV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/TaskQueryParamsV03;Ljava/lang/String;Ljava/lang/Integer;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/TaskQueryParamsV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHistoryLength ()Ljava/lang/Integer;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/TaskQueryParamsV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/TaskQueryParamsV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/TaskQueryParamsV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/TaskQueryParamsV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskQueryParamsV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskStateV03 : java/lang/Enum {
+	public static final field AUTH_REQUIRED Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+	public static final field CANCELED Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+	public static final field COMPLETED Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/TaskStateV03$Companion;
+	public static final field FAILED Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+	public static final field INPUT_REQUIRED Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+	public static final field REJECTED Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+	public static final field SUBMITTED Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+	public static final field UNKNOWN Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+	public static final field WORKING Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+	public static fun values ()[Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskStateV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskStateV10 : java/lang/Enum {
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/TaskStateV10$Companion;
+	public static final field TASK_STATE_AUTH_REQUIRED Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+	public static final field TASK_STATE_CANCELED Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+	public static final field TASK_STATE_COMPLETED Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+	public static final field TASK_STATE_FAILED Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+	public static final field TASK_STATE_INPUT_REQUIRED Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+	public static final field TASK_STATE_REJECTED Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+	public static final field TASK_STATE_SUBMITTED Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+	public static final field TASK_STATE_UNSPECIFIED Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+	public static final field TASK_STATE_WORKING Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+	public static fun values ()[Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskStateV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV03 : dev/fediim/anysdui/a2a/model/ResultV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV03$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV03;ZLkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV03;ZLkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/fediim/anysdui/a2a/model/TaskStatusV03;
+	public final fun component4 ()Z
+	public final fun component5 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV03;ZLkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV03;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV03;ZLkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContextId ()Ljava/lang/String;
+	public final fun getFinal ()Z
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getStatus ()Ldev/fediim/anysdui/a2a/model/TaskStatusV03;
+	public final fun getTaskId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV10;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV10;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/fediim/anysdui/a2a/model/TaskStatusV10;
+	public final fun component4 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV10;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV10;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContextId ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getStatus ()Ldev/fediim/anysdui/a2a/model/TaskStatusV10;
+	public final fun getTaskId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskStatusUpdateEventV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskStatusV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/TaskStatusV03$Companion;
+	public fun <init> (Ldev/fediim/anysdui/a2a/model/TaskStateV03;Ldev/fediim/anysdui/a2a/model/MessageV03;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/model/TaskStateV03;Ldev/fediim/anysdui/a2a/model/MessageV03;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/model/MessageV03;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ldev/fediim/anysdui/a2a/model/TaskStateV03;Ldev/fediim/anysdui/a2a/model/MessageV03;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/TaskStatusV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/TaskStatusV03;Ldev/fediim/anysdui/a2a/model/TaskStateV03;Ldev/fediim/anysdui/a2a/model/MessageV03;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/TaskStatusV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ldev/fediim/anysdui/a2a/model/MessageV03;
+	public final fun getState ()Ldev/fediim/anysdui/a2a/model/TaskStateV03;
+	public final fun getTimestamp ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/TaskStatusV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/TaskStatusV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/TaskStatusV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/TaskStatusV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskStatusV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskStatusV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/TaskStatusV10$Companion;
+	public fun <init> (Ldev/fediim/anysdui/a2a/model/TaskStateV10;Ldev/fediim/anysdui/a2a/model/MessageV10;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/a2a/model/TaskStateV10;Ldev/fediim/anysdui/a2a/model/MessageV10;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/model/MessageV10;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ldev/fediim/anysdui/a2a/model/TaskStateV10;Ldev/fediim/anysdui/a2a/model/MessageV10;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/TaskStatusV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/TaskStatusV10;Ldev/fediim/anysdui/a2a/model/TaskStateV10;Ldev/fediim/anysdui/a2a/model/MessageV10;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/TaskStatusV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ldev/fediim/anysdui/a2a/model/MessageV10;
+	public final fun getState ()Ldev/fediim/anysdui/a2a/model/TaskStateV10;
+	public final fun getTimestamp ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/TaskStatusV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/TaskStatusV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/TaskStatusV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/TaskStatusV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskStatusV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskV03 : dev/fediim/anysdui/a2a/model/ResultV03 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/TaskV03$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV03;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV03;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/fediim/anysdui/a2a/model/TaskStatusV03;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV03;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ldev/fediim/anysdui/a2a/model/TaskV03;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/TaskV03;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV03;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/TaskV03;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArtifacts ()Ljava/util/List;
+	public final fun getContextId ()Ljava/lang/String;
+	public final fun getHistory ()Ljava/util/List;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getStatus ()Ldev/fediim/anysdui/a2a/model/TaskStatusV03;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/TaskV03$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/TaskV03$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/TaskV03;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/TaskV03;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskV03$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskV10 {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/a2a/model/TaskV10$Companion;
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV10;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV10;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/a2a/model/TaskStatusV10;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV10;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/a2a/model/TaskV10;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/a2a/model/TaskV10;Ljava/lang/String;Ldev/fediim/anysdui/a2a/model/TaskStatusV10;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/a2a/model/TaskV10;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArtifacts ()Ljava/util/List;
+	public final fun getContextId ()Ljava/lang/String;
+	public final fun getHistory ()Ljava/util/List;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getStatus ()Ldev/fediim/anysdui/a2a/model/TaskStatusV10;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/a2a/model/TaskV10$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/a2a/model/TaskV10$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/a2a/model/TaskV10;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/a2a/model/TaskV10;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/a2a/model/TaskV10$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+

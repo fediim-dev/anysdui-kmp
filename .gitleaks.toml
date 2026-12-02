@@ -1,0 +1,18 @@
+# gitleaks config: the default rules plus one narrow allowlist.
+# verify-export.sh runs `gitleaks detect --no-git --source <export>`, which reads this file from the scanned tree.
+# Needs gitleaks 8.25 or later for `[[allowlists]]` with `targetRules` (tested with 8.30.1).
+
+[extend]
+useDefault = true
+
+# The vendored A2UI agent blueprint (contract/a2ui-agent/, upstream text, never hand-edited) names two transport
+# metadata keys whose assignments match generic-api-key. A finding is allowed only when its whole match is one of
+# these two assignments; any other value, and any other match on the same line, is still reported.
+[[allowlists]]
+description = "A2UI metadata key names in the vendored agent blueprint, not secrets"
+targetRules = ["generic-api-key"]
+regexTarget = "match"
+regexes = [
+  '''^A2UI_CLIENT_CAPABILITIES_KEY = "a2uiClientCapabilities"$''',
+  '''^A2UI_RENDERER_CAPABILITIES_KEY = "a2uiRendererCapabilities"$''',
+]

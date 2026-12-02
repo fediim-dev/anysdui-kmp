@@ -1,0 +1,42 @@
+{
+  "test_express_format_binds_catalogs_to_its_prompt_generator": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_format_override_replaces_the_generator_format": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_format_binds_multiple_catalogs_and_examples": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_processor_parses_multi_catalog_express_response": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_format_renders_examples_in_its_prompt": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_format_binds_the_transformed_catalogs": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_processor_with_direct_json_override_over_express_generator": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_absent_capabilities_is_an_error": {
+    "issue": 821,
+    "reason": "standing deviation: the rule is enforced by the type — createProcessor's rendererCapabilities is not nullable (RFC-0008 §4.6), so a request without capabilities is a compile error in Kotlin and cannot raise a CatalogError; the request layer refuses such a request (anysdui-agent-a2a's rendererCapabilitiesFromA2aMetadata) instead of calling resolveCatalogs with null, which returns every registered catalog; this suite's adapter cannot depend on that module"
+  },
+  "test_express_create_format_rejects_several_v0_9_catalogs": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_generator_defaults_to_express_format": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  }
+}

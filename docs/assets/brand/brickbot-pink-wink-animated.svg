@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tip">
+<style>
+.w{transform-box:fill-box;transform-origin:center;animation:wink 2.8s ease-in-out infinite}
+@keyframes wink{0%,40%,70%,100%{transform:none}50%,60%{transform:scaleY(.12)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="64" height="64" rx="15" fill="#ff3d8b"/><rect x="17" y="16" width="11" height="9" rx="2.5" fill="#fff"/><rect x="36" y="16" width="11" height="9" rx="2.5" fill="#fff"/><rect x="10" y="22" width="44" height="30" rx="7" fill="#fff"/><rect class="l" x="21.5" y="31" width="6.5" height="11" rx="3.25" fill="#ff3d8b"/><rect class="w" x="36" y="31" width="6.5" height="11" rx="3.25" fill="#ff3d8b"/>
+</svg>

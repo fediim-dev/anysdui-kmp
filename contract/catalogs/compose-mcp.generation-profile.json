@@ -1,0 +1,1018 @@
+{
+    "$comment": "Generation profile: a non-normative strict-subset view of the catalog for agents to read. It is not a catalog, is never advertised and is never used for validation.",
+    "$defs": {
+        "AccessibilityAttributes": {
+            "additionalProperties": false,
+            "description": "Attributes to enhance accessibility when using assistive technologies like screen readers or model understanding.",
+            "properties": {
+                "description": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Additional information provided by assistive technologies about an element such as instructions, format requirements, or result of an action. For example, a mute button might have a label of 'Mute' and a description of 'Silences notifications about this conversation'."
+                },
+                "hidden": {
+                    "$ref": "#/$defs/DynamicBoolean",
+                    "description": "Hides the element and its children from assistive technologies when true. Default is false."
+                },
+                "label": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "A short string, typically 1 to 3 words, used by assistive technologies to convey the purpose or intent of an element. For example, an input field might have an accessible label of 'User ID' or a button might be labeled 'Submit'."
+                },
+                "live": {
+                    "default": "off",
+                    "description": "Controls screen reader announcements for dynamic updates (WAI-ARIA aria-live). 'polite' waits for user pause; 'assertive' interrupts immediately for alerts.",
+                    "enum": [
+                        "off",
+                        "polite",
+                        "assertive"
+                    ],
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ComponentId": {
+            "description": "The unique identifier for a component, used for both definitions and references within the same surface.",
+            "type": "string"
+        },
+        "DataBinding": {
+            "additionalProperties": false,
+            "properties": {
+                "@path": {
+                    "description": "A JSON Pointer path to a value in the data model.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "@path"
+            ],
+            "type": "object"
+        },
+        "DynamicBoolean": {
+            "anyOf": [
+                {
+                    "type": "boolean"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                },
+                {
+                    "$ref": "#/$defs/FunctionCall"
+                }
+            ],
+            "description": "A boolean value that can be a literal, a path, or a function call returning a boolean or a validation result object (coerced to its 'valid' boolean)."
+        },
+        "DynamicBooleanArg": {
+            "anyOf": [
+                {
+                    "type": "boolean"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                }
+            ],
+            "description": "A boolean value that can be a literal, a path, or a function call returning a boolean or a validation result object (coerced to its 'valid' boolean)."
+        },
+        "DynamicNumberArg": {
+            "anyOf": [
+                {
+                    "type": "number"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                }
+            ],
+            "description": "Represents a value that can be either a literal number, a path to a number in the data model, or a function call returning a number."
+        },
+        "DynamicString": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                },
+                {
+                    "$ref": "#/$defs/FunctionCall"
+                }
+            ],
+            "description": "Represents a string"
+        },
+        "DynamicStringArg": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                }
+            ],
+            "description": "Represents a string"
+        },
+        "DynamicValueArg": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "array"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                }
+            ],
+            "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "FunctionCall": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/anyFunction"
+                },
+                {
+                    "$ref": "#/$defs/IndexSystemFunction"
+                }
+            ],
+            "description": "Invokes a named function, combining common function properties with the catalog function definition."
+        },
+        "IndexSystemFunction": {
+            "additionalProperties": false,
+            "description": "Returns the 0-based index of the current item when rendering a dynamic list from a template. This function MUST ONLY be available when evaluating template items within a list context.",
+            "properties": {
+                "@call": {
+                    "const": "@index"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "offset": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "default": 0,
+                            "description": "Optional. An offset to add to the 0-based index (e.g., 1 for 1-based indexing). Defaults to 0."
+                        }
+                    },
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call"
+            ],
+            "returnType": "number",
+            "type": "object"
+        },
+        "anyFunction": {
+            "anyOf": [
+                {
+                    "$ref": "#/functions/and"
+                },
+                {
+                    "$ref": "#/functions/callMcpTool"
+                },
+                {
+                    "$ref": "#/functions/email"
+                },
+                {
+                    "$ref": "#/functions/formatCurrency"
+                },
+                {
+                    "$ref": "#/functions/formatDate"
+                },
+                {
+                    "$ref": "#/functions/formatNumber"
+                },
+                {
+                    "$ref": "#/functions/formatString"
+                },
+                {
+                    "$ref": "#/functions/length"
+                },
+                {
+                    "$ref": "#/functions/not"
+                },
+                {
+                    "$ref": "#/functions/numeric"
+                },
+                {
+                    "$ref": "#/functions/openUrl"
+                },
+                {
+                    "$ref": "#/functions/or"
+                },
+                {
+                    "$ref": "#/functions/pluralize"
+                },
+                {
+                    "$ref": "#/functions/regex"
+                },
+                {
+                    "$ref": "#/functions/regexCapture"
+                },
+                {
+                    "$ref": "#/functions/required"
+                },
+                {
+                    "$ref": "#/functions/split"
+                },
+                {
+                    "$ref": "#/functions/transformData"
+                },
+                {
+                    "$ref": "#/functions/updateDataModel"
+                }
+            ]
+        }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/mcp/catalog.json",
+    "components": {
+        "McpApp": {
+            "additionalProperties": false,
+            "description": "Renders a sandboxed Model Context Protocol application using double-iframe isolation. The application talks to the host over the MCP Apps JSON-RPC bridge; tool calls it is allowed to make are dispatched as A2UI actions.\n\nThe page runs in a sandbox that blocks every network request unless `csp` lists the origin, and a platform without a web view (Desktop JVM) draws a labelled placeholder instead. A property over its bound refuses the component: the app does not run with a policy different from the one sent.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "allowedTools": {
+                    "description": "The names of the MCP tools the app is allowed to call. The host dispatches an authorized `tools/call` request as an A2UI action named after the tool, with the tool arguments as its context, and rejects any other tool call.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "component": {
+                    "const": "McpApp"
+                },
+                "csp": {
+                    "additionalProperties": false,
+                    "description": "Per-resource Content Security Policy domain allowlists from `_meta.ui.csp`.",
+                    "properties": {
+                        "baseUriDomains": {
+                            "description": "Origins allowed for document `base-uri`.",
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        },
+                        "connectDomains": {
+                            "description": "Origins allowed in `connect-src` (fetch, XHR, WebSocket).",
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        },
+                        "frameDomains": {
+                            "description": "Origins allowed for nested iframes (`frame-src`).",
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        },
+                        "resourceDomains": {
+                            "description": "Origins allowed for scripts, styles, images, fonts, and media.",
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "type": "object"
+                },
+                "htmlContent": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "The HTML content of the app, rendered via srcdoc inside the sandbox. A value prefixed with `url_encoded:` is decoded with decodeURIComponent before rendering."
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "permissions": {
+                    "additionalProperties": false,
+                    "description": "Browser capability permissions delegated to the inner sandboxed iframe from `_meta.ui.permissions`.",
+                    "properties": {
+                        "camera": {
+                            "description": "Delegates `camera` access via the iframe `allow` attribute.",
+                            "type": [
+                                "boolean",
+                                "object"
+                            ]
+                        },
+                        "clipboardWrite": {
+                            "description": "Delegates `clipboard-write` access via the iframe `allow` attribute.",
+                            "type": [
+                                "boolean",
+                                "object"
+                            ]
+                        },
+                        "geolocation": {
+                            "description": "Delegates `geolocation` access via the iframe `allow` attribute.",
+                            "type": [
+                                "boolean",
+                                "object"
+                            ]
+                        },
+                        "microphone": {
+                            "description": "Delegates `microphone` access via the iframe `allow` attribute.",
+                            "type": [
+                                "boolean",
+                                "object"
+                            ]
+                        }
+                    },
+                    "type": "object"
+                },
+                "title": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "The title of the app, used as the accessible title of the frame."
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "htmlContent"
+            ],
+            "type": "object",
+            "x-example": {
+                "allowedTools": [
+                    "greet"
+                ],
+                "component": "McpApp",
+                "data": {
+                    "paths": {
+                        "toolResult": "/greeting"
+                    }
+                },
+                "htmlContent": "<button onclick=\"parent.postMessage(JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'greet',arguments:{who:'world'}}}),'*')\">Greet</button>",
+                "id": "root",
+                "title": "Greeter"
+            }
+        }
+    },
+    "functions": {
+        "and": {
+            "additionalProperties": false,
+            "description": "Performs a logical AND operation on a list of boolean values.",
+            "properties": {
+                "@call": {
+                    "const": "and"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "values": {
+                            "description": "The list of boolean values to evaluate. Constraint: minItems 2.",
+                            "items": {
+                                "$ref": "#/$defs/DynamicBooleanArg"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "required": [
+                        "values"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "callMcpTool": {
+            "additionalProperties": false,
+            "description": "Invokes a tool on a connected Model Context Protocol (MCP) server and returns a payload with `toolName`, `toolInput`, `toolResult` (the raw result), `structuredContent` (when the server sends one), `text` (the text blocks joined with newlines) and `json` (the parsed value of `text` when it is a JSON object or array; otherwise, for a result with several text blocks, the array of the parsed values of the blocks that are JSON, absent when none is), plus `resourceUri`, `html`, `csp` and `permissions` when the result has an MCP App resource. A result flagged `isError` fails the call and writes nothing.",
+            "properties": {
+                "@call": {
+                    "const": "callMcpTool"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "name": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The name of the MCP tool to execute."
+                        },
+                        "targetDataPath": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "Optional JSON Pointer path on the surface data model where the payload of each successful call is written, replacing the object at that path. A call whose response arrives after a newer call to the same path has started does not write, so the latest call wins."
+                        }
+                    },
+                    "required": [
+                        "name"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "any",
+            "type": "object"
+        },
+        "email": {
+            "additionalProperties": false,
+            "description": "Checks that the value is a valid email address.",
+            "properties": {
+                "@call": {
+                    "const": "email"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "value": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The string to check as an email address."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "formatCurrency": {
+            "additionalProperties": false,
+            "description": "Formats a number as a currency string.",
+            "properties": {
+                "@call": {
+                    "const": "formatCurrency"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "currency": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The ISO 4217 currency code (e.g., 'USD', 'EUR')."
+                        },
+                        "decimals": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
+                        },
+                        "grouping": {
+                            "$ref": "#/$defs/DynamicBooleanArg",
+                            "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "The monetary amount."
+                        }
+                    },
+                    "required": [
+                        "currency",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatDate": {
+            "additionalProperties": false,
+            "description": "Formats a timestamp into a string using a pattern.",
+            "properties": {
+                "@call": {
+                    "const": "formatDate"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "format": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "A Unicode TR35 date pattern string.\n\nToken Reference:\n- Year: 'yy' (26), 'yyyy' (2026)\n- Month: 'M' (1), 'MM' (01), 'MMM' (Jan), 'MMMM' (January)\n- Day: 'd' (1), 'dd' (01), 'E' (Tue), 'EEEE' (Tuesday)\n- Hour (12h): 'h' (1-12), 'hh' (01-12) - requires 'a' for AM/PM\n- Hour (24h): 'H' (0-23), 'HH' (00-23) - Military Time\n- Minute: 'mm' (00-59)\n- Second: 'ss' (00-59)\n- Period: 'a' (AM/PM)\n\nExamples:\n- 'MMM dd, yyyy' -> 'Jan 16, 2026'\n- 'HH:mm' -> '14:30' (Military)\n- 'h:mm a' -> '2:30 PM'\n- 'EEEE, d MMMM' -> 'Friday, 16 January'"
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicValueArg",
+                            "description": "The date to format."
+                        }
+                    },
+                    "required": [
+                        "format",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatNumber": {
+            "additionalProperties": false,
+            "description": "Formats a number with the specified grouping and decimal precision.",
+            "properties": {
+                "@call": {
+                    "const": "formatNumber"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "decimals": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
+                        },
+                        "grouping": {
+                            "$ref": "#/$defs/DynamicBooleanArg",
+                            "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "The number to format."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatString": {
+            "additionalProperties": false,
+            "description": "Performs string interpolation of data model values and other functions in the catalog functions list and returns the resulting string. The value string can contain interpolated expressions in the `${expression}` format. Supported expression types include: JSON Pointer paths to the data model (e.g., `${/absolute/path}` or `${relative/path}`), and renderer-side function calls (e.g., `${now()}`). Function arguments must be named (e.g., `${formatDate(value:${/currentDate}, format:'MM-dd')}`). To include a literal `${` sequence, escape it as `\\${`. An expression can also be a literal: a quoted string (`'text'` or `\"text\"`), a number (e.g., `-3.14`), `true` or `false`.",
+            "properties": {
+                "@call": {
+                    "const": "formatString"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "value": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The template: text with embedded `${expression}` parts, where an expression is a JSON Pointer path, a literal (quoted string, number, `true` or `false`) or a function call with named arguments. Expressions nest, and `\\${` is a literal `${`."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "length": {
+            "additionalProperties": false,
+            "description": "Checks string length constraints.",
+            "properties": {
+                "@call": {
+                    "const": "length"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "anyOf": [
+                        {
+                            "required": [
+                                "min"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "max"
+                            ]
+                        }
+                    ],
+                    "properties": {
+                        "max": {
+                            "description": "The maximum allowed length. Constraint: minimum 0.",
+                            "type": "integer"
+                        },
+                        "min": {
+                            "description": "The minimum allowed length. Constraint: minimum 0.",
+                            "type": "integer"
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The string whose length is checked."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "not": {
+            "additionalProperties": false,
+            "description": "Performs a logical NOT operation on a boolean value.",
+            "properties": {
+                "@call": {
+                    "const": "not"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "value": {
+                            "$ref": "#/$defs/DynamicBooleanArg",
+                            "description": "The boolean value to negate."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "numeric": {
+            "additionalProperties": false,
+            "description": "Checks numeric range constraints.",
+            "properties": {
+                "@call": {
+                    "const": "numeric"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "anyOf": [
+                        {
+                            "required": [
+                                "min"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "max"
+                            ]
+                        }
+                    ],
+                    "properties": {
+                        "max": {
+                            "description": "The maximum allowed value.",
+                            "type": "number"
+                        },
+                        "min": {
+                            "description": "The minimum allowed value.",
+                            "type": "number"
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "The number whose range is checked."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "openUrl": {
+            "additionalProperties": false,
+            "description": "Opens the specified URL in a browser or handler (requires user activation). This function has no return value.",
+            "properties": {
+                "@call": {
+                    "const": "openUrl"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "url": {
+                            "anyOf": [
+                                {
+                                    "format": "uri",
+                                    "type": "string"
+                                },
+                                {
+                                    "$ref": "#/$defs/DataBinding"
+                                }
+                            ],
+                            "description": "The URL to open."
+                        }
+                    },
+                    "required": [
+                        "url"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "void",
+            "type": "object"
+        },
+        "or": {
+            "additionalProperties": false,
+            "description": "Performs a logical OR operation on a list of boolean values.",
+            "properties": {
+                "@call": {
+                    "const": "or"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "values": {
+                            "description": "The list of boolean values to evaluate. Constraint: minItems 2.",
+                            "items": {
+                                "$ref": "#/$defs/DynamicBooleanArg"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "required": [
+                        "values"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "pluralize": {
+            "additionalProperties": false,
+            "description": "Returns a localized string based on the Common Locale Data Repository (CLDR) plural category of the count (zero, one, two, few, many, other). Requires an 'other' fallback. For English, just use 'one' and 'other'.",
+            "properties": {
+                "@call": {
+                    "const": "pluralize"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "few": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'few' category (e.g., small groups in Slavic languages)."
+                        },
+                        "many": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'many' category (e.g., large groups in various languages)."
+                        },
+                        "one": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'one' category (e.g., 1 item)."
+                        },
+                        "other": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The default/fallback string (used for general plural cases)."
+                        },
+                        "two": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'two' category (used in Arabic, Welsh, etc.)."
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "The numeric value used to determine the plural category."
+                        },
+                        "zero": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'zero' category (e.g., 0 items)."
+                        }
+                    },
+                    "required": [
+                        "value",
+                        "other"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "regex": {
+            "additionalProperties": false,
+            "description": "Checks that the value matches a regular expression string.",
+            "properties": {
+                "@call": {
+                    "const": "regex"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "pattern": {
+                            "description": "The regular expression to search for in the value. Uses the A2UI regex dialect: a portable subset of ECMAScript pattern syntax in Unicode mode with no flags. Matching is case-sensitive, '.' excludes line terminators, and '^' and '$' match only at the ends of the value. Backreferences, lookbehind, named groups and '\\p{...}' are not allowed. Patterns longer than 256 code points or that could backtrack catastrophically are rejected.",
+                            "type": "string"
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The string to test against the pattern."
+                        }
+                    },
+                    "required": [
+                        "value",
+                        "pattern"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "regexCapture": {
+            "additionalProperties": false,
+            "description": "Extracts capture groups from the first regular expression match.",
+            "properties": {
+                "@call": {
+                    "const": "regexCapture"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "pattern": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "A regular expression in the A2UI regex dialect: a portable subset of ECMAScript pattern syntax in Unicode mode with no flags. Returns an array of capture groups from the first match, or null if there is no match. Unmatched optional groups return empty strings."
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicValueArg",
+                            "description": "The string or array of strings to match against."
+                        }
+                    },
+                    "required": [
+                        "value",
+                        "pattern"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "any",
+            "type": "object"
+        },
+        "required": {
+            "additionalProperties": false,
+            "description": "Checks that the value is not null, undefined, or empty.",
+            "properties": {
+                "@call": {
+                    "const": "required"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "value": {
+                            "description": "The value to check."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "split": {
+            "additionalProperties": false,
+            "description": "Splits a string into an array of substrings using a literal separator.",
+            "properties": {
+                "@call": {
+                    "const": "split"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "separator": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The delimiter string to split on. An empty string splits into individual characters (Unicode code points)."
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicValueArg",
+                            "description": "The string or array of strings to split."
+                        }
+                    },
+                    "required": [
+                        "value",
+                        "separator"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "any",
+            "type": "object"
+        },
+        "transformData": {
+            "additionalProperties": false,
+            "description": "Evaluates a JMESPath expression (https://jmespath.org/specification.html) against `data`. Standard JMESPath only, no extensions.",
+            "properties": {
+                "@call": {
+                    "const": "transformData"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "data": {
+                            "$ref": "#/$defs/DynamicValueArg",
+                            "description": "The input data to evaluate the expression against."
+                        },
+                        "jmespath": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "A JMESPath expression (https://jmespath.org/specification.html) evaluated against `data`. Standard JMESPath only, no extensions."
+                        }
+                    },
+                    "required": [
+                        "jmespath",
+                        "data"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "any",
+            "type": "object"
+        },
+        "updateDataModel": {
+            "additionalProperties": false,
+            "description": "Writes key-value pairs to the surface data model.",
+            "properties": {
+                "@call": {
+                    "const": "updateDataModel"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "updates": {
+                            "$ref": "#/$defs/DynamicValueArg",
+                            "description": "An object mapping data model paths to the values to write (e.g., {\"/entries\": [...], \"/title\": \"Home\"}). Paths starting with \"/\" are absolute; relative paths resolve against the current data context."
+                        }
+                    },
+                    "required": [
+                        "updates"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "any",
+            "type": "object"
+        }
+    },
+    "instructions": "Use McpApp to embed an interactive MCP App, a self-contained HTML page, in a sandbox. McpApp takes htmlContent (the page, or `url_encoded:` followed by a percent-encoded page) and an optional title. The page can call only the tools named in allowedTools: each allowed call reaches you as an action named after the tool, with the tool arguments as its context, and any other tool call is refused, so list every tool the page needs. The page reads and writes the data model only at the paths in data.paths: toolInput and toolResult send a bound value to the page, modelContext stores what the page reports, and any other key is shared state. allowedFunctions lists the client functions the page may run, each with an empty schema {}. csp lists the https origins the page may load from; permissions delegates camera, microphone, geolocation or clipboardWrite; leave both out unless needed. To call an MCP tool from a Button or another component, use callMcpTool: it sends you a callAgentFunction, and targetDataPath names where you write the result. Desktop (JVM) draws a labelled placeholder instead of the page.",
+    "protocolVersion": "1.0",
+    "x-nonNormative": true
+}

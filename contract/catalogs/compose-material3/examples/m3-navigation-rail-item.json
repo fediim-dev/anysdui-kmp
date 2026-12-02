@@ -1,0 +1,39 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "side",
+            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "side",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "M3NavigationRail",
+                    "value": {
+                        "@path": "/nav/page"
+                    },
+                    "content": [
+                        "inbox"
+                    ]
+                },
+                {
+                    "id": "inbox",
+                    "component": "M3NavigationRailItem",
+                    "key": "inbox",
+                    "label": "Inbox",
+                    "icon": "i"
+                },
+                {
+                    "id": "i",
+                    "component": "M3Text",
+                    "text": "@"
+                }
+            ]
+        }
+    }
+]

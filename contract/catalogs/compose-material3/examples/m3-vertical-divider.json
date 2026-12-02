@@ -1,0 +1,21 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "split",
+            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "split",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "M3VerticalDivider"
+                }
+            ]
+        }
+    }
+]

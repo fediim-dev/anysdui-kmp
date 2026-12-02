@@ -1,0 +1,513 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <anysdui-kmp:anysdui-agent>
+final enum class dev.fediim.anysdui.agent.design/DesignGuideCombine : kotlin/Enum<dev.fediim.anysdui.agent.design/DesignGuideCombine> { // dev.fediim.anysdui.agent.design/DesignGuideCombine|null[0]
+    enum entry LAYER // dev.fediim.anysdui.agent.design/DesignGuideCombine.LAYER|null[0]
+    enum entry REPLACE // dev.fediim.anysdui.agent.design/DesignGuideCombine.REPLACE|null[0]
+
+    final val entries // dev.fediim.anysdui.agent.design/DesignGuideCombine.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.agent.design/DesignGuideCombine> // dev.fediim.anysdui.agent.design/DesignGuideCombine.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.agent.design/DesignGuideCombine // dev.fediim.anysdui.agent.design/DesignGuideCombine.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.agent.design/DesignGuideCombine> // dev.fediim.anysdui.agent.design/DesignGuideCombine.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.agent.validation/LintSeverity : kotlin/Enum<dev.fediim.anysdui.agent.validation/LintSeverity> { // dev.fediim.anysdui.agent.validation/LintSeverity|null[0]
+    enum entry ERROR // dev.fediim.anysdui.agent.validation/LintSeverity.ERROR|null[0]
+    enum entry WARNING // dev.fediim.anysdui.agent.validation/LintSeverity.WARNING|null[0]
+
+    final val entries // dev.fediim.anysdui.agent.validation/LintSeverity.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.agent.validation/LintSeverity> // dev.fediim.anysdui.agent.validation/LintSeverity.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.agent.validation/LintSeverity // dev.fediim.anysdui.agent.validation/LintSeverity.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.agent.validation/LintSeverity> // dev.fediim.anysdui.agent.validation/LintSeverity.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.agent.validation/ModelErrorKind : kotlin/Enum<dev.fediim.anysdui.agent.validation/ModelErrorKind> { // dev.fediim.anysdui.agent.validation/ModelErrorKind|null[0]
+    enum entry INVALID_ENUM // dev.fediim.anysdui.agent.validation/ModelErrorKind.INVALID_ENUM|null[0]
+    enum entry INVALID_VALUE // dev.fediim.anysdui.agent.validation/ModelErrorKind.INVALID_VALUE|null[0]
+    enum entry MISSING_REQUIRED // dev.fediim.anysdui.agent.validation/ModelErrorKind.MISSING_REQUIRED|null[0]
+    enum entry UNKNOWN_COMPONENT // dev.fediim.anysdui.agent.validation/ModelErrorKind.UNKNOWN_COMPONENT|null[0]
+    enum entry UNKNOWN_PROPERTY // dev.fediim.anysdui.agent.validation/ModelErrorKind.UNKNOWN_PROPERTY|null[0]
+
+    final val entries // dev.fediim.anysdui.agent.validation/ModelErrorKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.agent.validation/ModelErrorKind> // dev.fediim.anysdui.agent.validation/ModelErrorKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.agent.validation/ModelErrorKind // dev.fediim.anysdui.agent.validation/ModelErrorKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.agent.validation/ModelErrorKind> // dev.fediim.anysdui.agent.validation/ModelErrorKind.values|values#static(){}[0]
+}
+
+abstract fun interface dev.fediim.anysdui.agent.catalog/CatalogProvider { // dev.fediim.anysdui.agent.catalog/CatalogProvider|null[0]
+    abstract fun load(): dev.fediim.anysdui.validation.catalog/RcCatalog // dev.fediim.anysdui.agent.catalog/CatalogProvider.load|load(){}[0]
+}
+
+abstract fun interface dev.fediim.anysdui.agent.catalog/CatalogTransformer { // dev.fediim.anysdui.agent.catalog/CatalogTransformer|null[0]
+    abstract fun transform(dev.fediim.anysdui.validation.catalog/RcCatalog): dev.fediim.anysdui.validation.catalog/RcCatalog // dev.fediim.anysdui.agent.catalog/CatalogTransformer.transform|transform(dev.fediim.anysdui.validation.catalog.RcCatalog){}[0]
+}
+
+abstract fun interface dev.fediim.anysdui.agent.prompt/PromptGenerator { // dev.fediim.anysdui.agent.prompt/PromptGenerator|null[0]
+    abstract fun generate(): kotlin/String // dev.fediim.anysdui.agent.prompt/PromptGenerator.generate|generate(){}[0]
+}
+
+abstract interface dev.fediim.anysdui.agent.format/InferenceFormat { // dev.fediim.anysdui.agent.format/InferenceFormat|null[0]
+    abstract val promptGenerator // dev.fediim.anysdui.agent.format/InferenceFormat.promptGenerator|{}promptGenerator[0]
+        abstract fun <get-promptGenerator>(): dev.fediim.anysdui.agent.prompt/PromptGenerator // dev.fediim.anysdui.agent.format/InferenceFormat.promptGenerator.<get-promptGenerator>|<get-promptGenerator>(){}[0]
+
+    abstract fun createParser(): dev.fediim.anysdui.agent.parser/Parser // dev.fediim.anysdui.agent.format/InferenceFormat.createParser|createParser(){}[0]
+}
+
+abstract interface dev.fediim.anysdui.agent.format/InferenceFormatFactory { // dev.fediim.anysdui.agent.format/InferenceFormatFactory|null[0]
+    abstract fun createFormat(kotlin.collections/List<dev.fediim.anysdui.validation.catalog/RcCatalog>, kotlin.collections/List<kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>> = ..., dev.fediim.anysdui.agent/AgentLimits = ...): dev.fediim.anysdui.agent.format/InferenceFormat // dev.fediim.anysdui.agent.format/InferenceFormatFactory.createFormat|createFormat(kotlin.collections.List<dev.fediim.anysdui.validation.catalog.RcCatalog>;kotlin.collections.List<kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>>;dev.fediim.anysdui.agent.AgentLimits){}[0]
+}
+
+abstract interface dev.fediim.anysdui.agent.parser/Parser { // dev.fediim.anysdui.agent.parser/Parser|null[0]
+    open val isInBlock // dev.fediim.anysdui.agent.parser/Parser.isInBlock|{}isInBlock[0]
+        open fun <get-isInBlock>(): kotlin/Boolean // dev.fediim.anysdui.agent.parser/Parser.isInBlock.<get-isInBlock>|<get-isInBlock>(){}[0]
+    open val supportsStreaming // dev.fediim.anysdui.agent.parser/Parser.supportsStreaming|{}supportsStreaming[0]
+        open fun <get-supportsStreaming>(): kotlin/Boolean // dev.fediim.anysdui.agent.parser/Parser.supportsStreaming.<get-supportsStreaming>|<get-supportsStreaming>(){}[0]
+
+    abstract fun compile(kotlin/String): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage> // dev.fediim.anysdui.agent.parser/Parser.compile|compile(kotlin.String){}[0]
+    abstract fun decompile(kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>): kotlin/String // dev.fediim.anysdui.agent.parser/Parser.decompile|decompile(kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>){}[0]
+    abstract fun hasFormatContent(kotlin/String, kotlin/Boolean = ...): kotlin/Boolean // dev.fediim.anysdui.agent.parser/Parser.hasFormatContent|hasFormatContent(kotlin.String;kotlin.Boolean){}[0]
+    abstract fun unwrap(kotlin/String): kotlin.collections/List<dev.fediim.anysdui.agent.parser/RawResponsePart> // dev.fediim.anysdui.agent.parser/Parser.unwrap|unwrap(kotlin.String){}[0]
+    abstract fun wrap(kotlin.collections/List<dev.fediim.anysdui.agent.parser/RawResponsePart>): kotlin/String // dev.fediim.anysdui.agent.parser/Parser.wrap|wrap(kotlin.collections.List<dev.fediim.anysdui.agent.parser.RawResponsePart>){}[0]
+    open fun finishChunks(): kotlin.collections/List<dev.fediim.anysdui.agent.parser/ResponsePart> // dev.fediim.anysdui.agent.parser/Parser.finishChunks|finishChunks(){}[0]
+    open fun parseChunk(kotlin/String, kotlin/Boolean = ...): kotlin.collections/List<dev.fediim.anysdui.agent.parser/ResponsePart> // dev.fediim.anysdui.agent.parser/Parser.parseChunk|parseChunk(kotlin.String;kotlin.Boolean){}[0]
+    open fun parseResponse(kotlin/String, kotlin/Boolean = ...): kotlin.collections/List<dev.fediim.anysdui.agent.parser/ResponsePart> // dev.fediim.anysdui.agent.parser/Parser.parseResponse|parseResponse(kotlin.String;kotlin.Boolean){}[0]
+}
+
+sealed interface dev.fediim.anysdui.agent.parser/RawPart // dev.fediim.anysdui.agent.parser/RawPart|null[0]
+
+sealed interface dev.fediim.anysdui.agent.parser/ResponsePart // dev.fediim.anysdui.agent.parser/ResponsePart|null[0]
+
+sealed interface dev.fediim.anysdui.agent.parser/StreamPart // dev.fediim.anysdui.agent.parser/StreamPart|null[0]
+
+final class dev.fediim.anysdui.agent.catalog/A2uiCatalogException : kotlin/IllegalArgumentException { // dev.fediim.anysdui.agent.catalog/A2uiCatalogException|null[0]
+    constructor <init>(kotlin/String) // dev.fediim.anysdui.agent.catalog/A2uiCatalogException.<init>|<init>(kotlin.String){}[0]
+}
+
+final class dev.fediim.anysdui.agent.catalog/ComponentPruningTransformer : dev.fediim.anysdui.agent.catalog/CatalogTransformer { // dev.fediim.anysdui.agent.catalog/ComponentPruningTransformer|null[0]
+    constructor <init>(kotlin.collections/Collection<kotlin/String>) // dev.fediim.anysdui.agent.catalog/ComponentPruningTransformer.<init>|<init>(kotlin.collections.Collection<kotlin.String>){}[0]
+
+    final fun transform(dev.fediim.anysdui.validation.catalog/RcCatalog): dev.fediim.anysdui.validation.catalog/RcCatalog // dev.fediim.anysdui.agent.catalog/ComponentPruningTransformer.transform|transform(dev.fediim.anysdui.validation.catalog.RcCatalog){}[0]
+}
+
+final class dev.fediim.anysdui.agent.catalog/FunctionPruningTransformer : dev.fediim.anysdui.agent.catalog/CatalogTransformer { // dev.fediim.anysdui.agent.catalog/FunctionPruningTransformer|null[0]
+    constructor <init>(kotlin.collections/Collection<kotlin/String>) // dev.fediim.anysdui.agent.catalog/FunctionPruningTransformer.<init>|<init>(kotlin.collections.Collection<kotlin.String>){}[0]
+
+    final fun transform(dev.fediim.anysdui.validation.catalog/RcCatalog): dev.fediim.anysdui.validation.catalog/RcCatalog // dev.fediim.anysdui.agent.catalog/FunctionPruningTransformer.transform|transform(dev.fediim.anysdui.validation.catalog.RcCatalog){}[0]
+}
+
+final class dev.fediim.anysdui.agent.catalog/InMemoryCatalogProvider : dev.fediim.anysdui.agent.catalog/CatalogProvider { // dev.fediim.anysdui.agent.catalog/InMemoryCatalogProvider|null[0]
+    constructor <init>(kotlinx.serialization.json/JsonObject, kotlin/String? = ..., kotlin/String? = ...) // dev.fediim.anysdui.agent.catalog/InMemoryCatalogProvider.<init>|<init>(kotlinx.serialization.json.JsonObject;kotlin.String?;kotlin.String?){}[0]
+
+    final fun load(): dev.fediim.anysdui.validation.catalog/RcCatalog // dev.fediim.anysdui.agent.catalog/InMemoryCatalogProvider.load|load(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.design/DesignGuideSet { // dev.fediim.anysdui.agent.design/DesignGuideSet|null[0]
+    constructor <init>(kotlin/String, kotlin.collections/Map<dev.fediim.anysdui.protocol/AnysduiPlatform, kotlin/String> = ..., dev.fediim.anysdui.agent/AgentLimits = ...) // dev.fediim.anysdui.agent.design/DesignGuideSet.<init>|<init>(kotlin.String;kotlin.collections.Map<dev.fediim.anysdui.protocol.AnysduiPlatform,kotlin.String>;dev.fediim.anysdui.agent.AgentLimits){}[0]
+
+    final val core // dev.fediim.anysdui.agent.design/DesignGuideSet.core|{}core[0]
+        final fun <get-core>(): kotlin/String // dev.fediim.anysdui.agent.design/DesignGuideSet.core.<get-core>|<get-core>(){}[0]
+    final val overlays // dev.fediim.anysdui.agent.design/DesignGuideSet.overlays|{}overlays[0]
+        final fun <get-overlays>(): kotlin.collections/Map<dev.fediim.anysdui.protocol/AnysduiPlatform, kotlin/String> // dev.fediim.anysdui.agent.design/DesignGuideSet.overlays.<get-overlays>|<get-overlays>(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.design/DesignGuides { // dev.fediim.anysdui.agent.design/DesignGuides|null[0]
+    constructor <init>(dev.fediim.anysdui.agent.design/DesignGuideSet? = ..., dev.fediim.anysdui.agent.design/DesignGuideSet? = ..., dev.fediim.anysdui.agent.design/DesignGuideCombine = ...) // dev.fediim.anysdui.agent.design/DesignGuides.<init>|<init>(dev.fediim.anysdui.agent.design.DesignGuideSet?;dev.fediim.anysdui.agent.design.DesignGuideSet?;dev.fediim.anysdui.agent.design.DesignGuideCombine){}[0]
+
+    final val builtIn // dev.fediim.anysdui.agent.design/DesignGuides.builtIn|{}builtIn[0]
+        final fun <get-builtIn>(): dev.fediim.anysdui.agent.design/DesignGuideSet? // dev.fediim.anysdui.agent.design/DesignGuides.builtIn.<get-builtIn>|<get-builtIn>(){}[0]
+    final val combine // dev.fediim.anysdui.agent.design/DesignGuides.combine|{}combine[0]
+        final fun <get-combine>(): dev.fediim.anysdui.agent.design/DesignGuideCombine // dev.fediim.anysdui.agent.design/DesignGuides.combine.<get-combine>|<get-combine>(){}[0]
+    final val custom // dev.fediim.anysdui.agent.design/DesignGuides.custom|{}custom[0]
+        final fun <get-custom>(): dev.fediim.anysdui.agent.design/DesignGuideSet? // dev.fediim.anysdui.agent.design/DesignGuides.custom.<get-custom>|<get-custom>(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.format.directjson/CatalogLookup { // dev.fediim.anysdui.agent.format.directjson/CatalogLookup|null[0]
+    constructor <init>(dev.fediim.anysdui.validation.catalog/RcCatalog, kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonObject> = ..., dev.fediim.anysdui.agent/AgentLimits = ...) // dev.fediim.anysdui.agent.format.directjson/CatalogLookup.<init>|<init>(dev.fediim.anysdui.validation.catalog.RcCatalog;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonObject>;dev.fediim.anysdui.agent.AgentLimits){}[0]
+
+    final fun childSlotProperties(kotlin/String): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.agent.format.directjson/CatalogLookup.childSlotProperties|childSlotProperties(kotlin.String){}[0]
+    final fun componentDetail(kotlin/String): kotlin/String // dev.fediim.anysdui.agent.format.directjson/CatalogLookup.componentDetail|componentDetail(kotlin.String){}[0]
+    final fun componentIndex(): kotlin.collections/Map<kotlin/String, kotlin/String> // dev.fediim.anysdui.agent.format.directjson/CatalogLookup.componentIndex|componentIndex(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.format.directjson/DirectJsonFormat : dev.fediim.anysdui.agent.format/InferenceFormat { // dev.fediim.anysdui.agent.format.directjson/DirectJsonFormat|null[0]
+    final val promptGenerator // dev.fediim.anysdui.agent.format.directjson/DirectJsonFormat.promptGenerator|{}promptGenerator[0]
+        final fun <get-promptGenerator>(): dev.fediim.anysdui.agent.prompt/PromptGenerator // dev.fediim.anysdui.agent.format.directjson/DirectJsonFormat.promptGenerator.<get-promptGenerator>|<get-promptGenerator>(){}[0]
+
+    final fun createParser(): dev.fediim.anysdui.agent.parser/Parser // dev.fediim.anysdui.agent.format.directjson/DirectJsonFormat.createParser|createParser(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.format.directjson/DirectJsonFormatFactory : dev.fediim.anysdui.agent.format/InferenceFormatFactory { // dev.fediim.anysdui.agent.format.directjson/DirectJsonFormatFactory|null[0]
+    constructor <init>(kotlin.collections/List<kotlin/String>? = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonObject> = ...) // dev.fediim.anysdui.agent.format.directjson/DirectJsonFormatFactory.<init>|<init>(kotlin.collections.List<kotlin.String>?;kotlin.collections.Set<kotlin.String>;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonObject>){}[0]
+
+    final fun createFormat(kotlin.collections/List<dev.fediim.anysdui.validation.catalog/RcCatalog>, kotlin.collections/List<kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>>, dev.fediim.anysdui.agent/AgentLimits): dev.fediim.anysdui.agent.format/InferenceFormat // dev.fediim.anysdui.agent.format.directjson/DirectJsonFormatFactory.createFormat|createFormat(kotlin.collections.List<dev.fediim.anysdui.validation.catalog.RcCatalog>;kotlin.collections.List<kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>>;dev.fediim.anysdui.agent.AgentLimits){}[0]
+}
+
+final class dev.fediim.anysdui.agent.format.directjson/DirectJsonParser : dev.fediim.anysdui.agent.parser/Parser { // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser|null[0]
+    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.validation.catalog/RcCatalog>, kotlin.collections/Set<kotlin/String> = ..., dev.fediim.anysdui.agent/AgentLimits = ...) // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.validation.catalog.RcCatalog>;kotlin.collections.Set<kotlin.String>;dev.fediim.anysdui.agent.AgentLimits){}[0]
+
+    final val isInBlock // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.isInBlock|{}isInBlock[0]
+        final fun <get-isInBlock>(): kotlin/Boolean // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.isInBlock.<get-isInBlock>|<get-isInBlock>(){}[0]
+    final val supportsStreaming // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.supportsStreaming|{}supportsStreaming[0]
+        final fun <get-supportsStreaming>(): kotlin/Boolean // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.supportsStreaming.<get-supportsStreaming>|<get-supportsStreaming>(){}[0]
+
+    final fun compile(kotlin/String): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage> // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.compile|compile(kotlin.String){}[0]
+    final fun decompile(kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>): kotlin/String // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.decompile|decompile(kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>){}[0]
+    final fun finishChunks(): kotlin.collections/List<dev.fediim.anysdui.agent.parser/ResponsePart> // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.finishChunks|finishChunks(){}[0]
+    final fun hasFormatContent(kotlin/String, kotlin/Boolean): kotlin/Boolean // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.hasFormatContent|hasFormatContent(kotlin.String;kotlin.Boolean){}[0]
+    final fun parseChunk(kotlin/String, kotlin/Boolean): kotlin.collections/List<dev.fediim.anysdui.agent.parser/ResponsePart> // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.parseChunk|parseChunk(kotlin.String;kotlin.Boolean){}[0]
+    final fun parseResponse(kotlin/String, kotlin/Boolean): kotlin.collections/List<dev.fediim.anysdui.agent.parser/ResponsePart> // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.parseResponse|parseResponse(kotlin.String;kotlin.Boolean){}[0]
+    final fun unwrap(kotlin/String): kotlin.collections/List<dev.fediim.anysdui.agent.parser/RawResponsePart> // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.unwrap|unwrap(kotlin.String){}[0]
+    final fun wrap(kotlin.collections/List<dev.fediim.anysdui.agent.parser/RawResponsePart>): kotlin/String // dev.fediim.anysdui.agent.format.directjson/DirectJsonParser.wrap|wrap(kotlin.collections.List<dev.fediim.anysdui.agent.parser.RawResponsePart>){}[0]
+}
+
+final class dev.fediim.anysdui.agent.format.directjson/DirectJsonPromptGenerator : dev.fediim.anysdui.agent.prompt/PromptGenerator { // dev.fediim.anysdui.agent.format.directjson/DirectJsonPromptGenerator|null[0]
+    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.validation.catalog/RcCatalog>, kotlin.collections/List<kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>> = ..., kotlin.collections/List<kotlin/String>? = ..., kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonObject> = ..., dev.fediim.anysdui.agent/AgentLimits = ..., dev.fediim.anysdui.agent.design/DesignGuides? = ..., dev.fediim.anysdui.protocol/AnysduiPlatform? = ...) // dev.fediim.anysdui.agent.format.directjson/DirectJsonPromptGenerator.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.validation.catalog.RcCatalog>;kotlin.collections.List<kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>>;kotlin.collections.List<kotlin.String>?;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonObject>;dev.fediim.anysdui.agent.AgentLimits;dev.fediim.anysdui.agent.design.DesignGuides?;dev.fediim.anysdui.protocol.AnysduiPlatform?){}[0]
+
+    final fun generate(): kotlin/String // dev.fediim.anysdui.agent.format.directjson/DirectJsonPromptGenerator.generate|generate(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.parser/A2uiParseException : kotlin/IllegalArgumentException { // dev.fediim.anysdui.agent.parser/A2uiParseException|null[0]
+    constructor <init>(kotlin/String) // dev.fediim.anysdui.agent.parser/A2uiParseException.<init>|<init>(kotlin.String){}[0]
+
+    final var partialResults // dev.fediim.anysdui.agent.parser/A2uiParseException.partialResults|{}partialResults[0]
+        final fun <get-partialResults>(): kotlin.collections/List<dev.fediim.anysdui.agent.parser/ResponsePart> // dev.fediim.anysdui.agent.parser/A2uiParseException.partialResults.<get-partialResults>|<get-partialResults>(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.parser/A2uiPart : dev.fediim.anysdui.agent.parser/ResponsePart { // dev.fediim.anysdui.agent.parser/A2uiPart|null[0]
+    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>, kotlin/Boolean = ...) // dev.fediim.anysdui.agent.parser/A2uiPart.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>;kotlin.Boolean){}[0]
+
+    final val a2ui // dev.fediim.anysdui.agent.parser/A2uiPart.a2ui|{}a2ui[0]
+        final fun <get-a2ui>(): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage> // dev.fediim.anysdui.agent.parser/A2uiPart.a2ui.<get-a2ui>|<get-a2ui>(){}[0]
+    final val isFinal // dev.fediim.anysdui.agent.parser/A2uiPart.isFinal|{}isFinal[0]
+        final fun <get-isFinal>(): kotlin/Boolean // dev.fediim.anysdui.agent.parser/A2uiPart.isFinal.<get-isFinal>|<get-isFinal>(){}[0]
+
+    final fun component1(): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage> // dev.fediim.anysdui.agent.parser/A2uiPart.component1|component1(){}[0]
+    final fun component2(): kotlin/Boolean // dev.fediim.anysdui.agent.parser/A2uiPart.component2|component2(){}[0]
+    final fun copy(kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage> = ..., kotlin/Boolean = ...): dev.fediim.anysdui.agent.parser/A2uiPart // dev.fediim.anysdui.agent.parser/A2uiPart.copy|copy(kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.agent.parser/A2uiPart.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.agent.parser/A2uiPart.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.agent.parser/A2uiPart.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.parser/ErrorPart : dev.fediim.anysdui.agent.parser/StreamPart { // dev.fediim.anysdui.agent.parser/ErrorPart|null[0]
+    constructor <init>(kotlin/Throwable) // dev.fediim.anysdui.agent.parser/ErrorPart.<init>|<init>(kotlin.Throwable){}[0]
+
+    final val error // dev.fediim.anysdui.agent.parser/ErrorPart.error|{}error[0]
+        final fun <get-error>(): kotlin/Throwable // dev.fediim.anysdui.agent.parser/ErrorPart.error.<get-error>|<get-error>(){}[0]
+
+    final fun component1(): kotlin/Throwable // dev.fediim.anysdui.agent.parser/ErrorPart.component1|component1(){}[0]
+    final fun copy(kotlin/Throwable = ...): dev.fediim.anysdui.agent.parser/ErrorPart // dev.fediim.anysdui.agent.parser/ErrorPart.copy|copy(kotlin.Throwable){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.agent.parser/ErrorPart.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.agent.parser/ErrorPart.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.agent.parser/ErrorPart.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.parser/RawA2uiPart : dev.fediim.anysdui.agent.parser/RawPart { // dev.fediim.anysdui.agent.parser/RawA2uiPart|null[0]
+    constructor <init>(kotlin/String) // dev.fediim.anysdui.agent.parser/RawA2uiPart.<init>|<init>(kotlin.String){}[0]
+
+    final val a2uiRaw // dev.fediim.anysdui.agent.parser/RawA2uiPart.a2uiRaw|{}a2uiRaw[0]
+        final fun <get-a2uiRaw>(): kotlin/String // dev.fediim.anysdui.agent.parser/RawA2uiPart.a2uiRaw.<get-a2uiRaw>|<get-a2uiRaw>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.agent.parser/RawA2uiPart.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): dev.fediim.anysdui.agent.parser/RawA2uiPart // dev.fediim.anysdui.agent.parser/RawA2uiPart.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.agent.parser/RawA2uiPart.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.agent.parser/RawA2uiPart.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.agent.parser/RawA2uiPart.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.parser/RawResponsePart { // dev.fediim.anysdui.agent.parser/RawResponsePart|null[0]
+    constructor <init>(dev.fediim.anysdui.agent.parser/RawPart, kotlin/Boolean = ...) // dev.fediim.anysdui.agent.parser/RawResponsePart.<init>|<init>(dev.fediim.anysdui.agent.parser.RawPart;kotlin.Boolean){}[0]
+
+    final val isFinal // dev.fediim.anysdui.agent.parser/RawResponsePart.isFinal|{}isFinal[0]
+        final fun <get-isFinal>(): kotlin/Boolean // dev.fediim.anysdui.agent.parser/RawResponsePart.isFinal.<get-isFinal>|<get-isFinal>(){}[0]
+    final val part // dev.fediim.anysdui.agent.parser/RawResponsePart.part|{}part[0]
+        final fun <get-part>(): dev.fediim.anysdui.agent.parser/RawPart // dev.fediim.anysdui.agent.parser/RawResponsePart.part.<get-part>|<get-part>(){}[0]
+
+    final fun component1(): dev.fediim.anysdui.agent.parser/RawPart // dev.fediim.anysdui.agent.parser/RawResponsePart.component1|component1(){}[0]
+    final fun component2(): kotlin/Boolean // dev.fediim.anysdui.agent.parser/RawResponsePart.component2|component2(){}[0]
+    final fun copy(dev.fediim.anysdui.agent.parser/RawPart = ..., kotlin/Boolean = ...): dev.fediim.anysdui.agent.parser/RawResponsePart // dev.fediim.anysdui.agent.parser/RawResponsePart.copy|copy(dev.fediim.anysdui.agent.parser.RawPart;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.agent.parser/RawResponsePart.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.agent.parser/RawResponsePart.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.agent.parser/RawResponsePart.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.parser/ReadPart : dev.fediim.anysdui.agent.parser/StreamPart { // dev.fediim.anysdui.agent.parser/ReadPart|null[0]
+    constructor <init>(dev.fediim.anysdui.agent.parser/ResponsePart) // dev.fediim.anysdui.agent.parser/ReadPart.<init>|<init>(dev.fediim.anysdui.agent.parser.ResponsePart){}[0]
+
+    final val part // dev.fediim.anysdui.agent.parser/ReadPart.part|{}part[0]
+        final fun <get-part>(): dev.fediim.anysdui.agent.parser/ResponsePart // dev.fediim.anysdui.agent.parser/ReadPart.part.<get-part>|<get-part>(){}[0]
+
+    final fun component1(): dev.fediim.anysdui.agent.parser/ResponsePart // dev.fediim.anysdui.agent.parser/ReadPart.component1|component1(){}[0]
+    final fun copy(dev.fediim.anysdui.agent.parser/ResponsePart = ...): dev.fediim.anysdui.agent.parser/ReadPart // dev.fediim.anysdui.agent.parser/ReadPart.copy|copy(dev.fediim.anysdui.agent.parser.ResponsePart){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.agent.parser/ReadPart.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.agent.parser/ReadPart.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.agent.parser/ReadPart.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.parser/TextPart : dev.fediim.anysdui.agent.parser/RawPart, dev.fediim.anysdui.agent.parser/ResponsePart { // dev.fediim.anysdui.agent.parser/TextPart|null[0]
+    constructor <init>(kotlin/String) // dev.fediim.anysdui.agent.parser/TextPart.<init>|<init>(kotlin.String){}[0]
+
+    final val text // dev.fediim.anysdui.agent.parser/TextPart.text|{}text[0]
+        final fun <get-text>(): kotlin/String // dev.fediim.anysdui.agent.parser/TextPart.text.<get-text>|<get-text>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.agent.parser/TextPart.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): dev.fediim.anysdui.agent.parser/TextPart // dev.fediim.anysdui.agent.parser/TextPart.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.agent.parser/TextPart.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.agent.parser/TextPart.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.agent.parser/TextPart.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.processor/A2uiContinuingResponseStream { // dev.fediim.anysdui.agent.processor/A2uiContinuingResponseStream|null[0]
+    final val isInBlock // dev.fediim.anysdui.agent.processor/A2uiContinuingResponseStream.isInBlock|{}isInBlock[0]
+        final fun <get-isInBlock>(): kotlin/Boolean // dev.fediim.anysdui.agent.processor/A2uiContinuingResponseStream.isInBlock.<get-isInBlock>|<get-isInBlock>(){}[0]
+
+    final fun accept(kotlin/String): kotlin.collections/List<dev.fediim.anysdui.agent.parser/StreamPart> // dev.fediim.anysdui.agent.processor/A2uiContinuingResponseStream.accept|accept(kotlin.String){}[0]
+    final fun finish(): kotlin.collections/List<dev.fediim.anysdui.agent.parser/StreamPart> // dev.fediim.anysdui.agent.processor/A2uiContinuingResponseStream.finish|finish(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.processor/A2uiGenerator { // dev.fediim.anysdui.agent.processor/A2uiGenerator|null[0]
+    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.agent.processor/CatalogConfig>, kotlin.collections/List<kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>> = ..., dev.fediim.anysdui.agent.format/InferenceFormatFactory = ..., kotlin/Boolean = ..., dev.fediim.anysdui.agent/AgentLimits = ...) // dev.fediim.anysdui.agent.processor/A2uiGenerator.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.agent.processor.CatalogConfig>;kotlin.collections.List<kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>>;dev.fediim.anysdui.agent.format.InferenceFormatFactory;kotlin.Boolean;dev.fediim.anysdui.agent.AgentLimits){}[0]
+
+    final fun createProcessor(dev.fediim.anysdui.agent.processor/A2uiRendererCapabilities, dev.fediim.anysdui.agent.format/InferenceFormatFactory? = ...): dev.fediim.anysdui.agent.processor/A2uiRequestProcessor // dev.fediim.anysdui.agent.processor/A2uiGenerator.createProcessor|createProcessor(dev.fediim.anysdui.agent.processor.A2uiRendererCapabilities;dev.fediim.anysdui.agent.format.InferenceFormatFactory?){}[0]
+}
+
+final class dev.fediim.anysdui.agent.processor/A2uiRendererCapabilities { // dev.fediim.anysdui.agent.processor/A2uiRendererCapabilities|null[0]
+    constructor <init>(kotlin.collections/List<kotlin/String>, kotlin.collections/List<kotlinx.serialization.json/JsonObject> = ...) // dev.fediim.anysdui.agent.processor/A2uiRendererCapabilities.<init>|<init>(kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlinx.serialization.json.JsonObject>){}[0]
+
+    final val inlineCatalogs // dev.fediim.anysdui.agent.processor/A2uiRendererCapabilities.inlineCatalogs|{}inlineCatalogs[0]
+        final fun <get-inlineCatalogs>(): kotlin.collections/List<kotlinx.serialization.json/JsonObject> // dev.fediim.anysdui.agent.processor/A2uiRendererCapabilities.inlineCatalogs.<get-inlineCatalogs>|<get-inlineCatalogs>(){}[0]
+    final val supportedCatalogIds // dev.fediim.anysdui.agent.processor/A2uiRendererCapabilities.supportedCatalogIds|{}supportedCatalogIds[0]
+        final fun <get-supportedCatalogIds>(): kotlin.collections/List<kotlin/String> // dev.fediim.anysdui.agent.processor/A2uiRendererCapabilities.supportedCatalogIds.<get-supportedCatalogIds>|<get-supportedCatalogIds>(){}[0]
+
+    final object Companion { // dev.fediim.anysdui.agent.processor/A2uiRendererCapabilities.Companion|null[0]
+        final fun fromJson(kotlin/String, dev.fediim.anysdui.agent/AgentLimits = ...): dev.fediim.anysdui.agent.processor/A2uiRendererCapabilities // dev.fediim.anysdui.agent.processor/A2uiRendererCapabilities.Companion.fromJson|fromJson(kotlin.String;dev.fediim.anysdui.agent.AgentLimits){}[0]
+    }
+}
+
+final class dev.fediim.anysdui.agent.processor/A2uiRequestProcessor { // dev.fediim.anysdui.agent.processor/A2uiRequestProcessor|null[0]
+    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.validation.catalog/RcCatalog>, kotlin.collections/List<kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>> = ..., dev.fediim.anysdui.agent.format/InferenceFormatFactory = ..., dev.fediim.anysdui.agent/AgentLimits = ...) // dev.fediim.anysdui.agent.processor/A2uiRequestProcessor.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.validation.catalog.RcCatalog>;kotlin.collections.List<kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>>;dev.fediim.anysdui.agent.format.InferenceFormatFactory;dev.fediim.anysdui.agent.AgentLimits){}[0]
+
+    final val activeCatalogs // dev.fediim.anysdui.agent.processor/A2uiRequestProcessor.activeCatalogs|{}activeCatalogs[0]
+        final fun <get-activeCatalogs>(): kotlin.collections/List<dev.fediim.anysdui.validation.catalog/RcCatalog> // dev.fediim.anysdui.agent.processor/A2uiRequestProcessor.activeCatalogs.<get-activeCatalogs>|<get-activeCatalogs>(){}[0]
+    final val examples // dev.fediim.anysdui.agent.processor/A2uiRequestProcessor.examples|{}examples[0]
+        final fun <get-examples>(): kotlin.collections/List<kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>> // dev.fediim.anysdui.agent.processor/A2uiRequestProcessor.examples.<get-examples>|<get-examples>(){}[0]
+    final val promptSnippet // dev.fediim.anysdui.agent.processor/A2uiRequestProcessor.promptSnippet|{}promptSnippet[0]
+        final fun <get-promptSnippet>(): kotlin/String // dev.fediim.anysdui.agent.processor/A2uiRequestProcessor.promptSnippet.<get-promptSnippet>|<get-promptSnippet>(){}[0]
+
+    final fun createContinuingStream(): dev.fediim.anysdui.agent.processor/A2uiContinuingResponseStream // dev.fediim.anysdui.agent.processor/A2uiRequestProcessor.createContinuingStream|createContinuingStream(){}[0]
+    final fun createStream(): dev.fediim.anysdui.agent.processor/A2uiResponseStream // dev.fediim.anysdui.agent.processor/A2uiRequestProcessor.createStream|createStream(){}[0]
+    final fun parseResponse(kotlin/String): kotlin.collections/List<dev.fediim.anysdui.agent.parser/ResponsePart> // dev.fediim.anysdui.agent.processor/A2uiRequestProcessor.parseResponse|parseResponse(kotlin.String){}[0]
+}
+
+final class dev.fediim.anysdui.agent.processor/A2uiResponseStream { // dev.fediim.anysdui.agent.processor/A2uiResponseStream|null[0]
+    final val isInBlock // dev.fediim.anysdui.agent.processor/A2uiResponseStream.isInBlock|{}isInBlock[0]
+        final fun <get-isInBlock>(): kotlin/Boolean // dev.fediim.anysdui.agent.processor/A2uiResponseStream.isInBlock.<get-isInBlock>|<get-isInBlock>(){}[0]
+
+    final fun accept(kotlin/String): kotlin.collections/List<dev.fediim.anysdui.agent.parser/ResponsePart> // dev.fediim.anysdui.agent.processor/A2uiResponseStream.accept|accept(kotlin.String){}[0]
+    final fun finish(): kotlin.collections/List<dev.fediim.anysdui.agent.parser/ResponsePart> // dev.fediim.anysdui.agent.processor/A2uiResponseStream.finish|finish(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.processor/CatalogConfig { // dev.fediim.anysdui.agent.processor/CatalogConfig|null[0]
+    constructor <init>(dev.fediim.anysdui.validation.catalog/RcCatalog, kotlin.collections/List<dev.fediim.anysdui.agent.catalog/CatalogTransformer> = ...) // dev.fediim.anysdui.agent.processor/CatalogConfig.<init>|<init>(dev.fediim.anysdui.validation.catalog.RcCatalog;kotlin.collections.List<dev.fediim.anysdui.agent.catalog.CatalogTransformer>){}[0]
+
+    final val catalog // dev.fediim.anysdui.agent.processor/CatalogConfig.catalog|{}catalog[0]
+        final fun <get-catalog>(): dev.fediim.anysdui.validation.catalog/RcCatalog // dev.fediim.anysdui.agent.processor/CatalogConfig.catalog.<get-catalog>|<get-catalog>(){}[0]
+    final val transformedCatalog // dev.fediim.anysdui.agent.processor/CatalogConfig.transformedCatalog|{}transformedCatalog[0]
+        final fun <get-transformedCatalog>(): dev.fediim.anysdui.validation.catalog/RcCatalog // dev.fediim.anysdui.agent.processor/CatalogConfig.transformedCatalog.<get-transformedCatalog>|<get-transformedCatalog>(){}[0]
+    final val transformers // dev.fediim.anysdui.agent.processor/CatalogConfig.transformers|{}transformers[0]
+        final fun <get-transformers>(): kotlin.collections/List<dev.fediim.anysdui.agent.catalog/CatalogTransformer> // dev.fediim.anysdui.agent.processor/CatalogConfig.transformers.<get-transformers>|<get-transformers>(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.skill/SkillGenerator { // dev.fediim.anysdui.agent.skill/SkillGenerator|null[0]
+    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.validation.catalog/RcCatalog>, kotlin.collections/List<kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>> = ..., kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonObject> = ..., kotlin/Boolean = ..., dev.fediim.anysdui.agent/AgentLimits = ...) // dev.fediim.anysdui.agent.skill/SkillGenerator.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.validation.catalog.RcCatalog>;kotlin.collections.List<kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>>;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonObject>;kotlin.Boolean;dev.fediim.anysdui.agent.AgentLimits){}[0]
+
+    final fun generate(): kotlin.collections/Map<kotlin/String, kotlin/String> // dev.fediim.anysdui.agent.skill/SkillGenerator.generate|generate(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.validation/A2uiValidationException : kotlin/IllegalArgumentException { // dev.fediim.anysdui.agent.validation/A2uiValidationException|null[0]
+    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiError>, kotlin.collections/List<dev.fediim.anysdui.agent.validation/ModelReadableError> = ...) // dev.fediim.anysdui.agent.validation/A2uiValidationException.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiError>;kotlin.collections.List<dev.fediim.anysdui.agent.validation.ModelReadableError>){}[0]
+
+    final val errors // dev.fediim.anysdui.agent.validation/A2uiValidationException.errors|{}errors[0]
+        final fun <get-errors>(): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiError> // dev.fediim.anysdui.agent.validation/A2uiValidationException.errors.<get-errors>|<get-errors>(){}[0]
+    final val readable // dev.fediim.anysdui.agent.validation/A2uiValidationException.readable|{}readable[0]
+        final fun <get-readable>(): kotlin.collections/List<dev.fediim.anysdui.agent.validation/ModelReadableError> // dev.fediim.anysdui.agent.validation/A2uiValidationException.readable.<get-readable>|<get-readable>(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.validation/AgentMessageValidator { // dev.fediim.anysdui.agent.validation/AgentMessageValidator|null[0]
+    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.validation.catalog/RcCatalog>, dev.fediim.anysdui.agent/AgentLimits = ...) // dev.fediim.anysdui.agent.validation/AgentMessageValidator.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.validation.catalog.RcCatalog>;dev.fediim.anysdui.agent.AgentLimits){}[0]
+
+    final var advisories // dev.fediim.anysdui.agent.validation/AgentMessageValidator.advisories|{}advisories[0]
+        final fun <get-advisories>(): kotlin.collections/List<dev.fediim.anysdui.agent.validation/LintFinding> // dev.fediim.anysdui.agent.validation/AgentMessageValidator.advisories.<get-advisories>|<get-advisories>(){}[0]
+
+    final fun validate(kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiError> // dev.fediim.anysdui.agent.validation/AgentMessageValidator.validate|validate(kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>){}[0]
+    final fun validateReadable(kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>): kotlin.collections/List<dev.fediim.anysdui.agent.validation/ModelReadableError> // dev.fediim.anysdui.agent.validation/AgentMessageValidator.validateReadable|validateReadable(kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>){}[0]
+}
+
+final class dev.fediim.anysdui.agent.validation/AstCanonicalizer { // dev.fediim.anysdui.agent.validation/AstCanonicalizer|null[0]
+    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.validation/CatalogValidator>, dev.fediim.anysdui.agent/AgentLimits = ...) // dev.fediim.anysdui.agent.validation/AstCanonicalizer.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.validation.CatalogValidator>;dev.fediim.anysdui.agent.AgentLimits){}[0]
+
+    final fun canonicalize(kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage> // dev.fediim.anysdui.agent.validation/AstCanonicalizer.canonicalize|canonicalize(kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>){}[0]
+    final fun canonicalize(kotlin.collections/List<kotlinx.serialization.json/JsonObject>, kotlin/String?, kotlin.collections/Set<kotlin/String> = ...): kotlin.collections/List<kotlinx.serialization.json/JsonObject> // dev.fediim.anysdui.agent.validation/AstCanonicalizer.canonicalize|canonicalize(kotlin.collections.List<kotlinx.serialization.json.JsonObject>;kotlin.String?;kotlin.collections.Set<kotlin.String>){}[0]
+}
+
+final class dev.fediim.anysdui.agent.validation/LintFinding { // dev.fediim.anysdui.agent.validation/LintFinding|null[0]
+    constructor <init>(kotlin/String, dev.fediim.anysdui.agent.validation/LintSeverity, kotlin/String, kotlin/String, kotlin/String) // dev.fediim.anysdui.agent.validation/LintFinding.<init>|<init>(kotlin.String;dev.fediim.anysdui.agent.validation.LintSeverity;kotlin.String;kotlin.String;kotlin.String){}[0]
+
+    final val code // dev.fediim.anysdui.agent.validation/LintFinding.code|{}code[0]
+        final fun <get-code>(): kotlin/String // dev.fediim.anysdui.agent.validation/LintFinding.code.<get-code>|<get-code>(){}[0]
+    final val hint // dev.fediim.anysdui.agent.validation/LintFinding.hint|{}hint[0]
+        final fun <get-hint>(): kotlin/String // dev.fediim.anysdui.agent.validation/LintFinding.hint.<get-hint>|<get-hint>(){}[0]
+    final val jsonPointer // dev.fediim.anysdui.agent.validation/LintFinding.jsonPointer|{}jsonPointer[0]
+        final fun <get-jsonPointer>(): kotlin/String // dev.fediim.anysdui.agent.validation/LintFinding.jsonPointer.<get-jsonPointer>|<get-jsonPointer>(){}[0]
+    final val message // dev.fediim.anysdui.agent.validation/LintFinding.message|{}message[0]
+        final fun <get-message>(): kotlin/String // dev.fediim.anysdui.agent.validation/LintFinding.message.<get-message>|<get-message>(){}[0]
+    final val severity // dev.fediim.anysdui.agent.validation/LintFinding.severity|{}severity[0]
+        final fun <get-severity>(): dev.fediim.anysdui.agent.validation/LintSeverity // dev.fediim.anysdui.agent.validation/LintFinding.severity.<get-severity>|<get-severity>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.agent.validation/LintFinding.component1|component1(){}[0]
+    final fun component2(): dev.fediim.anysdui.agent.validation/LintSeverity // dev.fediim.anysdui.agent.validation/LintFinding.component2|component2(){}[0]
+    final fun component3(): kotlin/String // dev.fediim.anysdui.agent.validation/LintFinding.component3|component3(){}[0]
+    final fun component4(): kotlin/String // dev.fediim.anysdui.agent.validation/LintFinding.component4|component4(){}[0]
+    final fun component5(): kotlin/String // dev.fediim.anysdui.agent.validation/LintFinding.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., dev.fediim.anysdui.agent.validation/LintSeverity = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): dev.fediim.anysdui.agent.validation/LintFinding // dev.fediim.anysdui.agent.validation/LintFinding.copy|copy(kotlin.String;dev.fediim.anysdui.agent.validation.LintSeverity;kotlin.String;kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.agent.validation/LintFinding.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.agent.validation/LintFinding.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.agent.validation/LintFinding.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.validation/ModelReadableError { // dev.fediim.anysdui.agent.validation/ModelReadableError|null[0]
+    constructor <init>(kotlin/String, dev.fediim.anysdui.agent.validation/ModelErrorKind, kotlin/String, kotlin.collections/List<kotlin/String>? = ..., kotlin/String? = ..., kotlin/String? = ...) // dev.fediim.anysdui.agent.validation/ModelReadableError.<init>|<init>(kotlin.String;dev.fediim.anysdui.agent.validation.ModelErrorKind;kotlin.String;kotlin.collections.List<kotlin.String>?;kotlin.String?;kotlin.String?){}[0]
+
+    final val allowed // dev.fediim.anysdui.agent.validation/ModelReadableError.allowed|{}allowed[0]
+        final fun <get-allowed>(): kotlin.collections/List<kotlin/String>? // dev.fediim.anysdui.agent.validation/ModelReadableError.allowed.<get-allowed>|<get-allowed>(){}[0]
+    final val expected // dev.fediim.anysdui.agent.validation/ModelReadableError.expected|{}expected[0]
+        final fun <get-expected>(): kotlin/String // dev.fediim.anysdui.agent.validation/ModelReadableError.expected.<get-expected>|<get-expected>(){}[0]
+    final val hint // dev.fediim.anysdui.agent.validation/ModelReadableError.hint|{}hint[0]
+        final fun <get-hint>(): kotlin/String? // dev.fediim.anysdui.agent.validation/ModelReadableError.hint.<get-hint>|<get-hint>(){}[0]
+    final val kind // dev.fediim.anysdui.agent.validation/ModelReadableError.kind|{}kind[0]
+        final fun <get-kind>(): dev.fediim.anysdui.agent.validation/ModelErrorKind // dev.fediim.anysdui.agent.validation/ModelReadableError.kind.<get-kind>|<get-kind>(){}[0]
+    final val path // dev.fediim.anysdui.agent.validation/ModelReadableError.path|{}path[0]
+        final fun <get-path>(): kotlin/String // dev.fediim.anysdui.agent.validation/ModelReadableError.path.<get-path>|<get-path>(){}[0]
+    final val unknownName // dev.fediim.anysdui.agent.validation/ModelReadableError.unknownName|{}unknownName[0]
+        final fun <get-unknownName>(): kotlin/String? // dev.fediim.anysdui.agent.validation/ModelReadableError.unknownName.<get-unknownName>|<get-unknownName>(){}[0]
+
+    final fun component1(): kotlin/String // dev.fediim.anysdui.agent.validation/ModelReadableError.component1|component1(){}[0]
+    final fun component2(): dev.fediim.anysdui.agent.validation/ModelErrorKind // dev.fediim.anysdui.agent.validation/ModelReadableError.component2|component2(){}[0]
+    final fun component3(): kotlin/String // dev.fediim.anysdui.agent.validation/ModelReadableError.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/List<kotlin/String>? // dev.fediim.anysdui.agent.validation/ModelReadableError.component4|component4(){}[0]
+    final fun component5(): kotlin/String? // dev.fediim.anysdui.agent.validation/ModelReadableError.component5|component5(){}[0]
+    final fun component6(): kotlin/String? // dev.fediim.anysdui.agent.validation/ModelReadableError.component6|component6(){}[0]
+    final fun copy(kotlin/String = ..., dev.fediim.anysdui.agent.validation/ModelErrorKind = ..., kotlin/String = ..., kotlin.collections/List<kotlin/String>? = ..., kotlin/String? = ..., kotlin/String? = ...): dev.fediim.anysdui.agent.validation/ModelReadableError // dev.fediim.anysdui.agent.validation/ModelReadableError.copy|copy(kotlin.String;dev.fediim.anysdui.agent.validation.ModelErrorKind;kotlin.String;kotlin.collections.List<kotlin.String>?;kotlin.String?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.agent.validation/ModelReadableError.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.agent.validation/ModelReadableError.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.agent.validation/ModelReadableError.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.agent.validation/SurfaceLinter { // dev.fediim.anysdui.agent.validation/SurfaceLinter|null[0]
+    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.validation/CatalogValidator>, dev.fediim.anysdui.agent/AgentLimits = ...) // dev.fediim.anysdui.agent.validation/SurfaceLinter.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.validation.CatalogValidator>;dev.fediim.anysdui.agent.AgentLimits){}[0]
+
+    final fun lint(kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage>): kotlin.collections/List<dev.fediim.anysdui.agent.validation/LintFinding> // dev.fediim.anysdui.agent.validation/SurfaceLinter.lint|lint(kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiMessage>){}[0]
+
+    final object Companion { // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion|null[0]
+        final const val BINDING_TYPE_MISMATCH // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.BINDING_TYPE_MISMATCH|{}BINDING_TYPE_MISMATCH[0]
+            final fun <get-BINDING_TYPE_MISMATCH>(): kotlin/String // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.BINDING_TYPE_MISMATCH.<get-BINDING_TYPE_MISMATCH>|<get-BINDING_TYPE_MISMATCH>(){}[0]
+        final const val DANGLING_DATA_PATH // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.DANGLING_DATA_PATH|{}DANGLING_DATA_PATH[0]
+            final fun <get-DANGLING_DATA_PATH>(): kotlin/String // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.DANGLING_DATA_PATH.<get-DANGLING_DATA_PATH>|<get-DANGLING_DATA_PATH>(){}[0]
+        final const val DOUBLE_CONTAINER_PADDING // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.DOUBLE_CONTAINER_PADDING|{}DOUBLE_CONTAINER_PADDING[0]
+            final fun <get-DOUBLE_CONTAINER_PADDING>(): kotlin/String // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.DOUBLE_CONTAINER_PADDING.<get-DOUBLE_CONTAINER_PADDING>|<get-DOUBLE_CONTAINER_PADDING>(){}[0]
+        final const val INDEX_OUTSIDE_TEMPLATE // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.INDEX_OUTSIDE_TEMPLATE|{}INDEX_OUTSIDE_TEMPLATE[0]
+            final fun <get-INDEX_OUTSIDE_TEMPLATE>(): kotlin/String // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.INDEX_OUTSIDE_TEMPLATE.<get-INDEX_OUTSIDE_TEMPLATE>|<get-INDEX_OUTSIDE_TEMPLATE>(){}[0]
+        final const val MISSING_ROOT // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.MISSING_ROOT|{}MISSING_ROOT[0]
+            final fun <get-MISSING_ROOT>(): kotlin/String // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.MISSING_ROOT.<get-MISSING_ROOT>|<get-MISSING_ROOT>(){}[0]
+        final const val MODAL_TRIGGER_REDUNDANT_ACTION // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.MODAL_TRIGGER_REDUNDANT_ACTION|{}MODAL_TRIGGER_REDUNDANT_ACTION[0]
+            final fun <get-MODAL_TRIGGER_REDUNDANT_ACTION>(): kotlin/String // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.MODAL_TRIGGER_REDUNDANT_ACTION.<get-MODAL_TRIGGER_REDUNDANT_ACTION>|<get-MODAL_TRIGGER_REDUNDANT_ACTION>(){}[0]
+        final const val NESTED_PROPERTIES_WRAPPER // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.NESTED_PROPERTIES_WRAPPER|{}NESTED_PROPERTIES_WRAPPER[0]
+            final fun <get-NESTED_PROPERTIES_WRAPPER>(): kotlin/String // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.NESTED_PROPERTIES_WRAPPER.<get-NESTED_PROPERTIES_WRAPPER>|<get-NESTED_PROPERTIES_WRAPPER>(){}[0]
+        final const val PADDING_BEFORE_DECORATION // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.PADDING_BEFORE_DECORATION|{}PADDING_BEFORE_DECORATION[0]
+            final fun <get-PADDING_BEFORE_DECORATION>(): kotlin/String // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.PADDING_BEFORE_DECORATION.<get-PADDING_BEFORE_DECORATION>|<get-PADDING_BEFORE_DECORATION>(){}[0]
+        final const val PLACEHOLDER_URL // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.PLACEHOLDER_URL|{}PLACEHOLDER_URL[0]
+            final fun <get-PLACEHOLDER_URL>(): kotlin/String // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.PLACEHOLDER_URL.<get-PLACEHOLDER_URL>|<get-PLACEHOLDER_URL>(){}[0]
+        final const val RAW_MARKDOWN_IN_TEXT // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.RAW_MARKDOWN_IN_TEXT|{}RAW_MARKDOWN_IN_TEXT[0]
+            final fun <get-RAW_MARKDOWN_IN_TEXT>(): kotlin/String // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.RAW_MARKDOWN_IN_TEXT.<get-RAW_MARKDOWN_IN_TEXT>|<get-RAW_MARKDOWN_IN_TEXT>(){}[0]
+        final const val UNBOUND_FORM_INPUTS // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.UNBOUND_FORM_INPUTS|{}UNBOUND_FORM_INPUTS[0]
+            final fun <get-UNBOUND_FORM_INPUTS>(): kotlin/String // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.UNBOUND_FORM_INPUTS.<get-UNBOUND_FORM_INPUTS>|<get-UNBOUND_FORM_INPUTS>(){}[0]
+        final const val UNUSED_DATA_MODEL_KEY // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.UNUSED_DATA_MODEL_KEY|{}UNUSED_DATA_MODEL_KEY[0]
+            final fun <get-UNUSED_DATA_MODEL_KEY>(): kotlin/String // dev.fediim.anysdui.agent.validation/SurfaceLinter.Companion.UNUSED_DATA_MODEL_KEY.<get-UNUSED_DATA_MODEL_KEY>|<get-UNUSED_DATA_MODEL_KEY>(){}[0]
+    }
+}
+
+final class dev.fediim.anysdui.agent/AgentLimits { // dev.fediim.anysdui.agent/AgentLimits|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...) // dev.fediim.anysdui.agent/AgentLimits.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+
+    final val maxBlockChars // dev.fediim.anysdui.agent/AgentLimits.maxBlockChars|{}maxBlockChars[0]
+        final fun <get-maxBlockChars>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxBlockChars.<get-maxBlockChars>|<get-maxBlockChars>(){}[0]
+    final val maxCapabilitiesChars // dev.fediim.anysdui.agent/AgentLimits.maxCapabilitiesChars|{}maxCapabilitiesChars[0]
+        final fun <get-maxCapabilitiesChars>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxCapabilitiesChars.<get-maxCapabilitiesChars>|<get-maxCapabilitiesChars>(){}[0]
+    final val maxCatalogFileChars // dev.fediim.anysdui.agent/AgentLimits.maxCatalogFileChars|{}maxCatalogFileChars[0]
+        final fun <get-maxCatalogFileChars>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxCatalogFileChars.<get-maxCatalogFileChars>|<get-maxCatalogFileChars>(){}[0]
+    final val maxComponentsPerSurface // dev.fediim.anysdui.agent/AgentLimits.maxComponentsPerSurface|{}maxComponentsPerSurface[0]
+        final fun <get-maxComponentsPerSurface>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxComponentsPerSurface.<get-maxComponentsPerSurface>|<get-maxComponentsPerSurface>(){}[0]
+    final val maxDesignGuideChars // dev.fediim.anysdui.agent/AgentLimits.maxDesignGuideChars|{}maxDesignGuideChars[0]
+        final fun <get-maxDesignGuideChars>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxDesignGuideChars.<get-maxDesignGuideChars>|<get-maxDesignGuideChars>(){}[0]
+    final val maxEchoedValueChars // dev.fediim.anysdui.agent/AgentLimits.maxEchoedValueChars|{}maxEchoedValueChars[0]
+        final fun <get-maxEchoedValueChars>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxEchoedValueChars.<get-maxEchoedValueChars>|<get-maxEchoedValueChars>(){}[0]
+    final val maxInlineCatalogs // dev.fediim.anysdui.agent/AgentLimits.maxInlineCatalogs|{}maxInlineCatalogs[0]
+        final fun <get-maxInlineCatalogs>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxInlineCatalogs.<get-maxInlineCatalogs>|<get-maxInlineCatalogs>(){}[0]
+    final val maxJsonDepth // dev.fediim.anysdui.agent/AgentLimits.maxJsonDepth|{}maxJsonDepth[0]
+        final fun <get-maxJsonDepth>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxJsonDepth.<get-maxJsonDepth>|<get-maxJsonDepth>(){}[0]
+    final val maxMessagesPerResponse // dev.fediim.anysdui.agent/AgentLimits.maxMessagesPerResponse|{}maxMessagesPerResponse[0]
+        final fun <get-maxMessagesPerResponse>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxMessagesPerResponse.<get-maxMessagesPerResponse>|<get-maxMessagesPerResponse>(){}[0]
+    final val maxPromptChars // dev.fediim.anysdui.agent/AgentLimits.maxPromptChars|{}maxPromptChars[0]
+        final fun <get-maxPromptChars>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxPromptChars.<get-maxPromptChars>|<get-maxPromptChars>(){}[0]
+    final val maxRepairHintChars // dev.fediim.anysdui.agent/AgentLimits.maxRepairHintChars|{}maxRepairHintChars[0]
+        final fun <get-maxRepairHintChars>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxRepairHintChars.<get-maxRepairHintChars>|<get-maxRepairHintChars>(){}[0]
+    final val maxReportedErrors // dev.fediim.anysdui.agent/AgentLimits.maxReportedErrors|{}maxReportedErrors[0]
+        final fun <get-maxReportedErrors>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxReportedErrors.<get-maxReportedErrors>|<get-maxReportedErrors>(){}[0]
+    final val maxResponseChars // dev.fediim.anysdui.agent/AgentLimits.maxResponseChars|{}maxResponseChars[0]
+        final fun <get-maxResponseChars>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxResponseChars.<get-maxResponseChars>|<get-maxResponseChars>(){}[0]
+    final val maxSurfaces // dev.fediim.anysdui.agent/AgentLimits.maxSurfaces|{}maxSurfaces[0]
+        final fun <get-maxSurfaces>(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.maxSurfaces.<get-maxSurfaces>|<get-maxSurfaces>(){}[0]
+
+    final fun component1(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component1|component1(){}[0]
+    final fun component10(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component10|component10(){}[0]
+    final fun component11(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component11|component11(){}[0]
+    final fun component12(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component12|component12(){}[0]
+    final fun component13(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component13|component13(){}[0]
+    final fun component14(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component14|component14(){}[0]
+    final fun component2(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component4|component4(){}[0]
+    final fun component5(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component5|component5(){}[0]
+    final fun component6(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component6|component6(){}[0]
+    final fun component7(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component7|component7(){}[0]
+    final fun component8(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component8|component8(){}[0]
+    final fun component9(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.component9|component9(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...): dev.fediim.anysdui.agent/AgentLimits // dev.fediim.anysdui.agent/AgentLimits.copy|copy(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.agent/AgentLimits.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.agent/AgentLimits.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.agent/AgentLimits.toString|toString(){}[0]
+}
+
+final const val dev.fediim.anysdui.agent.validation/REPAIR_FRAME // dev.fediim.anysdui.agent.validation/REPAIR_FRAME|{}REPAIR_FRAME[0]
+    final fun <get-REPAIR_FRAME>(): kotlin/String // dev.fediim.anysdui.agent.validation/REPAIR_FRAME.<get-REPAIR_FRAME>|<get-REPAIR_FRAME>(){}[0]
+final const val dev.fediim.anysdui.agent.validation/VALIDATOR_FAULT // dev.fediim.anysdui.agent.validation/VALIDATOR_FAULT|{}VALIDATOR_FAULT[0]
+    final fun <get-VALIDATOR_FAULT>(): kotlin/String // dev.fediim.anysdui.agent.validation/VALIDATOR_FAULT.<get-VALIDATOR_FAULT>|<get-VALIDATOR_FAULT>(){}[0]
+
+final val dev.fediim.anysdui.agent.format.directjson/protocolReferencedDocuments // dev.fediim.anysdui.agent.format.directjson/protocolReferencedDocuments|{}protocolReferencedDocuments[0]
+    final fun <get-protocolReferencedDocuments>(): kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonObject> // dev.fediim.anysdui.agent.format.directjson/protocolReferencedDocuments.<get-protocolReferencedDocuments>|<get-protocolReferencedDocuments>(){}[0]
+
+final fun (dev.fediim.anysdui.agent.design/DesignGuides).dev.fediim.anysdui.agent.design/section(dev.fediim.anysdui.protocol/AnysduiPlatform?): kotlin/String // dev.fediim.anysdui.agent.design/section|section@dev.fediim.anysdui.agent.design.DesignGuides(dev.fediim.anysdui.protocol.AnysduiPlatform?){}[0]
+final fun (dev.fediim.anysdui.agent.validation/LintFinding).dev.fediim.anysdui.agent.validation/toModelReadableError(): dev.fediim.anysdui.agent.validation/ModelReadableError // dev.fediim.anysdui.agent.validation/toModelReadableError|toModelReadableError@dev.fediim.anysdui.agent.validation.LintFinding(){}[0]
+final fun (kotlin.collections/List<dev.fediim.anysdui.agent.validation/ModelReadableError>).dev.fediim.anysdui.agent.validation/toPromptText(dev.fediim.anysdui.agent/AgentLimits = ..., kotlin/String = ...): kotlin/String // dev.fediim.anysdui.agent.validation/toPromptText|toPromptText@kotlin.collections.List<dev.fediim.anysdui.agent.validation.ModelReadableError>(dev.fediim.anysdui.agent.AgentLimits;kotlin.String){}[0]
+final fun (kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiError>).dev.fediim.anysdui.agent.validation/toPromptText(dev.fediim.anysdui.agent/AgentLimits = ...): kotlin/String // dev.fediim.anysdui.agent.validation/toPromptText|toPromptText@kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiError>(dev.fediim.anysdui.agent.AgentLimits){}[0]
+final fun dev.fediim.anysdui.agent.design/withoutFrontMatter(kotlin/String): kotlin/String // dev.fediim.anysdui.agent.design/withoutFrontMatter|withoutFrontMatter(kotlin.String){}[0]
+final fun dev.fediim.anysdui.agent.processor/resolveCatalogs(kotlin.collections/List<dev.fediim.anysdui.agent.processor/CatalogConfig>, dev.fediim.anysdui.agent.processor/A2uiRendererCapabilities?, kotlin/Boolean = ..., dev.fediim.anysdui.agent/AgentLimits = ...): kotlin.collections/List<dev.fediim.anysdui.validation.catalog/RcCatalog> // dev.fediim.anysdui.agent.processor/resolveCatalogs|resolveCatalogs(kotlin.collections.List<dev.fediim.anysdui.agent.processor.CatalogConfig>;dev.fediim.anysdui.agent.processor.A2uiRendererCapabilities?;kotlin.Boolean;dev.fediim.anysdui.agent.AgentLimits){}[0]
+final fun dev.fediim.anysdui.agent.validation/classifyComponentErrors(kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiError.Validation>, kotlin.collections/List<kotlinx.serialization.json/JsonObject>, kotlin.collections/List<dev.fediim.anysdui.validation/CatalogValidator>, kotlin/String?, dev.fediim.anysdui.agent/AgentLimits = ...): kotlin.collections/List<dev.fediim.anysdui.agent.validation/ModelReadableError> // dev.fediim.anysdui.agent.validation/classifyComponentErrors|classifyComponentErrors(kotlin.collections.List<dev.fediim.anysdui.protocol.A2uiError.Validation>;kotlin.collections.List<kotlinx.serialization.json.JsonObject>;kotlin.collections.List<dev.fediim.anysdui.validation.CatalogValidator>;kotlin.String?;dev.fediim.anysdui.agent.AgentLimits){}[0]

@@ -1,0 +1,25 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "SendMessage",
+  "params": {
+    "message": {
+      "messageId": "msg-1",
+      "role": "ROLE_USER",
+      "parts": [
+        {
+          "text": "counter"
+        }
+      ],
+      "metadata": {
+        "a2uiRendererCapabilities": {
+          "1.0": {
+            "supportedCatalogIds": [
+              "urn:anysdui:sample-designsystem:1.0.0"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

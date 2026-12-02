@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "callAgentFunction": {
+    "surfaceId": "surf_profile",
+    "functionCallId": "agent_call_0",
+    "callFunction": {
+      "@call": "lookupAddress",
+      "args": {
+        "postcode": "SW1A 1AA"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "updateDataModel": {
+    "surfaceId": "surf_profile",
+    "path": "/counter/value",
+    "value": 1
+  }
+}

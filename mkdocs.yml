@@ -1,0 +1,155 @@
+site_name: AnySDUI
+site_description: Type-safe, multiplatform, and agent-drivable Server-Driven UI (SDUI) framework for Compose Multiplatform.
+site_author: AnySDUI Team
+
+theme:
+  name: material
+  custom_dir: docs-theme
+  logo: assets/brand/brickbot-pink.svg
+  favicon: assets/brand/brickbot-pink.svg
+  font:
+    text: Figtree
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.path
+    - navigation.footer
+    - navigation.top
+    - navigation.instant
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.copy
+    - content.code.annotate
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_style: github-dark
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      check_paths: true
+  - admonition
+  - toc:
+      permalink: true
+  - attr_list
+  - md_in_html
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/anysdui.css
+
+nav:
+  - Get started:
+    - get-started/index.md
+    - Overview: index.md
+    - Install: get-started/install.md
+    - Run with Docker: get-started/docker.md
+    - Quickstart: get-started/quickstart.md
+    - How it works: get-started/how-it-works.md
+    - Samples: get-started/samples.md
+    - Tutorials:
+      - Design-system chatbot: tutorials/design-system-chatbot.md
+  - Guides:
+    - guides/index.md
+    - Build your catalog:
+      - Annotate components: guides/catalog/annotate-components.md
+      - Generate the catalog: guides/catalog/generate-catalog.md
+      - Manual catalog (code-first): guides/catalog/manual-catalog.md
+      - Design tokens: guides/catalog/design-tokens.md
+      - Theming: guides/catalog/theming.md
+      - Testing: guides/catalog/testing.md
+    - Render on the client:
+      - Render a surface: guides/client/render-a-surface.md
+      - Multiple catalogs: guides/client/multiple-catalogs.md
+    - Catalogs:
+      - Foundation: guides/catalogs/foundation.md
+      - Material: guides/catalogs/material.md
+      - Material3: guides/catalogs/material3.md
+      - Basic: guides/catalogs/basic.md
+      - Charts: guides/catalogs/charts.md
+      - Cupertino: guides/catalogs/cupertino.md
+      - Markdown: guides/catalogs/markdown.md
+      - 3D: guides/catalogs/3d.md
+      - XR: guides/catalogs/xr.md
+      - MCP: guides/catalogs/mcp.md
+      - Media: guides/catalogs/media.md
+    - Agent SDK:
+      - Kotlin agent SDK: agent-sdk/index.md
+      - Integrating agents: agent-sdk/integration.md
+    - Tools:
+      - Playground: guides/tools/playground.md
+    - Test and release:
+      - Conformance suites: guides/release/conformance-suites.md
+      - Publish the libraries: guides/release/publishing.md
+  - Reference:
+    - reference/index.md
+    - Protocol:
+      - reference/protocol/index.md
+      - Handshake: reference/protocol/handshake.md
+      - Transport security: reference/protocol/transport-security.md
+      - Messages: reference/protocol/messages.md
+      - Data binding: reference/protocol/data-binding.md
+      - Actions and checks: reference/protocol/actions-and-checks.md
+      - Modifiers: reference/protocol/modifiers.md
+      - Theme references: reference/protocol/theme-references.md
+      - Themes and states: reference/protocol/themes-and-states.md
+      - Motion: reference/protocol/motion.md
+      - Catalog gates: reference/protocol/catalog-gates.md
+    - A2UI conformance: reference/a2ui-conformance.md
+    - Design guides: reference/design-guides.md
+    - API reference: reference/api.md
+  - Project:
+    - project/index.md
+    - Roadmap: roadmap.md
+    - Development: project/development.md
+    - Contributing to the docs: project/contributing-docs.md
+    - RFCs:
+      - rfc/index.md
+      - "RFC-0001 · 3D Model Rendering": rfc/0001-3d-model-rendering.md
+      - "RFC-0002 · Theming, Styling and States": rfc/0002-theming-styling-and-states.md
+      - "RFC-0003 · LLM-grade Catalogs": rfc/0003-llm-grade-catalogs.md
+      - "RFC-0004 · A2UI v1.0 Conformance, A2A and LLM-fast Catalogs": rfc/0004-a2ui-v1-conformance-and-a2a.md
+      - "RFC-0006 · Motion and Transitions": rfc/0006-motion-and-transitions.md
+      - "RFC-0008 · Kotlin Agent SDK": rfc/0008-kotlin-agent-sdk.md
+      - "RFC-0009 · Runtime Logic and UI Separation": rfc/0009-runtime-logic-ui-separation.md
+      - "RFC-0010 · A Host Interface for Functions and Checks": rfc/0010-host-interface-for-functions-and-checks.md
+      - "RFC-0013 · Spatial Computing and Android XR": rfc/0013-spatial-computing-and-xr.md
+      - "RFC-0014 · A2UI v1.0 MCP and Extensible Rendering": rfc/0014-a2ui-v1-mcp-and-extensible-rendering.md
+
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    anchors: warn
+    unrecognized_links: warn
+    absolute_links: warn

@@ -1,0 +1,37 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "inbox_badge",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "inbox_badge",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoBadgedBox",
+                    "badge": "dot",
+                    "content": "inbox"
+                },
+                {
+                    "id": "dot",
+                    "component": "CupertinoBadge"
+                },
+                {
+                    "id": "inbox",
+                    "component": "CupertinoButton",
+                    "label": "Inbox",
+                    "onClick": {
+                        "event": {
+                            "name": "inbox_tapped"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,95 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "podcast",
+            "catalogId": "urn:anysdui:compose-foundation:1.12.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "podcast",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Tabs",
+                    "tabs": [
+                        {
+                            "title": "Episodes",
+                            "child": "episode_list"
+                        },
+                        {
+                            "title": "Topics",
+                            "child": "topic_flow"
+                        }
+                    ]
+                },
+                {
+                    "id": "episode_list",
+                    "component": "List",
+                    "children": {
+                        "componentId": "episode_player",
+                        "path": "/podcast/episodes"
+                    }
+                },
+                {
+                    "id": "episode_player",
+                    "component": "AudioPlayer",
+                    "url": {
+                        "@path": "url"
+                    },
+                    "description": {
+                        "@path": "title"
+                    }
+                },
+                {
+                    "id": "topic_flow",
+                    "component": "FlowColumn",
+                    "maxItemsInEachColumn": 2,
+                    "horizontalSpacing": 16,
+                    "verticalSpacing": 8,
+                    "content": [
+                        "topic_design",
+                        "topic_code",
+                        "topic_ops"
+                    ]
+                },
+                {
+                    "id": "topic_design",
+                    "component": "BasicText",
+                    "text": "Design"
+                },
+                {
+                    "id": "topic_code",
+                    "component": "BasicText",
+                    "text": "Code review"
+                },
+                {
+                    "id": "topic_ops",
+                    "component": "BasicText",
+                    "text": "Operations"
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "podcast",
+            "path": "/podcast",
+            "value": {
+                "episodes": [
+                    {
+                        "title": "Episode 1: Getting started",
+                        "url": "https://example.com/media/episode-1.mp3"
+                    },
+                    {
+                        "title": "Episode 2: Going further",
+                        "url": "https://example.com/media/episode-2.mp3"
+                    }
+                ]
+            }
+        }
+    }
+]

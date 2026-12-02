@@ -1,0 +1,27 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "inbox",
+            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "inbox",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "M3ListItem",
+                    "headlineContent": "title"
+                },
+                {
+                    "id": "title",
+                    "component": "M3Text",
+                    "text": "Weekly report"
+                }
+            ]
+        }
+    }
+]

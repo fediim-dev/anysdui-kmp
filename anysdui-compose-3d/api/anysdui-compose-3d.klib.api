@@ -1,0 +1,120 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <anysdui-kmp:anysdui-compose-3d>
+sealed interface dev.fediim.anysdui.compose.threed/ModelAssetResult { // dev.fediim.anysdui.compose.threed/ModelAssetResult|null[0]
+    final class Failure : dev.fediim.anysdui.compose.threed/ModelAssetResult { // dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure|null[0]
+        constructor <init>(kotlin/Throwable?, kotlin/String) // dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure.<init>|<init>(kotlin.Throwable?;kotlin.String){}[0]
+
+        final val error // dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure.error|{}error[0]
+            final fun <get-error>(): kotlin/Throwable? // dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure.error.<get-error>|<get-error>(){}[0]
+        final val message // dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure.message|{}message[0]
+            final fun <get-message>(): kotlin/String // dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/Throwable? // dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure.component1|component1(){}[0]
+        final fun component2(): kotlin/String // dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure.component2|component2(){}[0]
+        final fun copy(kotlin/Throwable? = ..., kotlin/String = ...): dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure // dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure.copy|copy(kotlin.Throwable?;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.compose.threed/ModelAssetResult.Failure.toString|toString(){}[0]
+    }
+
+    final class Rejected : dev.fediim.anysdui.compose.threed/ModelAssetResult { // dev.fediim.anysdui.compose.threed/ModelAssetResult.Rejected|null[0]
+        constructor <init>(kotlin/String) // dev.fediim.anysdui.compose.threed/ModelAssetResult.Rejected.<init>|<init>(kotlin.String){}[0]
+
+        final val reason // dev.fediim.anysdui.compose.threed/ModelAssetResult.Rejected.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // dev.fediim.anysdui.compose.threed/ModelAssetResult.Rejected.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.compose.threed/ModelAssetResult.Rejected.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): dev.fediim.anysdui.compose.threed/ModelAssetResult.Rejected // dev.fediim.anysdui.compose.threed/ModelAssetResult.Rejected.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.compose.threed/ModelAssetResult.Rejected.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.compose.threed/ModelAssetResult.Rejected.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.compose.threed/ModelAssetResult.Rejected.toString|toString(){}[0]
+    }
+
+    final class Success : dev.fediim.anysdui.compose.threed/ModelAssetResult { // dev.fediim.anysdui.compose.threed/ModelAssetResult.Success|null[0]
+        constructor <init>(kotlin/String, kotlin/ByteArray) // dev.fediim.anysdui.compose.threed/ModelAssetResult.Success.<init>|<init>(kotlin.String;kotlin.ByteArray){}[0]
+
+        final val bytes // dev.fediim.anysdui.compose.threed/ModelAssetResult.Success.bytes|{}bytes[0]
+            final fun <get-bytes>(): kotlin/ByteArray // dev.fediim.anysdui.compose.threed/ModelAssetResult.Success.bytes.<get-bytes>|<get-bytes>(){}[0]
+        final val finalUrl // dev.fediim.anysdui.compose.threed/ModelAssetResult.Success.finalUrl|{}finalUrl[0]
+            final fun <get-finalUrl>(): kotlin/String // dev.fediim.anysdui.compose.threed/ModelAssetResult.Success.finalUrl.<get-finalUrl>|<get-finalUrl>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.compose.threed/ModelAssetResult.Success.component1|component1(){}[0]
+        final fun component2(): kotlin/ByteArray // dev.fediim.anysdui.compose.threed/ModelAssetResult.Success.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/ByteArray = ...): dev.fediim.anysdui.compose.threed/ModelAssetResult.Success // dev.fediim.anysdui.compose.threed/ModelAssetResult.Success.copy|copy(kotlin.String;kotlin.ByteArray){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.compose.threed/ModelAssetResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.compose.threed/ModelAssetResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.compose.threed/ModelAssetResult.Success.toString|toString(){}[0]
+    }
+}
+
+open class dev.fediim.anysdui.compose.threed/ModelAssetLoader : kotlin/AutoCloseable { // dev.fediim.anysdui.compose.threed/ModelAssetLoader|null[0]
+    constructor <init>(io.ktor.client/HttpClient? = ...) // dev.fediim.anysdui.compose.threed/ModelAssetLoader.<init>|<init>(io.ktor.client.HttpClient?){}[0]
+
+    final val client // dev.fediim.anysdui.compose.threed/ModelAssetLoader.client|{}client[0]
+        final fun <get-client>(): io.ktor.client/HttpClient // dev.fediim.anysdui.compose.threed/ModelAssetLoader.client.<get-client>|<get-client>(){}[0]
+
+    final suspend fun loadModelAsset(kotlin/String, dev.fediim.anysdui.runtime/ModelSourcePolicy, kotlin/Int = ...): dev.fediim.anysdui.compose.threed/ModelAssetResult // dev.fediim.anysdui.compose.threed/ModelAssetLoader.loadModelAsset|loadModelAsset(kotlin.String;dev.fediim.anysdui.runtime.ModelSourcePolicy;kotlin.Int){}[0]
+    open fun close() // dev.fediim.anysdui.compose.threed/ModelAssetLoader.close|close(){}[0]
+
+    final object Companion { // dev.fediim.anysdui.compose.threed/ModelAssetLoader.Companion|null[0]
+        final const val DEFAULT_CHUNK_SIZE // dev.fediim.anysdui.compose.threed/ModelAssetLoader.Companion.DEFAULT_CHUNK_SIZE|{}DEFAULT_CHUNK_SIZE[0]
+            final fun <get-DEFAULT_CHUNK_SIZE>(): kotlin/Int // dev.fediim.anysdui.compose.threed/ModelAssetLoader.Companion.DEFAULT_CHUNK_SIZE.<get-DEFAULT_CHUNK_SIZE>|<get-DEFAULT_CHUNK_SIZE>(){}[0]
+        final const val DEFAULT_CONNECT_TIMEOUT_MS // dev.fediim.anysdui.compose.threed/ModelAssetLoader.Companion.DEFAULT_CONNECT_TIMEOUT_MS|{}DEFAULT_CONNECT_TIMEOUT_MS[0]
+            final fun <get-DEFAULT_CONNECT_TIMEOUT_MS>(): kotlin/Long // dev.fediim.anysdui.compose.threed/ModelAssetLoader.Companion.DEFAULT_CONNECT_TIMEOUT_MS.<get-DEFAULT_CONNECT_TIMEOUT_MS>|<get-DEFAULT_CONNECT_TIMEOUT_MS>(){}[0]
+        final const val DEFAULT_MAX_HOPS // dev.fediim.anysdui.compose.threed/ModelAssetLoader.Companion.DEFAULT_MAX_HOPS|{}DEFAULT_MAX_HOPS[0]
+            final fun <get-DEFAULT_MAX_HOPS>(): kotlin/Int // dev.fediim.anysdui.compose.threed/ModelAssetLoader.Companion.DEFAULT_MAX_HOPS.<get-DEFAULT_MAX_HOPS>|<get-DEFAULT_MAX_HOPS>(){}[0]
+        final const val DEFAULT_REQUEST_TIMEOUT_MS // dev.fediim.anysdui.compose.threed/ModelAssetLoader.Companion.DEFAULT_REQUEST_TIMEOUT_MS|{}DEFAULT_REQUEST_TIMEOUT_MS[0]
+            final fun <get-DEFAULT_REQUEST_TIMEOUT_MS>(): kotlin/Long // dev.fediim.anysdui.compose.threed/ModelAssetLoader.Companion.DEFAULT_REQUEST_TIMEOUT_MS.<get-DEFAULT_REQUEST_TIMEOUT_MS>|<get-DEFAULT_REQUEST_TIMEOUT_MS>(){}[0]
+        final const val DEFAULT_SOCKET_TIMEOUT_MS // dev.fediim.anysdui.compose.threed/ModelAssetLoader.Companion.DEFAULT_SOCKET_TIMEOUT_MS|{}DEFAULT_SOCKET_TIMEOUT_MS[0]
+            final fun <get-DEFAULT_SOCKET_TIMEOUT_MS>(): kotlin/Long // dev.fediim.anysdui.compose.threed/ModelAssetLoader.Companion.DEFAULT_SOCKET_TIMEOUT_MS.<get-DEFAULT_SOCKET_TIMEOUT_MS>|<get-DEFAULT_SOCKET_TIMEOUT_MS>(){}[0]
+    }
+}
+
+final object dev.fediim.anysdui.compose.threed.anysdui.generated/Compose3dRenderer : dev.fediim.anysdui.runtime/CatalogRenderer { // dev.fediim.anysdui.compose.threed.anysdui.generated/Compose3dRenderer|null[0]
+    final val catalogId // dev.fediim.anysdui.compose.threed.anysdui.generated/Compose3dRenderer.catalogId|{}catalogId[0]
+        final fun <get-catalogId>(): kotlin/String // dev.fediim.anysdui.compose.threed.anysdui.generated/Compose3dRenderer.catalogId.<get-catalogId>|<get-catalogId>(){}[0]
+    final val supportedComponentNames // dev.fediim.anysdui.compose.threed.anysdui.generated/Compose3dRenderer.supportedComponentNames|{}supportedComponentNames[0]
+        final fun <get-supportedComponentNames>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.compose.threed.anysdui.generated/Compose3dRenderer.supportedComponentNames.<get-supportedComponentNames>|<get-supportedComponentNames>(){}[0]
+
+    final fun Render(dev.fediim.anysdui.validation/ComponentNode, dev.fediim.anysdui.runtime/RenderScope, androidx.compose.runtime/Composer?, kotlin/Int) // dev.fediim.anysdui.compose.threed.anysdui.generated/Compose3dRenderer.Render|Render(dev.fediim.anysdui.validation.ComponentNode;dev.fediim.anysdui.runtime.RenderScope;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+}
+
+final object dev.fediim.anysdui.compose.threed/Compose3dCatalog // dev.fediim.anysdui.compose.threed/Compose3dCatalog|null[0]
+
+final object dev.fediim.anysdui.compose.threed/DefaultModelAssetLoader : dev.fediim.anysdui.compose.threed/ModelAssetLoader // dev.fediim.anysdui.compose.threed/DefaultModelAssetLoader|null[0]
+
+final val dev.fediim.anysdui.compose.threed.anysdui.generated/dev_fediim_anysdui_compose_threed_anysdui_generated_Compose3dRenderer$stableprop // dev.fediim.anysdui.compose.threed.anysdui.generated/dev_fediim_anysdui_compose_threed_anysdui_generated_Compose3dRenderer$stableprop|#static{}dev_fediim_anysdui_compose_threed_anysdui_generated_Compose3dRenderer$stableprop[0]
+final val dev.fediim.anysdui.compose.threed/LocalModelAssetLoader // dev.fediim.anysdui.compose.threed/LocalModelAssetLoader|{}LocalModelAssetLoader[0]
+    final fun <get-LocalModelAssetLoader>(): androidx.compose.runtime/ProvidableCompositionLocal<dev.fediim.anysdui.compose.threed/ModelAssetLoader> // dev.fediim.anysdui.compose.threed/LocalModelAssetLoader.<get-LocalModelAssetLoader>|<get-LocalModelAssetLoader>(){}[0]
+final val dev.fediim.anysdui.compose.threed/LocalModelSourcePolicy // dev.fediim.anysdui.compose.threed/LocalModelSourcePolicy|{}LocalModelSourcePolicy[0]
+    final fun <get-LocalModelSourcePolicy>(): androidx.compose.runtime/ProvidableCompositionLocal<dev.fediim.anysdui.runtime/ModelSourcePolicy> // dev.fediim.anysdui.compose.threed/LocalModelSourcePolicy.<get-LocalModelSourcePolicy>|<get-LocalModelSourcePolicy>(){}[0]
+final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_Compose3dCatalog$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_Compose3dCatalog$stableprop|#static{}dev_fediim_anysdui_compose_threed_Compose3dCatalog$stableprop[0]
+final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_DefaultModelAssetLoader$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_DefaultModelAssetLoader$stableprop|#static{}dev_fediim_anysdui_compose_threed_DefaultModelAssetLoader$stableprop[0]
+final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetLoader$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetLoader$stableprop|#static{}dev_fediim_anysdui_compose_threed_ModelAssetLoader$stableprop[0]
+final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetResult_Failure$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetResult_Failure$stableprop|#static{}dev_fediim_anysdui_compose_threed_ModelAssetResult_Failure$stableprop[0]
+final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetResult_Rejected$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetResult_Rejected$stableprop|#static{}dev_fediim_anysdui_compose_threed_ModelAssetResult_Rejected$stableprop[0]
+final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetResult_Success$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetResult_Success$stableprop|#static{}dev_fediim_anysdui_compose_threed_ModelAssetResult_Success$stableprop[0]
+final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Failed$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Failed$stableprop|#static{}dev_fediim_anysdui_compose_threed_ModelLoadState_Failed$stableprop[0]
+final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Loading$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Loading$stableprop|#static{}dev_fediim_anysdui_compose_threed_ModelLoadState_Loading$stableprop[0]
+final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Ready$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Ready$stableprop|#static{}dev_fediim_anysdui_compose_threed_ModelLoadState_Ready$stableprop[0]
+final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Rejected$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Rejected$stableprop|#static{}dev_fediim_anysdui_compose_threed_ModelLoadState_Rejected$stableprop[0]
+
+final fun dev.fediim.anysdui.compose.threed.anysdui.generated/dev_fediim_anysdui_compose_threed_anysdui_generated_Compose3dRenderer$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.threed.anysdui.generated/dev_fediim_anysdui_compose_threed_anysdui_generated_Compose3dRenderer$stableprop_getter|dev_fediim_anysdui_compose_threed_anysdui_generated_Compose3dRenderer$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.threed/Model3D(kotlin/String, kotlin/String?, kotlin/Boolean, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Boolean, kotlin/String?, kotlin/Float, kotlin/Boolean, kotlin/Function0<kotlin/Unit>?, kotlin/Function0<kotlin/Unit>?, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int, kotlin/Int) // dev.fediim.anysdui.compose.threed/Model3D|Model3D(kotlin.String;kotlin.String?;kotlin.Boolean;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Boolean;kotlin.String?;kotlin.Float;kotlin.Boolean;kotlin.Function0<kotlin.Unit>?;kotlin.Function0<kotlin.Unit>?;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+final fun dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_Compose3dCatalog$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_Compose3dCatalog$stableprop_getter|dev_fediim_anysdui_compose_threed_Compose3dCatalog$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_DefaultModelAssetLoader$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_DefaultModelAssetLoader$stableprop_getter|dev_fediim_anysdui_compose_threed_DefaultModelAssetLoader$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetLoader$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetLoader$stableprop_getter|dev_fediim_anysdui_compose_threed_ModelAssetLoader$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetResult_Failure$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetResult_Failure$stableprop_getter|dev_fediim_anysdui_compose_threed_ModelAssetResult_Failure$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetResult_Rejected$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetResult_Rejected$stableprop_getter|dev_fediim_anysdui_compose_threed_ModelAssetResult_Rejected$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetResult_Success$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetResult_Success$stableprop_getter|dev_fediim_anysdui_compose_threed_ModelAssetResult_Success$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Failed$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Failed$stableprop_getter|dev_fediim_anysdui_compose_threed_ModelLoadState_Failed$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Loading$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Loading$stableprop_getter|dev_fediim_anysdui_compose_threed_ModelLoadState_Loading$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Ready$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Ready$stableprop_getter|dev_fediim_anysdui_compose_threed_ModelLoadState_Ready$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Rejected$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelLoadState_Rejected$stableprop_getter|dev_fediim_anysdui_compose_threed_ModelLoadState_Rejected$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.threed/isValidModelUrl(kotlin/String): kotlin/Boolean // dev.fediim.anysdui.compose.threed/isValidModelUrl|isValidModelUrl(kotlin.String){}[0]

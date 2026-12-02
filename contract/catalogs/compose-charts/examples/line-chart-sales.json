@@ -1,0 +1,74 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "sales",
+            "catalogId": "urn:anysdui:compose-charts:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "sales",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "LineChart",
+                    "series": {
+                        "@path": "/sales/series"
+                    },
+                    "xLabels": {
+                        "@path": "/sales/months"
+                    },
+                    "label": "Monthly sales by region",
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        },
+                        {
+                            "type": "size",
+                            "height": 220
+                        }
+                    ],
+                    "onPointSelected": {
+                        "event": {
+                            "name": "point_selected"
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "sales",
+            "path": "/sales",
+            "value": {
+                "months": [
+                    "Jan",
+                    "Feb",
+                    "Mar"
+                ],
+                "series": [
+                    {
+                        "name": "North",
+                        "values": [
+                            12,
+                            15,
+                            11
+                        ]
+                    },
+                    {
+                        "name": "South",
+                        "values": [
+                            8,
+                            9,
+                            14
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+]

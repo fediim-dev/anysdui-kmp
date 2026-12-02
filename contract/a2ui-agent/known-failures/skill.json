@@ -1,0 +1,66 @@
+{
+  "test_express_monolithic_skill": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_monolithic_skill_with_name_and_description": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_monolithic_skill_with_description_ending_in_colon": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_monolithic_skill_with_description_that_looks_like_a_date": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_monolithic_skill_for_given_catalogs": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_core_skill": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_core_skill_with_name_and_description": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_catalog_skill": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_catalog_skill_defaults_to_first_catalog": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_catalog_skill_with_examples": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_catalog_skill_without_examples": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_skill_set": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_skill_set_two_catalogs": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_skill_set_for_given_catalogs_and_core_name": {
+    "issue": 820,
+    "reason": "Express format, out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_monolithic_skill_equals_prompt_snippet_one_catalog": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  },
+  "test_express_monolithic_skill_equals_prompt_snippet_two_catalogs": {
+    "issue": 820,
+    "reason": "standing deviation: the Express format is out of scope (RFC-0008 AD-12)"
+  }
+}

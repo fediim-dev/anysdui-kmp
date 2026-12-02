@@ -1,0 +1,63 @@
+{
+  "color": {
+    "$type": "color",
+    "brand": {
+      "blue": { "$value": { "colorSpace": "srgb", "components": [0.1333, 0.451, 0.9686], "hex": "#2273F7" } },
+      "ink": { "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.9 } }
+    },
+    "primary": { "$value": "{color.brand.blue}" },
+    "accent": { "$value": "{color.primary}" },
+    "onPrimary": { "$value": { "colorSpace": "srgb", "components": [1, 1, "none"] } }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "body": { "$value": ["Inter", "sans-serif"] },
+      "brand": { "$value": "Inter" }
+    },
+    "weight": { "$type": "fontWeight", "bold": { "$value": "bold" } },
+    "size": { "$type": "dimension", "body": { "$value": { "value": 1, "unit": "rem" } } }
+  },
+  "typography": {
+    "$type": "typography",
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "{font.size.body}",
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": { "value": 0.5, "unit": "px" },
+        "lineHeight": 1.5
+      }
+    },
+    "display": {
+      "$value": {
+        "fontFamily": "{font.family.brand}",
+        "fontSize": { "value": 32, "unit": "px" },
+        "fontWeight": 400,
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": 1.25
+      }
+    },
+    "paragraph": { "$value": "{typography.body}" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "small": { "$value": { "value": 4, "unit": "px" } },
+    "card": { "$value": "{radius.small}" }
+  },
+  "space": { "$type": "dimension", "md": { "$value": { "value": 16, "unit": "px" } } },
+  "elevation": { "$type": "dimension", "raised": { "$value": { "value": 3, "unit": "px" } } },
+  "shadow": {
+    "$type": "shadow",
+    "card": {
+      "$value": {
+        "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.2 },
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 2, "unit": "px" },
+        "blur": { "value": 4, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      }
+    }
+  },
+  "opacity": { "$type": "number", "disabled": { "$value": 0.38 } }
+}

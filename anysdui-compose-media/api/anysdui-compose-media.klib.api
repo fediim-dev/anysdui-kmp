@@ -1,0 +1,12 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <anysdui-kmp:anysdui-compose-media>
+final val dev.fediim.anysdui.compose.media/PlatformAudioPlayerRenderer // dev.fediim.anysdui.compose.media/PlatformAudioPlayerRenderer|{}PlatformAudioPlayerRenderer[0]
+    final fun <get-PlatformAudioPlayerRenderer>(): dev.fediim.anysdui.compose.basic/AudioPlayerRenderer? // dev.fediim.anysdui.compose.media/PlatformAudioPlayerRenderer.<get-PlatformAudioPlayerRenderer>|<get-PlatformAudioPlayerRenderer>(){}[0]
+final val dev.fediim.anysdui.compose.media/PlatformVideoRenderer // dev.fediim.anysdui.compose.media/PlatformVideoRenderer|{}PlatformVideoRenderer[0]
+    final fun <get-PlatformVideoRenderer>(): dev.fediim.anysdui.compose.basic/VideoRenderer? // dev.fediim.anysdui.compose.media/PlatformVideoRenderer.<get-PlatformVideoRenderer>|<get-PlatformVideoRenderer>(){}[0]

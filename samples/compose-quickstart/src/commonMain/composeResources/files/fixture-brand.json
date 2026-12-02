@@ -1,0 +1,115 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "quickstart_brand",
+      "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "quickstart_brand",
+      "components": [
+        {
+          "id": "root",
+          "component": "M3Card",
+          "containerColor": {
+            "type": "color",
+            "value": "primaryContainer"
+          },
+          "contentColor": {
+            "type": "color",
+            "value": "onPrimaryContainer"
+          },
+          "content": [
+            "brand_column"
+          ],
+          "modifier": [
+            {
+              "all": 16,
+              "type": "padding"
+            }
+          ]
+        },
+        {
+          "id": "brand_column",
+          "component": "M3Column",
+          "spacing": 16,
+          "content": [
+            "brand_title",
+            "brand_body",
+            "brand_button"
+          ]
+        },
+        {
+          "id": "brand_title",
+          "component": "M3Text",
+          "text": "Dynamic Brand Showcase",
+          "color": {
+            "type": "color",
+            "value": "primary"
+          },
+          "style": {
+            "type": "typography",
+            "value": "headlineSmall"
+          }
+        },
+        {
+          "id": "brand_body",
+          "component": "M3Text",
+          "text": "Live design-system theming swapping seamlessly between Ocean and Terracotta DTCG token sets with full light and dark mode adaptation.",
+          "color": {
+            "type": "color",
+            "value": "onSurfaceVariant"
+          },
+          "style": {
+            "type": "typography",
+            "value": "bodyMedium"
+          }
+        },
+        {
+          "id": "brand_button",
+          "component": "M3Button",
+          "containerColor": {
+            "type": "color",
+            "value": "primary"
+          },
+          "contentColor": {
+            "type": "color",
+            "value": "onPrimary"
+          },
+          "content": [
+            "brand_button_text"
+          ],
+          "onClick": {
+            "event": {
+              "name": "brand_action_clicked"
+            }
+          }
+        },
+        {
+          "id": "brand_button_text",
+          "component": "M3Text",
+          "text": "Explore Brand System",
+          "style": {
+            "type": "typography",
+            "value": "labelLarge"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.0",
+    "updateDataModel": {
+      "surfaceId": "quickstart_brand",
+      "path": "/",
+      "value": {
+        "brand": {
+          "status": "ready"
+        }
+      }
+    }
+  }
+]

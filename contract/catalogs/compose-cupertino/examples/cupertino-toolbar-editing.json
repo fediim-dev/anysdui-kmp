@@ -1,0 +1,45 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "editing_bar",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "editing_bar",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoToolbar",
+                    "actions": [
+                        "share",
+                        "delete"
+                    ]
+                },
+                {
+                    "id": "share",
+                    "component": "CupertinoButton",
+                    "label": "Share",
+                    "onClick": {
+                        "event": {
+                            "name": "share_tapped"
+                        }
+                    }
+                },
+                {
+                    "id": "delete",
+                    "component": "CupertinoButton",
+                    "label": "Delete",
+                    "onClick": {
+                        "event": {
+                            "name": "delete_tapped"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "surf_checkable_checks",
+    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "DsColumn",
+        "content": [
+          "emailField",
+          "ageField"
+        ]
+      },
+      {
+        "id": "emailField",
+        "component": "DsTextField",
+        "label": "Email Address",
+        "value": {
+          "@path": "/form/email"
+        },
+        "@checks": [
+          {
+            "condition": {
+              "@call": "required",
+              "args": {
+                "value": {
+                  "@path": "/form/email"
+                }
+              }
+            },
+            "message": "Email address is required"
+          },
+          {
+            "condition": {
+              "@call": "email",
+              "args": {
+                "value": {
+                  "@path": "/form/email"
+                }
+              }
+            },
+            "message": "Please enter a valid email address"
+          }
+        ]
+      },
+      {
+        "id": "ageField",
+        "component": "DsTextField",
+        "label": "Age",
+        "value": {
+          "@path": "/form/age"
+        },
+        "@checks": [
+          {
+            "condition": {
+              "@call": "numeric",
+              "args": {
+                "value": {
+                  "@path": "/form/age"
+                },
+                "min": 18
+              }
+            },
+            "message": "Must be at least 18 years old"
+          }
+        ]
+      }
+    ],
+    "dataModel": {
+      "form": {
+        "email": "",
+        "age": 16
+      }
+    }
+  }
+}

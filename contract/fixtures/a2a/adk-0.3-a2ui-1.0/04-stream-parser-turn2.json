@@ -1,0 +1,15 @@
+{
+  "parser": "DirectJsonStreamParserV09",
+  "chunkSize": 16,
+  "parts": [
+    {
+      "kind": "text",
+      "text": "Thanks, you are "
+    },
+    {
+      "kind": "text",
+      "text": "on the list.\n"
+    }
+  ],
+  "error": null
+}

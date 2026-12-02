@@ -1,0 +1,1973 @@
+{
+    "$comment": "Generation profile: a non-normative strict-subset view of the catalog for agents to read. It is not a catalog, is never advertised and is never used for validation.",
+    "$defs": {
+        "AccessibilityAttributes": {
+            "additionalProperties": false,
+            "description": "Attributes to enhance accessibility when using assistive technologies like screen readers or model understanding.",
+            "properties": {
+                "description": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Additional information provided by assistive technologies about an element such as instructions, format requirements, or result of an action. For example, a mute button might have a label of 'Mute' and a description of 'Silences notifications about this conversation'."
+                },
+                "hidden": {
+                    "$ref": "#/$defs/DynamicBoolean",
+                    "description": "Hides the element and its children from assistive technologies when true. Default is false."
+                },
+                "label": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "A short string, typically 1 to 3 words, used by assistive technologies to convey the purpose or intent of an element. For example, an input field might have an accessible label of 'User ID' or a button might be labeled 'Submit'."
+                },
+                "live": {
+                    "default": "off",
+                    "description": "Controls screen reader announcements for dynamic updates (WAI-ARIA aria-live). 'polite' waits for user pause; 'assertive' interrupts immediately for alerts.",
+                    "enum": [
+                        "off",
+                        "polite",
+                        "assertive"
+                    ],
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "Action": {
+            "anyOf": [
+                {
+                    "additionalProperties": false,
+                    "description": "Triggers an agent-side event.",
+                    "properties": {
+                        "event": {
+                            "additionalProperties": false,
+                            "description": "The event to dispatch to the agent.",
+                            "properties": {
+                                "name": {
+                                    "description": "The name of the action to be dispatched to the agent.",
+                                    "type": "string"
+                                },
+                                "userMessage": {
+                                    "$ref": "#/$defs/DynamicString",
+                                    "description": "An optional human-readable message describing the action performed by the user, resolved by the renderer and included in the outbound action message."
+                                }
+                            },
+                            "required": [
+                                "name"
+                            ],
+                            "type": "object"
+                        }
+                    },
+                    "required": [
+                        "event"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "description": "Executes a renderer or agent-side function.",
+                    "properties": {
+                        "functionCall": {
+                            "$ref": "#/$defs/FunctionCall"
+                        }
+                    },
+                    "required": [
+                        "functionCall"
+                    ],
+                    "type": "object"
+                }
+            ],
+            "description": "Defines an interaction handler that can either trigger an agent-side event or execute a local renderer-side function."
+        },
+        "CheckRule": {
+            "additionalProperties": false,
+            "description": "A single validation check rule applied to an input component. The condition function or path evaluates to a structured validation result object or a boolean (which is coerced to a validation result object).",
+            "properties": {
+                "condition": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DataBinding"
+                        },
+                        {
+                            "$ref": "#/$defs/FunctionCall"
+                        }
+                    ],
+                    "description": "Path or function call evaluating to a structured validation result object or a boolean."
+                },
+                "message": {
+                    "description": "Optional fallback error message.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "condition"
+            ],
+            "type": "object"
+        },
+        "Child": {
+            "$ref": "#/$defs/ComponentId",
+            "description": "A reference to a single child component ID."
+        },
+        "ChildList": {
+            "anyOf": [
+                {
+                    "description": "A static list of child component IDs.",
+                    "items": {
+                        "$ref": "#/$defs/ComponentId"
+                    },
+                    "type": "array"
+                },
+                {
+                    "additionalProperties": false,
+                    "description": "A template for generating a dynamic list of children from a data model list. The `componentId` is the component to use as a template.",
+                    "properties": {
+                        "componentId": {
+                            "$ref": "#/$defs/ComponentId"
+                        },
+                        "path": {
+                            "description": "The path to the list of component property objects in the data model.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "componentId",
+                        "path"
+                    ],
+                    "type": "object"
+                }
+            ]
+        },
+        "ComponentId": {
+            "description": "The unique identifier for a component, used for both definitions and references within the same surface.",
+            "type": "string"
+        },
+        "DataBinding": {
+            "additionalProperties": false,
+            "properties": {
+                "@path": {
+                    "description": "A JSON Pointer path to a value in the data model.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "@path"
+            ],
+            "type": "object"
+        },
+        "DynamicBoolean": {
+            "anyOf": [
+                {
+                    "type": "boolean"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                },
+                {
+                    "$ref": "#/$defs/FunctionCall"
+                }
+            ],
+            "description": "A boolean value that can be a literal, a path, or a function call returning a boolean or a validation result object (coerced to its 'valid' boolean)."
+        },
+        "DynamicBooleanArg": {
+            "anyOf": [
+                {
+                    "type": "boolean"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                }
+            ],
+            "description": "A boolean value that can be a literal, a path, or a function call returning a boolean or a validation result object (coerced to its 'valid' boolean)."
+        },
+        "DynamicNumber": {
+            "anyOf": [
+                {
+                    "type": "number"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                },
+                {
+                    "$ref": "#/$defs/FunctionCall"
+                }
+            ],
+            "description": "Represents a value that can be either a literal number, a path to a number in the data model, or a function call returning a number."
+        },
+        "DynamicNumberArg": {
+            "anyOf": [
+                {
+                    "type": "number"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                }
+            ],
+            "description": "Represents a value that can be either a literal number, a path to a number in the data model, or a function call returning a number."
+        },
+        "DynamicString": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                },
+                {
+                    "$ref": "#/$defs/FunctionCall"
+                }
+            ],
+            "description": "Represents a string"
+        },
+        "DynamicStringArg": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                }
+            ],
+            "description": "Represents a string"
+        },
+        "DynamicStringList": {
+            "anyOf": [
+                {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                },
+                {
+                    "$ref": "#/$defs/FunctionCall"
+                }
+            ],
+            "description": "Represents a value that can be either a literal array of strings, a path to a string array in the data model, or a function call returning a string array."
+        },
+        "DynamicValueArg": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "array"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                }
+            ],
+            "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "FunctionCall": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/anyFunction"
+                },
+                {
+                    "$ref": "#/$defs/IndexSystemFunction"
+                }
+            ],
+            "description": "Invokes a named function, combining common function properties with the catalog function definition."
+        },
+        "IndexSystemFunction": {
+            "additionalProperties": false,
+            "description": "Returns the 0-based index of the current item when rendering a dynamic list from a template. This function MUST ONLY be available when evaluating template items within a list context.",
+            "properties": {
+                "@call": {
+                    "const": "@index"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "offset": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "default": 0,
+                            "description": "Optional. An offset to add to the 0-based index (e.g., 1 for 1-based indexing). Defaults to 0."
+                        }
+                    },
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call"
+            ],
+            "returnType": "number",
+            "type": "object"
+        },
+        "Weight": {
+            "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
+            "type": "number"
+        },
+        "anyFunction": {
+            "anyOf": [
+                {
+                    "$ref": "#/functions/and"
+                },
+                {
+                    "$ref": "#/functions/email"
+                },
+                {
+                    "$ref": "#/functions/formatCurrency"
+                },
+                {
+                    "$ref": "#/functions/formatDate"
+                },
+                {
+                    "$ref": "#/functions/formatNumber"
+                },
+                {
+                    "$ref": "#/functions/formatString"
+                },
+                {
+                    "$ref": "#/functions/length"
+                },
+                {
+                    "$ref": "#/functions/not"
+                },
+                {
+                    "$ref": "#/functions/numeric"
+                },
+                {
+                    "$ref": "#/functions/openUrl"
+                },
+                {
+                    "$ref": "#/functions/or"
+                },
+                {
+                    "$ref": "#/functions/pluralize"
+                },
+                {
+                    "$ref": "#/functions/regex"
+                },
+                {
+                    "$ref": "#/functions/required"
+                }
+            ]
+        }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+    "components": {
+        "AudioPlayer": {
+            "additionalProperties": false,
+            "description": "An audio player. It plays only when the app provides a player and allows the origin of url; otherwise a labelled placeholder is drawn.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "AudioPlayer"
+                },
+                "description": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Title of the audio and its screen-reader label."
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "url": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Address of the audio."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "url"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "AudioPlayer",
+                "description": "Episode 1: Getting started",
+                "id": "podcast",
+                "url": {
+                    "@path": "/media/episodeUrl"
+                }
+            }
+        },
+        "Button": {
+            "additionalProperties": false,
+            "description": "A button that runs its action when tapped. While one of its checks fails as an error it is disabled and shows the check's message; that excludes a check still waiting for an agent's answer.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "@checks": {
+                    "description": "A list of validation check rules to perform on the component.",
+                    "items": {
+                        "$ref": "#/$defs/CheckRule"
+                    },
+                    "type": "array"
+                },
+                "action": {
+                    "$ref": "#/$defs/Action",
+                    "description": "What tapping the button does: an event sent to the agent, or a function call."
+                },
+                "child": {
+                    "$ref": "#/$defs/Child",
+                    "description": "Id of the component drawn inside the button, usually a Text."
+                },
+                "component": {
+                    "const": "Button"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "variant": {
+                    "default": "default",
+                    "description": "Visual weight of the button.",
+                    "enum": [
+                        "default",
+                        "primary",
+                        "borderless"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "borderless": "No border or background; reads like a link.",
+                        "default": "A standard button with a tonal fill.",
+                        "primary": "The main call to action, with a solid fill."
+                    }
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "child",
+                "action"
+            ],
+            "type": "object",
+            "x-example": {
+                "action": {
+                    "event": {
+                        "context": {
+                            "projectId": {
+                                "@path": "/project/id"
+                            }
+                        },
+                        "name": "confirm_delete"
+                    }
+                },
+                "child": "confirm_label",
+                "component": "Button",
+                "id": "confirm",
+                "variant": "primary"
+            }
+        },
+        "Card": {
+            "additionalProperties": false,
+            "description": "A Material 3 card around one child.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "child": {
+                    "$ref": "#/$defs/Child",
+                    "description": "Id of the component drawn inside the card."
+                },
+                "component": {
+                    "const": "Card"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "child"
+            ],
+            "type": "object",
+            "x-example": {
+                "child": "body",
+                "component": "Card",
+                "id": "body_card"
+            }
+        },
+        "CheckBox": {
+            "additionalProperties": false,
+            "description": "A check box with a label. Bind `value` to a path to store the choice; a value that is not a path is shown and cannot be changed. In a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "@checks": {
+                    "description": "A list of validation check rules to perform on the component.",
+                    "items": {
+                        "$ref": "#/$defs/CheckRule"
+                    },
+                    "type": "array"
+                },
+                "component": {
+                    "const": "CheckBox"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "label": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Text shown next to the box."
+                },
+                "value": {
+                    "$ref": "#/$defs/DynamicBoolean",
+                    "description": "The current state of the checkbox (true for checked, false for unchecked)."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "label",
+                "value"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "CheckBox",
+                "id": "terms",
+                "label": "I accept the terms",
+                "value": {
+                    "@path": "/form/accepted"
+                }
+            }
+        },
+        "ChoicePicker": {
+            "additionalProperties": false,
+            "description": "A group of options to choose from. Bind `value` to a string array to store the selection, also for a single choice; a value that is not a path is shown read-only. In a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "@checks": {
+                    "description": "A list of validation check rules to perform on the component.",
+                    "items": {
+                        "$ref": "#/$defs/CheckRule"
+                    },
+                    "type": "array"
+                },
+                "component": {
+                    "const": "ChoicePicker"
+                },
+                "displayStyle": {
+                    "default": "checkbox",
+                    "description": "Whether the options are a list of boxes or a row of chips.",
+                    "enum": [
+                        "checkbox",
+                        "chips"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "checkbox": "A list of check boxes or radio buttons.",
+                        "chips": "A wrapping row of chips."
+                    }
+                },
+                "filterable": {
+                    "default": false,
+                    "description": "If true, displays a search input to filter the options.",
+                    "type": "boolean"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "label": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Text shown above the options."
+                },
+                "options": {
+                    "description": "The list of available options to choose from.",
+                    "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "label": {
+                                "$ref": "#/$defs/DynamicString",
+                                "description": "The text to display for this option."
+                            },
+                            "value": {
+                                "description": "The stable value associated with this option.",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "label",
+                            "value"
+                        ],
+                        "type": "object"
+                    },
+                    "type": "array"
+                },
+                "value": {
+                    "$ref": "#/$defs/DynamicStringList",
+                    "description": "The list of currently selected values. This should be bound to a string array in the data model."
+                },
+                "variant": {
+                    "default": "mutuallyExclusive",
+                    "description": "Whether one option or several can be selected.",
+                    "enum": [
+                        "multipleSelection",
+                        "mutuallyExclusive"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "multipleSelection": "Any number of options.",
+                        "mutuallyExclusive": "At most one option at a time."
+                    }
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "options",
+                "value"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "ChoicePicker",
+                "id": "plan",
+                "label": "Plan",
+                "options": [
+                    {
+                        "label": "Free",
+                        "value": "free"
+                    },
+                    {
+                        "label": "Team",
+                        "value": "team"
+                    }
+                ],
+                "value": {
+                    "@path": "/form/plan"
+                }
+            }
+        },
+        "Column": {
+            "additionalProperties": false,
+            "description": "Lays its children out in a vertical line. With `align: stretch`, the default, the children are as wide as the column.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "align": {
+                    "default": "stretch",
+                    "description": "Horizontal placement of the children.",
+                    "enum": [
+                        "center",
+                        "end",
+                        "start",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "center": "Centred horizontally.",
+                        "end": "At the end.",
+                        "start": "At the start.",
+                        "stretch": "Children are as wide as the column."
+                    }
+                },
+                "children": {
+                    "$ref": "#/$defs/ChildList",
+                    "description": "Ids of the child components, or a template over a list in the data model."
+                },
+                "component": {
+                    "const": "Column"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "justify": {
+                    "default": "start",
+                    "description": "Placement of the children along the column.",
+                    "enum": [
+                        "start",
+                        "center",
+                        "end",
+                        "spaceBetween",
+                        "spaceAround",
+                        "spaceEvenly",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "center": "Packed in the centre.",
+                        "end": "Packed at the bottom.",
+                        "spaceAround": "Equal space around each child.",
+                        "spaceBetween": "First and last child at the edges, equal space between.",
+                        "spaceEvenly": "Equal space between children and at the edges.",
+                        "start": "Packed at the top.",
+                        "stretch": "Same as `start`: along the column a child grows only through its `weight`."
+                    }
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "children"
+            ],
+            "type": "object",
+            "x-example": {
+                "children": [
+                    "header",
+                    "rule",
+                    "hero",
+                    "body_card",
+                    "tags"
+                ],
+                "component": "Column",
+                "id": "root"
+            }
+        },
+        "DateTimeInput": {
+            "additionalProperties": false,
+            "description": "A field that shows a date, a time or both, with a button that opens a picker for what is enabled. With neither enabled (the default), or with a `value` that is not bound to a path, it is read-only. The value is written as ISO 8601 wall-clock text with no zone: `2026-10-05`, `09:05:00` or `2026-10-05T09:05:00`. Bind `value` to a path to store it; in a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "@checks": {
+                    "description": "A list of validation check rules to perform on the component.",
+                    "items": {
+                        "$ref": "#/$defs/CheckRule"
+                    },
+                    "type": "array"
+                },
+                "component": {
+                    "const": "DateTimeInput"
+                },
+                "enableDate": {
+                    "default": false,
+                    "description": "If true, allows the user to select a date.",
+                    "type": "boolean"
+                },
+                "enableTime": {
+                    "default": false,
+                    "description": "If true, allows the user to select a time.",
+                    "type": "boolean"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "label": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Label of the field."
+                },
+                "max": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "The maximum allowed date/time in ISO 8601 format."
+                },
+                "min": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "The minimum allowed date/time in ISO 8601 format."
+                },
+                "value": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "The selected date and/or time value in ISO 8601 format. If not yet set, initialize with an empty string."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "value"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "DateTimeInput",
+                "enableDate": true,
+                "id": "start",
+                "label": "Start date",
+                "value": {
+                    "@path": "/form/start"
+                }
+            }
+        },
+        "Icon": {
+            "additionalProperties": false,
+            "description": "A 24 dp icon: one of the named icons, or a custom shape given as SVG path data on a 24×24 grid.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "Icon"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "name": {
+                    "anyOf": [
+                        {
+                            "enum": [
+                                "accountCircle",
+                                "add",
+                                "arrowBack",
+                                "arrowForward",
+                                "attachFile",
+                                "calendarToday",
+                                "call",
+                                "camera",
+                                "check",
+                                "close",
+                                "delete",
+                                "download",
+                                "edit",
+                                "event",
+                                "error",
+                                "fastForward",
+                                "favorite",
+                                "favoriteOff",
+                                "folder",
+                                "help",
+                                "home",
+                                "info",
+                                "locationOn",
+                                "lock",
+                                "lockOpen",
+                                "mail",
+                                "menu",
+                                "moreVert",
+                                "moreHoriz",
+                                "notificationsOff",
+                                "notifications",
+                                "pause",
+                                "payment",
+                                "person",
+                                "phone",
+                                "photo",
+                                "play",
+                                "print",
+                                "refresh",
+                                "rewind",
+                                "search",
+                                "send",
+                                "settings",
+                                "share",
+                                "shoppingCart",
+                                "skipNext",
+                                "skipPrevious",
+                                "star",
+                                "starHalf",
+                                "starOff",
+                                "stop",
+                                "upload",
+                                "visibility",
+                                "visibilityOff",
+                                "volumeDown",
+                                "volumeMute",
+                                "volumeOff",
+                                "volumeUp",
+                                "warning"
+                            ],
+                            "type": "string"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "properties": {
+                                "svgPath": {
+                                    "$ref": "#/$defs/DynamicString",
+                                    "description": "SVG path data on a 24x24 grid, at most 4096 characters and 512 commands."
+                                }
+                            },
+                            "required": [
+                                "svgPath"
+                            ],
+                            "type": "object"
+                        },
+                        {
+                            "$ref": "#/$defs/DataBinding"
+                        }
+                    ],
+                    "description": "An icon name, a custom svgPath, or a binding to an icon name."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "name"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "Icon",
+                "id": "orders_icon",
+                "name": "shoppingCart"
+            }
+        },
+        "Image": {
+            "additionalProperties": false,
+            "description": "An image from an https URL. It is drawn only when the app allows the image's origin; otherwise, and while it loads or when it cannot be loaded, a labelled placeholder is drawn.\n\nLimits: PNG, JPEG, GIF, WebP or BMP; at most 10 MB and 4096 pixels on a side.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "Image"
+                },
+                "description": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Text alternative, read by screen readers and shown in the placeholder."
+                },
+                "fit": {
+                    "default": "fill",
+                    "description": "How the image fills its box.",
+                    "enum": [
+                        "contain",
+                        "cover",
+                        "fill",
+                        "none",
+                        "scaleDown"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "contain": "Scaled to fit inside the box, keeping its aspect ratio.",
+                        "cover": "Scaled to cover the box, cropping the overflow.",
+                        "fill": "Stretched to the box, ignoring its aspect ratio.",
+                        "none": "Drawn at its own size.",
+                        "scaleDown": "The smaller of `none` and `contain`."
+                    }
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "url": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Address of the image."
+                },
+                "variant": {
+                    "default": "mediumFeature",
+                    "description": "Size and shape preset.",
+                    "enum": [
+                        "icon",
+                        "avatar",
+                        "smallFeature",
+                        "mediumFeature",
+                        "largeFeature",
+                        "header"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "avatar": "A 40 dp circle.",
+                        "header": "The available width (320 dp where it is unbounded), 200 dp high.",
+                        "icon": "A 24 dp square.",
+                        "largeFeature": "The available width (320 dp where it is unbounded), 240 dp high.",
+                        "mediumFeature": "The available width (320 dp where it is unbounded), 160 dp high.",
+                        "smallFeature": "A 96 dp square."
+                    }
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "url"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "Image",
+                "description": "A mountain lake at sunrise",
+                "id": "hero",
+                "url": {
+                    "@path": "/article/heroUrl"
+                },
+                "variant": "header"
+            }
+        },
+        "List": {
+            "additionalProperties": false,
+            "description": "A scrolling list of children, usually a template over a list in the data model. It scrolls in its direction when its items do not fit; inside another scrolling list of the same direction it is laid out at full length. With `align: stretch`, the default, the items fill the list across its direction.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "align": {
+                    "default": "stretch",
+                    "description": "Placement of the items across the list's direction.",
+                    "enum": [
+                        "start",
+                        "center",
+                        "end",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "center": "Centred on the cross axis.",
+                        "end": "At the end of the cross axis.",
+                        "start": "At the start of the cross axis.",
+                        "stretch": "Children fill the cross axis: in a row they are as tall as the tallest child."
+                    }
+                },
+                "children": {
+                    "$ref": "#/$defs/ChildList",
+                    "description": "Ids of the child components, or a template over a list in the data model."
+                },
+                "component": {
+                    "const": "List"
+                },
+                "direction": {
+                    "default": "vertical",
+                    "description": "Whether the items run top to bottom or start to end.",
+                    "enum": [
+                        "vertical",
+                        "horizontal"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "horizontal": "Start to end.",
+                        "vertical": "Top to bottom."
+                    }
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "children"
+            ],
+            "type": "object",
+            "x-example": {
+                "children": {
+                    "componentId": "message_card",
+                    "path": "/inbox/messages"
+                },
+                "component": "List",
+                "id": "root"
+            }
+        },
+        "Modal": {
+            "additionalProperties": false,
+            "description": "Shows its trigger; tapping the trigger opens the content in a dialog.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "Modal"
+                },
+                "content": {
+                    "$ref": "#/$defs/Child",
+                    "description": "Id of the component shown inside the dialog."
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "trigger": {
+                    "$ref": "#/$defs/Child",
+                    "description": "Id of the component that opens the dialog when tapped."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "trigger",
+                "content"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "Modal",
+                "content": "credits_text",
+                "id": "credits",
+                "trigger": "credits_link"
+            }
+        },
+        "Row": {
+            "additionalProperties": false,
+            "description": "Lays its children out in a horizontal line. With `align: stretch`, the default, the children are as tall as the tallest one.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "align": {
+                    "default": "stretch",
+                    "description": "Vertical placement of the children.",
+                    "enum": [
+                        "start",
+                        "center",
+                        "end",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "center": "Centred on the cross axis.",
+                        "end": "At the end of the cross axis.",
+                        "start": "At the start of the cross axis.",
+                        "stretch": "Children fill the cross axis: in a row they are as tall as the tallest child."
+                    }
+                },
+                "children": {
+                    "$ref": "#/$defs/ChildList",
+                    "description": "Ids of the child components, or a template over a list in the data model."
+                },
+                "component": {
+                    "const": "Row"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "justify": {
+                    "default": "start",
+                    "description": "Placement of the children along the row.",
+                    "enum": [
+                        "center",
+                        "end",
+                        "spaceAround",
+                        "spaceBetween",
+                        "spaceEvenly",
+                        "start",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "center": "Packed in the centre.",
+                        "end": "Packed at the end.",
+                        "spaceAround": "Equal space around each child.",
+                        "spaceBetween": "First and last child at the edges, equal space between.",
+                        "spaceEvenly": "Equal space between children and at the edges.",
+                        "start": "Packed at the start.",
+                        "stretch": "Same as `start`: along the row a child grows only through its `weight`."
+                    }
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "children"
+            ],
+            "type": "object",
+            "x-example": {
+                "align": "center",
+                "children": [
+                    "heading_icon",
+                    "heading_text"
+                ],
+                "component": "Row",
+                "id": "heading"
+            }
+        },
+        "Slider": {
+            "additionalProperties": false,
+            "description": "A slider for a number in a range. Bind `value` to a path to store it; a value that is not a path is shown and cannot be changed. In a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "@checks": {
+                    "description": "A list of validation check rules to perform on the component.",
+                    "items": {
+                        "$ref": "#/$defs/CheckRule"
+                    },
+                    "type": "array"
+                },
+                "component": {
+                    "const": "Slider"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "label": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Text shown above the slider."
+                },
+                "max": {
+                    "description": "The maximum value of the slider.",
+                    "type": "number"
+                },
+                "min": {
+                    "default": 0,
+                    "description": "The minimum value of the slider.",
+                    "type": "number"
+                },
+                "steps": {
+                    "description": "The number of discrete divisions in the slider range. If specified, the slider will snap to discrete values. Constraint: minimum 1.",
+                    "type": "integer"
+                },
+                "value": {
+                    "$ref": "#/$defs/DynamicNumber",
+                    "description": "The current value of the slider."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "value",
+                "max"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "Slider",
+                "id": "seats",
+                "label": "Seats",
+                "max": 20,
+                "min": 1,
+                "steps": 19,
+                "value": {
+                    "@path": "/form/seats"
+                }
+            }
+        },
+        "Tabs": {
+            "additionalProperties": false,
+            "description": "A row of tab titles above the selected tab's child; the first tab starts selected.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "Tabs"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "tabs": {
+                    "description": "The tabs, each with a title and the id of the component it shows. At most 200 are drawn. Constraint: minItems 1.",
+                    "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "child": {
+                                "$ref": "#/$defs/Child",
+                                "description": "Id of the component shown when the tab is selected."
+                            },
+                            "title": {
+                                "$ref": "#/$defs/DynamicString",
+                                "description": "The tab's title."
+                            }
+                        },
+                        "required": [
+                            "title",
+                            "child"
+                        ],
+                        "type": "object"
+                    },
+                    "type": "array"
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "tabs"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "Tabs",
+                "id": "root",
+                "tabs": [
+                    {
+                        "child": "trailer",
+                        "title": "Watch"
+                    },
+                    {
+                        "child": "podcast",
+                        "title": "Listen"
+                    },
+                    {
+                        "child": "credits",
+                        "title": "About"
+                    }
+                ]
+            }
+        },
+        "Text": {
+            "additionalProperties": false,
+            "description": "Text with a Markdown subset: emphasis, strong, strikethrough, inline code, links, headings, bullet, numbered and task lists, quotes, fenced code, paragraphs and line breaks.\n\nA link, `<https://...>` or bare http(s) address whose host is a name or a dotted IPv4 address, with no user name or password and no invalid port, shows that host and opens only after the user confirms; any other link is shown as its label. A link address ends at its first `)`, and styling inside a link's label is not applied. Tables, images (alt text), reference links and HTML stay text.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "Text"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "text": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "The text to show; simple Markdown is styled."
+                },
+                "variant": {
+                    "default": "body",
+                    "description": "Size and emphasis of the text.",
+                    "enum": [
+                        "caption",
+                        "body"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "body": "Regular body text.",
+                        "caption": "Small secondary text."
+                    }
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "text"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "Text",
+                "id": "title",
+                "text": {
+                    "@path": "/article/title"
+                }
+            }
+        },
+        "TextField": {
+            "additionalProperties": false,
+            "description": "A text field. Bind `value` to a path to store what the user types; a value that is not a path, or no value, is shown read-only. In a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "@checks": {
+                    "description": "A list of validation check rules to perform on the component.",
+                    "items": {
+                        "$ref": "#/$defs/CheckRule"
+                    },
+                    "type": "array"
+                },
+                "component": {
+                    "const": "TextField"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "label": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Label of the field."
+                },
+                "placeholder": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Hint shown while the field is empty."
+                },
+                "value": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "The value of the text field."
+                },
+                "variant": {
+                    "default": "shortText",
+                    "description": "Kind of text the field takes.",
+                    "enum": [
+                        "longText",
+                        "number",
+                        "shortText",
+                        "obscured"
+                    ],
+                    "type": "string",
+                    "x-enumDescriptions": {
+                        "longText": "Several lines of text.",
+                        "number": "A number, with a numeric keyboard.",
+                        "obscured": "A secret such as a password; the characters are hidden.",
+                        "shortText": "One line of text."
+                    }
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "label",
+                "value"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "TextField",
+                "id": "name",
+                "label": "Full name",
+                "placeholder": "Ada Lovelace",
+                "value": {
+                    "@path": "/form/name"
+                }
+            }
+        },
+        "Video": {
+            "additionalProperties": false,
+            "description": "A video player. It plays only when the app provides a player and allows the origin of url; otherwise a labelled placeholder is drawn.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "Video"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "posterUrl": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Address of an image shown before playback where the player supports it."
+                },
+                "url": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Address of the video."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight"
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "url"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "Video",
+                "id": "trailer",
+                "url": {
+                    "@path": "/media/trailerUrl"
+                }
+            }
+        }
+    },
+    "functions": {
+        "and": {
+            "additionalProperties": false,
+            "description": "Performs a logical AND operation on a list of boolean values.",
+            "properties": {
+                "@call": {
+                    "const": "and"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "values": {
+                            "description": "The list of boolean values to evaluate. Constraint: minItems 2.",
+                            "items": {
+                                "$ref": "#/$defs/DynamicBooleanArg"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "required": [
+                        "values"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "email": {
+            "additionalProperties": false,
+            "description": "Checks that the value is a valid email address.",
+            "properties": {
+                "@call": {
+                    "const": "email"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "value": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The string to check as an email address."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "formatCurrency": {
+            "additionalProperties": false,
+            "description": "Formats a number as a currency string.",
+            "properties": {
+                "@call": {
+                    "const": "formatCurrency"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "currency": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The ISO 4217 currency code (e.g., 'USD', 'EUR')."
+                        },
+                        "decimals": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
+                        },
+                        "grouping": {
+                            "$ref": "#/$defs/DynamicBooleanArg",
+                            "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "The monetary amount."
+                        }
+                    },
+                    "required": [
+                        "currency",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatDate": {
+            "additionalProperties": false,
+            "description": "Formats a timestamp into a string using a pattern.",
+            "properties": {
+                "@call": {
+                    "const": "formatDate"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "format": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "A Unicode TR35 date pattern string.\n\nToken Reference:\n- Year: 'yy' (26), 'yyyy' (2026)\n- Month: 'M' (1), 'MM' (01), 'MMM' (Jan), 'MMMM' (January)\n- Day: 'd' (1), 'dd' (01), 'E' (Tue), 'EEEE' (Tuesday)\n- Hour (12h): 'h' (1-12), 'hh' (01-12) - requires 'a' for AM/PM\n- Hour (24h): 'H' (0-23), 'HH' (00-23) - Military Time\n- Minute: 'mm' (00-59)\n- Second: 'ss' (00-59)\n- Period: 'a' (AM/PM)\n\nExamples:\n- 'MMM dd, yyyy' -> 'Jan 16, 2026'\n- 'HH:mm' -> '14:30' (Military)\n- 'h:mm a' -> '2:30 PM'\n- 'EEEE, d MMMM' -> 'Friday, 16 January'"
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicValueArg",
+                            "description": "The date to format."
+                        }
+                    },
+                    "required": [
+                        "format",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatNumber": {
+            "additionalProperties": false,
+            "description": "Formats a number with the specified grouping and decimal precision.",
+            "properties": {
+                "@call": {
+                    "const": "formatNumber"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "decimals": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
+                        },
+                        "grouping": {
+                            "$ref": "#/$defs/DynamicBooleanArg",
+                            "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "The number to format."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatString": {
+            "additionalProperties": false,
+            "description": "Performs string interpolation of data model values and other functions in the catalog functions list and returns the resulting string. The value string can contain interpolated expressions in the `${expression}` format. Supported expression types include: JSON Pointer paths to the data model (e.g., `${/absolute/path}` or `${relative/path}`), and renderer-side function calls (e.g., `${now()}`). Function arguments must be named (e.g., `${formatDate(value:${/currentDate}, format:'MM-dd')}`). To include a literal `${` sequence, escape it as `\\${`. An expression can also be a literal: a quoted string (`'text'` or `\"text\"`), a number (e.g., `-3.14`), `true` or `false`.",
+            "properties": {
+                "@call": {
+                    "const": "formatString"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "value": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The template: text with embedded `${expression}` parts, where an expression is a JSON Pointer path, a literal (quoted string, number, `true` or `false`) or a function call with named arguments. Expressions nest, and `\\${` is a literal `${`."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "length": {
+            "additionalProperties": false,
+            "description": "Checks string length constraints.",
+            "properties": {
+                "@call": {
+                    "const": "length"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "anyOf": [
+                        {
+                            "required": [
+                                "min"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "max"
+                            ]
+                        }
+                    ],
+                    "properties": {
+                        "max": {
+                            "description": "The maximum allowed length. Constraint: minimum 0.",
+                            "type": "integer"
+                        },
+                        "min": {
+                            "description": "The minimum allowed length. Constraint: minimum 0.",
+                            "type": "integer"
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The string whose length is checked."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "not": {
+            "additionalProperties": false,
+            "description": "Performs a logical NOT operation on a boolean value.",
+            "properties": {
+                "@call": {
+                    "const": "not"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "value": {
+                            "$ref": "#/$defs/DynamicBooleanArg",
+                            "description": "The boolean value to negate."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "numeric": {
+            "additionalProperties": false,
+            "description": "Checks numeric range constraints.",
+            "properties": {
+                "@call": {
+                    "const": "numeric"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "anyOf": [
+                        {
+                            "required": [
+                                "min"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "max"
+                            ]
+                        }
+                    ],
+                    "properties": {
+                        "max": {
+                            "description": "The maximum allowed value.",
+                            "type": "number"
+                        },
+                        "min": {
+                            "description": "The minimum allowed value.",
+                            "type": "number"
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "The number whose range is checked."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "openUrl": {
+            "additionalProperties": false,
+            "description": "Opens the specified URL in a browser or handler (requires user activation). This function has no return value.",
+            "properties": {
+                "@call": {
+                    "const": "openUrl"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "url": {
+                            "anyOf": [
+                                {
+                                    "format": "uri",
+                                    "type": "string"
+                                },
+                                {
+                                    "$ref": "#/$defs/DataBinding"
+                                }
+                            ],
+                            "description": "The URL to open."
+                        }
+                    },
+                    "required": [
+                        "url"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "void",
+            "type": "object"
+        },
+        "or": {
+            "additionalProperties": false,
+            "description": "Performs a logical OR operation on a list of boolean values.",
+            "properties": {
+                "@call": {
+                    "const": "or"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "values": {
+                            "description": "The list of boolean values to evaluate. Constraint: minItems 2.",
+                            "items": {
+                                "$ref": "#/$defs/DynamicBooleanArg"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "required": [
+                        "values"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "pluralize": {
+            "additionalProperties": false,
+            "description": "Returns a localized string based on the Common Locale Data Repository (CLDR) plural category of the count (zero, one, two, few, many, other). Requires an 'other' fallback. For English, just use 'one' and 'other'.",
+            "properties": {
+                "@call": {
+                    "const": "pluralize"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "few": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'few' category (e.g., small groups in Slavic languages)."
+                        },
+                        "many": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'many' category (e.g., large groups in various languages)."
+                        },
+                        "one": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'one' category (e.g., 1 item)."
+                        },
+                        "other": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The default/fallback string (used for general plural cases)."
+                        },
+                        "two": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'two' category (used in Arabic, Welsh, etc.)."
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "The numeric value used to determine the plural category."
+                        },
+                        "zero": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'zero' category (e.g., 0 items)."
+                        }
+                    },
+                    "required": [
+                        "value",
+                        "other"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "regex": {
+            "additionalProperties": false,
+            "description": "Checks that the value matches a regular expression string.",
+            "properties": {
+                "@call": {
+                    "const": "regex"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "pattern": {
+                            "description": "The regular expression to search for in the value. Uses the A2UI regex dialect: a portable subset of ECMAScript pattern syntax in Unicode mode with no flags. Matching is case-sensitive, '.' excludes line terminators, and '^' and '$' match only at the ends of the value. Backreferences, lookbehind, named groups and '\\p{...}' are not allowed. Patterns longer than 256 code points or that could backtrack catastrophically are rejected.",
+                            "type": "string"
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The string to test against the pattern."
+                        }
+                    },
+                    "required": [
+                        "value",
+                        "pattern"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "required": {
+            "additionalProperties": false,
+            "description": "Checks that the value is not null, undefined, or empty.",
+            "properties": {
+                "@call": {
+                    "const": "required"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "value": {
+                            "description": "The value to check."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        }
+    },
+    "instructions": "Exactly one component has the id root; each is a flat entry with an id and a component name, naming others by id. Row, Column and List take children, an array of ids or a template {\"componentId\": \"item_card\", \"path\": \"/items\"} repeating one component per element; Card and Button take a child; Tabs takes tabs, each a title and a child; Modal takes trigger and content. Text takes text and a variant (body or caption), styling **strong**, *emphasis*, links, # headings and - lists. Bind with {\"@path\": \"/form/email\"} (RFC 6901, leading slash) and send data in updateDataModel. TextField, CheckBox, ChoicePicker, Slider and DateTimeInput are editable only when value is bound to a path that stores the input. Button sends an action like {\"event\": {\"name\": \"submit\", \"context\": {\"email\": {\"@path\": \"/form/email\"}}}}. Inputs and Button take checks, each a condition with a message shown while it fails. weight works only on a direct child of Row or Column. Icon takes a catalog icon name and, if meaningful, an accessibility.label. Image takes an https url, drawn only if the app allows its origin, else as a labelled placeholder, so always give a description. Video and AudioPlayer work the same way.",
+    "protocolVersion": "1.0",
+    "x-nonNormative": true
+}

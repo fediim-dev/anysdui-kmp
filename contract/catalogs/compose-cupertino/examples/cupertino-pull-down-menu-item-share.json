@@ -1,0 +1,50 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "share_menu",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "share_menu",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoPullDownMenu",
+                    "trigger": "more",
+                    "content": [
+                        "share"
+                    ]
+                },
+                {
+                    "id": "more",
+                    "component": "CupertinoButton",
+                    "label": "More",
+                    "onClick": {
+                        "event": {
+                            "name": "more_tapped"
+                        }
+                    }
+                },
+                {
+                    "id": "share",
+                    "component": "CupertinoPullDownMenuItem",
+                    "label": "Share",
+                    "leadingIcon": "busy",
+                    "onClick": {
+                        "event": {
+                            "name": "share"
+                        }
+                    }
+                },
+                {
+                    "id": "busy",
+                    "component": "CupertinoActivityIndicator"
+                }
+            ]
+        }
+    }
+]

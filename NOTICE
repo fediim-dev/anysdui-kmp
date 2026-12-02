@@ -1,0 +1,107 @@
+AnySDUI
+Copyright 2026 Fediim (https://github.com/fediim-dev/anysdui-kmp)
+
+This product includes software developed by Fediim and contributors,
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+================================================================================
+Third-Party Software Notices (Apache License, Version 2.0, Section 4(d))
+================================================================================
+
+The AnySDUI public SDK modules (`anysdui-annotations`, `anysdui-protocol`,
+`anysdui-validation`, `anysdui-runtime`, `anysdui-transport-ktor`,
+`anysdui-a2a`, `anysdui-agent`, `anysdui-processor`, `anysdui-compose-*`,
+`anysdui-bom`, `anysdui-theme-import`, `sample-designsystem`,
+`anysdui-compose-mcp`, and `anysdui-agent-a2a`) depend on the following
+Apache License, Version 2.0 components.
+
+1. Components Providing Upstream NOTICE Text
+-------------------------------------------
+
+* kotlinx.coroutines (`org.jetbrains.kotlinx:kotlinx-coroutines-core`)
+  Used directly by `anysdui-a2a` and `anysdui-compose-markdown`, and
+  transitively referenced via AndroidX (`androidx.concurrent:concurrent-futures-ktx`
+  `META-INF/NOTICE.txt`), which embeds the following Section 4(d) notice:
+
+  =========================================================================
+  ==  NOTICE file corresponding to the section 4 d of                    ==
+  ==  the Apache License, Version 2.0,                                   ==
+  ==  in this case for the kotlinx.coroutines library.                   ==
+  =========================================================================
+
+  kotlinx.coroutines library.
+  Copyright 2016-2024 JetBrains s.r.o and contributors
+
+* Kotlin Symbol Processing Compiler Runtime (`com.google.devtools.ksp`)
+  When processing `@SduiCatalog` / `@SduiComponent` annotations via
+  `anysdui-processor`, the KSP Gradle plugin invokes
+  `symbol-processing-aa-embeddable`, which bundles the following notice
+  (`META-INF/NOTICE` and `ksp/org/apache/log4j/NOTICE`):
+
+  Apache log4j
+  Copyright 2007, 2010 The Apache Software Foundation
+
+  This product includes software developed at
+  The Apache Software Foundation (http://www.apache.org/).
+
+2. Additional Audited Apache 2.0 Runtime Dependencies
+-----------------------------------------------------
+
+The following Apache License, Version 2.0 libraries are declared in
+`gradle/libs.versions.toml` and resolved by one or more of the 24 public
+SDK modules. Inspection of their resolved Maven/KMP artifacts shows no
+embedded upstream `NOTICE` file; they are acknowledged here for provenance:
+
+* Kotlin Programming Language (`org.jetbrains.kotlin:kotlin-stdlib`) —
+  Copyright JetBrains s.r.o. and Kotlin Programming Language contributors
+  (upstream `license/NOTICE.txt` maintained at https://github.com/JetBrains/kotlin;
+  https://kotlinlang.org)
+
+* KotlinX Serialization (`org.jetbrains.kotlinx:kotlinx-serialization-json`,
+  `kotlinx-serialization-core`) — Copyright JetBrains s.r.o.
+  https://github.com/Kotlin/kotlinx.serialization
+* KotlinX Datetime (`org.jetbrains.kotlinx:kotlinx-datetime`) —
+  Copyright JetBrains s.r.o. (`anysdui-compose-foundation`)
+  https://github.com/Kotlin/kotlinx-datetime
+* Compose Multiplatform (`org.jetbrains.compose.*`, `material3`,
+  `material-icons-*`) and Skiko (`org.jetbrains.skiko`) —
+  Copyright JetBrains s.r.o. and Compose Multiplatform contributors
+  https://github.com/JetBrains/compose-multiplatform
+* Ktor Client (`io.ktor:ktor-client-core`, `ktor-client-websockets`,
+  `ktor-client-okhttp`, `ktor-client-darwin`, `ktor-client-js`) —
+  Copyright JetBrains s.r.o. (`anysdui-transport-ktor`, `anysdui-a2a`,
+  `anysdui-compose-basic`, `anysdui-compose-3d`)
+  https://github.com/ktorio/ktor
+* OkHttp (`com.squareup.okhttp3:okhttp`) and Okio (`com.squareup.okio:okio`) —
+  Copyright Square, Inc. (transitive runtime dependencies of `ktor-client-okhttp`)
+* Kotlin Symbol Processing API (`com.google.devtools.ksp:symbol-processing-api`) —
+  Copyright KSP Contributors / Google LLC (`anysdui-processor`)
+  https://goo.gle/ksp
+* KotlinPoet (`com.squareup:kotlinpoet`, `com.squareup:kotlinpoet-ksp`) —
+  Copyright Square, Inc. (`anysdui-processor`)
+  https://github.com/square/kotlinpoet
+* Vico (`com.patrykandpatrick.vico:compose`) —
+  Copyright Patryk Goworowski and Patrick Michalik (`anysdui-compose-charts`)
+  https://github.com/patrykandpatrick/vico
+* JetBrains Markdown (`org.jetbrains:markdown`) —
+  Copyright JetBrains s.r.o. / Valentin Fondaratov (`anysdui-compose-markdown`)
+  https://github.com/JetBrains/markdown
+* Highlights (`dev.snipme:highlights`) —
+  Copyright Tomasz Kadziolka / SnipMeDev (`anysdui-compose-markdown`)
+  https://github.com/SnipMeDev/Highlights
+* SceneView (`io.github.sceneview:sceneview-compose`, `sceneview`),
+  Kotlin Math (`dev.romainguy:kotlin-math`), and Filament
+  (`com.google.android.filament:filament-android`, `gltfio-android`,
+  `filament-utils-android` on Android; `io.github.erkko68.filament:*` on JVM
+  Desktop) — Copyright Thomas Gorisse, Romain Guy, Google LLC (Filament),
+  and filament-kmp contributors (`anysdui-compose-3d`; upstream Filament
+  third-party notices are maintained in `google/filament`'s `third_party/`
+  directory)
+* AndroidX Media3 (`androidx.media3:media3-exoplayer`, `media3-ui`) —
+  Copyright The Android Open Source Project (`anysdui-compose-media` Android
+  target, and transitively via AndroidX XR SceneCore)
+* AndroidX XR (`androidx.xr.compose:compose`, `androidx.xr.scenecore:scenecore`)
+  and AndroidX Runtime Libraries (`androidx.concurrent:concurrent-futures`,
+  `androidx.collection`, `androidx.graphics`, `androidx.navigationevent`, etc.) —
+  Copyright The Android Open Source Project (`anysdui-compose-xr` Android target
+  and Compose targets)
