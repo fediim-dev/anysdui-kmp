@@ -65,8 +65,15 @@ markdown_extensions:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
+copyright: '<a href="https://anysdui.dev/privacy.html">Privacy</a>'
+
 extra_css:
   - stylesheets/anysdui.css
+
+extra_javascript:
+  # Visitor statistics: posthog-js@1.457.7 array.no-external.js, unmodified (Apache-2.0); settings in analytics.js.
+  - javascripts/posthog.js
+  - javascripts/analytics.js
 
 nav:
   - Get started:
