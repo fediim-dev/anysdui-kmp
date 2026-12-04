@@ -32,7 +32,7 @@ def _load(path: pathlib.Path) -> tuple[dict, CatalogApi]:
 class CatalogsLoadTest(unittest.TestCase):
     def test_every_vendored_catalog_loads(self) -> None:
         paths = sorted(CATALOG_DIR.glob("*-catalog.json"))
-        self.assertEqual(len(paths), 11, f"expected eleven vendored catalogs, found {paths}")
+        self.assertEqual(len(paths), 10, f"expected ten vendored catalogs, found {paths}")
         for path in paths:
             with self.subTest(catalog=path.name):
                 schema, catalog = _load(path)

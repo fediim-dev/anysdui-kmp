@@ -2,7 +2,7 @@
 
 ## Interactive Component State Consistency (RFC-0002 §4.3, §8)
 
-All interactive components across all four standard catalogs (`sample-designsystem`, `compose-foundation`, `compose-material`, `compose-material3`) expose a unified, consistent state property vocabulary:
+All interactive components across all three standard catalogs (`compose-foundation`, `compose-material`, `compose-material3`) expose a unified, consistent state property vocabulary:
 
 1. **`enabled` (`DynamicBoolean = true`)**:
    - Exposed on all interactive components (buttons, input fields, pickers, tabs, modals, audio player).
@@ -11,7 +11,7 @@ All interactive components across all four standard catalogs (`sample-designsyst
    - Exposed on selectable components (`M2RadioButton`, `M3RadioButton`, `M3InputChip`).
    - Informs selection state tracking and emits `"selected"` into schema `x-stateSupport`.
 3. **`readOnly` (`DynamicBoolean = false`)**:
-   - Exposed on input components (`DsTextField`, `BasicTextField`, `DateTimeInput`, `M2TextField`, `M2OutlinedTextField`, `M3TextField`, `M3OutlinedTextField`).
+   - Exposed on input components (`BasicTextField`, `DateTimeInput`, `M2TextField`, `M2OutlinedTextField`, `M3TextField`, `M3OutlinedTextField`).
    - Prevents editing while preserving focus and selection, and emits `"readOnly"` into schema `x-stateSupport`.
    - A two-way `value` that is not a `{"@path": ...}` binding cannot be stored, so the generated renderer draws the component read-only, or disabled when it has no `readOnly` parameter ([Two-way binding](../../guides/catalog/annotate-components.md#two-way-binding)). This comes from the binding, not from the node's `readOnly` or `enabled` property, so theme state styling does not see it. The basic catalog's inputs do the same for a literal, function-call or missing `value`. The Material 3 content tier adds three two-way components: `M3FilterChip` (a boolean `value`, disabled without a binding, as above) and `M3SingleChoiceSegmentedButtonRow` and `M3MultiChoiceSegmentedButtonRow` (a string and a list-of-strings `value`). The navigation tier adds five selection containers with a string `value`, each holding the `key` of the selected child (`M3PrimaryTabRow`, `M3SecondaryTabRow`, `M3NavigationBar`, `M3NavigationRail` and `M3ModalDrawerSheet`), and `M3ModalNavigationDrawer.open`, an optional boolean that is two-way when it is a `{"@path"}` binding (the string `"true"` fails STRICT validation). The overlay tier adds the same optional `open` to `M3AlertDialog`, `M3ModalBottomSheet` and `M3DropdownMenu`, and a required string `message` on `M3SnackbarHost`, two-way when it is a `{"@path"}` binding: the host writes `""` to it when the snackbar ends, before it sends `onAction` or `onDismiss`. A row has no `enabled`, so it checks its own `value` and disables its `M3SegmentedButton` children when it is not a `{"@path"}` binding.
 4. **`loading` (`DynamicBoolean = false`)**:
@@ -56,7 +56,7 @@ The AnySDUI Playground incorporates a visual Theme Creator, synchronized side-by
 3. **Side-by-Side Light and Dark Canvas Preview**:
    - The Playground preview toolbar includes a `Split` button alongside `Light` and `Dark`.
    - In split mode, the canvas displays simultaneous, synchronized light and dark viewports, with corresponding theme modes injected via `LocalThemeMode` and `LocalThemeSpec`.
-   - The canvas `MaterialTheme` and `DsTheme` colours, and the colour-token props of the components, follow the theme's colour tokens in each pane's mode. A surface whose own mode is `SYSTEM` takes the mode its host provides around it, so each pane draws in its own mode; an explicit `LIGHT` or `DARK` on the surface wins.
+   - The canvas `MaterialTheme` colours, and the colour-token props of the components, follow the theme's colour tokens in each pane's mode. A surface whose own mode is `SYSTEM` takes the mode its host provides around it, so each pane draws in its own mode; an explicit `LIGHT` or `DARK` on the surface wins.
 4. **Component State Preview Matrix**:
    - Generates specimen nodes and synthetic themes for the 6 core interactive states: `default`, `hovered`, `pressed`, `focused`, `disabled`, and `error`.
    - Renders live isolated preview cards demonstrating how state styling rules and state layers reflect across component variations.
@@ -86,7 +86,7 @@ The server enforces strict `ThemeSpec` validation, room-level broadcast, and hos
          "functionCallId": "0b7e6f0e-3c2a-4a55-9d61-1f2a8f5c9e10",
          "callFunction": {
            "@call": "setTheme",
-           "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+           "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
            "args": {
              "surfaceId": "surf_playground",
              "theme": { ... }

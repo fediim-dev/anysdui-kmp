@@ -1,13 +1,13 @@
 ---
-description: Integrate AnySDUI 1.0.0-alpha04 from Maven Central in a KMP/Compose project and preview surfaces in Studio Demo or the brand-chatbot sample.
+description: Integrate AnySDUI 1.0.0-alpha05 from Maven Central in a KMP/Compose project and preview surfaces in Studio Demo or the brand-chatbot sample.
 ---
 
 # Quickstart
 
 Choose your starting point:
 
-1. **Consume the libraries** (`dev.fediim:anysdui-bom:1.0.0-alpha04`) directly from `mavenCentral()` in your Kotlin Multiplatform or Android app.
-2. **Try the visual Studio & standalone chatbot** — prototype screens immediately in the **[Live Hosted BYOK Studio Demo](https://studio.anysdui.dev)** or run the end-to-end `samples/brand-chatbot` app.
+1. **Consume the libraries** (`dev.fediim:anysdui-bom:1.0.0-alpha05`) directly from `mavenCentral()` in your Kotlin Multiplatform or Android app.
+2. **Try the visual Studio & standalone chatbot** — prototype screens immediately in the **[Live Hosted BYOK Studio Demo](https://studio.anysdui.dev)** or run the end-to-end `brand-chatbot` app from [anysdui-samples](https://github.com/fediim-dev/anysdui-samples).
 
 <figure>
 <img src="../../assets/media/counter-web-light.png" alt="AnySDUI Studio showing a profile card with an Increment button and a count that rises to 3, light theme">
@@ -16,15 +16,15 @@ Choose your starting point:
 
 ## Before you start
 
-Install **JDK 21** (set `JAVA_HOME`). No GitHub PAT or private registry credential is required for `1.0.0-alpha04`.
+Install **JDK 21** (set `JAVA_HOME`). No GitHub PAT or private registry credential is required for `1.0.0-alpha05`.
 
-When running the standalone Android sample (`samples/brand-chatbot`), also set `ANDROID_HOME` to your Android SDK location.
+When running the standalone Android sample (`brand-chatbot`), also set `ANDROID_HOME` to your Android SDK location.
 
 ## 1. Consuming the published libraries
 
 ### Install
 
-Add `mavenCentral()` (plus `google()` for AndroidX/Compose dependencies) to `settings.gradle.kts`, then declare `dev.fediim:anysdui-bom:1.0.0-alpha04` in your module's `build.gradle.kts`:
+Add `mavenCentral()` (plus `google()` for AndroidX/Compose dependencies) to `settings.gradle.kts`, then declare `dev.fediim:anysdui-bom:1.0.0-alpha05` in your module's `build.gradle.kts`:
 
 ```kotlin
 // settings.gradle.kts
@@ -38,7 +38,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 // build.gradle.kts (KMP common module)
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha04")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
 
 kotlin {
     sourceSets {
@@ -105,11 +105,11 @@ For production teams needing private cloud deployment (`anysdui-server` + `anysd
 
 ### Run the Brand Chatbot Sample
 
-Run the complete end-to-end sample (`acme-sdui` + `anysdui-agent` + Compose Android chat app) against `1.0.0-alpha04` artifacts:
+Run the complete end-to-end sample (`acme-sdui` + `anysdui-agent` + Compose Android chat app) against `1.0.0-alpha05` artifacts. Clone [anysdui-samples](https://github.com/fediim-dev/anysdui-samples) and run these from its root. Until AnySDUI is on Maven Central, run `make publish-local` in this repository first; the samples then resolve the artifacts from `mavenLocal()`.
 
 ```bash
-./gradlew -p samples/brand-chatbot :chat-agent:test -PanysduiUseMaven=true
-./gradlew -p samples/brand-chatbot :chat-app:assembleDebug -PanysduiUseMaven=true
+./gradlew -p brand-chatbot :chat-agent:test
+./gradlew -p brand-chatbot :chat-app:assembleDebug
 ```
 
 Walk through every line of code in the [Design-System Chatbot Tutorial](../tutorials/design-system-chatbot.md), or explore [All Samples](samples.md).

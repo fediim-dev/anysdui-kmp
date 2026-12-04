@@ -13,7 +13,7 @@
   "durations": {"short2": {"value": 100}},
   "easings": {"standard": {"cubic": [0.2, 0.0, 0.0, 1.0]}},
   "defaultTransition": {"duration": "short2", "easing": "standard"},
-  "components": {"DsCard": {"enter": {"presets": ["fade", "expand"], "duration": "short2", "easing": "standard"}}}
+  "components": {"M3Card": {"enter": {"presets": ["fade", "expand"], "duration": "short2", "easing": "standard"}}}
 }
 ```
 
@@ -43,7 +43,7 @@ A theme without `ThemeSpec.motion` animates nothing: a state change shows its ne
 
 A theme without `motion`, or with `motion` that declares no `enter` or `exit`, changes nothing: a child that joins a list appears in the same frame, and one that leaves is gone in it. With `motion.components[type].enter` or `.exit`, a child of that type that joins or leaves a list of a Column or Row animates. This is renderer behaviour; no message, field or function carries it.
 
-1. **Where.** A static `children` array and a template list, in a list that is its own Column or Row: its container provided `LocalColumnScope` or `LocalRowScope` to its children (the foundation, basic, Material 3 and Material 2 Column and Row, and `DsColumn`, `DsRow` and `DsCard`). A single-id slot, a card- or box-like container that provides no scope, and a list inside a leaving child render and remove children at once.
+1. **Where.** A static `children` array and a template list, in a list that is its own Column or Row: its container provided `LocalColumnScope` or `LocalRowScope` to its children (the foundation, basic, Material 3 and Material 2 Column and Row). A single-id slot, a card- or box-like container that provides no scope, and a list inside a leaving child render and remove children at once.
 2. **Presets and bounds.** `fade` is the alpha, `scale` a scale from or to 0.5 to 1, `slide` a move of `distance` (0 to 1) of the child's size in a direction (`start` and `end` follow the layout direction), and `expand` and `shrink` (the same preset in an enter and an exit) reveal the child along the list's axis from its top or start edge; the siblings follow the animated size. Out-of-range values of a Kotlin-built theme are clamped, duplicate presets removed and at most three kept. Presets play on the effects clock: a spring is critically damped and never overshoots, and nothing runs longer than one second. Under [Reduced motion](#reduced-motion-rfc-0006-md-6) every preset becomes `fade`. A child that is `disabled` or in `error` takes at most 200 ms.
 3. **What enters.** Nothing enters on a list's first composition or after `createSurface`. A static id that is new to the list enters (a repeated id counts once per placement); a template list that grows enters its new last rows. A child that is removed while it enters leaves from where it was. An id referenced again while it leaves removes its copy at once and joins like a new child.
 4. **What leaves.** A child that stops being referenced is kept as an inert copy until its exit ends: up to one second, and 200 ms for a `disabled` or `error` child. The child's own node and the data model are frozen: the copy is built from the node the child last rendered and the data model as of the last applied frame, so a change that arrives in the same message as the removal is not in it, and it never reads the live data. The nodes of its descendants are read live from the surface, as the child's would be. A template shrink keeps the removed last rows, showing their old items; a middle delete changes the rows after it and removes one row at the end, because rows are keyed by index.

@@ -42,6 +42,8 @@ fun mergedCatalog(basicDocument: JsonObject): CodeFirstCatalog {
         catalogId = "urn:example:basic-with-badge:1.0.0",
         components = basic.componentsRenderedBy(ComposeBasicRenderer) + badge,
         functions = basic.functions,
+        title = "Basic with badge",
+        description = "The basic catalog plus a Badge.",
     )
 }
 

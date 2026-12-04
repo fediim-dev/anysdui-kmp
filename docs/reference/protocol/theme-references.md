@@ -13,7 +13,7 @@ Accepts either an explicit hex code (`#RRGGBB`, or 8 digits read alpha first, `#
 ### `TypographyRef`
 Accepts a scanned typography text-style token name:
 ```json
-"style": { "type": "typography", "value": "title" }
+"style": { "type": "typography", "value": "titleLarge" }
 ```
 
 ### `IconRef`
@@ -87,7 +87,7 @@ Defines font weight as an integer value in range `[100, 900]`:
 Allows fine-grained text styling adjustments over an optional base `TypographyRef`:
 ```json
 "style": {
-  "base": { "type": "typography", "value": "body" },
+  "base": { "type": "typography", "value": "bodyMedium" },
   "color": { "type": "color", "value": "primary" },
   "fontSize": 14.0,
   "fontWeight": 600,

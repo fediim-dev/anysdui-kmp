@@ -11,7 +11,7 @@ The server and the web Studio ship as container images on GHCR instead: see [Run
 
 ## Coordinates
 
-All artifacts share the group `dev.fediim` and the version in `VERSION_NAME` in the root `gradle.properties`; the release version for Maven Central is `1.0.0-alpha04`. An alpha (`1.0.0-alphaNN`) makes no binary-compatibility promise: public APIs may change between alphas.
+All artifacts share the group `dev.fediim` and the version in `VERSION_NAME` in the root `gradle.properties`; the release version for Maven Central is `1.0.0-alpha05`. An alpha (`1.0.0-alphaNN`) makes no binary-compatibility promise: public APIs may change between alphas.
 
 | Artifact | Purpose | Targets |
 |---|---|---|
@@ -37,7 +37,7 @@ All artifacts share the group `dev.fediim` and the version in `VERSION_NAME` in 
 | `anysdui-compose-xr` | `XrSpatialSurface` and `XrOrbiter`: Android XR spatial panels and orbiters, 2D fallbacks on every other target ([usage](../catalogs/xr.md#the-xr-catalog), RFC-0013) | same |
 | `anysdui-bom` | The bill of materials: a pom-packaged platform that constrains each library above to this version, so you write the version once. It has no code, sources jar or javadoc jar, and publishes a POM and Gradle module metadata | none |
 
-`sample-designsystem`, `anysdui-theme-import`, `anysdui-agent-a2a` are not published.
+`anysdui-theme-import`, `anysdui-agent-a2a` are not published.
 
 Things a consumer should know:
 
@@ -77,7 +77,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 // build.gradle.kts (using the BOM to align versions)
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha04")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
 
 kotlin {
     sourceSets {
@@ -126,15 +126,15 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("dev.fediim:anysdui-compose-foundation:1.0.0-alpha04")
+            implementation("dev.fediim:anysdui-compose-foundation:1.0.0-alpha05")
             // Only needed when you annotate your own components:
-            implementation("dev.fediim:anysdui-annotations:1.0.0-alpha04")
+            implementation("dev.fediim:anysdui-annotations:1.0.0-alpha05")
         }
     }
 }
 
 dependencies {
-    add("kspCommonMainMetadata", "dev.fediim:anysdui-processor:1.0.0-alpha04")
+    add("kspCommonMainMetadata", "dev.fediim:anysdui-processor:1.0.0-alpha05")
 }
 ```
 
@@ -149,7 +149,7 @@ A complete, compiling example of this setup is [`contract/publishing-smoke/`](ht
 
 ```kotlin
 // build.gradle.kts, as in contract/publishing-smoke
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha04")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
 
 kotlin {
     sourceSets {

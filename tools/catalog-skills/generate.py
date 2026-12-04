@@ -129,6 +129,35 @@ def load_catalog(path: Path, catalog_dir: Path) -> CatalogApi:
     return InMemoryCatalogProvider(inline_extension_defs(catalog_dir)(document)).load()
 
 
+ENVELOPE_KEY_PLACEHOLDER = "anysduiEnvelopeKey_"
+
+
+def load_profile(path: Path, catalog_dir: Path) -> CatalogApi:
+    """Loads the generation profile at [path] like `load_catalog`, its `@` envelope keys masked for the SDK.
+
+    A profile copies the v1.0 envelope keys (`@accessibility`, ...) into each component's own `properties`, which
+    the SDK rejects for a 1.0 document (not UAX #31 identifiers); upstream catalogs keep them in `common_types.json`.
+    Each such key is renamed to `ENVELOPE_KEY_PLACEHOLDER` + the name without `@`; `restore_envelope_keys` undoes it
+    in rendered text. Raises `ValueError` when the profile already contains the placeholder.
+    """
+    text = path.read_text(encoding="utf-8")
+    if ENVELOPE_KEY_PLACEHOLDER in text:
+        raise ValueError(f"{path.name} already contains {ENVELOPE_KEY_PLACEHOLDER!r}; its envelope keys cannot be masked")
+    document = json.loads(text)
+    for component in document.get("components", {}).values():
+        properties = component.get("properties") if isinstance(component, dict) else None
+        if isinstance(properties, dict):
+            component["properties"] = {
+                (ENVELOPE_KEY_PLACEHOLDER + key[1:] if key.startswith("@") else key): value for key, value in properties.items()
+            }
+    return InMemoryCatalogProvider(inline_extension_defs(catalog_dir)(document)).load()
+
+
+def restore_envelope_keys(text: str) -> str:
+    """Text rendered from a `load_profile` catalog with each masked key back to its `@` name."""
+    return text.replace(f'"{ENVELOPE_KEY_PLACEHOLDER}', '"@')
+
+
 def load_examples(catalog_dir: Path, slug: str) -> list[list[Any]]:
     """For the prompt-size check; skills carry none, as with SDK 0.7.0. Every `<catalog_dir>/<slug>/examples/*.json` message list, sorted by file name, as SDK message models."""
     files = sorted((catalog_dir / slug / "examples").glob("*.json"))

@@ -88,7 +88,7 @@ object DsColors {
     val onSurface = Color(0xFF1C1B1F)
 }
 ```
-The object may have any name; the generated renderer imports it when a component takes a theme-token parameter. A renderer validates the tokens by passing the types file to `CatalogValidator.fromJsonString(catalogJson, typesJson)`; an agent loads `catalog.bundle.json`, which inlines them. Only `urn:anysdui:sample-designsystem:<version>`, `urn:anysdui:compose-material3:<version>`, `urn:anysdui:compose-material:<version>` and `urn:anysdui:compose-foundation:<version>` use built-in token sets. Any other id, including one that contains `material` or `foundation`, uses the tokens its own catalog `$defs` declare, else its types file, else none. A declaration that is ill-shaped, or has a non-string token, allows no token.
+The object may have any name; the generated renderer imports it when a component takes a theme-token parameter. A renderer validates the tokens by passing the types file to `CatalogValidator.fromJsonString(catalogJson, typesJson)`; an agent loads `catalog.bundle.json`, which inlines them. Only `urn:anysdui:compose-material3:<version>`, `urn:anysdui:compose-material:<version>` and `urn:anysdui:compose-foundation:<version>` use built-in token sets. Any other id, including one that contains `material` or `foundation`, uses the tokens its own catalog `$defs` declare, else its types file, else none. A declaration that is ill-shaped, or has a non-string token, allows no token.
 
 #### `@SduiExample`
 Attaches one worked example to a component: a complete agent-to-renderer message list for one surface, which agents copy as a few-shot sample. `createSurface` comes first, with a `surfaceId` and no `catalogId` (the processor writes the catalog's id). One node has the id `root`, and the annotated component appears in the list. `name` is kebab-case and unique in the catalog. `json` must be a constant, so use a raw string without `trimIndent()`:
@@ -163,7 +163,7 @@ A theme with `motion` animates the change of a component's states ([State transi
 
 An entry that names no component or parameter, a listed parameter that is not a non-null `Float`, and a listed two-way `value` fail the build. The options change the renderer only; the catalog, the types file and the bundle stay as they were.
 
-**Enter and exit for children.** A theme whose `motion` declares an `enter` or `exit` for a component type animates that child when it joins or leaves a list that a Column or Row lays out ([Enter and exit for children](../../reference/protocol/motion.md#enter-and-exit-for-children-rfc-0006-md-5-md-7)). A catalog's Column or Row opts in by providing `LocalColumnScope` or `LocalRowScope` to its own children, as the Material 3 and Material 2 Column and Row, the foundation and basic ones and the sample design system's `DsColumn`, `DsRow` and `DsCard` do:
+**Enter and exit for children.** A theme whose `motion` declares an `enter` or `exit` for a component type animates that child when it joins or leaves a list that a Column or Row lays out ([Enter and exit for children](../../reference/protocol/motion.md#enter-and-exit-for-children-rfc-0006-md-5-md-7)). A catalog's Column or Row opts in by providing `LocalColumnScope` or `LocalRowScope` to its own children, as the Material 3 and Material 2 Column and Row, the foundation and basic ones do:
 ```kotlin
 ComposeColumn(modifier) {
     CompositionLocalProvider(LocalColumnScope provides this, LocalRowScope provides null) { content() }

@@ -130,8 +130,7 @@ class A2uiConformanceTest {
 
     @Test
     fun generatedCatalogValidatesCleanlyAgainstCatalogDefinition() {
-        val catalog =
-            File(A2uiSchemas.repoRoot, "contract/catalogs/sample-designsystem-catalog.json")
+        val catalog = File(A2uiSchemas.repoRoot, "contract/catalogs/compose-material3-catalog.json")
         assertTrue(catalog.isFile, "Catalog not found at ${catalog.absolutePath}")
 
         val violations = A2uiSchemas.validateCatalog(catalog.readText())

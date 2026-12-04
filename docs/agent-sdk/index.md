@@ -13,7 +13,7 @@ It is a Kotlin Multiplatform library (Android, JVM, JS, WasmJs, iOS). Reading a 
 ## Dependency
 
 ```
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha04")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
 
 dependencies {
     implementation(anysduiBom)
@@ -21,7 +21,7 @@ dependencies {
 }
 ```
 
-Resolve `1.0.0-alpha04` directly from `mavenCentral()` with zero GitHub PATs required. *(Optional)* To test unreleased `-SNAPSHOT` CI builds from GitHub Packages (`read:packages` token) or local builds via `./gradlew publishToMavenLocal`, see [Publishing & Consuming the Libraries](../guides/release/publishing.md). Which module fits your stack, including agents written in other languages, is in [Integrating agents with your infrastructure](integration.md). The SDK exposes `anysdui-protocol` (the message types) and `anysdui-validation` (the catalog type and the validators; their Kotlin packages are `dev.fediim.anysdui.validation` and below). Neither Compose nor Ktor comes with the SDK. **Earlier releases of the SDK brought `anysdui-runtime`:** if your agent uses a runtime type it reached that way (`SurfaceHost`, `SduiTransport`), declare `dev.fediim:anysdui-runtime` yourself.
+Resolve `1.0.0-alpha05` directly from `mavenCentral()` with zero GitHub PATs required. *(Optional)* To test unreleased `-SNAPSHOT` CI builds from GitHub Packages (`read:packages` token) or local builds via `./gradlew publishToMavenLocal`, see [Publishing & Consuming the Libraries](../guides/release/publishing.md). Which module fits your stack, including agents written in other languages, is in [Integrating agents with your infrastructure](integration.md). The SDK exposes `anysdui-protocol` (the message types) and `anysdui-validation` (the catalog type and the validators; their Kotlin packages are `dev.fediim.anysdui.validation` and below). Neither Compose nor Ktor comes with the SDK. **Earlier releases of the SDK brought `anysdui-runtime`:** if your agent uses a runtime type it reached that way (`SurfaceHost`, `SduiTransport`), declare `dev.fediim:anysdui-runtime` yourself.
 
 ## Quick start: a whole response
 

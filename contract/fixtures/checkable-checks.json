@@ -2,12 +2,12 @@
   "version": "1.0",
   "createSurface": {
     "surfaceId": "surf_checkable_checks",
-    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+    "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
     "sendDataModel": false,
     "components": [
       {
         "id": "root",
-        "component": "DsColumn",
+        "component": "M3Column",
         "content": [
           "emailField",
           "ageField"
@@ -15,8 +15,7 @@
       },
       {
         "id": "emailField",
-        "component": "DsTextField",
-        "label": "Email Address",
+        "component": "M3TextField",
         "value": {
           "@path": "/form/email"
         },
@@ -43,12 +42,14 @@
             },
             "message": "Please enter a valid email address"
           }
-        ]
+        ],
+        "@accessibility": {
+          "label": "Email Address"
+        }
       },
       {
         "id": "ageField",
-        "component": "DsTextField",
-        "label": "Age",
+        "component": "M3TextField",
         "value": {
           "@path": "/form/age"
         },
@@ -65,7 +66,10 @@
             },
             "message": "Must be at least 18 years old"
           }
-        ]
+        ],
+        "@accessibility": {
+          "label": "Age"
+        }
       }
     ],
     "dataModel": {

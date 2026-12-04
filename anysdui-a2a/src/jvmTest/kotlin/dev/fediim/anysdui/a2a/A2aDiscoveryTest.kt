@@ -149,7 +149,7 @@ class A2aDiscoveryTest {
                 .getValue("supportedCatalogIds")
                 .let { it as JsonArray }
                 .map { it.toString().trim('"') }
-        assertEquals(11, expected.size)
+        assertEquals(10, expected.size)
         agentServing { rpcUrl ->
             val interfaces =
                 JsonArray(

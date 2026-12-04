@@ -37,8 +37,6 @@ class DirectJsonPromptGoldenTest {
                 "d6163cb1370810eab25961d4b725c74592b01b9a63b23c6d3d84984c96066ce4",
             "compose-xr-catalog.bundle.json" to
                 "9fc7897df9f72b57ccdac1149dcdbb4cddae1c75849dc9dd840ac618bff2ef32",
-            "sample-designsystem-catalog.bundle.json" to
-                "8e9d2f8305deaaebd956c90ff22afcd78f982fe16f3039e6fe79d2632e2cfb41",
         )
 
     private fun sha256(text: String): String =

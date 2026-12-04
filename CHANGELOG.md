@@ -4,6 +4,13 @@ All notable changes to the published `dev.fediim` artifacts are listed here, new
 
 ## [Unreleased]
 
+### Breaking
+- `anysdui-validation` no longer has built-in token sets for `urn:anysdui:sample-designsystem:*` (#1961): such a catalog resolves tokens from its own `$defs` or its `anysdui_types.sample-designsystem.json` enums, else none. Migration: pass the extension file to `CatalogValidator.fromJsonString`.
+- `CodeFirstCatalog` takes two new last parameters, `title` and `description` (#1958). Migration: code compiled against 1.0.0-alpha04 or earlier must be recompiled; existing calls are source-compatible.
+
+### Added
+- A `CodeFirstCatalog` may state a `title` and a `description`, written into its `catalog.json` document as the A2UI v1.0 catalog definition allows (#1958).
+
 ## [1.0.0-alpha04] - 2026-11-29
 
 ### Breaking

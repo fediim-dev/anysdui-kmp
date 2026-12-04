@@ -11,7 +11,7 @@ Third-Party Software Notices (Apache License, Version 2.0, Section 4(d))
 The AnySDUI public SDK modules (`anysdui-annotations`, `anysdui-protocol`,
 `anysdui-validation`, `anysdui-runtime`, `anysdui-transport-ktor`,
 `anysdui-a2a`, `anysdui-agent`, `anysdui-processor`, `anysdui-compose-*`,
-`anysdui-bom`, `anysdui-theme-import`, `sample-designsystem`,
+`anysdui-bom`, `anysdui-theme-import`,
 `anysdui-compose-mcp`, and `anysdui-agent-a2a`) depend on the following
 Apache License, Version 2.0 components.
 

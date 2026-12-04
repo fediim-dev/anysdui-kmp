@@ -2,6 +2,8 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "protocolVersion": "1.0",
     "catalogId": "urn:example:basic-with-badge:1.0.0",
+    "title": "Basic with badge",
+    "description": "The basic catalog plus a Badge.",
     "components": {
         "AudioPlayer": {
             "description": "An audio player. It plays only when the app provides a player and allows the origin of url; otherwise a labelled placeholder is drawn.",

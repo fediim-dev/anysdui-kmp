@@ -133,9 +133,9 @@ sequenceDiagram
     Client->>Client: SduiSurface triggers RenderScope -> native composables
     
     Note over Client,Server: 3. User Interaction
-    Client->>Client: User types in DsTextField
+    Client->>Client: User types in M3TextField
     Client->>Client: Local state updates instantly in dataModel path (no network)
-    Client->>Client: User clicks DsButton
+    Client->>Client: User clicks M3Button
     Client->>Server: Action message (name, surfaceId, componentId, context)
     
     Note over Client,Server: 4. Server-Side Processing
@@ -146,8 +146,8 @@ sequenceDiagram
 
 ### Key Lifecycle Stages
 
-1.  **Handshake (Custom WebSocket Binding)**: The client advertises its supported design catalog IDs (e.g. `urn:anysdui:sample-designsystem:1.0.0`) in `hello`, inside the spec capabilities object `a2uiRendererCapabilities: {"1.0": {supportedCatalogIds}}`; if compatible, the server responds with `helloAck`. (Note: full A2UI v1.0 carries that object in transport metadata, such as A2A message metadata, rather than an in-band frame.)
-2.  **Layout Trees**: The server sends a **flat list** of component nodes (`CreateSurface`). Each component node has a unique `id`, a `component` name (e.g., `"DsButton"`), and a properties map. Children are represented by lists of IDs (slots). This flat architecture enables fast lookups and streaming tree updates.
+1.  **Handshake (Custom WebSocket Binding)**: The client advertises its supported design catalog IDs (e.g. `urn:anysdui:compose-material3:1.12.0-alpha03`) in `hello`, inside the spec capabilities object `a2uiRendererCapabilities: {"1.0": {supportedCatalogIds}}`; if compatible, the server responds with `helloAck`. (Note: full A2UI v1.0 carries that object in transport metadata, such as A2A message metadata, rather than an in-band frame.)
+2.  **Layout Trees**: The server sends a **flat list** of component nodes (`CreateSurface`). Each component node has a unique `id`, a `component` name (e.g., `"M3Button"`), and a properties map. Children are represented by lists of IDs (slots). This flat architecture enables fast lookups and streaming tree updates.
 3.  **Data Binding**: A component property can be static (e.g. `"Welcome!"`) or dynamic (e.g., `{"@path": "/user/firstName"}`). When rendering, `RenderScope` reads the value from the local data model, evaluating any function call such as `formatString` without suspending. If the value at that path changes, only the composable reading that path is recomposed.
 4.  **Interaction**: Actions collect declared context parameters and send them as context. The server processes the action, mutates its own server state, and pushes minimal JSON pointer patches (`UpdateDataModel`) to the client, keeping network payloads tiny.
 
@@ -162,7 +162,7 @@ To preserve ingress integrity (`CONSTRAINTS.md` C6), **one ordered catalog regis
 ```kotlin
 val registrations = listOf(
     CatalogRegistration(ComposeFoundationRenderer, foundationValidator),
-    CatalogRegistration(SampleDesignsystemRenderer, designsystemValidator)
+    CatalogRegistration(ComposeMaterial3Renderer, material3Validator)
 )
 
 val (renderer, validator) = registrations.toPair()
@@ -173,9 +173,9 @@ val (renderer, validator) = registrations.toPair()
 - **Fail-Fast Enforcement**: If renderers and validators are manually wired with mismatched catalog lists, `CatalogRegistration.checkPrecedence` and `SduiSurface` eagerly throw `IllegalArgumentException` naming the divergent catalog ID lists before rendering begins. The order no longer decides which catalog serves a name.
 
 ### Multi-Catalog Playground & Server Synchronization
-The visual Playground IDE renders through `PlaygroundCatalogRenderer`, a `CompositeCatalogRenderer` combining the seven renderers the editor can preview: `SampleDesignsystemRenderer`, `ComposeFoundationRenderer`, `ComposeMaterial3Renderer`, `ComposeMaterialRenderer`, `Compose3dRenderer`, `ComposeMcpRenderer` and `ComposeBasicRenderer`. The server's `PlaygroundScenarioHandler` validates layouts with a `CompositeCatalogValidator` built from seven catalog definitions (sample design system, foundation, Material 3, Material 2, the 3D catalog, MCP and the A2UI basic catalog), wrapped in `ModelSourceGuard` for the `Model3D` origin allowlist and size cap, and rejects anything else in `STRICT` mode. `MaterialSymbol` is in the sample catalog.
+The visual Playground IDE renders through `PlaygroundCatalogRenderer`, a `CompositeCatalogRenderer` combining the six renderers the editor can preview: `ComposeFoundationRenderer`, `ComposeMaterial3Renderer`, `ComposeMaterialRenderer`, `Compose3dRenderer`, `ComposeMcpRenderer` and `ComposeBasicRenderer`. The server's `PlaygroundScenarioHandler` validates layouts with a `CompositeCatalogValidator` built from six catalog definitions (foundation, Material 3, Material 2, the 3D catalog, MCP and the A2UI basic catalog), wrapped in `ModelSourceGuard` for the `Model3D` origin allowlist and size cap, and rejects anything else in `STRICT` mode.
 
-The room's surface default is the sample design system. A component added from the editor's palette is stamped at creation with the catalog it was created in. A built-in template is stamped when it is loaded, each component with the first shipped catalog that declares it, except under Custom. The starter canvas, AI results and pasted JSON are not stamped. For those, the authoring edges act as the agent and stamp an `@catalogId` on each component that the default catalog does not declare, using the first registered catalog that does (`stampForeignCatalogIds`, ledger `mig04-authoring-stamps-334`):
+The room's surface default is the Material 3 catalog. A component added from the editor's palette is stamped at creation with the catalog it was created in. A built-in template is stamped when it is loaded, each component with the first shipped catalog that declares it, except under Custom. The starter canvas, AI results and pasted JSON are not stamped. For those, the authoring edges act as the agent and stamp an `@catalogId` on each component that the default catalog does not declare, using the first registered catalog that does (`stampForeignCatalogIds`, ledger `mig04-authoring-stamps-334`):
 - the server stamps every received `updateLayout` before validating, storing and relaying it, and stamps rooms loaded from disk;
 - an `updateLayout` names the editor's active catalog in its own `catalogId` field, and the server first gives that catalog every unstamped component it declares (`stampPreferredCatalogId`). A name several catalogs share, such as the ten basic and foundation both declare, therefore belongs to the catalog the user is authoring in, on the server as in the preview;
 - the server AI pipeline (`LayoutPipeline`) and the editor's AI-apply check validate a stamped copy, and the result they pass on stays unstamped;
