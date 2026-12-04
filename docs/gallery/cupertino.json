@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "gallery_cupertino",
+    "catalogId": "urn:anysdui:compose-cupertino:1.0.0",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "CupertinoSwitch",
+        "label": "Wi-Fi",
+        "value": {
+          "@path": "/settings/wifi"
+        }
+      }
+    ],
+    "dataModel": {
+      "settings": {
+        "wifi": true
+      }
+    }
+  }
+}

@@ -1,0 +1,1627 @@
+{
+    "$defs": {
+        "BorderRef": {
+            "additionalProperties": false,
+            "properties": {
+                "brush": {
+                    "$ref": "#/$defs/BrushRef"
+                },
+                "color": {
+                    "$ref": "#/$defs/ColorRef"
+                },
+                "width": {
+                    "minimum": 0,
+                    "type": "number"
+                }
+            },
+            "required": [
+                "width"
+            ],
+            "type": "object"
+        },
+        "BrushRef": {
+            "oneOf": [
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "color": {
+                            "$ref": "#/$defs/ColorRef"
+                        },
+                        "type": {
+                            "const": "solid"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "color"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "angleDegrees": {
+                            "description": "CSS linear-gradient angle in degrees: 0 points up, 90 points right, clockwise. Used only when startX, startY, endX and endY are all absent.",
+                            "type": "number"
+                        },
+                        "colors": {
+                            "items": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "minItems": 2,
+                            "type": "array"
+                        },
+                        "endX": {
+                            "type": "number"
+                        },
+                        "endY": {
+                            "type": "number"
+                        },
+                        "startX": {
+                            "type": "number"
+                        },
+                        "startY": {
+                            "type": "number"
+                        },
+                        "stops": {
+                            "items": {
+                                "maximum": 1.0,
+                                "minimum": 0.0,
+                                "type": "number"
+                            },
+                            "type": "array"
+                        },
+                        "type": {
+                            "const": "linearGradient"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "colors"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "centerX": {
+                            "type": "number"
+                        },
+                        "centerY": {
+                            "type": "number"
+                        },
+                        "colors": {
+                            "items": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "minItems": 2,
+                            "type": "array"
+                        },
+                        "radius": {
+                            "minimum": 0,
+                            "type": "number"
+                        },
+                        "stops": {
+                            "items": {
+                                "maximum": 1.0,
+                                "minimum": 0.0,
+                                "type": "number"
+                            },
+                            "type": "array"
+                        },
+                        "type": {
+                            "const": "radialGradient"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "colors"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "centerX": {
+                            "type": "number"
+                        },
+                        "centerY": {
+                            "type": "number"
+                        },
+                        "colors": {
+                            "items": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "minItems": 2,
+                            "type": "array"
+                        },
+                        "stops": {
+                            "items": {
+                                "maximum": 1.0,
+                                "minimum": 0.0,
+                                "type": "number"
+                            },
+                            "type": "array"
+                        },
+                        "type": {
+                            "const": "sweepGradient"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "colors"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "description": "A built-in runtime shader; uniforms by preset: liquidGradient scale and distortion, aurora intensity and scale, radialGlow centerX, centerY and radius, diagonalStripes angleDegrees and count, noiseGrain amount and scale.",
+                    "properties": {
+                        "colors": {
+                            "items": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "maxItems": 4,
+                            "minItems": 2,
+                            "type": "array"
+                        },
+                        "fallback": {
+                            "$ref": "#/$defs/ColorRef"
+                        },
+                        "preset": {
+                            "enum": [
+                                "liquidGradient",
+                                "aurora",
+                                "radialGlow",
+                                "diagonalStripes",
+                                "noiseGrain"
+                            ],
+                            "type": "string"
+                        },
+                        "speed": {
+                            "maximum": 10,
+                            "minimum": 0,
+                            "type": "number"
+                        },
+                        "type": {
+                            "const": "shader"
+                        },
+                        "uniforms": {
+                            "additionalProperties": {
+                                "type": "number"
+                            },
+                            "maxProperties": 3,
+                            "propertyNames": {
+                                "enum": [
+                                    "scale",
+                                    "distortion",
+                                    "intensity",
+                                    "centerX",
+                                    "centerY",
+                                    "radius",
+                                    "angleDegrees",
+                                    "count",
+                                    "amount"
+                                ]
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "preset",
+                        "colors"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "description": "A custom runtime shader: SkSL/AGSL source defining half4 main(float2 p), drawn only when the host opts in, else its fallback.",
+                    "properties": {
+                        "fallback": {
+                            "oneOf": [
+                                {
+                                    "$ref": "#/$defs/ColorRef"
+                                },
+                                {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "angleDegrees": {
+                                            "description": "CSS linear-gradient angle in degrees: 0 points up, 90 points right, clockwise. Used only when startX, startY, endX and endY are all absent.",
+                                            "type": "number"
+                                        },
+                                        "colors": {
+                                            "items": {
+                                                "$ref": "#/$defs/ColorRef"
+                                            },
+                                            "minItems": 2,
+                                            "type": "array"
+                                        },
+                                        "endX": {
+                                            "type": "number"
+                                        },
+                                        "endY": {
+                                            "type": "number"
+                                        },
+                                        "startX": {
+                                            "type": "number"
+                                        },
+                                        "startY": {
+                                            "type": "number"
+                                        },
+                                        "stops": {
+                                            "items": {
+                                                "maximum": 1.0,
+                                                "minimum": 0.0,
+                                                "type": "number"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "type": {
+                                            "const": "linearGradient"
+                                        }
+                                    },
+                                    "required": [
+                                        "type",
+                                        "colors"
+                                    ],
+                                    "type": "object"
+                                },
+                                {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "centerX": {
+                                            "type": "number"
+                                        },
+                                        "centerY": {
+                                            "type": "number"
+                                        },
+                                        "colors": {
+                                            "items": {
+                                                "$ref": "#/$defs/ColorRef"
+                                            },
+                                            "minItems": 2,
+                                            "type": "array"
+                                        },
+                                        "radius": {
+                                            "minimum": 0,
+                                            "type": "number"
+                                        },
+                                        "stops": {
+                                            "items": {
+                                                "maximum": 1.0,
+                                                "minimum": 0.0,
+                                                "type": "number"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "type": {
+                                            "const": "radialGradient"
+                                        }
+                                    },
+                                    "required": [
+                                        "type",
+                                        "colors"
+                                    ],
+                                    "type": "object"
+                                },
+                                {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "centerX": {
+                                            "type": "number"
+                                        },
+                                        "centerY": {
+                                            "type": "number"
+                                        },
+                                        "colors": {
+                                            "items": {
+                                                "$ref": "#/$defs/ColorRef"
+                                            },
+                                            "minItems": 2,
+                                            "type": "array"
+                                        },
+                                        "stops": {
+                                            "items": {
+                                                "maximum": 1.0,
+                                                "minimum": 0.0,
+                                                "type": "number"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "type": {
+                                            "const": "sweepGradient"
+                                        }
+                                    },
+                                    "required": [
+                                        "type",
+                                        "colors"
+                                    ],
+                                    "type": "object"
+                                }
+                            ]
+                        },
+                        "source": {
+                            "maxLength": 8192,
+                            "minLength": 1,
+                            "type": "string"
+                        },
+                        "type": {
+                            "const": "shader"
+                        },
+                        "uniforms": {
+                            "additionalProperties": {
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/ColorRef"
+                                    }
+                                ]
+                            },
+                            "maxProperties": 32,
+                            "propertyNames": {
+                                "maxLength": 64,
+                                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "source",
+                        "fallback"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "description": "A mesh gradient of rows by columns patches; colors holds (rows+1)*(columns+1) entries, row-major, and positions, when given, one [x,y] in 0..1 per color.",
+                    "properties": {
+                        "bicubic": {
+                            "type": "boolean"
+                        },
+                        "colors": {
+                            "items": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "maxItems": 25,
+                            "minItems": 4,
+                            "type": "array"
+                        },
+                        "columns": {
+                            "maximum": 4,
+                            "minimum": 1,
+                            "type": "integer"
+                        },
+                        "positions": {
+                            "items": {
+                                "items": {
+                                    "maximum": 1,
+                                    "minimum": 0,
+                                    "type": "number"
+                                },
+                                "maxItems": 2,
+                                "minItems": 2,
+                                "type": "array"
+                            },
+                            "maxItems": 25,
+                            "minItems": 4,
+                            "type": "array"
+                        },
+                        "rows": {
+                            "maximum": 4,
+                            "minimum": 1,
+                            "type": "integer"
+                        },
+                        "type": {
+                            "const": "meshGradient"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "rows",
+                        "columns",
+                        "colors"
+                    ],
+                    "type": "object"
+                }
+            ]
+        },
+        "ColorRef": {
+            "properties": {
+                "alpha": {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                },
+                "type": {
+                    "const": "color"
+                },
+                "value": {
+                    "oneOf": [
+                        {
+                            "enum": []
+                        },
+                        {
+                            "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$",
+                            "type": "string"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "type",
+                "value"
+            ],
+            "type": "object"
+        },
+        "DimenRef": {
+            "oneOf": [
+                {
+                    "minimum": 0,
+                    "type": "number"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "type": {
+                            "const": "dimen"
+                        },
+                        "value": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            ]
+        },
+        "ElevationRef": {
+            "oneOf": [
+                {
+                    "minimum": 0,
+                    "type": "number"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "type": {
+                            "const": "elevation"
+                        },
+                        "value": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            ]
+        },
+        "FontWeightRef": {
+            "maximum": 900,
+            "minimum": 100,
+            "type": "integer"
+        },
+        "IconRef": {
+            "properties": {
+                "type": {
+                    "const": "icon"
+                },
+                "value": {
+                    "enum": []
+                }
+            },
+            "required": [
+                "type",
+                "value"
+            ],
+            "type": "object"
+        },
+        "ModifierOps": {
+            "items": {
+                "anyOf": [
+                    {
+                        "additionalProperties": false,
+                        "description": "Padding in dp. Precedence: all, then horizontal / vertical, then per-side (start, top, end, bottom).",
+                        "properties": {
+                            "all": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "bottom": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "end": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "horizontal": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "start": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "top": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "padding"
+                            },
+                            "vertical": {
+                                "minimum": 0,
+                                "type": "number"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "fraction": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "fillMaxWidth"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "fraction": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "fillMaxHeight"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "fraction": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "fillMaxSize"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "fill": {
+                                "type": "boolean"
+                            },
+                            "type": {
+                                "const": "weight"
+                            },
+                            "weight": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "weight"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "alignment": {
+                                "enum": [
+                                    "Start",
+                                    "CenterHorizontally",
+                                    "End"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "alignHorizontally"
+                            }
+                        },
+                        "required": [
+                            "alignment"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "alignment": {
+                                "enum": [
+                                    "Top",
+                                    "CenterVertically",
+                                    "Bottom"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "alignVertically"
+                            }
+                        },
+                        "required": [
+                            "alignment"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "alignment": {
+                                "enum": [
+                                    "TopStart",
+                                    "TopCenter",
+                                    "TopEnd",
+                                    "CenterStart",
+                                    "Center",
+                                    "CenterEnd",
+                                    "BottomStart",
+                                    "BottomCenter",
+                                    "BottomEnd"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "align"
+                            }
+                        },
+                        "required": [
+                            "alignment"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "height": {
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "size"
+                            },
+                            "width": {
+                                "type": "number"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "anyOf": [
+                            {
+                                "required": [
+                                    "color"
+                                ]
+                            },
+                            {
+                                "required": [
+                                    "brush"
+                                ]
+                            }
+                        ],
+                        "properties": {
+                            "brush": {
+                                "$ref": "#/$defs/BrushRef"
+                            },
+                            "color": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "shape": {
+                                "$ref": "#/$defs/ShapeRef"
+                            },
+                            "type": {
+                                "const": "background"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "action": {
+                                "$ref": "common_types.json#/$defs/Action"
+                            },
+                            "enabled": {
+                                "type": "boolean"
+                            },
+                            "indication": {
+                                "type": "string"
+                            },
+                            "role": {
+                                "enum": [
+                                    "button",
+                                    "checkbox",
+                                    "switch",
+                                    "radiobutton",
+                                    "tab",
+                                    "image",
+                                    "dropdownlist"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "clickable"
+                            }
+                        },
+                        "required": [
+                            "action"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "anyOf": [
+                            {
+                                "required": [
+                                    "color"
+                                ]
+                            },
+                            {
+                                "required": [
+                                    "brush"
+                                ]
+                            }
+                        ],
+                        "properties": {
+                            "brush": {
+                                "$ref": "#/$defs/BrushRef"
+                            },
+                            "color": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "shape": {
+                                "$ref": "#/$defs/ShapeRef"
+                            },
+                            "type": {
+                                "const": "border"
+                            },
+                            "width": {
+                                "minimum": 0,
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "width"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "shape": {
+                                "$ref": "#/$defs/ShapeRef"
+                            },
+                            "type": {
+                                "const": "clip"
+                            }
+                        },
+                        "required": [
+                            "shape"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "ambientColor": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "clip": {
+                                "type": "boolean"
+                            },
+                            "elevation": {
+                                "$ref": "#/$defs/ElevationRef"
+                            },
+                            "shape": {
+                                "$ref": "#/$defs/ShapeRef"
+                            },
+                            "spotColor": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "type": {
+                                "const": "shadow"
+                            }
+                        },
+                        "required": [
+                            "elevation"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "alpha": {
+                                "maximum": 1,
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "alpha"
+                            }
+                        },
+                        "required": [
+                            "alpha"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "maxHeight": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "maxWidth": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "minHeight": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "minWidth": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "sizeIn"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "matchHeightConstraintsFirst": {
+                                "type": "boolean"
+                            },
+                            "ratio": {
+                                "exclusiveMinimum": 0,
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "aspectRatio"
+                            }
+                        },
+                        "required": [
+                            "ratio"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "type": {
+                                "const": "offset"
+                            },
+                            "x": {
+                                "type": "number"
+                            },
+                            "y": {
+                                "type": "number"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "degrees": {
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "rotate"
+                            }
+                        },
+                        "required": [
+                            "degrees"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "scaleX": {
+                                "type": "number"
+                            },
+                            "scaleY": {
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "scale"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "type": {
+                                "const": "zIndex"
+                            },
+                            "z": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "z"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "tag": {
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "testTag"
+                            }
+                        },
+                        "required": [
+                            "tag"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "align": {
+                                "enum": [
+                                    "Start",
+                                    "CenterHorizontally",
+                                    "End"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "wrapContentWidth"
+                            },
+                            "unbounded": {
+                                "type": "boolean"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "align": {
+                                "enum": [
+                                    "Top",
+                                    "CenterVertically",
+                                    "Bottom"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "wrapContentHeight"
+                            },
+                            "unbounded": {
+                                "type": "boolean"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "align": {
+                                "enum": [
+                                    "TopStart",
+                                    "TopCenter",
+                                    "TopEnd",
+                                    "CenterStart",
+                                    "Center",
+                                    "CenterEnd",
+                                    "BottomStart",
+                                    "BottomCenter",
+                                    "BottomEnd"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "wrapContentSize"
+                            },
+                            "unbounded": {
+                                "type": "boolean"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "description": "One graphics layer: rotations in degrees (rotationZ clockwise); translations and shadowElevation in dp; transformOrigin as a fraction of the size.",
+                        "properties": {
+                            "alpha": {
+                                "maximum": 1,
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "ambientShadowColor": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "cameraDistance": {
+                                "exclusiveMinimum": 0,
+                                "type": "number"
+                            },
+                            "clip": {
+                                "type": "boolean"
+                            },
+                            "compositingStrategy": {
+                                "enum": [
+                                    "auto",
+                                    "offscreen",
+                                    "modulateAlpha"
+                                ],
+                                "type": "string"
+                            },
+                            "rotationX": {
+                                "type": "number"
+                            },
+                            "rotationY": {
+                                "type": "number"
+                            },
+                            "rotationZ": {
+                                "type": "number"
+                            },
+                            "scaleX": {
+                                "type": "number"
+                            },
+                            "scaleY": {
+                                "type": "number"
+                            },
+                            "shadowElevation": {
+                                "$ref": "#/$defs/ElevationRef"
+                            },
+                            "shape": {
+                                "$ref": "#/$defs/ShapeRef"
+                            },
+                            "spotShadowColor": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "transformOriginX": {
+                                "type": "number"
+                            },
+                            "transformOriginY": {
+                                "type": "number"
+                            },
+                            "translationX": {
+                                "type": "number"
+                            },
+                            "translationY": {
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "graphicsLayer"
+                            }
+                        }
+                    }
+                ],
+                "properties": {
+                    "type": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "type"
+                ],
+                "type": "object"
+            },
+            "type": "array"
+        },
+        "ShapeRef": {
+            "oneOf": [
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "type": {
+                            "const": "shape"
+                        },
+                        "value": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "value"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "all": {
+                            "minimum": 0,
+                            "type": "number"
+                        },
+                        "bottomEnd": {
+                            "minimum": 0,
+                            "type": "number"
+                        },
+                        "bottomStart": {
+                            "minimum": 0,
+                            "type": "number"
+                        },
+                        "topEnd": {
+                            "minimum": 0,
+                            "type": "number"
+                        },
+                        "topStart": {
+                            "minimum": 0,
+                            "type": "number"
+                        },
+                        "type": {
+                            "const": "roundedCorner"
+                        }
+                    },
+                    "required": [
+                        "type"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "type": {
+                            "const": "circle"
+                        }
+                    },
+                    "required": [
+                        "type"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "type": {
+                            "const": "rectangle"
+                        }
+                    },
+                    "required": [
+                        "type"
+                    ],
+                    "type": "object"
+                }
+            ]
+        },
+        "TextStyleOverride": {
+            "additionalProperties": false,
+            "properties": {
+                "base": {
+                    "$ref": "#/$defs/TypographyRef"
+                },
+                "color": {
+                    "$ref": "#/$defs/ColorRef"
+                },
+                "fontFamily": {
+                    "type": "string"
+                },
+                "fontSize": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                },
+                "fontWeight": {
+                    "maximum": 900,
+                    "minimum": 100,
+                    "type": "integer"
+                },
+                "letterSpacing": {
+                    "type": "number"
+                },
+                "lineHeight": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                },
+                "maxLines": {
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "overflow": {
+                    "enum": [
+                        "Clip",
+                        "Ellipsis",
+                        "Visible"
+                    ],
+                    "type": "string"
+                },
+                "textAlign": {
+                    "enum": [
+                        "Start",
+                        "Center",
+                        "End",
+                        "Justify"
+                    ],
+                    "type": "string"
+                },
+                "textDecoration": {
+                    "enum": [
+                        "None",
+                        "Underline",
+                        "LineThrough"
+                    ],
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ThemeSpec": {
+            "additionalProperties": false,
+            "properties": {
+                "colors": {
+                    "additionalProperties": {
+                        "additionalProperties": false,
+                        "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                        "properties": {
+                            "dark": {
+                                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                                "type": "string"
+                            },
+                            "light": {
+                                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                                "type": "string"
+                            },
+                            "ref": {
+                                "type": "string"
+                            }
+                        },
+                        "type": [
+                            "string",
+                            "object"
+                        ]
+                    },
+                    "type": "object"
+                },
+                "components": {
+                    "additionalProperties": {
+                        "type": "object"
+                    },
+                    "type": "object"
+                },
+                "elevation": {
+                    "additionalProperties": {
+                        "additionalProperties": false,
+                        "minimum": 0,
+                        "properties": {
+                            "ref": {
+                                "type": "string"
+                            },
+                            "value": {
+                                "minimum": 0,
+                                "type": "number"
+                            }
+                        },
+                        "type": [
+                            "number",
+                            "object"
+                        ]
+                    },
+                    "type": "object"
+                },
+                "fontFamilies": {
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "type": "object"
+                },
+                "mode": {
+                    "enum": [
+                        "light",
+                        "dark",
+                        "system"
+                    ],
+                    "type": "string"
+                },
+                "motion": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "components": {
+                            "additionalProperties": {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "enter": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "duration": {
+                                                "type": "string"
+                                            },
+                                            "easing": {
+                                                "type": "string"
+                                            },
+                                            "presets": {
+                                                "description": "1 to 3 distinct presets, each 'fade', 'expand' (enter only), 'shrink' (exit only), 'slide' as {\"type\":\"slide\",\"direction\":\"up|down|start|end\",\"distance\":0..1}, or 'scale' as {\"type\":\"scale\",\"from\":0.5..1} (enter) / {\"type\":\"scale\",\"to\":0.5..1} (exit)",
+                                                "type": "array"
+                                            },
+                                            "spring": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
+                                    "exit": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "duration": {
+                                                "type": "string"
+                                            },
+                                            "easing": {
+                                                "type": "string"
+                                            },
+                                            "presets": {
+                                                "description": "1 to 3 distinct presets, each 'fade', 'expand' (enter only), 'shrink' (exit only), 'slide' as {\"type\":\"slide\",\"direction\":\"up|down|start|end\",\"distance\":0..1}, or 'scale' as {\"type\":\"scale\",\"from\":0.5..1} (enter) / {\"type\":\"scale\",\"to\":0.5..1} (exit)",
+                                                "type": "array"
+                                            },
+                                            "spring": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
+                                    "states": {
+                                        "additionalProperties": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "duration": {
+                                                    "type": "string"
+                                                },
+                                                "easing": {
+                                                    "type": "string"
+                                                },
+                                                "spring": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "description": "Keys: hovered, focused, pressed, dragged, selected, error, disabled.",
+                                        "type": "object"
+                                    },
+                                    "transition": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "duration": {
+                                                "type": "string"
+                                            },
+                                            "easing": {
+                                                "type": "string"
+                                            },
+                                            "spring": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "description": "At most 64 entries, keyed by component type name.",
+                            "type": "object"
+                        },
+                        "defaultTransition": {
+                            "additionalProperties": false,
+                            "properties": {
+                                "duration": {
+                                    "type": "string"
+                                },
+                                "easing": {
+                                    "type": "string"
+                                },
+                                "spring": {
+                                    "type": "string"
+                                }
+                            },
+                            "type": "object"
+                        },
+                        "durations": {
+                            "additionalProperties": {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "ref": {
+                                        "type": "string"
+                                    },
+                                    "value": {
+                                        "maximum": 1000.0,
+                                        "minimum": 0.0,
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "description": "At most 64 durations in whole milliseconds; an entry is {value} or {ref}.",
+                            "type": "object"
+                        },
+                        "easings": {
+                            "additionalProperties": {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "cubic": {
+                                        "description": "Exactly 4 numbers [x1, y1, x2, y2]; x1 and x2 in 0..1, y1 and y2 in -0.5..1.5.",
+                                        "type": "array"
+                                    },
+                                    "ref": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "description": "At most 64 cubic-Bezier easings; an entry is {cubic} or {ref}.",
+                            "type": "object"
+                        },
+                        "springs": {
+                            "additionalProperties": {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "dampingRatio": {
+                                        "maximum": 1.0,
+                                        "minimum": 0.5,
+                                        "type": "number"
+                                    },
+                                    "ref": {
+                                        "type": "string"
+                                    },
+                                    "stiffness": {
+                                        "maximum": 10000.0,
+                                        "minimum": 200.0,
+                                        "type": "number"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "description": "At most 64 springs; an entry is {dampingRatio, stiffness} or {ref}.",
+                            "type": "object"
+                        }
+                    },
+                    "type": "object"
+                },
+                "schemaVersion": {
+                    "type": "string"
+                },
+                "shapes": {
+                    "additionalProperties": {
+                        "additionalProperties": false,
+                        "minimum": 0,
+                        "properties": {
+                            "all": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "bottomEnd": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "bottomStart": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "ref": {
+                                "type": "string"
+                            },
+                            "topEnd": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "topStart": {
+                                "minimum": 0,
+                                "type": "number"
+                            }
+                        },
+                        "type": [
+                            "number",
+                            "object"
+                        ]
+                    },
+                    "type": "object"
+                },
+                "spacing": {
+                    "additionalProperties": {
+                        "additionalProperties": false,
+                        "minimum": 0,
+                        "properties": {
+                            "ref": {
+                                "type": "string"
+                            },
+                            "value": {
+                                "minimum": 0,
+                                "type": "number"
+                            }
+                        },
+                        "type": [
+                            "number",
+                            "object"
+                        ]
+                    },
+                    "type": "object"
+                },
+                "stateLayers": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "disabledContainer": {
+                            "maximum": 1.0,
+                            "minimum": 0.0,
+                            "type": "number"
+                        },
+                        "disabledContent": {
+                            "maximum": 1.0,
+                            "minimum": 0.0,
+                            "type": "number"
+                        },
+                        "dragged": {
+                            "maximum": 1.0,
+                            "minimum": 0.0,
+                            "type": "number"
+                        },
+                        "focused": {
+                            "maximum": 1.0,
+                            "minimum": 0.0,
+                            "type": "number"
+                        },
+                        "hovered": {
+                            "maximum": 1.0,
+                            "minimum": 0.0,
+                            "type": "number"
+                        },
+                        "pressed": {
+                            "maximum": 1.0,
+                            "minimum": 0.0,
+                            "type": "number"
+                        }
+                    },
+                    "type": "object"
+                },
+                "typography": {
+                    "additionalProperties": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "fontFamily": {
+                                "type": "string"
+                            },
+                            "fontSize": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "fontWeight": {
+                                "maximum": 900,
+                                "minimum": 100,
+                                "type": "integer"
+                            },
+                            "letterSpacing": {
+                                "type": "number"
+                            },
+                            "lineHeight": {
+                                "minimum": 0,
+                                "type": "number"
+                            },
+                            "ref": {
+                                "type": "string"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "type": "object"
+                }
+            },
+            "type": "object"
+        },
+        "TypographyRef": {
+            "properties": {
+                "type": {
+                    "const": "typography"
+                },
+                "value": {
+                    "enum": []
+                }
+            },
+            "required": [
+                "type",
+                "value"
+            ],
+            "type": "object"
+        }
+    },
+    "$id": "anysdui_types.compose-markdown.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "a2uiVersion": "1.0",
+    "description": "Extension profile types for Compose SDUI (ModifierOps, ColorRef, TypographyRef, IconRef, DimenRef, ShapeRef, ElevationRef, BrushRef, TextStyleOverride, BorderRef, FontWeightRef, ThemeSpec).",
+    "generator": {
+        "name": "anysdui-processor",
+        "version": "0.1.0"
+    },
+    "schemaVersion": "1.1.0",
+    "title": "AnySDUI Extension Types",
+    "x-profile": "anysdui-ext-2"
+}

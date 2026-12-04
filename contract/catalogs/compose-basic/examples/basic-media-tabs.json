@@ -1,0 +1,77 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "media",
+            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "media",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Tabs",
+                    "tabs": [
+                        {
+                            "title": "Watch",
+                            "child": "trailer"
+                        },
+                        {
+                            "title": "Listen",
+                            "child": "podcast"
+                        },
+                        {
+                            "title": "About",
+                            "child": "credits"
+                        }
+                    ]
+                },
+                {
+                    "id": "trailer",
+                    "component": "Video",
+                    "url": {
+                        "@path": "/media/trailerUrl"
+                    }
+                },
+                {
+                    "id": "podcast",
+                    "component": "AudioPlayer",
+                    "url": {
+                        "@path": "/media/episodeUrl"
+                    },
+                    "description": "Episode 1: Getting started"
+                },
+                {
+                    "id": "credits",
+                    "component": "Modal",
+                    "trigger": "credits_link",
+                    "content": "credits_text"
+                },
+                {
+                    "id": "credits_link",
+                    "component": "Text",
+                    "text": "Show credits"
+                },
+                {
+                    "id": "credits_text",
+                    "component": "Text",
+                    "text": "Produced by the example team."
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "media",
+            "path": "/media",
+            "value": {
+                "trailerUrl": "https://example.com/media/trailer.mp4",
+                "episodeUrl": "https://example.com/media/episode-1.mp3"
+            }
+        }
+    }
+]

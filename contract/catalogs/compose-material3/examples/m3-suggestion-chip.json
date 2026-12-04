@@ -1,0 +1,32 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "replies",
+            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "replies",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "M3SuggestionChip",
+                    "onClick": {
+                        "event": {
+                            "name": "quick_reply"
+                        }
+                    },
+                    "label": "label"
+                },
+                {
+                    "id": "label",
+                    "component": "M3Text",
+                    "text": "Sounds good"
+                }
+            ]
+        }
+    }
+]

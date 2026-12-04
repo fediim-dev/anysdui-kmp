@@ -1,0 +1,53 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "share_sheet",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "share_sheet",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoSheet",
+                    "open": {
+                        "@path": "/ui/sheet"
+                    },
+                    "trigger": "share_button",
+                    "sheet": [
+                        "copy_row"
+                    ]
+                },
+                {
+                    "id": "share_button",
+                    "component": "CupertinoButton",
+                    "label": "Share",
+                    "onClick": {
+                        "event": {
+                            "name": "share_tapped"
+                        }
+                    }
+                },
+                {
+                    "id": "copy_row",
+                    "component": "CupertinoListRow",
+                    "title": "Copy link"
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "share_sheet",
+            "path": "/ui",
+            "value": {
+                "sheet": false
+            }
+        }
+    }
+]

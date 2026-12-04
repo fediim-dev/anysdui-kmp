@@ -1,0 +1,163 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "quickstart_form",
+      "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "quickstart_form",
+      "components": [
+        {
+          "id": "root",
+          "component": "M3Card",
+          "content": [
+            "form_column"
+          ],
+          "modifier": [
+            {
+              "all": 16,
+              "type": "padding"
+            }
+          ]
+        },
+        {
+          "id": "form_column",
+          "component": "M3Column",
+          "spacing": 16,
+          "content": [
+            "form_title",
+            "name_field",
+            "email_field",
+            "terms_checkbox",
+            "submit_button"
+          ]
+        },
+        {
+          "id": "form_title",
+          "component": "M3Text",
+          "text": "User Registration",
+          "style": {
+            "type": "typography",
+            "value": "headlineSmall"
+          }
+        },
+        {
+          "id": "name_field",
+          "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          "component": "TextField",
+          "label": "Full Name",
+          "value": {
+            "@path": "/form/name"
+          },
+          "@checks": [
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/name"
+                  }
+                }
+              },
+              "message": "Full Name is required"
+            }
+          ]
+        },
+        {
+          "id": "email_field",
+          "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          "component": "TextField",
+          "label": "Email Address",
+          "value": {
+            "@path": "/form/email"
+          },
+          "@checks": [
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/email"
+                  }
+                }
+              },
+              "message": "Email address is required"
+            },
+            {
+              "condition": {
+                "@call": "email",
+                "args": {
+                  "value": {
+                    "@path": "/form/email"
+                  }
+                }
+              },
+              "message": "Please enter a valid email address"
+            }
+          ]
+        },
+        {
+          "id": "terms_checkbox",
+          "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          "component": "CheckBox",
+          "label": "I accept terms and conditions",
+          "value": {
+            "@path": "/form/accepted"
+          },
+          "@checks": [
+            {
+              "condition": {
+                "@path": "/form/accepted"
+              },
+              "message": "You must accept terms"
+            }
+          ]
+        },
+        {
+          "id": "submit_button",
+          "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          "component": "Button",
+          "variant": "primary",
+          "child": "submit_button_text",
+          "action": {
+            "event": {
+              "name": "submit_registration",
+              "context": {
+                "name": {
+                  "@path": "/form/name"
+                },
+                "email": {
+                  "@path": "/form/email"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "submit_button_text",
+          "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          "component": "Text",
+          "text": "Submit Registration"
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.0",
+    "updateDataModel": {
+      "surfaceId": "quickstart_form",
+      "path": "/",
+      "value": {
+        "form": {
+          "name": "Alex Rivers",
+          "email": "alex.rivers@example.com",
+          "accepted": true
+        }
+      }
+    }
+  }
+]

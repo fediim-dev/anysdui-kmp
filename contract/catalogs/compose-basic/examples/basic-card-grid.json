@@ -1,0 +1,186 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "dashboard",
+            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "dashboard",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Column",
+                    "children": [
+                        "top_row",
+                        "bottom_row"
+                    ]
+                },
+                {
+                    "id": "top_row",
+                    "component": "Row",
+                    "children": [
+                        "orders_card",
+                        "visits_card"
+                    ]
+                },
+                {
+                    "id": "bottom_row",
+                    "component": "Row",
+                    "children": [
+                        "rating_card",
+                        "alerts_card"
+                    ]
+                },
+                {
+                    "id": "orders_card",
+                    "component": "Card",
+                    "weight": 1,
+                    "child": "orders"
+                },
+                {
+                    "id": "orders",
+                    "component": "Column",
+                    "children": [
+                        "orders_icon",
+                        "orders_value",
+                        "orders_label"
+                    ]
+                },
+                {
+                    "id": "orders_icon",
+                    "component": "Icon",
+                    "name": "shoppingCart"
+                },
+                {
+                    "id": "orders_value",
+                    "component": "Text",
+                    "text": {
+                        "@path": "/stats/orders"
+                    }
+                },
+                {
+                    "id": "orders_label",
+                    "component": "Text",
+                    "text": "Orders today",
+                    "variant": "caption"
+                },
+                {
+                    "id": "visits_card",
+                    "component": "Card",
+                    "weight": 1,
+                    "child": "visits"
+                },
+                {
+                    "id": "visits",
+                    "component": "Column",
+                    "children": [
+                        "visits_icon",
+                        "visits_value",
+                        "visits_label"
+                    ]
+                },
+                {
+                    "id": "visits_icon",
+                    "component": "Icon",
+                    "name": "person"
+                },
+                {
+                    "id": "visits_value",
+                    "component": "Text",
+                    "text": {
+                        "@path": "/stats/visits"
+                    }
+                },
+                {
+                    "id": "visits_label",
+                    "component": "Text",
+                    "text": "Visits today",
+                    "variant": "caption"
+                },
+                {
+                    "id": "rating_card",
+                    "component": "Card",
+                    "weight": 1,
+                    "child": "rating"
+                },
+                {
+                    "id": "rating",
+                    "component": "Column",
+                    "children": [
+                        "rating_icon",
+                        "rating_value",
+                        "rating_label"
+                    ]
+                },
+                {
+                    "id": "rating_icon",
+                    "component": "Icon",
+                    "name": "star"
+                },
+                {
+                    "id": "rating_value",
+                    "component": "Text",
+                    "text": {
+                        "@path": "/stats/rating"
+                    }
+                },
+                {
+                    "id": "rating_label",
+                    "component": "Text",
+                    "text": "Average rating",
+                    "variant": "caption"
+                },
+                {
+                    "id": "alerts_card",
+                    "component": "Card",
+                    "weight": 1,
+                    "child": "alerts"
+                },
+                {
+                    "id": "alerts",
+                    "component": "Column",
+                    "children": [
+                        "alerts_icon",
+                        "alerts_value",
+                        "alerts_label"
+                    ]
+                },
+                {
+                    "id": "alerts_icon",
+                    "component": "Icon",
+                    "name": "warning"
+                },
+                {
+                    "id": "alerts_value",
+                    "component": "Text",
+                    "text": {
+                        "@path": "/stats/alerts"
+                    }
+                },
+                {
+                    "id": "alerts_label",
+                    "component": "Text",
+                    "text": "Open alerts",
+                    "variant": "caption"
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "dashboard",
+            "path": "/stats",
+            "value": {
+                "orders": "128",
+                "visits": "2,340",
+                "rating": "4.6",
+                "alerts": "3"
+            }
+        }
+    }
+]

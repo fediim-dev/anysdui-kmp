@@ -1,0 +1,10 @@
+{
+  "designTokens": {
+    "Color_Text_Body": { "type": "color", "light": "#000000E6", "dark": "#FFFFFFE6" },
+    "Color_White(E6)": { "type": "color", "light": "#FFFFFFE6", "dark": "#FFFFFFE6" },
+    "primary_main": { "type": "color", "light": "#2273F7" },
+    "Color_Short": { "light": "#fa0", "dark": "#0af8" },
+    "spacing_md": { "type": "dimension", "light": "16" },
+    "Color_Empty": { "type": "color", "light": "", "dark": "" }
+  }
+}

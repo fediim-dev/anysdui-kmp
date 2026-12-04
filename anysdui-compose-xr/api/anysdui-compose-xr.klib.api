@@ -1,0 +1,62 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <anysdui-kmp:anysdui-compose-xr>
+final enum class dev.fediim.anysdui.compose.xr/XrOrbiterAlignment : kotlin/Enum<dev.fediim.anysdui.compose.xr/XrOrbiterAlignment> { // dev.fediim.anysdui.compose.xr/XrOrbiterAlignment|null[0]
+    enum entry Center // dev.fediim.anysdui.compose.xr/XrOrbiterAlignment.Center|null[0]
+    enum entry End // dev.fediim.anysdui.compose.xr/XrOrbiterAlignment.End|null[0]
+    enum entry Start // dev.fediim.anysdui.compose.xr/XrOrbiterAlignment.Start|null[0]
+
+    final val entries // dev.fediim.anysdui.compose.xr/XrOrbiterAlignment.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.compose.xr/XrOrbiterAlignment> // dev.fediim.anysdui.compose.xr/XrOrbiterAlignment.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.compose.xr/XrOrbiterAlignment // dev.fediim.anysdui.compose.xr/XrOrbiterAlignment.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.compose.xr/XrOrbiterAlignment> // dev.fediim.anysdui.compose.xr/XrOrbiterAlignment.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.compose.xr/XrOrbiterEdge : kotlin/Enum<dev.fediim.anysdui.compose.xr/XrOrbiterEdge> { // dev.fediim.anysdui.compose.xr/XrOrbiterEdge|null[0]
+    enum entry Bottom // dev.fediim.anysdui.compose.xr/XrOrbiterEdge.Bottom|null[0]
+    enum entry End // dev.fediim.anysdui.compose.xr/XrOrbiterEdge.End|null[0]
+    enum entry Start // dev.fediim.anysdui.compose.xr/XrOrbiterEdge.Start|null[0]
+    enum entry Top // dev.fediim.anysdui.compose.xr/XrOrbiterEdge.Top|null[0]
+
+    final val entries // dev.fediim.anysdui.compose.xr/XrOrbiterEdge.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.compose.xr/XrOrbiterEdge> // dev.fediim.anysdui.compose.xr/XrOrbiterEdge.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.compose.xr/XrOrbiterEdge // dev.fediim.anysdui.compose.xr/XrOrbiterEdge.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.compose.xr/XrOrbiterEdge> // dev.fediim.anysdui.compose.xr/XrOrbiterEdge.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d : kotlin/Enum<dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d> { // dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d|null[0]
+    enum entry Inline // dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d.Inline|null[0]
+    enum entry Omit // dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d.Omit|null[0]
+
+    final val entries // dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d> // dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d // dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d> // dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d.values|values#static(){}[0]
+}
+
+final object dev.fediim.anysdui.compose.xr.anysdui.generated/ComposeXrRenderer : dev.fediim.anysdui.runtime/CatalogRenderer { // dev.fediim.anysdui.compose.xr.anysdui.generated/ComposeXrRenderer|null[0]
+    final val catalogId // dev.fediim.anysdui.compose.xr.anysdui.generated/ComposeXrRenderer.catalogId|{}catalogId[0]
+        final fun <get-catalogId>(): kotlin/String // dev.fediim.anysdui.compose.xr.anysdui.generated/ComposeXrRenderer.catalogId.<get-catalogId>|<get-catalogId>(){}[0]
+    final val supportedComponentNames // dev.fediim.anysdui.compose.xr.anysdui.generated/ComposeXrRenderer.supportedComponentNames|{}supportedComponentNames[0]
+        final fun <get-supportedComponentNames>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.compose.xr.anysdui.generated/ComposeXrRenderer.supportedComponentNames.<get-supportedComponentNames>|<get-supportedComponentNames>(){}[0]
+
+    final fun Render(dev.fediim.anysdui.validation/ComponentNode, dev.fediim.anysdui.runtime/RenderScope, androidx.compose.runtime/Composer?, kotlin/Int) // dev.fediim.anysdui.compose.xr.anysdui.generated/ComposeXrRenderer.Render|Render(dev.fediim.anysdui.validation.ComponentNode;dev.fediim.anysdui.runtime.RenderScope;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+}
+
+final object dev.fediim.anysdui.compose.xr/ComposeXrCatalog // dev.fediim.anysdui.compose.xr/ComposeXrCatalog|null[0]
+
+final val dev.fediim.anysdui.compose.xr.anysdui.generated/dev_fediim_anysdui_compose_xr_anysdui_generated_ComposeXrRenderer$stableprop // dev.fediim.anysdui.compose.xr.anysdui.generated/dev_fediim_anysdui_compose_xr_anysdui_generated_ComposeXrRenderer$stableprop|#static{}dev_fediim_anysdui_compose_xr_anysdui_generated_ComposeXrRenderer$stableprop[0]
+final val dev.fediim.anysdui.compose.xr/dev_fediim_anysdui_compose_xr_ComposeXrCatalog$stableprop // dev.fediim.anysdui.compose.xr/dev_fediim_anysdui_compose_xr_ComposeXrCatalog$stableprop|#static{}dev_fediim_anysdui_compose_xr_ComposeXrCatalog$stableprop[0]
+
+final fun dev.fediim.anysdui.compose.xr.anysdui.generated/dev_fediim_anysdui_compose_xr_anysdui_generated_ComposeXrRenderer$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.xr.anysdui.generated/dev_fediim_anysdui_compose_xr_anysdui_generated_ComposeXrRenderer$stableprop_getter|dev_fediim_anysdui_compose_xr_anysdui_generated_ComposeXrRenderer$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.xr/XrOrbiter(dev.fediim.anysdui.compose.xr/XrOrbiterEdge?, kotlin/Float, dev.fediim.anysdui.compose.xr/XrOrbiterAlignment?, dev.fediim.anysdui.compose.xr/XrOrbiterFallback2d?, androidx.compose.ui/Modifier?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.fediim.anysdui.compose.xr/XrOrbiter|XrOrbiter(dev.fediim.anysdui.compose.xr.XrOrbiterEdge?;kotlin.Float;dev.fediim.anysdui.compose.xr.XrOrbiterAlignment?;dev.fediim.anysdui.compose.xr.XrOrbiterFallback2d?;androidx.compose.ui.Modifier?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.fediim.anysdui.compose.xr/XrSpatialSurface(dev.fediim.anysdui.runtime/SurfaceState, dev.fediim.anysdui.runtime/CatalogRenderer, androidx.compose.ui/Modifier?, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.fediim.anysdui.compose.xr/XrSpatialSurface|XrSpatialSurface(dev.fediim.anysdui.runtime.SurfaceState;dev.fediim.anysdui.runtime.CatalogRenderer;androidx.compose.ui.Modifier?;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.fediim.anysdui.compose.xr/dev_fediim_anysdui_compose_xr_ComposeXrCatalog$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.xr/dev_fediim_anysdui_compose_xr_ComposeXrCatalog$stableprop_getter|dev_fediim_anysdui_compose_xr_ComposeXrCatalog$stableprop_getter(){}[0]

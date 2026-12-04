@@ -1,0 +1,98 @@
+{
+  "name": "AnySDUI server",
+  "description": "Serves A2UI v1.0 surfaces: counter and form demos, and AI-generated layouts when enabled.",
+  "supportedInterfaces": [
+    {
+      "url": "https://agent.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://a2ui.org/a2a-extension/a2ui/v1.0",
+        "params": {
+          "supportedCatalogIds": [
+            "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+            "https://a2ui.org/specification/v1_0/catalogs/mcp/catalog.json",
+            "urn:anysdui:compose-3d:1.0.0",
+            "urn:anysdui:compose-charts:1.0.0",
+            "urn:anysdui:compose-cupertino:1.0.0",
+            "urn:anysdui:compose-foundation:1.12.0",
+            "urn:anysdui:compose-markdown:1.0.0",
+            "urn:anysdui:compose-material3:1.12.0-alpha03",
+            "urn:anysdui:compose-material:1.12.0",
+            "urn:anysdui:compose-xr:1.0.0",
+            "urn:anysdui:sample-designsystem:1.0.0"
+          ]
+        }
+      }
+    ],
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/a2ui+json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/a2ui+json"
+  ],
+  "skills": [
+    {
+      "id": "counter",
+      "name": "Counter",
+      "description": "A profile card with a counter; send the text \"counter\".",
+      "tags": [
+        "demo"
+      ]
+    },
+    {
+      "id": "form",
+      "name": "Form",
+      "description": "An email form with server-side validation; send the text \"form\".",
+      "tags": [
+        "demo"
+      ]
+    },
+    {
+      "id": "layout",
+      "name": "Layout",
+      "description": "Generates a layout from a text description.",
+      "tags": [
+        "ai"
+      ]
+    }
+  ],
+  "securitySchemes": {
+    "bearer": {
+      "httpAuthSecurityScheme": {
+        "scheme": "bearer"
+      }
+    },
+    "byok": {
+      "apiKeySecurityScheme": {
+        "location": "header",
+        "name": "X-AnySDUI-Writer-Key",
+        "description": "Optional bring-your-own writer key in X-AnySDUI-Writer-Key, with the writer (gemini, claude or openai) in X-AnySDUI-Writer. Accepted only over TLS."
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "bearer": {}
+      }
+    },
+    {
+      "schemes": {
+        "bearer": {},
+        "byok": {}
+      }
+    }
+  ]
+}

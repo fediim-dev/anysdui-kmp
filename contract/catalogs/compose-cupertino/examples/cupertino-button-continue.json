@@ -1,0 +1,28 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "onboarding",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "onboarding",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoButton",
+                    "label": "Continue",
+                    "filled": true,
+                    "onClick": {
+                        "event": {
+                            "name": "continue_tapped"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+]

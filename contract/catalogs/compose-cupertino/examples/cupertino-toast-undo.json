@@ -1,0 +1,28 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "undo_toast",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "undo_toast",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoToast",
+                    "message": "Message deleted",
+                    "actionLabel": "Undo",
+                    "onAction": {
+                        "event": {
+                            "name": "undo_tapped"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+]

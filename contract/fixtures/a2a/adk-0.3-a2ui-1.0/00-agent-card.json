@@ -1,0 +1,39 @@
+{
+  "capabilities": {
+    "extensions": [
+      {
+        "description": "Provides agent driven UI using the A2UI JSON format.",
+        "params": {
+          "supportedCatalogIds": [
+            "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+          ]
+        },
+        "uri": "https://a2ui.org/a2a-extension/a2ui/v1.0"
+      }
+    ],
+    "streaming": true
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/a2ui+json"
+  ],
+  "description": "SPIKE-00 (#327): scripted ADK agent emitting A2UI v1.0 via a2ui-agent-sdk 0.6.0",
+  "name": "adk_a2ui_spike",
+  "preferredTransport": "JSONRPC",
+  "protocolVersion": "0.3.0",
+  "skills": [
+    {
+      "description": "Shows a basic-catalog form",
+      "id": "signup_form",
+      "name": "Sign-up form",
+      "tags": [
+        "a2ui"
+      ]
+    }
+  ],
+  "url": "http://localhost:10002/",
+  "version": "0.1.0"
+}

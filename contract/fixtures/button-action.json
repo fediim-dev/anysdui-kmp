@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "action": {
+    "name": "increment",
+    "surfaceId": "surf_profile",
+    "sourceComponentId": "btn_increment",
+    "timestamp": "2026-07-13T15:20:00Z",
+    "context": {}
+  }
+}

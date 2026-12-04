@@ -1,0 +1,39 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "mcp_demo",
+            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/mcp/catalog.json"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "mcp_demo",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "McpApp",
+                    "title": "Greeter",
+                    "htmlContent": "<button onclick=\"parent.postMessage(JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'greet',arguments:{who:'world'}}}),'*')\">Greet</button>",
+                    "allowedTools": [
+                        "greet"
+                    ],
+                    "data": {
+                        "paths": {
+                            "toolResult": "/greeting"
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "mcp_demo",
+            "path": "/greeting",
+            "value": ""
+        }
+    }
+]

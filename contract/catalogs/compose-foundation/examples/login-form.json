@@ -1,0 +1,89 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "login",
+            "catalogId": "urn:anysdui:compose-foundation:1.12.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "login",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Column",
+                    "spacing": 12,
+                    "modifier": [
+                        {
+                            "type": "padding",
+                            "all": 16
+                        }
+                    ],
+                    "content": [
+                        "username_label",
+                        "username_field",
+                        "password_label",
+                        "password_field",
+                        "login_text"
+                    ]
+                },
+                {
+                    "id": "username_label",
+                    "component": "BasicText",
+                    "text": "Username"
+                },
+                {
+                    "id": "username_field",
+                    "component": "BasicTextField",
+                    "value": {
+                        "@path": "/login/username"
+                    }
+                },
+                {
+                    "id": "password_label",
+                    "component": "BasicText",
+                    "text": "Password"
+                },
+                {
+                    "id": "password_field",
+                    "component": "BasicTextField",
+                    "value": {
+                        "@path": "/login/password"
+                    }
+                },
+                {
+                    "id": "login_text",
+                    "component": "BasicText",
+                    "text": "Log in",
+                    "color": {
+                        "type": "color",
+                        "value": "blue"
+                    },
+                    "modifier": [
+                        {
+                            "type": "clickable",
+                            "action": {
+                                "event": {
+                                    "name": "login"
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "login",
+            "path": "/login",
+            "value": {
+                "username": "",
+                "password": ""
+            }
+        }
+    }
+]

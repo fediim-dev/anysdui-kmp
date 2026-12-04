@@ -1,0 +1,4 @@
+{"_headers": {"A2A-Extensions": null}}
+{"jsonrpc": "2.0", "id": 2, "result": {"task": {"id": "task-uuid-2", "contextId": "context-uuid", "status": {"state": "TASK_STATE_WORKING"}}}}
+{"jsonrpc": "2.0", "id": 2, "result": {"artifactUpdate": {"taskId": "task-uuid-2", "contextId": "context-uuid", "artifact": {"artifactId": "artifact-uuid-2", "parts": [{"data": [{"version": "1.0", "updateComponents": {"surfaceId": "spike_form", "components": [{"id": "root", "component": "Column", "children": ["title"]}, {"id": "title", "component": "Text", "text": "Thanks, you are on the list"}]}}], "metadata": {"mimeType": "application/a2ui+json"}, "mediaType": "application/a2ui+json"}]}}}}
+{"jsonrpc": "2.0", "id": 2, "result": {"statusUpdate": {"taskId": "task-uuid-2", "contextId": "context-uuid", "status": {"state": "TASK_STATE_COMPLETED", "message": {"role": "ROLE_AGENT", "parts": [{"text": "Thanks, you are on the list."}], "messageId": "msg-agent-task-uuid-2"}}}}}

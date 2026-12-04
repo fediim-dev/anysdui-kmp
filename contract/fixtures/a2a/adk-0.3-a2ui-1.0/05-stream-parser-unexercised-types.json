@@ -1,0 +1,77 @@
+{
+  "sent": [
+    {
+      "version": "v1.0",
+      "createSurface": {
+        "surfaceId": "offline",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+      }
+    },
+    {
+      "version": "v1.0",
+      "callRendererFunction": {
+        "functionCallId": "call-1",
+        "callFunction": {
+          "call": "openUrl",
+          "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          "args": {
+            "url": "https://a2ui.org"
+          }
+        }
+      }
+    },
+    {
+      "version": "v1.0",
+      "agentFunctionResponse": {
+        "functionCallId": "agent-call-1",
+        "value": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "version": "v1.0",
+      "deleteSurface": {
+        "surfaceId": "offline"
+      }
+    }
+  ],
+  "yielded": [
+    {
+      "version": "v1.0",
+      "createSurface": {
+        "surfaceId": "offline",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+      }
+    },
+    {
+      "version": "v1.0",
+      "callRendererFunction": {
+        "functionCallId": "call-1",
+        "callFunction": {
+          "call": "openUrl",
+          "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          "args": {
+            "url": "https://a2ui.org"
+          }
+        }
+      }
+    },
+    {
+      "version": "v1.0",
+      "agentFunctionResponse": {
+        "functionCallId": "agent-call-1",
+        "value": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "version": "v1.0",
+      "deleteSurface": {
+        "surfaceId": "offline"
+      }
+    }
+  ],
+  "error": null
+}

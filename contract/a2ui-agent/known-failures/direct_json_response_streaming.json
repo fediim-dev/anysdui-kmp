@@ -1,0 +1,362 @@
+{
+  "test_chunk_progressive_key_heals_a_partial_string": {
+    "issue": 820,
+    "reason": "The case heals an updateDataModel that has no path yet. parseChunk waits for the path, because one that arrives later would turn the healed message, a write to the root of the data model, into a different one (security review of PR #855). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_chunk_progressive_key_inside_a_component_waits": {
+    "issue": 820,
+    "reason": "The case expects upstream's stream, in which the components a message has closed are emitted while it is still open and the message is not emitted again. parseChunk heals them (progressive key `text`) and then returns the message final when it closes, so step 4 (response_streaming.yaml:594) expects nothing and gets the message (RFC-0008 §4.3). Tracked under #820."
+  },
+  "test_chunk_closed_components_emit_while_the_next_arrives": {
+    "issue": 820,
+    "reason": "The case expects upstream's stream: the components of a message that is still open are emitted as they close, or wait until the surface's catalog is known. parseChunk heals a block only for a progressive key and never inside an open component, so it returns a message only when the message closes; step at response_streaming.yaml:613 expects the closed components and gets nothing (RFC-0008 §4.3, #1603 part 3). Tracked under #820."
+  },
+  "test_chunk_data_model_grows_across_chunks": {
+    "issue": 820,
+    "reason": "The case heals an updateDataModel that has no path yet, with `progressive_keys: []`. parseChunk waits for the path, because one that arrives later would turn the healed message, a write to the root of the data model, into a different one (security review of PR #855), so step 2 (response_streaming.yaml:1068) expects a part and gets nothing. Tracked under #820."
+  },
+  "test_stream_interleaved_text_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_interleaved_text_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_open_tag_split_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_open_tag_split_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_multiple_blocks_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_multiple_blocks_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_incremental_yielding_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_incremental_yielding_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_begin_rendering_held_until_closed_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_create_surface_held_until_closed_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_create_surface_missing_catalog_id_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_surface_update_before_begin_rendering_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_update_before_create_surface_fails_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_delete_surface_before_begin_rendering_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_delete_surface_before_create_surface_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_concurrent_surfaces_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_concurrent_surfaces_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_text_grows_in_place_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_text_grows_in_place_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_child_before_root_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_child_before_root_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_single_child_reference_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_single_child_reference_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_template_child_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_template_child_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_children_list_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_children_list_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_no_placeholder_components_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_bindings_in_one_chunk_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_open_children_object_withholds_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_open_children_object_withholds_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_open_nested_object_withholds_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_open_nested_object_withholds_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_component_missing_required_property_withholds_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_component_missing_required_property_withholds_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_orphan_component_fails_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_orphan_component_fails_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_circular_reference_fails_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_circular_reference_fails_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_self_reference_fails_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_self_reference_fails_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_small_deltas_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_small_deltas_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_cut_id_withholds_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_cut_id_withholds_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_cut_text_heals_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_cut_text_heals_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_custom_progressive_keys_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_cut_path_withholds_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_cut_path_withholds_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_cut_nested_path_withholds_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_cut_nested_path_withholds_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_cut_surrogate_pair_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_cut_escape_sequence_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_cut_number_withholds_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_relative_path_kept_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_relative_path_kept_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_partial_url_withholds_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_before_components_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_before_create_surface_fails_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_after_components_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_after_components_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_updates_after_components_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_updates_after_components_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_grows_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_grows_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_entry_without_key_fails_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_value_cut_at_key_withholds_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_cut_key_and_value_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_cut_key_and_value_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_keeps_earlier_entries_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_keeps_earlier_entries_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_empty_entry_fails_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_key_without_value_withholds_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_empty_trailing_entry_fails_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_data_model_trailing_key_without_value_withholds_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_unknown_message_fails_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_unknown_message_fails_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_missing_required_property_fails_v08": {
+    "issue": 820,
+    "reason": "Written for protocol 0.8, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_message_without_version_fails_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  },
+  "test_stream_multi_catalog_resolution_v10": {
+    "issue": 820,
+    "reason": "The case expects upstream's stream: the components of a message that is still open are emitted as they close, or wait until the surface's catalog is known. parseChunk heals a block only for a progressive key and never inside an open component, so it returns a message only when the message closes; step at response_streaming.yaml:4293 expects the closed components and gets nothing (RFC-0008 §4.3, #1603 part 3). Tracked under #820."
+  },
+  "test_stream_component_without_catalog_uses_surface_catalog_v10": {
+    "issue": 820,
+    "reason": "The case is routed through the request processor and states `progressive_keys`, which the processor's streams do not take (nothing is healed there, RFC-0008 §4.5), so the harness refuses it before its first step (DirectJsonResponseStreamingConformanceTest.kt:96-102). Tracked under #820."
+  },
+  "test_stream_component_catalog_id_arrives_late_v10": {
+    "issue": 820,
+    "reason": "The case expects upstream's stream: the components of a message that is still open are emitted as they close, or wait until the surface's catalog is known. parseChunk heals a block only for a progressive key and never inside an open component, so it returns a message only when the message closes; step at response_streaming.yaml:4375 expects the closed components and gets nothing (RFC-0008 §4.3, #1603 part 3). Tracked under #820."
+  },
+  "test_stream_catalog_id_split_across_chunks_v10": {
+    "issue": 820,
+    "reason": "The case expects upstream's stream: the components of a message that is still open are emitted as they close, or wait until the surface's catalog is known. parseChunk heals a block only for a progressive key and never inside an open component, so it returns a message only when the message closes; step at response_streaming.yaml:4431 expects the closed components and gets nothing (RFC-0008 §4.3, #1603 part 3). Tracked under #820."
+  },
+  "test_stream_component_on_surface_catalog_waits_until_closed_v10": {
+    "issue": 820,
+    "reason": "The case expects upstream's stream: the components of a message that is still open are emitted as they close, or wait until the surface's catalog is known. parseChunk heals a block only for a progressive key and never inside an open component, so it returns a message only when the message closes; step at response_streaming.yaml:4464 expects the closed components and gets nothing (RFC-0008 §4.3, #1603 part 3). Tracked under #820."
+  },
+  "test_stream_component_heals_before_v1_0_v09": {
+    "issue": 820,
+    "reason": "Written for protocol 0.9, which RFC-0008 puts out of scope (AD-12). Standing deviation: no issue is expected to make this case pass; it is tracked under #820 with the SDK's other stated deviations."
+  }
+}

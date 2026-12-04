@@ -1,0 +1,77 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <anysdui-kmp:anysdui-transport-ktor>
+final class dev.fediim.anysdui.transport.ktor/WebSocketTransport : dev.fediim.anysdui.runtime/SduiTransport, kotlin/AutoCloseable { // dev.fediim.anysdui.transport.ktor/WebSocketTransport|null[0]
+    constructor <init>(kotlin/String, kotlin/Int, kotlin/String = ..., kotlin.collections/List<kotlin/String>, kotlin.collections/List<kotlin/String> = ..., kotlin/Int = ..., kotlin/Long = ..., kotlin/Int = ..., kotlin/Boolean = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., dev.fediim.anysdui.protocol/AnysduiPlatform? = ..., io.ktor.client/HttpClient? = ..., kotlin/Function1<dev.fediim.anysdui.protocol/A2uiMessage, kotlin/Unit>? = ..., kotlin/Function1<dev.fediim.anysdui.transport.ktor/WebSocketConnectionState, kotlin/Unit>? = ...) // dev.fediim.anysdui.transport.ktor/WebSocketTransport.<init>|<init>(kotlin.String;kotlin.Int;kotlin.String;kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.String>;kotlin.Int;kotlin.Long;kotlin.Int;kotlin.Boolean;kotlin.collections.Map<kotlin.String,kotlin.String>;dev.fediim.anysdui.protocol.AnysduiPlatform?;io.ktor.client.HttpClient?;kotlin.Function1<dev.fediim.anysdui.protocol.A2uiMessage,kotlin.Unit>?;kotlin.Function1<dev.fediim.anysdui.transport.ktor.WebSocketConnectionState,kotlin.Unit>?){}[0]
+
+    final val assetFormats // dev.fediim.anysdui.transport.ktor/WebSocketTransport.assetFormats|{}assetFormats[0]
+        final fun <get-assetFormats>(): kotlin.collections/List<kotlin/String> // dev.fediim.anysdui.transport.ktor/WebSocketTransport.assetFormats.<get-assetFormats>|<get-assetFormats>(){}[0]
+    final val client // dev.fediim.anysdui.transport.ktor/WebSocketTransport.client|{}client[0]
+        final fun <get-client>(): io.ktor.client/HttpClient // dev.fediim.anysdui.transport.ktor/WebSocketTransport.client.<get-client>|<get-client>(){}[0]
+    final val connectionState // dev.fediim.anysdui.transport.ktor/WebSocketTransport.connectionState|{}connectionState[0]
+        final fun <get-connectionState>(): kotlinx.coroutines.flow/StateFlow<dev.fediim.anysdui.transport.ktor/WebSocketConnectionState> // dev.fediim.anysdui.transport.ktor/WebSocketTransport.connectionState.<get-connectionState>|<get-connectionState>(){}[0]
+    final val headers // dev.fediim.anysdui.transport.ktor/WebSocketTransport.headers|{}headers[0]
+        final fun <get-headers>(): kotlin.collections/Map<kotlin/String, kotlin/String> // dev.fediim.anysdui.transport.ktor/WebSocketTransport.headers.<get-headers>|<get-headers>(){}[0]
+    final val incoming // dev.fediim.anysdui.transport.ktor/WebSocketTransport.incoming|{}incoming[0]
+        final fun <get-incoming>(): kotlinx.coroutines.flow/Flow<dev.fediim.anysdui.protocol/A2uiMessage> // dev.fediim.anysdui.transport.ktor/WebSocketTransport.incoming.<get-incoming>|<get-incoming>(){}[0]
+    final val isSecure // dev.fediim.anysdui.transport.ktor/WebSocketTransport.isSecure|{}isSecure[0]
+        final fun <get-isSecure>(): kotlin/Boolean // dev.fediim.anysdui.transport.ktor/WebSocketTransport.isSecure.<get-isSecure>|<get-isSecure>(){}[0]
+    final val maxConsecutiveDecodeFailures // dev.fediim.anysdui.transport.ktor/WebSocketTransport.maxConsecutiveDecodeFailures|{}maxConsecutiveDecodeFailures[0]
+        final fun <get-maxConsecutiveDecodeFailures>(): kotlin/Int // dev.fediim.anysdui.transport.ktor/WebSocketTransport.maxConsecutiveDecodeFailures.<get-maxConsecutiveDecodeFailures>|<get-maxConsecutiveDecodeFailures>(){}[0]
+    final val maxFrameSizeBytes // dev.fediim.anysdui.transport.ktor/WebSocketTransport.maxFrameSizeBytes|{}maxFrameSizeBytes[0]
+        final fun <get-maxFrameSizeBytes>(): kotlin/Long // dev.fediim.anysdui.transport.ktor/WebSocketTransport.maxFrameSizeBytes.<get-maxFrameSizeBytes>|<get-maxFrameSizeBytes>(){}[0]
+    final val maxPayloadSizeBytes // dev.fediim.anysdui.transport.ktor/WebSocketTransport.maxPayloadSizeBytes|{}maxPayloadSizeBytes[0]
+        final fun <get-maxPayloadSizeBytes>(): kotlin/Int // dev.fediim.anysdui.transport.ktor/WebSocketTransport.maxPayloadSizeBytes.<get-maxPayloadSizeBytes>|<get-maxPayloadSizeBytes>(){}[0]
+    final val sentMessages // dev.fediim.anysdui.transport.ktor/WebSocketTransport.sentMessages|{}sentMessages[0]
+        final fun <get-sentMessages>(): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage> // dev.fediim.anysdui.transport.ktor/WebSocketTransport.sentMessages.<get-sentMessages>|<get-sentMessages>(){}[0]
+
+    final fun close() // dev.fediim.anysdui.transport.ktor/WebSocketTransport.close|close(){}[0]
+    final fun send(dev.fediim.anysdui.protocol/A2uiMessage) // dev.fediim.anysdui.transport.ktor/WebSocketTransport.send|send(dev.fediim.anysdui.protocol.A2uiMessage){}[0]
+
+    final object Companion { // dev.fediim.anysdui.transport.ktor/WebSocketTransport.Companion|null[0]
+        final const val DEFAULT_MAX_CONSECUTIVE_DECODE_FAILURES // dev.fediim.anysdui.transport.ktor/WebSocketTransport.Companion.DEFAULT_MAX_CONSECUTIVE_DECODE_FAILURES|{}DEFAULT_MAX_CONSECUTIVE_DECODE_FAILURES[0]
+            final fun <get-DEFAULT_MAX_CONSECUTIVE_DECODE_FAILURES>(): kotlin/Int // dev.fediim.anysdui.transport.ktor/WebSocketTransport.Companion.DEFAULT_MAX_CONSECUTIVE_DECODE_FAILURES.<get-DEFAULT_MAX_CONSECUTIVE_DECODE_FAILURES>|<get-DEFAULT_MAX_CONSECUTIVE_DECODE_FAILURES>(){}[0]
+        final const val DEFAULT_MAX_FRAME_SIZE_BYTES // dev.fediim.anysdui.transport.ktor/WebSocketTransport.Companion.DEFAULT_MAX_FRAME_SIZE_BYTES|{}DEFAULT_MAX_FRAME_SIZE_BYTES[0]
+            final fun <get-DEFAULT_MAX_FRAME_SIZE_BYTES>(): kotlin/Long // dev.fediim.anysdui.transport.ktor/WebSocketTransport.Companion.DEFAULT_MAX_FRAME_SIZE_BYTES.<get-DEFAULT_MAX_FRAME_SIZE_BYTES>|<get-DEFAULT_MAX_FRAME_SIZE_BYTES>(){}[0]
+        final const val DEFAULT_MAX_PAYLOAD_SIZE_BYTES // dev.fediim.anysdui.transport.ktor/WebSocketTransport.Companion.DEFAULT_MAX_PAYLOAD_SIZE_BYTES|{}DEFAULT_MAX_PAYLOAD_SIZE_BYTES[0]
+            final fun <get-DEFAULT_MAX_PAYLOAD_SIZE_BYTES>(): kotlin/Int // dev.fediim.anysdui.transport.ktor/WebSocketTransport.Companion.DEFAULT_MAX_PAYLOAD_SIZE_BYTES.<get-DEFAULT_MAX_PAYLOAD_SIZE_BYTES>|<get-DEFAULT_MAX_PAYLOAD_SIZE_BYTES>(){}[0]
+    }
+}
+
+sealed class dev.fediim.anysdui.transport.ktor/WebSocketConnectionState { // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState|null[0]
+    final class Failed : dev.fediim.anysdui.transport.ktor/WebSocketConnectionState { // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Failed|null[0]
+        constructor <init>(kotlin/String) // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Failed.<init>|<init>(kotlin.String){}[0]
+
+        final val error // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Failed.error|{}error[0]
+            final fun <get-error>(): kotlin/String // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Failed.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Failed.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Failed // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Failed.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Failed.toString|toString(){}[0]
+    }
+
+    final object Connected : dev.fediim.anysdui.transport.ktor/WebSocketConnectionState { // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Connected|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Connected.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Connected.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Connected.toString|toString(){}[0]
+    }
+
+    final object Connecting : dev.fediim.anysdui.transport.ktor/WebSocketConnectionState { // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Connecting|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Connecting.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Connecting.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Connecting.toString|toString(){}[0]
+    }
+
+    final object Disconnected : dev.fediim.anysdui.transport.ktor/WebSocketConnectionState { // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Disconnected|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Disconnected.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Disconnected.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.transport.ktor/WebSocketConnectionState.Disconnected.toString|toString(){}[0]
+    }
+}

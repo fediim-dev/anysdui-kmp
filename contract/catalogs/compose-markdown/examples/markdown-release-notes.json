@@ -1,0 +1,22 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "notes",
+            "catalogId": "urn:anysdui:compose-markdown:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "notes",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Markdown",
+                    "text": "# Release 2.1\n\nWhat changed:\n\n- **Faster** sync\n- [x] Dark mode\n- [ ] Offline mode\n\n> Upgrade before Friday.\n\n```kotlin\nval version = 2\n```\n\n| Plan | Seats |\n| :-- | --: |\n| Team | 10 |\n\nFull notes: [changelog](https://example.com/changelog)"
+                }
+            ]
+        }
+    }
+]

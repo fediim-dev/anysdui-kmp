@@ -1,0 +1,22 @@
+public final class dev/fediim/anysdui/compose/testing/SduiTestController : java/lang/AutoCloseable {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/validation/FunctionRegistry;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/validation/FunctionRegistry;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public final fun createSurface (Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
+	public static synthetic fun createSurface$default (Ldev/fediim/anysdui/compose/testing/SduiTestController;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)V
+	public final fun getActions ()Ljava/util/List;
+	public final fun getErrors ()Ljava/util/List;
+	public final fun getHost ()Ldev/fediim/anysdui/runtime/SurfaceHost;
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public final fun stubByComponent (Ljava/lang/String;Lkotlin/jvm/functions/Function3;)V
+	public final fun stubById (Ljava/lang/String;Lkotlin/jvm/functions/Function3;)V
+	public final fun updateComponents (Ljava/util/List;)V
+	public final fun updateDataModel (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)V
+	public final fun value (Ljava/lang/String;)Lkotlinx/serialization/json/JsonElement;
+}
+
+public final class dev/fediim/anysdui/compose/testing/SduiTestSurfaceKt {
+	public static final fun SduiTestSurface (Ldev/fediim/anysdui/compose/testing/SduiTestController;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+

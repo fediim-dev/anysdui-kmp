@@ -1,0 +1,34 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "SendStreamingMessage",
+  "params": {
+    "message": {
+      "contextId": "context-uuid",
+      "role": "ROLE_USER",
+      "parts": [
+        {
+          "data": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "submit",
+                "surfaceId": "spike_form",
+                "sourceComponentId": "submit",
+                "timestamp": "2026-09-28T12:00:00Z",
+                "context": {
+                  "email": "ada@example.com"
+                }
+              }
+            }
+          ],
+          "metadata": {
+            "mimeType": "application/a2ui+json"
+          },
+          "mediaType": "application/a2ui+json"
+        }
+      ],
+      "messageId": "msg-2"
+    }
+  }
+}

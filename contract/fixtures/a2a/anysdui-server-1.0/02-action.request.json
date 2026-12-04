@@ -1,0 +1,41 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "SendStreamingMessage",
+  "params": {
+    "message": {
+      "messageId": "msg-2",
+      "role": "ROLE_USER",
+      "parts": [
+        {
+          "data": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "increment",
+                "surfaceId": "surf_profile",
+                "sourceComponentId": "btn_increment",
+                "timestamp": "2026-09-28T12:00:00Z",
+                "context": {}
+              }
+            }
+          ],
+          "metadata": {
+            "mimeType": "application/a2ui+json"
+          },
+          "mediaType": "application/a2ui+json"
+        }
+      ],
+      "contextId": "context-uuid",
+      "metadata": {
+        "a2uiRendererCapabilities": {
+          "1.0": {
+            "supportedCatalogIds": [
+              "urn:anysdui:sample-designsystem:1.0.0"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

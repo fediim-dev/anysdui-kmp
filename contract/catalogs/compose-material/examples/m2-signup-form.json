@@ -1,0 +1,341 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "signup",
+            "catalogId": "urn:anysdui:compose-material:1.12.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "signup",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "M2Column",
+                    "spacing": 12,
+                    "modifier": [
+                        {
+                            "type": "padding",
+                            "all": 16
+                        }
+                    ],
+                    "content": [
+                        "title",
+                        "name_label",
+                        "name_field",
+                        "email_label",
+                        "email_field",
+                        "plan_row",
+                        "terms_row",
+                        "updates_row",
+                        "size_label",
+                        "size_slider",
+                        "rule",
+                        "actions"
+                    ]
+                },
+                {
+                    "id": "title",
+                    "component": "M2Text",
+                    "text": "Create account",
+                    "style": {
+                        "type": "typography",
+                        "value": "h5"
+                    }
+                },
+                {
+                    "id": "name_label",
+                    "component": "M2Text",
+                    "text": "Full name",
+                    "style": {
+                        "type": "typography",
+                        "value": "caption"
+                    }
+                },
+                {
+                    "id": "name_field",
+                    "component": "M2TextField",
+                    "value": {
+                        "@path": "/signup/name"
+                    },
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        }
+                    ]
+                },
+                {
+                    "id": "email_label",
+                    "component": "M2Text",
+                    "text": "Email",
+                    "style": {
+                        "type": "typography",
+                        "value": "caption"
+                    }
+                },
+                {
+                    "id": "email_field",
+                    "component": "M2OutlinedTextField",
+                    "value": {
+                        "@path": "/signup/email"
+                    },
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        }
+                    ]
+                },
+                {
+                    "id": "plan_row",
+                    "component": "M2Row",
+                    "spacing": 8,
+                    "verticalAlignment": "centerVertically",
+                    "content": [
+                        "plan_free",
+                        "plan_free_label",
+                        "plan_team",
+                        "plan_team_label"
+                    ]
+                },
+                {
+                    "id": "plan_free",
+                    "component": "M2RadioButton",
+                    "selected": {
+                        "@path": "/signup/isFree"
+                    },
+                    "onClick": {
+                        "event": {
+                            "name": "choose_plan",
+                            "context": {
+                                "plan": "free"
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "plan_free_label",
+                    "component": "M2Text",
+                    "text": "Free",
+                    "style": {
+                        "type": "typography",
+                        "value": "body2"
+                    }
+                },
+                {
+                    "id": "plan_team",
+                    "component": "M2RadioButton",
+                    "selected": {
+                        "@path": "/signup/isTeam"
+                    },
+                    "onClick": {
+                        "event": {
+                            "name": "choose_plan",
+                            "context": {
+                                "plan": "team"
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "plan_team_label",
+                    "component": "M2Text",
+                    "text": "Team",
+                    "style": {
+                        "type": "typography",
+                        "value": "body2"
+                    }
+                },
+                {
+                    "id": "terms_row",
+                    "component": "M2Row",
+                    "spacing": 8,
+                    "verticalAlignment": "centerVertically",
+                    "content": [
+                        "terms_check",
+                        "terms_label"
+                    ]
+                },
+                {
+                    "id": "terms_check",
+                    "component": "M2Checkbox",
+                    "value": {
+                        "@path": "/signup/accepted"
+                    }
+                },
+                {
+                    "id": "terms_label",
+                    "component": "M2Text",
+                    "text": "I accept the terms",
+                    "style": {
+                        "type": "typography",
+                        "value": "body2"
+                    }
+                },
+                {
+                    "id": "updates_row",
+                    "component": "M2Row",
+                    "horizontalArrangement": "spaceBetween",
+                    "verticalAlignment": "centerVertically",
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        }
+                    ],
+                    "content": [
+                        "updates_label",
+                        "updates_switch"
+                    ]
+                },
+                {
+                    "id": "updates_label",
+                    "component": "M2Text",
+                    "text": "Email me product updates",
+                    "style": {
+                        "type": "typography",
+                        "value": "body2"
+                    }
+                },
+                {
+                    "id": "updates_switch",
+                    "component": "M2Switch",
+                    "value": {
+                        "@path": "/signup/updates"
+                    }
+                },
+                {
+                    "id": "size_label",
+                    "component": "M2Text",
+                    "text": "Text size",
+                    "style": {
+                        "type": "typography",
+                        "value": "caption"
+                    }
+                },
+                {
+                    "id": "size_slider",
+                    "component": "M2Slider",
+                    "value": {
+                        "@path": "/signup/textSize"
+                    },
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        }
+                    ]
+                },
+                {
+                    "id": "rule",
+                    "component": "M2Divider"
+                },
+                {
+                    "id": "actions",
+                    "component": "M2Row",
+                    "spacing": 8,
+                    "horizontalArrangement": "end",
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        }
+                    ],
+                    "content": [
+                        "cancel_button",
+                        "draft_button",
+                        "submit_button"
+                    ]
+                },
+                {
+                    "id": "cancel_button",
+                    "component": "M2TextButton",
+                    "onClick": {
+                        "event": {
+                            "name": "cancel_signup"
+                        }
+                    },
+                    "content": [
+                        "cancel_label"
+                    ]
+                },
+                {
+                    "id": "cancel_label",
+                    "component": "M2Text",
+                    "text": "Cancel"
+                },
+                {
+                    "id": "draft_button",
+                    "component": "M2OutlinedButton",
+                    "onClick": {
+                        "event": {
+                            "name": "save_draft"
+                        }
+                    },
+                    "content": [
+                        "draft_label"
+                    ]
+                },
+                {
+                    "id": "draft_label",
+                    "component": "M2Text",
+                    "text": "Save draft"
+                },
+                {
+                    "id": "submit_button",
+                    "component": "M2Button",
+                    "onClick": {
+                        "event": {
+                            "name": "submit_signup",
+                            "context": {
+                                "name": {
+                                    "@path": "/signup/name"
+                                },
+                                "email": {
+                                    "@path": "/signup/email"
+                                },
+                                "isFree": {
+                                    "@path": "/signup/isFree"
+                                },
+                                "isTeam": {
+                                    "@path": "/signup/isTeam"
+                                },
+                                "accepted": {
+                                    "@path": "/signup/accepted"
+                                },
+                                "updates": {
+                                    "@path": "/signup/updates"
+                                },
+                                "textSize": {
+                                    "@path": "/signup/textSize"
+                                }
+                            }
+                        }
+                    },
+                    "content": [
+                        "submit_label"
+                    ]
+                },
+                {
+                    "id": "submit_label",
+                    "component": "M2Text",
+                    "text": "Create account"
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "signup",
+            "path": "/signup",
+            "value": {
+                "name": "",
+                "email": "",
+                "isFree": true,
+                "isTeam": false,
+                "accepted": false,
+                "updates": true,
+                "textSize": 0.5
+            }
+        }
+    }
+]

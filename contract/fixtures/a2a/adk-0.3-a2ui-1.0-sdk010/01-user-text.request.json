@@ -1,0 +1,18 @@
+{
+  "jsonrpc": "2.0",
+  "id": "d85b8612-ec31-40e3-b7c9-042994629d06",
+  "method": "message/stream",
+  "params": {
+    "message": {
+      "kind": "message",
+      "role": "user",
+      "messageId": "d64d1e35-ae6d-4981-9e20-6eb80cbc588f",
+      "parts": [
+        {
+          "kind": "text",
+          "text": "Show me the sign-up form"
+        }
+      ]
+    }
+  }
+}

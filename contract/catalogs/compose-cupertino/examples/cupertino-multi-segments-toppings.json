@@ -1,0 +1,60 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "pizza",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "pizza",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoMultiSegmentedControl",
+                    "options": [
+                        {
+                            "label": "Cheese",
+                            "value": "cheese"
+                        },
+                        {
+                            "label": "Ham",
+                            "value": "ham"
+                        },
+                        {
+                            "label": "Olives",
+                            "value": "olives"
+                        }
+                    ],
+                    "value": {
+                        "@path": "/pizza/toppings"
+                    },
+                    "onClick": {
+                        "event": {
+                            "name": "toppings_changed",
+                            "context": {
+                                "toppings": {
+                                    "@path": "/pizza/toppings"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "pizza",
+            "path": "/pizza",
+            "value": {
+                "toppings": [
+                    "cheese"
+                ]
+            }
+        }
+    }
+]

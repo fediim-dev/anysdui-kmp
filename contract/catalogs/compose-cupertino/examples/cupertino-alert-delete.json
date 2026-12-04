@@ -1,0 +1,42 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "notes",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "notes",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoAlertDialog",
+                    "trigger": "delete_button",
+                    "title": "Delete note?",
+                    "message": "This cannot be undone.",
+                    "confirmLabel": "Delete",
+                    "cancelLabel": "Cancel",
+                    "destructive": true,
+                    "onConfirm": {
+                        "event": {
+                            "name": "delete_confirmed"
+                        }
+                    }
+                },
+                {
+                    "id": "delete_button",
+                    "component": "CupertinoButton",
+                    "label": "Delete",
+                    "onClick": {
+                        "event": {
+                            "name": "delete_tapped"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+]

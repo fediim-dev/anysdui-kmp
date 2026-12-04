@@ -1,0 +1,28 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "replies",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "replies",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoChip",
+                    "label": "Sounds good",
+                    "style": "suggestion",
+                    "onClick": {
+                        "event": {
+                            "name": "reply_tapped"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+]

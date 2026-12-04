@@ -1,0 +1,12 @@
+[project]
+name = "anysdui-catalog-skills"
+version = "0.1.0"
+description = "LLM-03 (#330): dev-time generator of agent skills (SKILL.md) from contract/catalogs. Not shipped, not a runtime dependency."
+requires-python = ">=3.12"
+dependencies = [
+    "a2ui-agent-sdk==0.10.0",
+]
+
+[tool.uv]
+package = false
+required-version = "==0.9.13"

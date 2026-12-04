@@ -1,0 +1,3612 @@
+{
+    "$defs": {
+        "anyComponent": {
+            "oneOf": [
+                {
+                    "$ref": "#/components/AudioPlayer"
+                },
+                {
+                    "$ref": "#/components/BasicText"
+                },
+                {
+                    "$ref": "#/components/BasicTextField"
+                },
+                {
+                    "$ref": "#/components/Box"
+                },
+                {
+                    "$ref": "#/components/ChoicePicker"
+                },
+                {
+                    "$ref": "#/components/Column"
+                },
+                {
+                    "$ref": "#/components/DateTimeInput"
+                },
+                {
+                    "$ref": "#/components/FlowColumn"
+                },
+                {
+                    "$ref": "#/components/FlowRow"
+                },
+                {
+                    "$ref": "#/components/Image"
+                },
+                {
+                    "$ref": "#/components/List"
+                },
+                {
+                    "$ref": "#/components/Modal"
+                },
+                {
+                    "$ref": "#/components/Row"
+                },
+                {
+                    "$ref": "#/components/Spacer"
+                },
+                {
+                    "$ref": "#/components/Tabs"
+                },
+                {
+                    "$ref": "#/components/ThemeScope"
+                },
+                {
+                    "$ref": "#/components/Video"
+                }
+            ]
+        },
+        "anyFunction": {
+            "oneOf": [
+                {
+                    "$ref": "#/functions/and"
+                },
+                {
+                    "$ref": "#/functions/email"
+                },
+                {
+                    "$ref": "#/functions/formatCurrency"
+                },
+                {
+                    "$ref": "#/functions/formatDate"
+                },
+                {
+                    "$ref": "#/functions/formatNumber"
+                },
+                {
+                    "$ref": "#/functions/formatString"
+                },
+                {
+                    "$ref": "#/functions/length"
+                },
+                {
+                    "$ref": "#/functions/not"
+                },
+                {
+                    "$ref": "#/functions/numeric"
+                },
+                {
+                    "$ref": "#/functions/openUrl"
+                },
+                {
+                    "$ref": "#/functions/or"
+                },
+                {
+                    "$ref": "#/functions/pluralize"
+                },
+                {
+                    "$ref": "#/functions/regex"
+                },
+                {
+                    "$ref": "#/functions/required"
+                },
+                {
+                    "$ref": "#/functions/setTheme"
+                },
+                {
+                    "$ref": "#/functions/setThemeMode"
+                }
+            ]
+        }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "catalogId": "urn:anysdui:compose-foundation:1.12.0",
+    "components": {
+        "AudioPlayer": {
+            "$defs": {
+                "AccessibilityAttributes": {
+                    "additionalProperties": false,
+                    "description": "Attributes to enhance accessibility when using assistive technologies like screen readers or model understanding.",
+                    "properties": {
+                        "description": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "Additional information provided by assistive technologies about an element such as instructions, format requirements, or result of an action. For example, a mute button might have a label of 'Mute' and a description of 'Silences notifications about this conversation'."
+                        },
+                        "hidden": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "description": "Hides the element and its children from assistive technologies when true. Default is false."
+                        },
+                        "label": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "A short string, typically 1 to 3 words, used by assistive technologies to convey the purpose or intent of an element. For example, an input field might have an accessible label of 'User ID' or a button might be labeled 'Submit'."
+                        },
+                        "live": {
+                            "default": "off",
+                            "description": "Controls screen reader announcements for dynamic updates (WAI-ARIA aria-live). 'polite' waits for user pause; 'assertive' interrupts immediately for alerts.",
+                            "enum": [
+                                "off",
+                                "polite",
+                                "assertive"
+                            ],
+                            "type": "string"
+                        }
+                    },
+                    "type": "object"
+                },
+                "Action": {
+                    "description": "Defines an interaction handler that can either trigger an agent-side event or execute a local renderer-side function.",
+                    "oneOf": [
+                        {
+                            "additionalProperties": false,
+                            "description": "Triggers an agent-side event.",
+                            "properties": {
+                                "event": {
+                                    "additionalProperties": false,
+                                    "description": "The event to dispatch to the agent.",
+                                    "properties": {
+                                        "context": {
+                                            "additionalProperties": {
+                                                "$ref": "#/components/AudioPlayer/$defs/DynamicValue"
+                                            },
+                                            "description": "A JSON object containing the key-value pairs for the action context. Values can be literals or paths. Use literal values unless the value must be dynamically bound to the data model. Do NOT use paths for static IDs.",
+                                            "type": "object"
+                                        },
+                                        "name": {
+                                            "description": "The name of the action to be dispatched to the agent.",
+                                            "type": "string"
+                                        },
+                                        "userMessage": {
+                                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                                            "description": "An optional human-readable message describing the action performed by the user, resolved by the renderer and included in the outbound action message."
+                                        }
+                                    },
+                                    "required": [
+                                        "name"
+                                    ],
+                                    "type": "object"
+                                }
+                            },
+                            "required": [
+                                "event"
+                            ],
+                            "type": "object"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "description": "Executes a renderer or agent-side function.",
+                            "properties": {
+                                "functionCall": {
+                                    "$ref": "#/components/AudioPlayer/$defs/FunctionCall"
+                                }
+                            },
+                            "required": [
+                                "functionCall"
+                            ],
+                            "type": "object"
+                        }
+                    ]
+                },
+                "BrushRef": {
+                    "oneOf": [
+                        {
+                            "additionalProperties": false,
+                            "properties": {
+                                "color": {
+                                    "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                },
+                                "type": {
+                                    "const": "solid"
+                                }
+                            },
+                            "required": [
+                                "type",
+                                "color"
+                            ],
+                            "type": "object"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "properties": {
+                                "angleDegrees": {
+                                    "description": "CSS linear-gradient angle in degrees: 0 points up, 90 points right, clockwise. Used only when startX, startY, endX and endY are all absent.",
+                                    "type": "number"
+                                },
+                                "colors": {
+                                    "items": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                    },
+                                    "minItems": 2,
+                                    "type": "array"
+                                },
+                                "endX": {
+                                    "type": "number"
+                                },
+                                "endY": {
+                                    "type": "number"
+                                },
+                                "startX": {
+                                    "type": "number"
+                                },
+                                "startY": {
+                                    "type": "number"
+                                },
+                                "stops": {
+                                    "items": {
+                                        "maximum": 1.0,
+                                        "minimum": 0.0,
+                                        "type": "number"
+                                    },
+                                    "type": "array"
+                                },
+                                "type": {
+                                    "const": "linearGradient"
+                                }
+                            },
+                            "required": [
+                                "type",
+                                "colors"
+                            ],
+                            "type": "object"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "properties": {
+                                "centerX": {
+                                    "type": "number"
+                                },
+                                "centerY": {
+                                    "type": "number"
+                                },
+                                "colors": {
+                                    "items": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                    },
+                                    "minItems": 2,
+                                    "type": "array"
+                                },
+                                "radius": {
+                                    "minimum": 0,
+                                    "type": "number"
+                                },
+                                "stops": {
+                                    "items": {
+                                        "maximum": 1.0,
+                                        "minimum": 0.0,
+                                        "type": "number"
+                                    },
+                                    "type": "array"
+                                },
+                                "type": {
+                                    "const": "radialGradient"
+                                }
+                            },
+                            "required": [
+                                "type",
+                                "colors"
+                            ],
+                            "type": "object"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "properties": {
+                                "centerX": {
+                                    "type": "number"
+                                },
+                                "centerY": {
+                                    "type": "number"
+                                },
+                                "colors": {
+                                    "items": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                    },
+                                    "minItems": 2,
+                                    "type": "array"
+                                },
+                                "stops": {
+                                    "items": {
+                                        "maximum": 1.0,
+                                        "minimum": 0.0,
+                                        "type": "number"
+                                    },
+                                    "type": "array"
+                                },
+                                "type": {
+                                    "const": "sweepGradient"
+                                }
+                            },
+                            "required": [
+                                "type",
+                                "colors"
+                            ],
+                            "type": "object"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "description": "A built-in runtime shader; uniforms by preset: liquidGradient scale and distortion, aurora intensity and scale, radialGlow centerX, centerY and radius, diagonalStripes angleDegrees and count, noiseGrain amount and scale.",
+                            "properties": {
+                                "colors": {
+                                    "items": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                    },
+                                    "maxItems": 4,
+                                    "minItems": 2,
+                                    "type": "array"
+                                },
+                                "fallback": {
+                                    "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                },
+                                "preset": {
+                                    "enum": [
+                                        "liquidGradient",
+                                        "aurora",
+                                        "radialGlow",
+                                        "diagonalStripes",
+                                        "noiseGrain"
+                                    ],
+                                    "type": "string"
+                                },
+                                "speed": {
+                                    "maximum": 10,
+                                    "minimum": 0,
+                                    "type": "number"
+                                },
+                                "type": {
+                                    "const": "shader"
+                                },
+                                "uniforms": {
+                                    "additionalProperties": {
+                                        "type": "number"
+                                    },
+                                    "maxProperties": 3,
+                                    "propertyNames": {
+                                        "enum": [
+                                            "scale",
+                                            "distortion",
+                                            "intensity",
+                                            "centerX",
+                                            "centerY",
+                                            "radius",
+                                            "angleDegrees",
+                                            "count",
+                                            "amount"
+                                        ]
+                                    },
+                                    "type": "object"
+                                }
+                            },
+                            "required": [
+                                "type",
+                                "preset",
+                                "colors"
+                            ],
+                            "type": "object"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "description": "A custom runtime shader: SkSL/AGSL source defining half4 main(float2 p), drawn only when the host opts in, else its fallback.",
+                            "properties": {
+                                "fallback": {
+                                    "oneOf": [
+                                        {
+                                            "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                        },
+                                        {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "angleDegrees": {
+                                                    "description": "CSS linear-gradient angle in degrees: 0 points up, 90 points right, clockwise. Used only when startX, startY, endX and endY are all absent.",
+                                                    "type": "number"
+                                                },
+                                                "colors": {
+                                                    "items": {
+                                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                                    },
+                                                    "minItems": 2,
+                                                    "type": "array"
+                                                },
+                                                "endX": {
+                                                    "type": "number"
+                                                },
+                                                "endY": {
+                                                    "type": "number"
+                                                },
+                                                "startX": {
+                                                    "type": "number"
+                                                },
+                                                "startY": {
+                                                    "type": "number"
+                                                },
+                                                "stops": {
+                                                    "items": {
+                                                        "maximum": 1.0,
+                                                        "minimum": 0.0,
+                                                        "type": "number"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "type": {
+                                                    "const": "linearGradient"
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "colors"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "centerX": {
+                                                    "type": "number"
+                                                },
+                                                "centerY": {
+                                                    "type": "number"
+                                                },
+                                                "colors": {
+                                                    "items": {
+                                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                                    },
+                                                    "minItems": 2,
+                                                    "type": "array"
+                                                },
+                                                "radius": {
+                                                    "minimum": 0,
+                                                    "type": "number"
+                                                },
+                                                "stops": {
+                                                    "items": {
+                                                        "maximum": 1.0,
+                                                        "minimum": 0.0,
+                                                        "type": "number"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "type": {
+                                                    "const": "radialGradient"
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "colors"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "centerX": {
+                                                    "type": "number"
+                                                },
+                                                "centerY": {
+                                                    "type": "number"
+                                                },
+                                                "colors": {
+                                                    "items": {
+                                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                                    },
+                                                    "minItems": 2,
+                                                    "type": "array"
+                                                },
+                                                "stops": {
+                                                    "items": {
+                                                        "maximum": 1.0,
+                                                        "minimum": 0.0,
+                                                        "type": "number"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "type": {
+                                                    "const": "sweepGradient"
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "colors"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    ]
+                                },
+                                "source": {
+                                    "maxLength": 8192,
+                                    "minLength": 1,
+                                    "type": "string"
+                                },
+                                "type": {
+                                    "const": "shader"
+                                },
+                                "uniforms": {
+                                    "additionalProperties": {
+                                        "anyOf": [
+                                            {
+                                                "type": "number"
+                                            },
+                                            {
+                                                "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                            }
+                                        ]
+                                    },
+                                    "maxProperties": 32,
+                                    "propertyNames": {
+                                        "maxLength": 64,
+                                        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                                    },
+                                    "type": "object"
+                                }
+                            },
+                            "required": [
+                                "type",
+                                "source",
+                                "fallback"
+                            ],
+                            "type": "object"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "description": "A mesh gradient of rows by columns patches; colors holds (rows+1)*(columns+1) entries, row-major, and positions, when given, one [x,y] in 0..1 per color.",
+                            "properties": {
+                                "bicubic": {
+                                    "type": "boolean"
+                                },
+                                "colors": {
+                                    "items": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                    },
+                                    "maxItems": 25,
+                                    "minItems": 4,
+                                    "type": "array"
+                                },
+                                "columns": {
+                                    "maximum": 4,
+                                    "minimum": 1,
+                                    "type": "integer"
+                                },
+                                "positions": {
+                                    "items": {
+                                        "items": {
+                                            "maximum": 1,
+                                            "minimum": 0,
+                                            "type": "number"
+                                        },
+                                        "maxItems": 2,
+                                        "minItems": 2,
+                                        "type": "array"
+                                    },
+                                    "maxItems": 25,
+                                    "minItems": 4,
+                                    "type": "array"
+                                },
+                                "rows": {
+                                    "maximum": 4,
+                                    "minimum": 1,
+                                    "type": "integer"
+                                },
+                                "type": {
+                                    "const": "meshGradient"
+                                }
+                            },
+                            "required": [
+                                "type",
+                                "rows",
+                                "columns",
+                                "colors"
+                            ],
+                            "type": "object"
+                        }
+                    ]
+                },
+                "ColorRef": {
+                    "properties": {
+                        "alpha": {
+                            "maximum": 1.0,
+                            "minimum": 0.0,
+                            "type": "number"
+                        },
+                        "type": {
+                            "const": "color"
+                        },
+                        "value": {
+                            "oneOf": [
+                                {
+                                    "enum": [
+                                        "black",
+                                        "blue",
+                                        "darkGray",
+                                        "gray",
+                                        "green",
+                                        "lightGray",
+                                        "red",
+                                        "transparent",
+                                        "unspecified",
+                                        "white"
+                                    ]
+                                },
+                                {
+                                    "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "value"
+                    ],
+                    "type": "object"
+                },
+                "ComponentCommon": {
+                    "properties": {
+                        "@accessibility": {
+                            "$ref": "#/components/AudioPlayer/$defs/AccessibilityAttributes"
+                        },
+                        "@catalogId": {
+                            "description": "The catalog ID for this component, overriding any surface-level default catalogId.",
+                            "type": "string"
+                        },
+                        "@metadata": {
+                            "additionalProperties": false,
+                            "description": "Optional component-level metadata for vendor extensions.",
+                            "properties": {
+                                "extensions": {
+                                    "$ref": "#/components/AudioPlayer/$defs/Extensions"
+                                }
+                            },
+                            "type": "object"
+                        },
+                        "id": {
+                            "$ref": "#/components/AudioPlayer/$defs/ComponentId"
+                        }
+                    },
+                    "required": [
+                        "id"
+                    ],
+                    "type": "object"
+                },
+                "ComponentId": {
+                    "description": "The unique identifier for a component, used for both definitions and references within the same surface.",
+                    "type": "string"
+                },
+                "DataBinding": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "@path": {
+                            "description": "A JSON Pointer path to a value in the data model.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "@path"
+                    ],
+                    "type": "object"
+                },
+                "DynamicBoolean": {
+                    "description": "A boolean value that can be a literal, a path, or a function call returning a boolean or a validation result object (coerced to its 'valid' boolean).",
+                    "oneOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/DataBinding"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/FunctionCall"
+                        }
+                    ]
+                },
+                "DynamicNumber": {
+                    "description": "Represents a value that can be either a literal number, a path to a number in the data model, or a function call returning a number.",
+                    "oneOf": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/DataBinding"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/FunctionCall"
+                        }
+                    ]
+                },
+                "DynamicString": {
+                    "description": "Represents a string",
+                    "oneOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/DataBinding"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/FunctionCall"
+                        }
+                    ]
+                },
+                "DynamicValue": {
+                    "description": "A value that can be a literal, a path, or a function call returning any type.",
+                    "oneOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "array"
+                        },
+                        {
+                            "not": {
+                                "anyOf": [
+                                    {
+                                        "required": [
+                                            "@path"
+                                        ]
+                                    },
+                                    {
+                                        "required": [
+                                            "@call"
+                                        ]
+                                    }
+                                ]
+                            },
+                            "propertyNames": {
+                                "not": {
+                                    "pattern": "^@([^@]|$)"
+                                }
+                            },
+                            "type": "object"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/DataBinding"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/FunctionCall"
+                        }
+                    ]
+                },
+                "ElevationRef": {
+                    "oneOf": [
+                        {
+                            "minimum": 0,
+                            "type": "number"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "properties": {
+                                "type": {
+                                    "const": "elevation"
+                                },
+                                "value": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "type",
+                                "value"
+                            ],
+                            "type": "object"
+                        }
+                    ]
+                },
+                "Extensions": {
+                    "additionalProperties": false,
+                    "description": "Optional extension metadata. Keys MUST be Unicode identifiers (UAX #31). Keys starting with 'a2ui_' are reserved for official extensions.",
+                    "patternProperties": {
+                        "^[\\p{XID_Start}_][\\p{XID_Continue}]*$": {}
+                    },
+                    "type": "object"
+                },
+                "FunctionCall": {
+                    "allOf": [
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/FunctionCommon"
+                        },
+                        {
+                            "oneOf": [
+                                {
+                                    "$ref": "#/$defs/anyFunction"
+                                },
+                                {
+                                    "$ref": "#/components/AudioPlayer/$defs/IndexSystemFunction"
+                                }
+                            ]
+                        }
+                    ],
+                    "description": "Invokes a named function, combining common function properties with the catalog function definition.",
+                    "type": "object",
+                    "unevaluatedProperties": false
+                },
+                "FunctionCommon": {
+                    "description": "Baseline envelope properties common to all function calls. Function-specific argument schemas ('args') are defined individually by each function in the active catalog.",
+                    "properties": {
+                        "@call": {
+                            "description": "The name of the function to call.",
+                            "type": "string"
+                        },
+                        "catalogId": {
+                            "description": "The catalog ID for this function, overriding any surface-level default catalogId.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "@call"
+                    ],
+                    "type": "object"
+                },
+                "IndexSystemFunction": {
+                    "description": "Returns the 0-based index of the current item when rendering a dynamic list from a template. This function MUST ONLY be available when evaluating template items within a list context.",
+                    "properties": {
+                        "@call": {
+                            "const": "@index"
+                        },
+                        "args": {
+                            "properties": {
+                                "offset": {
+                                    "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                                    "default": 0,
+                                    "description": "Optional. An offset to add to the 0-based index (e.g., 1 for 1-based indexing). Defaults to 0."
+                                }
+                            },
+                            "type": "object",
+                            "unevaluatedProperties": false
+                        }
+                    },
+                    "required": [
+                        "@call"
+                    ],
+                    "returnType": "number",
+                    "type": "object",
+                    "unevaluatedProperties": false
+                },
+                "ModifierOps": {
+                    "items": {
+                        "anyOf": [
+                            {
+                                "additionalProperties": false,
+                                "description": "Padding in dp. Precedence: all, then horizontal / vertical, then per-side (start, top, end, bottom).",
+                                "properties": {
+                                    "all": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "bottom": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "end": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "horizontal": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "start": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "top": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "type": {
+                                        "const": "padding"
+                                    },
+                                    "vertical": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    }
+                                }
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "fraction": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "type": {
+                                        "const": "fillMaxWidth"
+                                    }
+                                }
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "fraction": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "type": {
+                                        "const": "fillMaxHeight"
+                                    }
+                                }
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "fraction": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "type": {
+                                        "const": "fillMaxSize"
+                                    }
+                                }
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "fill": {
+                                        "type": "boolean"
+                                    },
+                                    "type": {
+                                        "const": "weight"
+                                    },
+                                    "weight": {
+                                        "type": "number"
+                                    }
+                                },
+                                "required": [
+                                    "weight"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "alignment": {
+                                        "enum": [
+                                            "Start",
+                                            "CenterHorizontally",
+                                            "End"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "const": "alignHorizontally"
+                                    }
+                                },
+                                "required": [
+                                    "alignment"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "alignment": {
+                                        "enum": [
+                                            "Top",
+                                            "CenterVertically",
+                                            "Bottom"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "const": "alignVertically"
+                                    }
+                                },
+                                "required": [
+                                    "alignment"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "alignment": {
+                                        "enum": [
+                                            "TopStart",
+                                            "TopCenter",
+                                            "TopEnd",
+                                            "CenterStart",
+                                            "Center",
+                                            "CenterEnd",
+                                            "BottomStart",
+                                            "BottomCenter",
+                                            "BottomEnd"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "const": "align"
+                                    }
+                                },
+                                "required": [
+                                    "alignment"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "height": {
+                                        "type": "number"
+                                    },
+                                    "type": {
+                                        "const": "size"
+                                    },
+                                    "width": {
+                                        "type": "number"
+                                    }
+                                }
+                            },
+                            {
+                                "additionalProperties": false,
+                                "anyOf": [
+                                    {
+                                        "required": [
+                                            "color"
+                                        ]
+                                    },
+                                    {
+                                        "required": [
+                                            "brush"
+                                        ]
+                                    }
+                                ],
+                                "properties": {
+                                    "brush": {
+                                        "$ref": "#/components/AudioPlayer/$defs/BrushRef"
+                                    },
+                                    "color": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                    },
+                                    "shape": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ShapeRef"
+                                    },
+                                    "type": {
+                                        "const": "background"
+                                    }
+                                }
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "action": {
+                                        "$ref": "#/components/AudioPlayer/$defs/Action"
+                                    },
+                                    "enabled": {
+                                        "type": "boolean"
+                                    },
+                                    "indication": {
+                                        "type": "string"
+                                    },
+                                    "role": {
+                                        "enum": [
+                                            "button",
+                                            "checkbox",
+                                            "switch",
+                                            "radiobutton",
+                                            "tab",
+                                            "image",
+                                            "dropdownlist"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "const": "clickable"
+                                    }
+                                },
+                                "required": [
+                                    "action"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "anyOf": [
+                                    {
+                                        "required": [
+                                            "color"
+                                        ]
+                                    },
+                                    {
+                                        "required": [
+                                            "brush"
+                                        ]
+                                    }
+                                ],
+                                "properties": {
+                                    "brush": {
+                                        "$ref": "#/components/AudioPlayer/$defs/BrushRef"
+                                    },
+                                    "color": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                    },
+                                    "shape": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ShapeRef"
+                                    },
+                                    "type": {
+                                        "const": "border"
+                                    },
+                                    "width": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    }
+                                },
+                                "required": [
+                                    "width"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "shape": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ShapeRef"
+                                    },
+                                    "type": {
+                                        "const": "clip"
+                                    }
+                                },
+                                "required": [
+                                    "shape"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "ambientColor": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                    },
+                                    "clip": {
+                                        "type": "boolean"
+                                    },
+                                    "elevation": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ElevationRef"
+                                    },
+                                    "shape": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ShapeRef"
+                                    },
+                                    "spotColor": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                    },
+                                    "type": {
+                                        "const": "shadow"
+                                    }
+                                },
+                                "required": [
+                                    "elevation"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "alpha": {
+                                        "maximum": 1,
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "type": {
+                                        "const": "alpha"
+                                    }
+                                },
+                                "required": [
+                                    "alpha"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "maxHeight": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "maxWidth": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "minHeight": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "minWidth": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "type": {
+                                        "const": "sizeIn"
+                                    }
+                                }
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "matchHeightConstraintsFirst": {
+                                        "type": "boolean"
+                                    },
+                                    "ratio": {
+                                        "exclusiveMinimum": 0,
+                                        "type": "number"
+                                    },
+                                    "type": {
+                                        "const": "aspectRatio"
+                                    }
+                                },
+                                "required": [
+                                    "ratio"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "type": {
+                                        "const": "offset"
+                                    },
+                                    "x": {
+                                        "type": "number"
+                                    },
+                                    "y": {
+                                        "type": "number"
+                                    }
+                                }
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "degrees": {
+                                        "type": "number"
+                                    },
+                                    "type": {
+                                        "const": "rotate"
+                                    }
+                                },
+                                "required": [
+                                    "degrees"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "scaleX": {
+                                        "type": "number"
+                                    },
+                                    "scaleY": {
+                                        "type": "number"
+                                    },
+                                    "type": {
+                                        "const": "scale"
+                                    }
+                                }
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "type": {
+                                        "const": "zIndex"
+                                    },
+                                    "z": {
+                                        "type": "number"
+                                    }
+                                },
+                                "required": [
+                                    "z"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "tag": {
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "const": "testTag"
+                                    }
+                                },
+                                "required": [
+                                    "tag"
+                                ]
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "align": {
+                                        "enum": [
+                                            "Start",
+                                            "CenterHorizontally",
+                                            "End"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "const": "wrapContentWidth"
+                                    },
+                                    "unbounded": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "align": {
+                                        "enum": [
+                                            "Top",
+                                            "CenterVertically",
+                                            "Bottom"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "const": "wrapContentHeight"
+                                    },
+                                    "unbounded": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "align": {
+                                        "enum": [
+                                            "TopStart",
+                                            "TopCenter",
+                                            "TopEnd",
+                                            "CenterStart",
+                                            "Center",
+                                            "CenterEnd",
+                                            "BottomStart",
+                                            "BottomCenter",
+                                            "BottomEnd"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "const": "wrapContentSize"
+                                    },
+                                    "unbounded": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            },
+                            {
+                                "additionalProperties": false,
+                                "description": "One graphics layer: rotations in degrees (rotationZ clockwise); translations and shadowElevation in dp; transformOrigin as a fraction of the size.",
+                                "properties": {
+                                    "alpha": {
+                                        "maximum": 1,
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "ambientShadowColor": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                    },
+                                    "cameraDistance": {
+                                        "exclusiveMinimum": 0,
+                                        "type": "number"
+                                    },
+                                    "clip": {
+                                        "type": "boolean"
+                                    },
+                                    "compositingStrategy": {
+                                        "enum": [
+                                            "auto",
+                                            "offscreen",
+                                            "modulateAlpha"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "rotationX": {
+                                        "type": "number"
+                                    },
+                                    "rotationY": {
+                                        "type": "number"
+                                    },
+                                    "rotationZ": {
+                                        "type": "number"
+                                    },
+                                    "scaleX": {
+                                        "type": "number"
+                                    },
+                                    "scaleY": {
+                                        "type": "number"
+                                    },
+                                    "shadowElevation": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ElevationRef"
+                                    },
+                                    "shape": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ShapeRef"
+                                    },
+                                    "spotShadowColor": {
+                                        "$ref": "#/components/AudioPlayer/$defs/ColorRef"
+                                    },
+                                    "transformOriginX": {
+                                        "type": "number"
+                                    },
+                                    "transformOriginY": {
+                                        "type": "number"
+                                    },
+                                    "translationX": {
+                                        "type": "number"
+                                    },
+                                    "translationY": {
+                                        "type": "number"
+                                    },
+                                    "type": {
+                                        "const": "graphicsLayer"
+                                    }
+                                }
+                            }
+                        ],
+                        "properties": {
+                            "type": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "type"
+                        ],
+                        "type": "object"
+                    },
+                    "type": "array"
+                },
+                "ShapeRef": {
+                    "oneOf": [
+                        {
+                            "additionalProperties": false,
+                            "properties": {
+                                "type": {
+                                    "const": "shape"
+                                },
+                                "value": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "type",
+                                "value"
+                            ],
+                            "type": "object"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "properties": {
+                                "all": {
+                                    "minimum": 0,
+                                    "type": "number"
+                                },
+                                "bottomEnd": {
+                                    "minimum": 0,
+                                    "type": "number"
+                                },
+                                "bottomStart": {
+                                    "minimum": 0,
+                                    "type": "number"
+                                },
+                                "topEnd": {
+                                    "minimum": 0,
+                                    "type": "number"
+                                },
+                                "topStart": {
+                                    "minimum": 0,
+                                    "type": "number"
+                                },
+                                "type": {
+                                    "const": "roundedCorner"
+                                }
+                            },
+                            "required": [
+                                "type"
+                            ],
+                            "type": "object"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "properties": {
+                                "type": {
+                                    "const": "circle"
+                                }
+                            },
+                            "required": [
+                                "type"
+                            ],
+                            "type": "object"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "properties": {
+                                "type": {
+                                    "const": "rectangle"
+                                }
+                            },
+                            "required": [
+                                "type"
+                            ],
+                            "type": "object"
+                        }
+                    ]
+                }
+            },
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "AudioPlayer"
+                        },
+                        "description": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "default": "",
+                            "description": "Optional descriptive title or caption for the audio track.",
+                            "x-default": "\"\""
+                        },
+                        "enabled": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether media playback controls are interactive.",
+                            "x-default": "true"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the audio player container."
+                        },
+                        "url": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "Remote media URL or stream locator of the audio resource."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "url"
+                    ]
+                }
+            ],
+            "description": "Standard A2UI AudioPlayer media playback component conforming to basic catalog schema.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "AudioPlayer",
+                "description": {
+                    "@path": "title"
+                },
+                "id": "episode_player",
+                "url": {
+                    "@path": "url"
+                }
+            },
+            "x-stateSupport": [
+                "disabled"
+            ]
+        },
+        "BasicText": {
+            "$defs": {
+                "TypographyRef": {
+                    "properties": {
+                        "type": {
+                            "const": "typography"
+                        },
+                        "value": {
+                            "enum": [
+                                "default"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "color": {
+                            "$ref": "#/components/AudioPlayer/$defs/ColorRef",
+                            "description": "Color token to apply to the text.",
+                            "x-default": "androidx.compose.ui.graphics.Color.Unspecified"
+                        },
+                        "component": {
+                            "const": "BasicText"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the text."
+                        },
+                        "style": {
+                            "$ref": "#/components/BasicText/$defs/TypographyRef",
+                            "description": "Typography style token to apply.",
+                            "x-default": "androidx.compose.ui.text.TextStyle.Default"
+                        },
+                        "text": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "The text string to display."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "text"
+                    ]
+                }
+            ],
+            "description": "Basic text component rendering unstyled or custom styled text without Material defaults.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "BasicText",
+                "id": "booking_title",
+                "text": "Book a room"
+            }
+        },
+        "BasicTextField": {
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "BasicTextField"
+                        },
+                        "enabled": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the text field accepts user interaction.",
+                            "x-default": "true"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the input field."
+                        },
+                        "readOnly": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "Whether the text field is read-only and prevents editing.",
+                            "x-default": "false"
+                        },
+                        "textStyle": {
+                            "$ref": "#/components/BasicText/$defs/TypographyRef",
+                            "description": "Typography style token to apply to the entered text.",
+                            "x-default": "androidx.compose.ui.text.TextStyle.Default"
+                        },
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "Current text value of the input field.",
+                            "x-twoWay": true
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "Basic text input field providing bare-bones editing functionality without decorations.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "BasicTextField",
+                "id": "username_field",
+                "value": {
+                    "@path": "/login/username"
+                }
+            },
+            "x-stateSupport": [
+                "disabled",
+                "focused",
+                "hovered",
+                "pressed",
+                "readOnly"
+            ]
+        },
+        "Box": {
+            "$defs": {
+                "ChildList": {
+                    "oneOf": [
+                        {
+                            "description": "A static list of child component IDs.",
+                            "items": {
+                                "$ref": "#/components/AudioPlayer/$defs/ComponentId"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "description": "A template for generating a dynamic list of children from a data model list. The `componentId` is the component to use as a template.",
+                            "properties": {
+                                "componentId": {
+                                    "$ref": "#/components/AudioPlayer/$defs/ComponentId"
+                                },
+                                "path": {
+                                    "description": "The path to the list of component property objects in the data model.",
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "componentId",
+                                "path"
+                            ],
+                            "type": "object"
+                        }
+                    ]
+                }
+            },
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "Box"
+                        },
+                        "content": {
+                            "$ref": "#/components/Box/$defs/ChildList",
+                            "description": "Composable slot for the children elements.",
+                            "x-scope": "BoxScope"
+                        },
+                        "contentAlignment": {
+                            "default": "topStart",
+                            "description": "Alignment of children inside the Box.",
+                            "enum": [
+                                "topStart",
+                                "topCenter",
+                                "topEnd",
+                                "centerStart",
+                                "center",
+                                "centerEnd",
+                                "bottomStart",
+                                "bottomCenter",
+                                "bottomEnd"
+                            ],
+                            "x-default": "SduiAlignment.TopStart"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the Box."
+                        },
+                        "propagateMinConstraints": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "Whether the incoming minimum constraints should be passed to the children.",
+                            "x-default": "false"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content"
+                    ]
+                }
+            ],
+            "description": "Layout container that stacks its children on top of each other.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "Box",
+                "content": [
+                    "banner_column"
+                ],
+                "id": "root",
+                "modifier": [
+                    {
+                        "type": "fillMaxWidth"
+                    },
+                    {
+                        "color": {
+                            "type": "color",
+                            "value": "lightGray"
+                        },
+                        "type": "background"
+                    },
+                    {
+                        "all": 16,
+                        "type": "padding"
+                    }
+                ]
+            }
+        },
+        "ChoicePicker": {
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "ChoicePicker"
+                        },
+                        "displayStyle": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "default": "checkbox",
+                            "description": "Visual presentation style (\"checkbox\" or \"chips\").",
+                            "x-default": "\"checkbox\""
+                        },
+                        "enabled": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the choice picker is interactive; it is also read-only when value is not a bound path reference.",
+                            "x-default": "true"
+                        },
+                        "filterable": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "Whether to display a search text box to filter available options.",
+                            "x-default": "false"
+                        },
+                        "label": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "default": "",
+                            "description": "Optional text label displayed above the choice picker.",
+                            "x-default": "\"\""
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the container."
+                        },
+                        "options": {
+                            "description": "Array of selectable option objects each specifying a value and label. At most 200 are drawn.",
+                            "items": {
+                                "properties": {
+                                    "label": {
+                                        "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                                        "description": "The text to display for this option."
+                                    },
+                                    "value": {
+                                        "description": "The stable value associated with this option.",
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "type": "array"
+                        },
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicValue",
+                            "description": "Currently selected option value or bound data model path reference.",
+                            "x-default": "null"
+                        },
+                        "variant": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "default": "mutuallyExclusive",
+                            "description": "Selection behavior variant (\"mutuallyExclusive\" for single select or \"multipleSelection\").",
+                            "x-default": "\"mutuallyExclusive\""
+                        }
+                    },
+                    "required": [
+                        "component"
+                    ]
+                }
+            ],
+            "description": "Standard A2UI ChoicePicker single/multi option selector conforming to basic catalog schema.\n\nSupports structured options array, filterable search query, chips and checkbox display styles.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "ChoicePicker",
+                "id": "room_picker",
+                "label": "Room",
+                "options": [
+                    {
+                        "label": "Single",
+                        "value": "single"
+                    },
+                    {
+                        "label": "Double",
+                        "value": "double"
+                    },
+                    {
+                        "label": "Suite",
+                        "value": "suite"
+                    }
+                ],
+                "value": {
+                    "@path": "/booking/room"
+                }
+            },
+            "x-stateSupport": [
+                "disabled"
+            ]
+        },
+        "Column": {
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "Column"
+                        },
+                        "content": {
+                            "$ref": "#/components/Box/$defs/ChildList",
+                            "description": "Composable slot for the children elements.",
+                            "x-scope": "ColumnScope"
+                        },
+                        "horizontalAlignment": {
+                            "default": "start",
+                            "description": "Alignment of children along the horizontal axis.",
+                            "enum": [
+                                "start",
+                                "centerHorizontally",
+                                "end"
+                            ],
+                            "x-default": "SduiHorizontalAlignment.Start"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the Column."
+                        },
+                        "spacing": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "default": 0,
+                            "description": "Spacing in dp between adjacent children with `top`, `center` or `bottom`. Ignored with `spaceBetween`, `spaceAround` and `spaceEvenly`, which share the free space themselves.",
+                            "x-default": "0"
+                        },
+                        "verticalArrangement": {
+                            "default": "top",
+                            "description": "Arrangement of children along the vertical axis.",
+                            "enum": [
+                                "top",
+                                "center",
+                                "bottom",
+                                "spaceBetween",
+                                "spaceAround",
+                                "spaceEvenly"
+                            ],
+                            "x-default": "SduiVerticalArrangement.Top"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content"
+                    ]
+                }
+            ],
+            "description": "Vertical layout that places its children in a vertical sequence.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "Column",
+                "content": [
+                    "booking_title",
+                    "room_picker",
+                    "booking_gap",
+                    "date_input",
+                    "extras_flow",
+                    "terms_modal",
+                    "confirm_text"
+                ],
+                "id": "root",
+                "modifier": [
+                    {
+                        "all": 16,
+                        "type": "padding"
+                    }
+                ],
+                "spacing": 12
+            }
+        },
+        "DateTimeInput": {
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DateTimeInput"
+                        },
+                        "enableDate": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether selecting a calendar date is enabled.",
+                            "x-default": "true"
+                        },
+                        "enableTime": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "Whether selecting a time is enabled.",
+                            "x-default": "false"
+                        },
+                        "enabled": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the date/time input is interactive.",
+                            "x-default": "true"
+                        },
+                        "label": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "default": "Select Date",
+                            "description": "Descriptive text label for the date/time input field.",
+                            "x-default": "\"Select Date\""
+                        },
+                        "max": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "default": "",
+                            "description": "Maximum allowable date/time in ISO 8601 format.",
+                            "x-default": "\"\""
+                        },
+                        "min": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "default": "",
+                            "description": "Minimum allowable date/time in ISO 8601 format.",
+                            "x-default": "\"\""
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the input field."
+                        },
+                        "readOnly": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "Whether the date/time input is read-only and suppresses the picker dialog; a value that is not a bound path reference acts as read-only too.",
+                            "x-default": "false"
+                        },
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicValue",
+                            "description": "Current date/time value or bound data model path reference.",
+                            "x-default": "null"
+                        }
+                    },
+                    "required": [
+                        "component"
+                    ]
+                }
+            ],
+            "description": "Standard A2UI DateTimeInput date/time picker conforming to basic catalog schema.\n\nFormats picked timestamp to exact ISO 8601 string and updates the target data model path.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "DateTimeInput",
+                "enableDate": true,
+                "enableTime": false,
+                "id": "date_input",
+                "label": "Check-in",
+                "value": {
+                    "@path": "/booking/checkIn"
+                }
+            },
+            "x-stateSupport": [
+                "disabled",
+                "readOnly"
+            ]
+        },
+        "FlowColumn": {
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "FlowColumn"
+                        },
+                        "content": {
+                            "$ref": "#/components/Box/$defs/ChildList",
+                            "description": "Composable slot for the children elements.",
+                            "x-scope": "FlowColumnScope"
+                        },
+                        "horizontalArrangement": {
+                            "default": "start",
+                            "description": "Arrangement of columns along the horizontal axis.",
+                            "enum": [
+                                "start",
+                                "center",
+                                "end",
+                                "spaceBetween",
+                                "spaceAround",
+                                "spaceEvenly"
+                            ],
+                            "x-default": "SduiHorizontalArrangement.Start"
+                        },
+                        "horizontalSpacing": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "default": 0,
+                            "description": "Horizontal spacing in dp between adjacent columns.",
+                            "x-default": "0"
+                        },
+                        "maxItemsInEachColumn": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "default": 2147483647,
+                            "description": "Maximum number of items permitted in each column before wrapping.",
+                            "x-default": "2147483647"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the FlowColumn."
+                        },
+                        "verticalArrangement": {
+                            "default": "top",
+                            "description": "Arrangement of items along the vertical axis.",
+                            "enum": [
+                                "top",
+                                "center",
+                                "bottom",
+                                "spaceBetween",
+                                "spaceAround",
+                                "spaceEvenly"
+                            ],
+                            "x-default": "SduiVerticalArrangement.Top"
+                        },
+                        "verticalSpacing": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "default": 0,
+                            "description": "Vertical spacing in dp between adjacent items in a column.",
+                            "x-default": "0"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content"
+                    ]
+                }
+            ],
+            "description": "Vertical layout that wraps items to a new column when vertical space is exhausted.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "FlowColumn",
+                "content": [
+                    "topic_design",
+                    "topic_code",
+                    "topic_ops"
+                ],
+                "horizontalSpacing": 16,
+                "id": "topic_flow",
+                "maxItemsInEachColumn": 2,
+                "verticalSpacing": 8
+            }
+        },
+        "FlowRow": {
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "FlowRow"
+                        },
+                        "content": {
+                            "$ref": "#/components/Box/$defs/ChildList",
+                            "description": "Composable slot for the children elements.",
+                            "x-scope": "FlowRowScope"
+                        },
+                        "horizontalArrangement": {
+                            "default": "start",
+                            "description": "Arrangement of items along the horizontal axis.",
+                            "enum": [
+                                "start",
+                                "center",
+                                "end",
+                                "spaceBetween",
+                                "spaceAround",
+                                "spaceEvenly"
+                            ],
+                            "x-default": "SduiHorizontalArrangement.Start"
+                        },
+                        "horizontalSpacing": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "default": 0,
+                            "description": "Horizontal spacing in dp between adjacent items in a row.",
+                            "x-default": "0"
+                        },
+                        "maxItemsInEachRow": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "default": 2147483647,
+                            "description": "Maximum number of items permitted in each row before wrapping.",
+                            "x-default": "2147483647"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the FlowRow."
+                        },
+                        "verticalArrangement": {
+                            "default": "top",
+                            "description": "Arrangement of rows along the vertical axis.",
+                            "enum": [
+                                "top",
+                                "center",
+                                "bottom",
+                                "spaceBetween",
+                                "spaceAround",
+                                "spaceEvenly"
+                            ],
+                            "x-default": "SduiVerticalArrangement.Top"
+                        },
+                        "verticalSpacing": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "default": 0,
+                            "description": "Vertical spacing in dp between adjacent rows.",
+                            "x-default": "0"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content"
+                    ]
+                }
+            ],
+            "description": "Horizontal layout that wraps items to a new line when horizontal space is exhausted.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "FlowRow",
+                "content": [
+                    "extra_breakfast",
+                    "extra_parking",
+                    "extra_late"
+                ],
+                "horizontalSpacing": 8,
+                "id": "extras_flow",
+                "verticalSpacing": 8
+            }
+        },
+        "Image": {
+            "$defs": {
+                "IconRef": {
+                    "properties": {
+                        "type": {
+                            "const": "icon"
+                        },
+                        "value": {
+                            "enum": [
+                                "dummy"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "Image"
+                        },
+                        "image": {
+                            "$ref": "#/components/Image/$defs/IconRef",
+                            "description": "Vector asset resource token to render."
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the image."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "image"
+                    ]
+                }
+            ],
+            "description": "Vector image component that displays an icon or vector asset.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "Image",
+                "id": "banner_image",
+                "image": {
+                    "type": "icon",
+                    "value": "dummy"
+                },
+                "modifier": [
+                    {
+                        "height": 64,
+                        "type": "size",
+                        "width": 64
+                    }
+                ]
+            }
+        },
+        "List": {
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "align": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "default": "stretch",
+                            "description": "Alignment of children perpendicular to the scroll direction (\"start\", \"center\", \"end\", or \"stretch\").",
+                            "x-default": "\"stretch\""
+                        },
+                        "children": {
+                            "$ref": "#/components/Box/$defs/ChildList",
+                            "description": "Composable slot for the list children."
+                        },
+                        "component": {
+                            "const": "List"
+                        },
+                        "direction": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "default": "vertical",
+                            "description": "Layout orientation of the list (\"vertical\" or \"horizontal\").",
+                            "x-default": "\"vertical\""
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the list."
+                        }
+                    },
+                    "required": [
+                        "children",
+                        "component"
+                    ]
+                }
+            ],
+            "description": "Standard A2UI List component conforming to basic catalog schema.\n\nSupports vertical/horizontal orientation, alignment, and dynamic child templates.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "children": {
+                    "componentId": "episode_player",
+                    "path": "/podcast/episodes"
+                },
+                "component": "List",
+                "id": "episode_list"
+            }
+        },
+        "Modal": {
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "Modal"
+                        },
+                        "content": {
+                            "$ref": "#/components/Box/$defs/ChildList",
+                            "description": "Composable slot for the modal dialog content."
+                        },
+                        "enabled": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the modal trigger is interactive.",
+                            "x-default": "true"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the modal trigger wrapper."
+                        },
+                        "trigger": {
+                            "$ref": "#/components/Box/$defs/ChildList",
+                            "description": "Composable slot for the trigger component that opens the modal."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content",
+                        "trigger"
+                    ]
+                }
+            ],
+            "description": "Standard A2UI Modal dialog container conforming to basic catalog schema.\n\nDisplays interactive trigger element and overlay dialog content on interaction.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "Modal",
+                "content": [
+                    "terms_text"
+                ],
+                "id": "terms_modal",
+                "trigger": [
+                    "terms_link"
+                ]
+            },
+            "x-stateSupport": [
+                "disabled"
+            ]
+        },
+        "Row": {
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "Row"
+                        },
+                        "content": {
+                            "$ref": "#/components/Box/$defs/ChildList",
+                            "description": "Composable slot for the children elements.",
+                            "x-scope": "RowScope"
+                        },
+                        "horizontalArrangement": {
+                            "default": "start",
+                            "description": "Arrangement of children along the horizontal axis.",
+                            "enum": [
+                                "start",
+                                "center",
+                                "end",
+                                "spaceBetween",
+                                "spaceAround",
+                                "spaceEvenly"
+                            ],
+                            "x-default": "SduiHorizontalArrangement.Start"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the Row."
+                        },
+                        "spacing": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "default": 0,
+                            "description": "Spacing in dp between adjacent children with `start`, `center` or `end`. Ignored with `spaceBetween`, `spaceAround` and `spaceEvenly`, which share the free space themselves.",
+                            "x-default": "0"
+                        },
+                        "verticalAlignment": {
+                            "default": "top",
+                            "description": "Alignment of children along the vertical axis.",
+                            "enum": [
+                                "top",
+                                "centerVertically",
+                                "bottom"
+                            ],
+                            "x-default": "SduiVerticalAlignment.Top"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content"
+                    ]
+                }
+            ],
+            "description": "Horizontal layout that places its children in a horizontal sequence.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "Row",
+                "content": [
+                    "play_text",
+                    "pause_text"
+                ],
+                "id": "controls_row",
+                "spacing": 16
+            }
+        },
+        "Spacer": {
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "Spacer"
+                        },
+                        "height": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "default": 0,
+                            "description": "Height in dp of the spacer.",
+                            "x-default": "0"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the spacer."
+                        },
+                        "width": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "default": 0,
+                            "description": "Width in dp of the spacer.",
+                            "x-default": "0"
+                        }
+                    },
+                    "required": [
+                        "component"
+                    ]
+                }
+            ],
+            "description": "Empty layout space used to create empty separation between components.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "Spacer",
+                "height": 8,
+                "id": "booking_gap"
+            }
+        },
+        "Tabs": {
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "Tabs"
+                        },
+                        "enabled": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether tab navigation is enabled.",
+                            "x-default": "true"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the tabs container."
+                        },
+                        "tabs": {
+                            "description": "Array of tab descriptor objects containing title and child component reference. At most 200 are drawn.",
+                            "items": {
+                                "properties": {
+                                    "child": {
+                                        "description": "Id of the component shown when the tab is selected.",
+                                        "type": "string"
+                                    },
+                                    "title": {
+                                        "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                                        "description": "The tab's title."
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "required": [
+                        "component"
+                    ]
+                }
+            ],
+            "description": "Standard A2UI Tabs navigation row conforming to basic catalog schema.\n\nRenders tab headers with dynamic titles and displays the active tab child component.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "Tabs",
+                "id": "root",
+                "tabs": [
+                    {
+                        "child": "episode_list",
+                        "title": "Episodes"
+                    },
+                    {
+                        "child": "topic_flow",
+                        "title": "Topics"
+                    }
+                ]
+            },
+            "x-stateSupport": [
+                "disabled"
+            ]
+        },
+        "ThemeScope": {
+            "$defs": {
+                "Child": {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentId",
+                    "description": "A reference to a single child component ID."
+                },
+                "ThemeSpec": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "colors": {
+                            "additionalProperties": {
+                                "additionalProperties": false,
+                                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                                "properties": {
+                                    "dark": {
+                                        "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                                        "type": "string"
+                                    },
+                                    "light": {
+                                        "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                                        "type": "string"
+                                    },
+                                    "ref": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": [
+                                    "string",
+                                    "object"
+                                ]
+                            },
+                            "type": "object"
+                        },
+                        "components": {
+                            "additionalProperties": {
+                                "type": "object"
+                            },
+                            "type": "object"
+                        },
+                        "elevation": {
+                            "additionalProperties": {
+                                "additionalProperties": false,
+                                "minimum": 0,
+                                "properties": {
+                                    "ref": {
+                                        "type": "string"
+                                    },
+                                    "value": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    }
+                                },
+                                "type": [
+                                    "number",
+                                    "object"
+                                ]
+                            },
+                            "type": "object"
+                        },
+                        "fontFamilies": {
+                            "additionalProperties": {
+                                "type": "string"
+                            },
+                            "type": "object"
+                        },
+                        "mode": {
+                            "enum": [
+                                "light",
+                                "dark",
+                                "system"
+                            ],
+                            "type": "string"
+                        },
+                        "motion": {
+                            "additionalProperties": false,
+                            "properties": {
+                                "components": {
+                                    "additionalProperties": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "enter": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "duration": {
+                                                        "type": "string"
+                                                    },
+                                                    "easing": {
+                                                        "type": "string"
+                                                    },
+                                                    "presets": {
+                                                        "description": "1 to 3 distinct presets, each 'fade', 'expand' (enter only), 'shrink' (exit only), 'slide' as {\"type\":\"slide\",\"direction\":\"up|down|start|end\",\"distance\":0..1}, or 'scale' as {\"type\":\"scale\",\"from\":0.5..1} (enter) / {\"type\":\"scale\",\"to\":0.5..1} (exit)",
+                                                        "type": "array"
+                                                    },
+                                                    "spring": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            },
+                                            "exit": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "duration": {
+                                                        "type": "string"
+                                                    },
+                                                    "easing": {
+                                                        "type": "string"
+                                                    },
+                                                    "presets": {
+                                                        "description": "1 to 3 distinct presets, each 'fade', 'expand' (enter only), 'shrink' (exit only), 'slide' as {\"type\":\"slide\",\"direction\":\"up|down|start|end\",\"distance\":0..1}, or 'scale' as {\"type\":\"scale\",\"from\":0.5..1} (enter) / {\"type\":\"scale\",\"to\":0.5..1} (exit)",
+                                                        "type": "array"
+                                                    },
+                                                    "spring": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            },
+                                            "states": {
+                                                "additionalProperties": {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "duration": {
+                                                            "type": "string"
+                                                        },
+                                                        "easing": {
+                                                            "type": "string"
+                                                        },
+                                                        "spring": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "type": "object"
+                                                },
+                                                "description": "Keys: hovered, focused, pressed, dragged, selected, error, disabled.",
+                                                "type": "object"
+                                            },
+                                            "transition": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "duration": {
+                                                        "type": "string"
+                                                    },
+                                                    "easing": {
+                                                        "type": "string"
+                                                    },
+                                                    "spring": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
+                                    "description": "At most 64 entries, keyed by component type name.",
+                                    "type": "object"
+                                },
+                                "defaultTransition": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "duration": {
+                                            "type": "string"
+                                        },
+                                        "easing": {
+                                            "type": "string"
+                                        },
+                                        "spring": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                },
+                                "durations": {
+                                    "additionalProperties": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "ref": {
+                                                "type": "string"
+                                            },
+                                            "value": {
+                                                "maximum": 1000.0,
+                                                "minimum": 0.0,
+                                                "type": "integer"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
+                                    "description": "At most 64 durations in whole milliseconds; an entry is {value} or {ref}.",
+                                    "type": "object"
+                                },
+                                "easings": {
+                                    "additionalProperties": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "cubic": {
+                                                "description": "Exactly 4 numbers [x1, y1, x2, y2]; x1 and x2 in 0..1, y1 and y2 in -0.5..1.5.",
+                                                "type": "array"
+                                            },
+                                            "ref": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
+                                    "description": "At most 64 cubic-Bezier easings; an entry is {cubic} or {ref}.",
+                                    "type": "object"
+                                },
+                                "springs": {
+                                    "additionalProperties": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "dampingRatio": {
+                                                "maximum": 1.0,
+                                                "minimum": 0.5,
+                                                "type": "number"
+                                            },
+                                            "ref": {
+                                                "type": "string"
+                                            },
+                                            "stiffness": {
+                                                "maximum": 10000.0,
+                                                "minimum": 200.0,
+                                                "type": "number"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
+                                    "description": "At most 64 springs; an entry is {dampingRatio, stiffness} or {ref}.",
+                                    "type": "object"
+                                }
+                            },
+                            "type": "object"
+                        },
+                        "schemaVersion": {
+                            "type": "string"
+                        },
+                        "shapes": {
+                            "additionalProperties": {
+                                "additionalProperties": false,
+                                "minimum": 0,
+                                "properties": {
+                                    "all": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "bottomEnd": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "bottomStart": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "ref": {
+                                        "type": "string"
+                                    },
+                                    "topEnd": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "topStart": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    }
+                                },
+                                "type": [
+                                    "number",
+                                    "object"
+                                ]
+                            },
+                            "type": "object"
+                        },
+                        "spacing": {
+                            "additionalProperties": {
+                                "additionalProperties": false,
+                                "minimum": 0,
+                                "properties": {
+                                    "ref": {
+                                        "type": "string"
+                                    },
+                                    "value": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    }
+                                },
+                                "type": [
+                                    "number",
+                                    "object"
+                                ]
+                            },
+                            "type": "object"
+                        },
+                        "stateLayers": {
+                            "additionalProperties": false,
+                            "properties": {
+                                "disabledContainer": {
+                                    "maximum": 1.0,
+                                    "minimum": 0.0,
+                                    "type": "number"
+                                },
+                                "disabledContent": {
+                                    "maximum": 1.0,
+                                    "minimum": 0.0,
+                                    "type": "number"
+                                },
+                                "dragged": {
+                                    "maximum": 1.0,
+                                    "minimum": 0.0,
+                                    "type": "number"
+                                },
+                                "focused": {
+                                    "maximum": 1.0,
+                                    "minimum": 0.0,
+                                    "type": "number"
+                                },
+                                "hovered": {
+                                    "maximum": 1.0,
+                                    "minimum": 0.0,
+                                    "type": "number"
+                                },
+                                "pressed": {
+                                    "maximum": 1.0,
+                                    "minimum": 0.0,
+                                    "type": "number"
+                                }
+                            },
+                            "type": "object"
+                        },
+                        "typography": {
+                            "additionalProperties": {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "fontFamily": {
+                                        "type": "string"
+                                    },
+                                    "fontSize": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "fontWeight": {
+                                        "maximum": 900,
+                                        "minimum": 100,
+                                        "type": "integer"
+                                    },
+                                    "letterSpacing": {
+                                        "type": "number"
+                                    },
+                                    "lineHeight": {
+                                        "minimum": 0,
+                                        "type": "number"
+                                    },
+                                    "ref": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "type": "object"
+                }
+            },
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "child": {
+                            "$ref": "#/components/ThemeScope/$defs/Child",
+                            "description": "Id of the component drawn under theme."
+                        },
+                        "component": {
+                            "const": "ThemeScope"
+                        },
+                        "theme": {
+                            "$ref": "#/components/ThemeScope/$defs/ThemeSpec",
+                            "description": "The theme for the child, in the shape of the createSurface theme extension (mode, colors, components, ...). Ignored under a HOST_ONLY theme policy; motion is ignored."
+                        }
+                    },
+                    "required": [
+                        "child",
+                        "component",
+                        "theme"
+                    ]
+                }
+            ],
+            "description": "Themes its one child apart from the rest of the surface: theme is merged over the enclosing theme for the child and everything below it, and nowhere else.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "child": "panel",
+                "component": "ThemeScope",
+                "id": "dark_panel",
+                "theme": {
+                    "mode": "dark"
+                }
+            },
+            "x-invariants": [
+                "theme is bounded as the `createSurface` theme is (nesting, size, `checkThemeSpec`) and obeys the host's theme policy: under `HOST_ONLY` it changes nothing.",
+                "A theme that fails is not applied: the child renders under the enclosing theme, one renderer diagnostic is reported, and the agent gets no error.",
+                "`motion` in theme is ignored; motion stays the surface's.",
+                "Nested ThemeScopes merge, the innermost last; a ThemeScope inside 8 others is refused like a failing theme.",
+                "A theme is checked once per surface, however many template rows hold this component."
+            ],
+            "x-usage": "Use to theme one subtree, such as a dark panel on a light surface or a brand-coloured card. Do not use it to theme the whole surface; send the theme in createSurface for that."
+        },
+        "Video": {
+            "allOf": [
+                {
+                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "Video"
+                        },
+                        "description": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "default": "",
+                            "description": "Optional descriptive title or caption for the video.",
+                            "x-default": "\"\""
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the video player container."
+                        },
+                        "url": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "Remote media URL or stream locator of the video resource."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "url"
+                    ]
+                }
+            ],
+            "description": "Standard A2UI Video media presentation component conforming to basic catalog schema.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "Video",
+                "description": "Product introduction",
+                "id": "media_video",
+                "url": {
+                    "@path": "/media/videoUrl"
+                }
+            }
+        }
+    },
+    "description": "Compose Foundation SDUI catalog providing primitive layout and input components.",
+    "functions": {
+        "and": {
+            "description": "Performs a logical AND operation on a list of boolean values.",
+            "properties": {
+                "@call": {
+                    "const": "and"
+                },
+                "args": {
+                    "properties": {
+                        "values": {
+                            "description": "The list of boolean values to evaluate.",
+                            "items": {
+                                "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean"
+                            },
+                            "minItems": 2,
+                            "type": "array"
+                        }
+                    },
+                    "required": [
+                        "values"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "email": {
+            "description": "Checks that the value is a valid email address.",
+            "properties": {
+                "@call": {
+                    "const": "email"
+                },
+                "args": {
+                    "properties": {
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "The string to check as an email address."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "formatCurrency": {
+            "description": "Formats a number as a currency string.",
+            "properties": {
+                "@call": {
+                    "const": "formatCurrency"
+                },
+                "args": {
+                    "properties": {
+                        "currency": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "The ISO 4217 currency code (e.g., 'USD', 'EUR')."
+                        },
+                        "decimals": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
+                        },
+                        "grouping": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
+                        },
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "description": "The monetary amount."
+                        }
+                    },
+                    "required": [
+                        "currency",
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatDate": {
+            "description": "Formats a timestamp into a string using a pattern.",
+            "properties": {
+                "@call": {
+                    "const": "formatDate"
+                },
+                "args": {
+                    "properties": {
+                        "format": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "A Unicode TR35 date pattern string.\n\nToken Reference:\n- Year: 'yy' (26), 'yyyy' (2026)\n- Month: 'M' (1), 'MM' (01), 'MMM' (Jan), 'MMMM' (January)\n- Day: 'd' (1), 'dd' (01), 'E' (Tue), 'EEEE' (Tuesday)\n- Hour (12h): 'h' (1-12), 'hh' (01-12) - requires 'a' for AM/PM\n- Hour (24h): 'H' (0-23), 'HH' (00-23) - Military Time\n- Minute: 'mm' (00-59)\n- Second: 'ss' (00-59)\n- Period: 'a' (AM/PM)\n\nExamples:\n- 'MMM dd, yyyy' -> 'Jan 16, 2026'\n- 'HH:mm' -> '14:30' (Military)\n- 'h:mm a' -> '2:30 PM'\n- 'EEEE, d MMMM' -> 'Friday, 16 January'"
+                        },
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicValue",
+                            "description": "The date to format."
+                        }
+                    },
+                    "required": [
+                        "format",
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatNumber": {
+            "description": "Formats a number with the specified grouping and decimal precision.",
+            "properties": {
+                "@call": {
+                    "const": "formatNumber"
+                },
+                "args": {
+                    "properties": {
+                        "decimals": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
+                        },
+                        "grouping": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
+                        },
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "description": "The number to format."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatString": {
+            "description": "Performs string interpolation of data model values and other functions in the catalog functions list and returns the resulting string. The value string can contain interpolated expressions in the `${expression}` format. Supported expression types include: JSON Pointer paths to the data model (e.g., `${/absolute/path}` or `${relative/path}`), and renderer-side function calls (e.g., `${now()}`). Function arguments must be named (e.g., `${formatDate(value:${/currentDate}, format:'MM-dd')}`). To include a literal `${` sequence, escape it as `\\${`. An expression can also be a literal: a quoted string (`'text'` or `\"text\"`), a number (e.g., `-3.14`), `true` or `false`.",
+            "properties": {
+                "@call": {
+                    "const": "formatString"
+                },
+                "args": {
+                    "properties": {
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "The template: text with embedded `${expression}` parts, where an expression is a JSON Pointer path, a literal (quoted string, number, `true` or `false`) or a function call with named arguments. Expressions nest, and `\\${` is a literal `${`."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "length": {
+            "description": "Checks string length constraints.",
+            "properties": {
+                "@call": {
+                    "const": "length"
+                },
+                "args": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "min"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "max"
+                            ]
+                        }
+                    ],
+                    "properties": {
+                        "max": {
+                            "description": "The maximum allowed length.",
+                            "minimum": 0,
+                            "type": "integer"
+                        },
+                        "min": {
+                            "description": "The minimum allowed length.",
+                            "minimum": 0,
+                            "type": "integer"
+                        },
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "The string whose length is checked."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "not": {
+            "description": "Performs a logical NOT operation on a boolean value.",
+            "properties": {
+                "@call": {
+                    "const": "not"
+                },
+                "args": {
+                    "properties": {
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "description": "The boolean value to negate."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "numeric": {
+            "description": "Checks numeric range constraints.",
+            "properties": {
+                "@call": {
+                    "const": "numeric"
+                },
+                "args": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "min"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "max"
+                            ]
+                        }
+                    ],
+                    "properties": {
+                        "max": {
+                            "description": "The maximum allowed value.",
+                            "type": "number"
+                        },
+                        "min": {
+                            "description": "The minimum allowed value.",
+                            "type": "number"
+                        },
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "description": "The number whose range is checked."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "openUrl": {
+            "allowedCallers": "rendererOnly",
+            "description": "Opens the specified URL in a browser or handler (requires user activation). This function has no return value.",
+            "properties": {
+                "@call": {
+                    "const": "openUrl"
+                },
+                "args": {
+                    "properties": {
+                        "url": {
+                            "description": "The URL to open.",
+                            "oneOf": [
+                                {
+                                    "format": "uri",
+                                    "type": "string"
+                                },
+                                {
+                                    "$ref": "#/components/AudioPlayer/$defs/DataBinding"
+                                },
+                                {
+                                    "$ref": "#/components/AudioPlayer/$defs/FunctionCall"
+                                }
+                            ]
+                        }
+                    },
+                    "required": [
+                        "url"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "requiresUserActivation": true,
+            "returnType": "void",
+            "type": "object"
+        },
+        "or": {
+            "description": "Performs a logical OR operation on a list of boolean values.",
+            "properties": {
+                "@call": {
+                    "const": "or"
+                },
+                "args": {
+                    "properties": {
+                        "values": {
+                            "description": "The list of boolean values to evaluate.",
+                            "items": {
+                                "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean"
+                            },
+                            "minItems": 2,
+                            "type": "array"
+                        }
+                    },
+                    "required": [
+                        "values"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "pluralize": {
+            "description": "Returns a localized string based on the Common Locale Data Repository (CLDR) plural category of the count (zero, one, two, few, many, other). Requires an 'other' fallback. For English, just use 'one' and 'other'.",
+            "properties": {
+                "@call": {
+                    "const": "pluralize"
+                },
+                "args": {
+                    "properties": {
+                        "few": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "String for the 'few' category (e.g., small groups in Slavic languages)."
+                        },
+                        "many": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "String for the 'many' category (e.g., large groups in various languages)."
+                        },
+                        "one": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "String for the 'one' category (e.g., 1 item)."
+                        },
+                        "other": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "The default/fallback string (used for general plural cases)."
+                        },
+                        "two": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "String for the 'two' category (used in Arabic, Welsh, etc.)."
+                        },
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                            "description": "The numeric value used to determine the plural category."
+                        },
+                        "zero": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "String for the 'zero' category (e.g., 0 items)."
+                        }
+                    },
+                    "required": [
+                        "value",
+                        "other"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "regex": {
+            "description": "Checks that the value matches a regular expression string.",
+            "properties": {
+                "@call": {
+                    "const": "regex"
+                },
+                "args": {
+                    "properties": {
+                        "pattern": {
+                            "description": "The regular expression to search for in the value. Uses the A2UI regex dialect: a portable subset of ECMAScript pattern syntax in Unicode mode with no flags. Matching is case-sensitive, '.' excludes line terminators, and '^' and '$' match only at the ends of the value. Backreferences, lookbehind, named groups and '\\p{...}' are not allowed. Patterns longer than 256 code points or that could backtrack catastrophically are rejected.",
+                            "type": "string"
+                        },
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "The string to test against the pattern."
+                        }
+                    },
+                    "required": [
+                        "value",
+                        "pattern"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "required": {
+            "description": "Checks that the value is not null, undefined, or empty.",
+            "properties": {
+                "@call": {
+                    "const": "required"
+                },
+                "args": {
+                    "properties": {
+                        "value": {
+                            "description": "The value to check."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "setTheme": {
+            "allowedCallers": "agentOnly",
+            "description": "Sets or updates the active theme on the target surface.",
+            "properties": {
+                "@call": {
+                    "const": "setTheme"
+                },
+                "args": {
+                    "properties": {
+                        "surfaceId": {
+                            "description": "Optional target surface ID. Defaults to current surface.",
+                            "type": "string"
+                        },
+                        "theme": {
+                            "$ref": "#/components/ThemeScope/$defs/ThemeSpec",
+                            "description": "The ThemeSpec to apply."
+                        }
+                    },
+                    "required": [
+                        "theme"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "requiresUserActivation": false,
+            "returnType": "void",
+            "type": "object"
+        },
+        "setThemeMode": {
+            "allowedCallers": "agentOnly",
+            "description": "Switches the theme mode of the target surface between light, dark, or system.",
+            "properties": {
+                "@call": {
+                    "const": "setThemeMode"
+                },
+                "args": {
+                    "properties": {
+                        "mode": {
+                            "description": "Target theme mode: 'light', 'dark', or 'system'.",
+                            "enum": [
+                                "light",
+                                "dark",
+                                "system"
+                            ],
+                            "type": "string"
+                        },
+                        "surfaceId": {
+                            "description": "Optional target surface ID. Defaults to current surface.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "mode"
+                    ],
+                    "type": "object",
+                    "unevaluatedProperties": false
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "requiresUserActivation": false,
+            "returnType": "void",
+            "type": "object"
+        }
+    },
+    "instructions": "Lay out with Column, Row and Box; use FlowRow or FlowColumn when items must wrap and Spacer for fixed gaps. Exactly one component has the id root; other ids are snake_case names of letters, digits and underscores that say what the component is (username_field, banner_title). A container lists its children as an array of ids in content (List uses children; Modal also needs trigger). Bind a value with {\"@path\": \"/login/username\"} (RFC 6901, leading slash) and send the data in updateDataModel; BasicTextField writes back to the path bound to value; an input is editable only when value is a path. Foundation has no button: make BasicText tappable with the modifier {\"type\": \"clickable\", \"action\": {\"event\": {\"name\": \"login\"}}}. Prefer BasicText for all text and Video or AudioPlayer with an absolute https url for media. Foundation has no theme of its own: colors are literal constants (black, white, red, etc.) or hex strings, written as {\"type\": \"color\", \"value\": \"darkGray\"}, typography is the unstyled default text style, and icons are basic shapes. Give a meaningful Image an accessibility.label. For themed role-based styling, target the Material 3 or Material catalogs.",
+    "protocolVersion": "1.0",
+    "title": "Compose Foundation"
+}

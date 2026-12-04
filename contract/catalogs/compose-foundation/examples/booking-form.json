@@ -1,0 +1,167 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "booking",
+            "catalogId": "urn:anysdui:compose-foundation:1.12.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "booking",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Column",
+                    "spacing": 12,
+                    "modifier": [
+                        {
+                            "type": "padding",
+                            "all": 16
+                        }
+                    ],
+                    "content": [
+                        "booking_title",
+                        "room_picker",
+                        "booking_gap",
+                        "date_input",
+                        "extras_flow",
+                        "terms_modal",
+                        "confirm_text"
+                    ]
+                },
+                {
+                    "id": "booking_title",
+                    "component": "BasicText",
+                    "text": "Book a room"
+                },
+                {
+                    "id": "room_picker",
+                    "component": "ChoicePicker",
+                    "label": "Room",
+                    "options": [
+                        {
+                            "label": "Single",
+                            "value": "single"
+                        },
+                        {
+                            "label": "Double",
+                            "value": "double"
+                        },
+                        {
+                            "label": "Suite",
+                            "value": "suite"
+                        }
+                    ],
+                    "value": {
+                        "@path": "/booking/room"
+                    }
+                },
+                {
+                    "id": "booking_gap",
+                    "component": "Spacer",
+                    "height": 8
+                },
+                {
+                    "id": "date_input",
+                    "component": "DateTimeInput",
+                    "label": "Check-in",
+                    "value": {
+                        "@path": "/booking/checkIn"
+                    },
+                    "enableDate": true,
+                    "enableTime": false
+                },
+                {
+                    "id": "extras_flow",
+                    "component": "FlowRow",
+                    "horizontalSpacing": 8,
+                    "verticalSpacing": 8,
+                    "content": [
+                        "extra_breakfast",
+                        "extra_parking",
+                        "extra_late"
+                    ]
+                },
+                {
+                    "id": "extra_breakfast",
+                    "component": "BasicText",
+                    "text": "Breakfast included"
+                },
+                {
+                    "id": "extra_parking",
+                    "component": "BasicText",
+                    "text": "Free parking"
+                },
+                {
+                    "id": "extra_late",
+                    "component": "BasicText",
+                    "text": "Late check-out"
+                },
+                {
+                    "id": "terms_modal",
+                    "component": "Modal",
+                    "trigger": [
+                        "terms_link"
+                    ],
+                    "content": [
+                        "terms_text"
+                    ]
+                },
+                {
+                    "id": "terms_link",
+                    "component": "BasicText",
+                    "text": "Cancellation terms",
+                    "color": {
+                        "type": "color",
+                        "value": "blue"
+                    }
+                },
+                {
+                    "id": "terms_text",
+                    "component": "BasicText",
+                    "text": "Free cancellation until 24 hours before check-in."
+                },
+                {
+                    "id": "confirm_text",
+                    "component": "BasicText",
+                    "text": "Confirm booking",
+                    "color": {
+                        "type": "color",
+                        "value": "blue"
+                    },
+                    "modifier": [
+                        {
+                            "type": "clickable",
+                            "action": {
+                                "event": {
+                                    "name": "confirm_booking",
+                                    "context": {
+                                        "room": {
+                                            "@path": "/booking/room"
+                                        },
+                                        "checkIn": {
+                                            "@path": "/booking/checkIn"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "booking",
+            "path": "/booking",
+            "value": {
+                "room": "double",
+                "checkIn": "2026-11-02"
+            }
+        }
+    }
+]

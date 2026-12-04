@@ -1,0 +1,33 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <anysdui-kmp:anysdui-compose-testing>
+final class dev.fediim.anysdui.compose.testing/SduiTestController : kotlin/AutoCloseable { // dev.fediim.anysdui.compose.testing/SduiTestController|null[0]
+    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.validation/CatalogRegistration<dev.fediim.anysdui.runtime/CatalogRenderer>>, kotlin/String = ..., dev.fediim.anysdui.validation/FunctionRegistry<dev.fediim.anysdui.runtime/SurfaceHost> = ...) // dev.fediim.anysdui.compose.testing/SduiTestController.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.validation.CatalogRegistration<dev.fediim.anysdui.runtime.CatalogRenderer>>;kotlin.String;dev.fediim.anysdui.validation.FunctionRegistry<dev.fediim.anysdui.runtime.SurfaceHost>){}[0]
+
+    final val actions // dev.fediim.anysdui.compose.testing/SduiTestController.actions|{}actions[0]
+        final fun <get-actions>(): kotlin.collections/List<dev.fediim.anysdui.protocol/Action> // dev.fediim.anysdui.compose.testing/SduiTestController.actions.<get-actions>|<get-actions>(){}[0]
+    final val errors // dev.fediim.anysdui.compose.testing/SduiTestController.errors|{}errors[0]
+        final fun <get-errors>(): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiError> // dev.fediim.anysdui.compose.testing/SduiTestController.errors.<get-errors>|<get-errors>(){}[0]
+    final val host // dev.fediim.anysdui.compose.testing/SduiTestController.host|{}host[0]
+        final fun <get-host>(): dev.fediim.anysdui.runtime/SurfaceHost // dev.fediim.anysdui.compose.testing/SduiTestController.host.<get-host>|<get-host>(){}[0]
+    final val surfaceId // dev.fediim.anysdui.compose.testing/SduiTestController.surfaceId|{}surfaceId[0]
+        final fun <get-surfaceId>(): kotlin/String // dev.fediim.anysdui.compose.testing/SduiTestController.surfaceId.<get-surfaceId>|<get-surfaceId>(){}[0]
+
+    final fun close() // dev.fediim.anysdui.compose.testing/SduiTestController.close|close(){}[0]
+    final fun createSurface(kotlin.collections/List<kotlinx.serialization.json/JsonObject>, kotlinx.serialization.json/JsonObject? = ..., kotlin/String = ...) // dev.fediim.anysdui.compose.testing/SduiTestController.createSurface|createSurface(kotlin.collections.List<kotlinx.serialization.json.JsonObject>;kotlinx.serialization.json.JsonObject?;kotlin.String){}[0]
+    final fun stubByComponent(kotlin/String, kotlin/Function3<dev.fediim.anysdui.validation/ComponentNode, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>) // dev.fediim.anysdui.compose.testing/SduiTestController.stubByComponent|stubByComponent(kotlin.String;kotlin.Function3<dev.fediim.anysdui.validation.ComponentNode,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>){}[0]
+    final fun stubById(kotlin/String, kotlin/Function3<dev.fediim.anysdui.validation/ComponentNode, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>) // dev.fediim.anysdui.compose.testing/SduiTestController.stubById|stubById(kotlin.String;kotlin.Function3<dev.fediim.anysdui.validation.ComponentNode,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>){}[0]
+    final fun updateComponents(kotlin.collections/List<kotlinx.serialization.json/JsonObject>) // dev.fediim.anysdui.compose.testing/SduiTestController.updateComponents|updateComponents(kotlin.collections.List<kotlinx.serialization.json.JsonObject>){}[0]
+    final fun updateDataModel(kotlin/String, kotlinx.serialization.json/JsonElement) // dev.fediim.anysdui.compose.testing/SduiTestController.updateDataModel|updateDataModel(kotlin.String;kotlinx.serialization.json.JsonElement){}[0]
+    final fun value(kotlin/String): kotlinx.serialization.json/JsonElement? // dev.fediim.anysdui.compose.testing/SduiTestController.value|value(kotlin.String){}[0]
+}
+
+final val dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_SduiTestController$stableprop // dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_SduiTestController$stableprop|#static{}dev_fediim_anysdui_compose_testing_SduiTestController$stableprop[0]
+
+final fun dev.fediim.anysdui.compose.testing/SduiTestSurface(dev.fediim.anysdui.compose.testing/SduiTestController, kotlin/Function2<kotlin/String, kotlin/Throwable, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.fediim.anysdui.compose.testing/SduiTestSurface|SduiTestSurface(dev.fediim.anysdui.compose.testing.SduiTestController;kotlin.Function2<kotlin.String,kotlin.Throwable,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_SduiTestController$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_SduiTestController$stableprop_getter|dev_fediim_anysdui_compose_testing_SduiTestController$stableprop_getter(){}[0]

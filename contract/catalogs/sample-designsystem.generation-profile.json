@@ -1,0 +1,2416 @@
+{
+    "$comment": "Generation profile: a non-normative strict-subset view of the catalog for agents to read. It is not a catalog, is never advertised and is never used for validation.",
+    "$defs": {
+        "AccessibilityAttributes": {
+            "additionalProperties": false,
+            "description": "Attributes to enhance accessibility when using assistive technologies like screen readers or model understanding.",
+            "properties": {
+                "description": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Additional information provided by assistive technologies about an element such as instructions, format requirements, or result of an action. For example, a mute button might have a label of 'Mute' and a description of 'Silences notifications about this conversation'."
+                },
+                "hidden": {
+                    "$ref": "#/$defs/DynamicBoolean",
+                    "description": "Hides the element and its children from assistive technologies when true. Default is false."
+                },
+                "label": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "A short string, typically 1 to 3 words, used by assistive technologies to convey the purpose or intent of an element. For example, an input field might have an accessible label of 'User ID' or a button might be labeled 'Submit'."
+                },
+                "live": {
+                    "default": "off",
+                    "description": "Controls screen reader announcements for dynamic updates (WAI-ARIA aria-live). 'polite' waits for user pause; 'assertive' interrupts immediately for alerts.",
+                    "enum": [
+                        "off",
+                        "polite",
+                        "assertive"
+                    ],
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "Action": {
+            "anyOf": [
+                {
+                    "additionalProperties": false,
+                    "description": "Triggers an agent-side event.",
+                    "properties": {
+                        "event": {
+                            "additionalProperties": false,
+                            "description": "The event to dispatch to the agent.",
+                            "properties": {
+                                "name": {
+                                    "description": "The name of the action to be dispatched to the agent.",
+                                    "type": "string"
+                                },
+                                "userMessage": {
+                                    "$ref": "#/$defs/DynamicString",
+                                    "description": "An optional human-readable message describing the action performed by the user, resolved by the renderer and included in the outbound action message."
+                                }
+                            },
+                            "required": [
+                                "name"
+                            ],
+                            "type": "object"
+                        }
+                    },
+                    "required": [
+                        "event"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "description": "Executes a renderer or agent-side function.",
+                    "properties": {
+                        "functionCall": {
+                            "$ref": "#/$defs/FunctionCall"
+                        }
+                    },
+                    "required": [
+                        "functionCall"
+                    ],
+                    "type": "object"
+                }
+            ],
+            "description": "Defines an interaction handler that can either trigger an agent-side event or execute a local renderer-side function."
+        },
+        "BrushRef": {
+            "anyOf": [
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "color": {
+                            "$ref": "#/$defs/ColorRef"
+                        },
+                        "type": {
+                            "const": "solid"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "color"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "angleDegrees": {
+                            "description": "CSS linear-gradient angle in degrees: 0 points up, 90 points right, clockwise. Used only when startX, startY, endX and endY are all absent.",
+                            "type": "number"
+                        },
+                        "colors": {
+                            "description": "Constraint: minItems 2.",
+                            "items": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "type": "array"
+                        },
+                        "endX": {
+                            "type": "number"
+                        },
+                        "endY": {
+                            "type": "number"
+                        },
+                        "startX": {
+                            "type": "number"
+                        },
+                        "startY": {
+                            "type": "number"
+                        },
+                        "stops": {
+                            "items": {
+                                "description": "Constraint: minimum 0.0. Constraint: maximum 1.0.",
+                                "type": "number"
+                            },
+                            "type": "array"
+                        },
+                        "type": {
+                            "const": "linearGradient"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "colors"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "centerX": {
+                            "type": "number"
+                        },
+                        "centerY": {
+                            "type": "number"
+                        },
+                        "colors": {
+                            "description": "Constraint: minItems 2.",
+                            "items": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "type": "array"
+                        },
+                        "radius": {
+                            "description": "Constraint: minimum 0.",
+                            "type": "number"
+                        },
+                        "stops": {
+                            "items": {
+                                "description": "Constraint: minimum 0.0. Constraint: maximum 1.0.",
+                                "type": "number"
+                            },
+                            "type": "array"
+                        },
+                        "type": {
+                            "const": "radialGradient"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "colors"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "centerX": {
+                            "type": "number"
+                        },
+                        "centerY": {
+                            "type": "number"
+                        },
+                        "colors": {
+                            "description": "Constraint: minItems 2.",
+                            "items": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "type": "array"
+                        },
+                        "stops": {
+                            "items": {
+                                "description": "Constraint: minimum 0.0. Constraint: maximum 1.0.",
+                                "type": "number"
+                            },
+                            "type": "array"
+                        },
+                        "type": {
+                            "const": "sweepGradient"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "colors"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "description": "A built-in runtime shader; uniforms by preset: liquidGradient scale and distortion, aurora intensity and scale, radialGlow centerX, centerY and radius, diagonalStripes angleDegrees and count, noiseGrain amount and scale.",
+                    "properties": {
+                        "colors": {
+                            "description": "Constraint: minItems 2. Constraint: maxItems 4.",
+                            "items": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "type": "array"
+                        },
+                        "fallback": {
+                            "$ref": "#/$defs/ColorRef"
+                        },
+                        "preset": {
+                            "enum": [
+                                "liquidGradient",
+                                "aurora",
+                                "radialGlow",
+                                "diagonalStripes",
+                                "noiseGrain"
+                            ],
+                            "type": "string"
+                        },
+                        "speed": {
+                            "description": "Constraint: minimum 0. Constraint: maximum 10.",
+                            "type": "number"
+                        },
+                        "type": {
+                            "const": "shader"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "preset",
+                        "colors"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "description": "A custom runtime shader: SkSL/AGSL source defining half4 main(float2 p), drawn only when the host opts in, else its fallback.",
+                    "properties": {
+                        "fallback": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/ColorRef"
+                                },
+                                {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "angleDegrees": {
+                                            "description": "CSS linear-gradient angle in degrees: 0 points up, 90 points right, clockwise. Used only when startX, startY, endX and endY are all absent.",
+                                            "type": "number"
+                                        },
+                                        "colors": {
+                                            "description": "Constraint: minItems 2.",
+                                            "items": {
+                                                "$ref": "#/$defs/ColorRef"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "endX": {
+                                            "type": "number"
+                                        },
+                                        "endY": {
+                                            "type": "number"
+                                        },
+                                        "startX": {
+                                            "type": "number"
+                                        },
+                                        "startY": {
+                                            "type": "number"
+                                        },
+                                        "stops": {
+                                            "items": {
+                                                "description": "Constraint: minimum 0.0. Constraint: maximum 1.0.",
+                                                "type": "number"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "type": {
+                                            "const": "linearGradient"
+                                        }
+                                    },
+                                    "required": [
+                                        "type",
+                                        "colors"
+                                    ],
+                                    "type": "object"
+                                },
+                                {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "centerX": {
+                                            "type": "number"
+                                        },
+                                        "centerY": {
+                                            "type": "number"
+                                        },
+                                        "colors": {
+                                            "description": "Constraint: minItems 2.",
+                                            "items": {
+                                                "$ref": "#/$defs/ColorRef"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "radius": {
+                                            "description": "Constraint: minimum 0.",
+                                            "type": "number"
+                                        },
+                                        "stops": {
+                                            "items": {
+                                                "description": "Constraint: minimum 0.0. Constraint: maximum 1.0.",
+                                                "type": "number"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "type": {
+                                            "const": "radialGradient"
+                                        }
+                                    },
+                                    "required": [
+                                        "type",
+                                        "colors"
+                                    ],
+                                    "type": "object"
+                                },
+                                {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "centerX": {
+                                            "type": "number"
+                                        },
+                                        "centerY": {
+                                            "type": "number"
+                                        },
+                                        "colors": {
+                                            "description": "Constraint: minItems 2.",
+                                            "items": {
+                                                "$ref": "#/$defs/ColorRef"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "stops": {
+                                            "items": {
+                                                "description": "Constraint: minimum 0.0. Constraint: maximum 1.0.",
+                                                "type": "number"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "type": {
+                                            "const": "sweepGradient"
+                                        }
+                                    },
+                                    "required": [
+                                        "type",
+                                        "colors"
+                                    ],
+                                    "type": "object"
+                                }
+                            ]
+                        },
+                        "source": {
+                            "description": "Constraint: minLength 1. Constraint: maxLength 8192.",
+                            "type": "string"
+                        },
+                        "type": {
+                            "const": "shader"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "source",
+                        "fallback"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "description": "A mesh gradient of rows by columns patches; colors holds (rows+1)*(columns+1) entries, row-major, and positions, when given, one [x,y] in 0..1 per color.",
+                    "properties": {
+                        "bicubic": {
+                            "type": "boolean"
+                        },
+                        "colors": {
+                            "description": "Constraint: minItems 4. Constraint: maxItems 25.",
+                            "items": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "type": "array"
+                        },
+                        "columns": {
+                            "description": "Constraint: minimum 1. Constraint: maximum 4.",
+                            "type": "integer"
+                        },
+                        "positions": {
+                            "description": "Constraint: minItems 4. Constraint: maxItems 25.",
+                            "items": {
+                                "description": "Constraint: minItems 2. Constraint: maxItems 2.",
+                                "items": {
+                                    "description": "Constraint: minimum 0. Constraint: maximum 1.",
+                                    "type": "number"
+                                },
+                                "type": "array"
+                            },
+                            "type": "array"
+                        },
+                        "rows": {
+                            "description": "Constraint: minimum 1. Constraint: maximum 4.",
+                            "type": "integer"
+                        },
+                        "type": {
+                            "const": "meshGradient"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "rows",
+                        "columns",
+                        "colors"
+                    ],
+                    "type": "object"
+                }
+            ]
+        },
+        "ChildList": {
+            "anyOf": [
+                {
+                    "description": "A static list of child component IDs.",
+                    "items": {
+                        "$ref": "#/$defs/ComponentId"
+                    },
+                    "type": "array"
+                },
+                {
+                    "additionalProperties": false,
+                    "description": "A template for generating a dynamic list of children from a data model list. The `componentId` is the component to use as a template.",
+                    "properties": {
+                        "componentId": {
+                            "$ref": "#/$defs/ComponentId"
+                        },
+                        "path": {
+                            "description": "The path to the list of component property objects in the data model.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "componentId",
+                        "path"
+                    ],
+                    "type": "object"
+                }
+            ]
+        },
+        "ColorRef": {
+            "additionalProperties": false,
+            "properties": {
+                "alpha": {
+                    "description": "Constraint: minimum 0.0. Constraint: maximum 1.0.",
+                    "type": "number"
+                },
+                "type": {
+                    "const": "color"
+                },
+                "value": {
+                    "anyOf": [
+                        {
+                            "enum": [
+                                "accent",
+                                "error",
+                                "onAccent",
+                                "onPrimary",
+                                "onSurface",
+                                "primary",
+                                "surface"
+                            ]
+                        },
+                        {
+                            "description": "Constraint: pattern ^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$.",
+                            "type": "string"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "type",
+                "value"
+            ],
+            "type": "object"
+        },
+        "ComponentId": {
+            "description": "The unique identifier for a component, used for both definitions and references within the same surface.",
+            "type": "string"
+        },
+        "DataBinding": {
+            "additionalProperties": false,
+            "properties": {
+                "@path": {
+                    "description": "A JSON Pointer path to a value in the data model.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "@path"
+            ],
+            "type": "object"
+        },
+        "DynamicBoolean": {
+            "anyOf": [
+                {
+                    "type": "boolean"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                },
+                {
+                    "$ref": "#/$defs/FunctionCall"
+                }
+            ],
+            "description": "A boolean value that can be a literal, a path, or a function call returning a boolean or a validation result object (coerced to its 'valid' boolean)."
+        },
+        "DynamicBooleanArg": {
+            "anyOf": [
+                {
+                    "type": "boolean"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                }
+            ],
+            "description": "A boolean value that can be a literal, a path, or a function call returning a boolean or a validation result object (coerced to its 'valid' boolean)."
+        },
+        "DynamicNumber": {
+            "anyOf": [
+                {
+                    "type": "number"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                },
+                {
+                    "$ref": "#/$defs/FunctionCall"
+                }
+            ],
+            "description": "Represents a value that can be either a literal number, a path to a number in the data model, or a function call returning a number."
+        },
+        "DynamicNumberArg": {
+            "anyOf": [
+                {
+                    "type": "number"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                }
+            ],
+            "description": "Represents a value that can be either a literal number, a path to a number in the data model, or a function call returning a number."
+        },
+        "DynamicString": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                },
+                {
+                    "$ref": "#/$defs/FunctionCall"
+                }
+            ],
+            "description": "Represents a string"
+        },
+        "DynamicStringArg": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                }
+            ],
+            "description": "Represents a string"
+        },
+        "DynamicValueArg": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "array"
+                },
+                {
+                    "$ref": "#/$defs/DataBinding"
+                }
+            ],
+            "description": "A value that can be a literal, a path, or a function call returning any type."
+        },
+        "ElevationRef": {
+            "anyOf": [
+                {
+                    "description": "Constraint: minimum 0.",
+                    "type": "number"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "type": {
+                            "const": "elevation"
+                        },
+                        "value": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            ]
+        },
+        "FunctionCall": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/anyFunction"
+                },
+                {
+                    "$ref": "#/$defs/IndexSystemFunction"
+                }
+            ],
+            "description": "Invokes a named function, combining common function properties with the catalog function definition."
+        },
+        "IconRef": {
+            "additionalProperties": false,
+            "properties": {
+                "type": {
+                    "const": "icon"
+                },
+                "value": {
+                    "enum": [
+                        "add",
+                        "check",
+                        "close",
+                        "delete",
+                        "edit",
+                        "email",
+                        "favorite",
+                        "home",
+                        "info",
+                        "menu",
+                        "notifications",
+                        "refresh",
+                        "search",
+                        "settings",
+                        "share",
+                        "star",
+                        "user",
+                        "warning"
+                    ]
+                }
+            },
+            "required": [
+                "type",
+                "value"
+            ],
+            "type": "object"
+        },
+        "IndexSystemFunction": {
+            "additionalProperties": false,
+            "description": "Returns the 0-based index of the current item when rendering a dynamic list from a template. This function MUST ONLY be available when evaluating template items within a list context.",
+            "properties": {
+                "@call": {
+                    "const": "@index"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "offset": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "default": 0,
+                            "description": "Optional. An offset to add to the 0-based index (e.g., 1 for 1-based indexing). Defaults to 0."
+                        }
+                    },
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call"
+            ],
+            "returnType": "number",
+            "type": "object"
+        },
+        "ModifierOps": {
+            "items": {
+                "additionalProperties": false,
+                "anyOf": [
+                    {
+                        "additionalProperties": false,
+                        "description": "Padding in dp. Precedence: all, then horizontal / vertical, then per-side (start, top, end, bottom).",
+                        "properties": {
+                            "all": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "bottom": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "end": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "horizontal": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "start": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "top": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "padding"
+                            },
+                            "vertical": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "fraction": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "fillMaxWidth"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "fraction": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "fillMaxHeight"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "fraction": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "fillMaxSize"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "fill": {
+                                "type": "boolean"
+                            },
+                            "type": {
+                                "const": "weight"
+                            },
+                            "weight": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "weight"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "alignment": {
+                                "enum": [
+                                    "Start",
+                                    "CenterHorizontally",
+                                    "End"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "alignHorizontally"
+                            }
+                        },
+                        "required": [
+                            "alignment"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "alignment": {
+                                "enum": [
+                                    "Top",
+                                    "CenterVertically",
+                                    "Bottom"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "alignVertically"
+                            }
+                        },
+                        "required": [
+                            "alignment"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "alignment": {
+                                "enum": [
+                                    "TopStart",
+                                    "TopCenter",
+                                    "TopEnd",
+                                    "CenterStart",
+                                    "Center",
+                                    "CenterEnd",
+                                    "BottomStart",
+                                    "BottomCenter",
+                                    "BottomEnd"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "align"
+                            }
+                        },
+                        "required": [
+                            "alignment"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "height": {
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "size"
+                            },
+                            "width": {
+                                "type": "number"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "anyOf": [
+                            {
+                                "required": [
+                                    "color"
+                                ]
+                            },
+                            {
+                                "required": [
+                                    "brush"
+                                ]
+                            }
+                        ],
+                        "properties": {
+                            "brush": {
+                                "$ref": "#/$defs/BrushRef"
+                            },
+                            "color": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "shape": {
+                                "$ref": "#/$defs/ShapeRef"
+                            },
+                            "type": {
+                                "const": "background"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "action": {
+                                "$ref": "#/$defs/Action"
+                            },
+                            "enabled": {
+                                "type": "boolean"
+                            },
+                            "indication": {
+                                "type": "string"
+                            },
+                            "role": {
+                                "enum": [
+                                    "button",
+                                    "checkbox",
+                                    "switch",
+                                    "radiobutton",
+                                    "tab",
+                                    "image",
+                                    "dropdownlist"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "clickable"
+                            }
+                        },
+                        "required": [
+                            "action"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "anyOf": [
+                            {
+                                "required": [
+                                    "color"
+                                ]
+                            },
+                            {
+                                "required": [
+                                    "brush"
+                                ]
+                            }
+                        ],
+                        "properties": {
+                            "brush": {
+                                "$ref": "#/$defs/BrushRef"
+                            },
+                            "color": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "shape": {
+                                "$ref": "#/$defs/ShapeRef"
+                            },
+                            "type": {
+                                "const": "border"
+                            },
+                            "width": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "width"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "shape": {
+                                "$ref": "#/$defs/ShapeRef"
+                            },
+                            "type": {
+                                "const": "clip"
+                            }
+                        },
+                        "required": [
+                            "shape"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "ambientColor": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "clip": {
+                                "type": "boolean"
+                            },
+                            "elevation": {
+                                "$ref": "#/$defs/ElevationRef"
+                            },
+                            "shape": {
+                                "$ref": "#/$defs/ShapeRef"
+                            },
+                            "spotColor": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "type": {
+                                "const": "shadow"
+                            }
+                        },
+                        "required": [
+                            "elevation"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "alpha": {
+                                "description": "Constraint: minimum 0. Constraint: maximum 1.",
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "alpha"
+                            }
+                        },
+                        "required": [
+                            "alpha"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "maxHeight": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "maxWidth": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "minHeight": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "minWidth": {
+                                "description": "Constraint: minimum 0.",
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "sizeIn"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "matchHeightConstraintsFirst": {
+                                "type": "boolean"
+                            },
+                            "ratio": {
+                                "description": "Constraint: exclusiveMinimum 0.",
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "aspectRatio"
+                            }
+                        },
+                        "required": [
+                            "ratio"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "type": {
+                                "const": "offset"
+                            },
+                            "x": {
+                                "type": "number"
+                            },
+                            "y": {
+                                "type": "number"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "degrees": {
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "rotate"
+                            }
+                        },
+                        "required": [
+                            "degrees"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "scaleX": {
+                                "type": "number"
+                            },
+                            "scaleY": {
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "scale"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "type": {
+                                "const": "zIndex"
+                            },
+                            "z": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "z"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "tag": {
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "testTag"
+                            }
+                        },
+                        "required": [
+                            "tag"
+                        ]
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "align": {
+                                "enum": [
+                                    "Start",
+                                    "CenterHorizontally",
+                                    "End"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "wrapContentWidth"
+                            },
+                            "unbounded": {
+                                "type": "boolean"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "align": {
+                                "enum": [
+                                    "Top",
+                                    "CenterVertically",
+                                    "Bottom"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "wrapContentHeight"
+                            },
+                            "unbounded": {
+                                "type": "boolean"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "properties": {
+                            "align": {
+                                "enum": [
+                                    "TopStart",
+                                    "TopCenter",
+                                    "TopEnd",
+                                    "CenterStart",
+                                    "Center",
+                                    "CenterEnd",
+                                    "BottomStart",
+                                    "BottomCenter",
+                                    "BottomEnd"
+                                ],
+                                "type": "string"
+                            },
+                            "type": {
+                                "const": "wrapContentSize"
+                            },
+                            "unbounded": {
+                                "type": "boolean"
+                            }
+                        }
+                    },
+                    {
+                        "additionalProperties": false,
+                        "description": "One graphics layer: rotations in degrees (rotationZ clockwise); translations and shadowElevation in dp; transformOrigin as a fraction of the size.",
+                        "properties": {
+                            "alpha": {
+                                "description": "Constraint: minimum 0. Constraint: maximum 1.",
+                                "type": "number"
+                            },
+                            "ambientShadowColor": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "cameraDistance": {
+                                "description": "Constraint: exclusiveMinimum 0.",
+                                "type": "number"
+                            },
+                            "clip": {
+                                "type": "boolean"
+                            },
+                            "compositingStrategy": {
+                                "enum": [
+                                    "auto",
+                                    "offscreen",
+                                    "modulateAlpha"
+                                ],
+                                "type": "string"
+                            },
+                            "rotationX": {
+                                "type": "number"
+                            },
+                            "rotationY": {
+                                "type": "number"
+                            },
+                            "rotationZ": {
+                                "type": "number"
+                            },
+                            "scaleX": {
+                                "type": "number"
+                            },
+                            "scaleY": {
+                                "type": "number"
+                            },
+                            "shadowElevation": {
+                                "$ref": "#/$defs/ElevationRef"
+                            },
+                            "shape": {
+                                "$ref": "#/$defs/ShapeRef"
+                            },
+                            "spotShadowColor": {
+                                "$ref": "#/$defs/ColorRef"
+                            },
+                            "transformOriginX": {
+                                "type": "number"
+                            },
+                            "transformOriginY": {
+                                "type": "number"
+                            },
+                            "translationX": {
+                                "type": "number"
+                            },
+                            "translationY": {
+                                "type": "number"
+                            },
+                            "type": {
+                                "const": "graphicsLayer"
+                            }
+                        }
+                    }
+                ],
+                "properties": {
+                    "type": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "type"
+                ],
+                "type": "object"
+            },
+            "type": "array"
+        },
+        "ShapeRef": {
+            "anyOf": [
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "type": {
+                            "const": "shape"
+                        },
+                        "value": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "type",
+                        "value"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "all": {
+                            "description": "Constraint: minimum 0.",
+                            "type": "number"
+                        },
+                        "bottomEnd": {
+                            "description": "Constraint: minimum 0.",
+                            "type": "number"
+                        },
+                        "bottomStart": {
+                            "description": "Constraint: minimum 0.",
+                            "type": "number"
+                        },
+                        "topEnd": {
+                            "description": "Constraint: minimum 0.",
+                            "type": "number"
+                        },
+                        "topStart": {
+                            "description": "Constraint: minimum 0.",
+                            "type": "number"
+                        },
+                        "type": {
+                            "const": "roundedCorner"
+                        }
+                    },
+                    "required": [
+                        "type"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "type": {
+                            "const": "circle"
+                        }
+                    },
+                    "required": [
+                        "type"
+                    ],
+                    "type": "object"
+                },
+                {
+                    "additionalProperties": false,
+                    "properties": {
+                        "type": {
+                            "const": "rectangle"
+                        }
+                    },
+                    "required": [
+                        "type"
+                    ],
+                    "type": "object"
+                }
+            ]
+        },
+        "TypographyRef": {
+            "additionalProperties": false,
+            "properties": {
+                "type": {
+                    "const": "typography"
+                },
+                "value": {
+                    "enum": [
+                        "body",
+                        "button",
+                        "caption",
+                        "title"
+                    ]
+                }
+            },
+            "required": [
+                "type",
+                "value"
+            ],
+            "type": "object"
+        },
+        "anyFunction": {
+            "anyOf": [
+                {
+                    "$ref": "#/functions/and"
+                },
+                {
+                    "$ref": "#/functions/email"
+                },
+                {
+                    "$ref": "#/functions/formatCurrency"
+                },
+                {
+                    "$ref": "#/functions/formatDate"
+                },
+                {
+                    "$ref": "#/functions/formatNumber"
+                },
+                {
+                    "$ref": "#/functions/formatString"
+                },
+                {
+                    "$ref": "#/functions/length"
+                },
+                {
+                    "$ref": "#/functions/not"
+                },
+                {
+                    "$ref": "#/functions/numeric"
+                },
+                {
+                    "$ref": "#/functions/openUrl"
+                },
+                {
+                    "$ref": "#/functions/or"
+                },
+                {
+                    "$ref": "#/functions/pluralize"
+                },
+                {
+                    "$ref": "#/functions/regex"
+                },
+                {
+                    "$ref": "#/functions/required"
+                }
+            ]
+        }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+    "components": {
+        "DsButton": {
+            "additionalProperties": false,
+            "description": "Standard button component for the AnySDUI Design System.\n\nExposes options for variants, enabled state, custom click actions, and content slot.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "DsButton"
+                },
+                "content": {
+                    "$ref": "#/$defs/ChildList",
+                    "description": "Composable content rendered inside the button row.",
+                    "x-scope": "RowScope"
+                },
+                "enabled": {
+                    "$ref": "#/$defs/DynamicBoolean",
+                    "default": true,
+                    "description": "Whether the button responds to user interaction."
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "loading": {
+                    "$ref": "#/$defs/DynamicBoolean",
+                    "default": false,
+                    "description": "Whether the button is in a loading state, suppressing click interactions."
+                },
+                "modifier": {
+                    "$ref": "#/$defs/ModifierOps",
+                    "description": "Layout modifiers applied to the button container."
+                },
+                "onClick": {
+                    "$ref": "#/$defs/Action",
+                    "description": "Action callback triggered when the button is clicked."
+                },
+                "variant": {
+                    "default": "primary",
+                    "description": "Visual style variant determining background and content colors.",
+                    "enum": [
+                        "primary",
+                        "secondary",
+                        "ghost"
+                    ],
+                    "x-enumDescriptions": {
+                        "ghost": "Transparent button showing text and/or icon in primary color.",
+                        "primary": "Filled button using the primary theme color.",
+                        "secondary": "Filled button using the accent theme color."
+                    }
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "content",
+                "onClick"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "DsButton",
+                "content": [
+                    "discard_label"
+                ],
+                "id": "discard_button",
+                "onClick": {
+                    "event": {
+                        "name": "discard_profile"
+                    }
+                },
+                "variant": "ghost"
+            }
+        },
+        "DsCard": {
+            "additionalProperties": false,
+            "description": "Standard card component for the AnySDUI Design System.\n\nProvides a bounded content container styled with the surface theme tokens.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "DsCard"
+                },
+                "containerColor": {
+                    "$ref": "#/$defs/ColorRef",
+                    "default": {
+                        "type": "color",
+                        "value": "surface"
+                    },
+                    "description": "Background color of the card container, defaulting to theme surface color."
+                },
+                "content": {
+                    "$ref": "#/$defs/ChildList",
+                    "description": "Composable children displayed in a vertical column inside the card.",
+                    "x-scope": "ColumnScope"
+                },
+                "contentColor": {
+                    "$ref": "#/$defs/ColorRef",
+                    "default": {
+                        "type": "color",
+                        "value": "onSurface"
+                    },
+                    "description": "Preferred content and text color within the card, defaulting to theme onSurface color."
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "modifier": {
+                    "$ref": "#/$defs/ModifierOps",
+                    "description": "Layout modifiers applied to the card container."
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "content"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "DsCard",
+                "content": [
+                    "profile_column"
+                ],
+                "id": "root"
+            }
+        },
+        "DsColumn": {
+            "additionalProperties": false,
+            "description": "Standard vertical layout column for the AnySDUI Design System.\n\nPositions children vertically and applies spacing between them.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "DsColumn"
+                },
+                "content": {
+                    "$ref": "#/$defs/ChildList",
+                    "description": "Composable children displayed sequentially from top to bottom.",
+                    "x-scope": "ColumnScope"
+                },
+                "horizontalAlignment": {
+                    "default": "start",
+                    "description": "Horizontal alignment of children within the column cross-axis.",
+                    "enum": [
+                        "start",
+                        "centerHorizontally",
+                        "end"
+                    ]
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "modifier": {
+                    "$ref": "#/$defs/ModifierOps",
+                    "description": "Layout modifiers applied to the column."
+                },
+                "spacing": {
+                    "$ref": "#/$defs/DynamicNumber",
+                    "default": 8,
+                    "description": "Space in dp between adjacent children in the column."
+                },
+                "verticalArrangement": {
+                    "default": "top",
+                    "description": "Vertical arrangement strategy for positioning children.",
+                    "enum": [
+                        "top",
+                        "center",
+                        "bottom",
+                        "spaceBetween",
+                        "spaceAround",
+                        "spaceEvenly"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "content"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "DsColumn",
+                "content": [
+                    "profile_header",
+                    "profile_bio",
+                    "profile_name_field",
+                    "profile_actions"
+                ],
+                "id": "profile_column",
+                "modifier": [
+                    {
+                        "all": 16,
+                        "type": "padding"
+                    }
+                ],
+                "spacing": 12
+            }
+        },
+        "DsIcon": {
+            "additionalProperties": false,
+            "description": "Standard icon container for the AnySDUI Design System.\n\nRenders an ImageVector at the specified dp size and applies the semantic tint.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "DsIcon"
+                },
+                "icon": {
+                    "$ref": "#/$defs/IconRef",
+                    "description": "Vector graphic icon asset to render from the design system icon tokens."
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "modifier": {
+                    "$ref": "#/$defs/ModifierOps",
+                    "description": "Layout modifiers applied to the icon."
+                },
+                "size": {
+                    "$ref": "#/$defs/DynamicNumber",
+                    "default": 24,
+                    "description": "Dimensions in dp for width and height of the icon."
+                },
+                "tint": {
+                    "$ref": "#/$defs/ColorRef",
+                    "default": {
+                        "type": "color",
+                        "value": "contentColor"
+                    },
+                    "description": "Color tint applied to the icon vector, defaulting to theme onSurface color."
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "icon"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "DsIcon",
+                "icon": {
+                    "type": "icon",
+                    "value": "user"
+                },
+                "id": "profile_icon",
+                "tint": {
+                    "type": "color",
+                    "value": "primary"
+                }
+            }
+        },
+        "DsRow": {
+            "additionalProperties": false,
+            "description": "Standard horizontal layout row for the AnySDUI Design System.\n\nPositions children horizontally and applies spacing between them.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "DsRow"
+                },
+                "content": {
+                    "$ref": "#/$defs/ChildList",
+                    "description": "Composable slot for the row's children.",
+                    "x-scope": "RowScope"
+                },
+                "horizontalArrangement": {
+                    "default": "start",
+                    "description": "Horizontal arrangement of children.",
+                    "enum": [
+                        "start",
+                        "center",
+                        "end",
+                        "spaceBetween",
+                        "spaceAround",
+                        "spaceEvenly"
+                    ]
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "modifier": {
+                    "$ref": "#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the row."
+                },
+                "spacing": {
+                    "$ref": "#/$defs/DynamicNumber",
+                    "default": 8,
+                    "description": "Spacing in dp between adjacent children."
+                },
+                "verticalAlignment": {
+                    "default": "top",
+                    "description": "Vertical alignment of children within the row.",
+                    "enum": [
+                        "top",
+                        "centerVertically",
+                        "bottom"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "content"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "DsRow",
+                "content": [
+                    "profile_icon",
+                    "profile_title"
+                ],
+                "id": "profile_header",
+                "spacing": 8,
+                "verticalAlignment": "centerVertically"
+            }
+        },
+        "DsText": {
+            "additionalProperties": false,
+            "description": "Standard text component for the AnySDUI Design System.\n\nRenders read-only text styled using the system's typography and color tokens.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "color": {
+                    "$ref": "#/$defs/ColorRef",
+                    "default": {
+                        "type": "color",
+                        "value": "contentColor"
+                    },
+                    "description": "Color token to render the text with."
+                },
+                "component": {
+                    "const": "DsText"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "modifier": {
+                    "$ref": "#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the text."
+                },
+                "style": {
+                    "$ref": "#/$defs/TypographyRef",
+                    "default": {
+                        "type": "typography",
+                        "value": "body"
+                    },
+                    "description": "Typography style token to apply."
+                },
+                "text": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "The text content to display."
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "text"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "DsText",
+                "id": "profile_title",
+                "style": {
+                    "type": "typography",
+                    "value": "title"
+                },
+                "text": {
+                    "@path": "/profile/name"
+                }
+            }
+        },
+        "DsTextField": {
+            "additionalProperties": false,
+            "description": "Standard text input field for the AnySDUI Design System.\n\nRenders a label above the text box, with support for placeholders, enabled state, and state-hoisted value change notification.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "DsTextField"
+                },
+                "enabled": {
+                    "$ref": "#/$defs/DynamicBoolean",
+                    "default": true,
+                    "description": "Whether the input field is interactive."
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "label": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Text label displayed above the input field."
+                },
+                "modifier": {
+                    "$ref": "#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the container."
+                },
+                "placeholder": {
+                    "$ref": "#/$defs/DynamicString",
+                    "default": "",
+                    "description": "Hint text displayed when the input field is empty."
+                },
+                "readOnly": {
+                    "$ref": "#/$defs/DynamicBoolean",
+                    "default": false,
+                    "description": "Whether the input field is read-only and non-editable."
+                },
+                "value": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Current text value of the input field."
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "label",
+                "value"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "DsTextField",
+                "id": "profile_name_field",
+                "label": "Display name",
+                "placeholder": "Your name",
+                "value": {
+                    "@path": "/profile/draftName"
+                }
+            }
+        },
+        "MaterialSymbol": {
+            "additionalProperties": false,
+            "description": "Google Material Symbols glyph drawn by ligature name from the bundled variable font.",
+            "properties": {
+                "@accessibility": {
+                    "$ref": "#/$defs/AccessibilityAttributes"
+                },
+                "component": {
+                    "const": "MaterialSymbol"
+                },
+                "id": {
+                    "$ref": "#/$defs/ComponentId"
+                },
+                "modifier": {
+                    "$ref": "#/$defs/ModifierOps",
+                    "description": "Layout modifiers applied to the symbol."
+                },
+                "name": {
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "Ligature name of the symbol, for example `shopping_cart`."
+                },
+                "size": {
+                    "$ref": "#/$defs/DynamicNumber",
+                    "default": 24,
+                    "description": "Width and height of the square in dp."
+                },
+                "tint": {
+                    "$ref": "#/$defs/ColorRef",
+                    "description": "Glyph colour, defaulting to the current content colour."
+                }
+            },
+            "required": [
+                "id",
+                "component",
+                "name"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "MaterialSymbol",
+                "id": "root",
+                "name": "shopping_cart",
+                "size": 24
+            }
+        }
+    },
+    "functions": {
+        "and": {
+            "additionalProperties": false,
+            "description": "Performs a logical AND operation on a list of boolean values.",
+            "properties": {
+                "@call": {
+                    "const": "and"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "values": {
+                            "description": "The list of boolean values to evaluate. Constraint: minItems 2.",
+                            "items": {
+                                "$ref": "#/$defs/DynamicBooleanArg"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "required": [
+                        "values"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "email": {
+            "additionalProperties": false,
+            "description": "Checks that the value is a valid email address.",
+            "properties": {
+                "@call": {
+                    "const": "email"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "value": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The string to check as an email address."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "formatCurrency": {
+            "additionalProperties": false,
+            "description": "Formats a number as a currency string.",
+            "properties": {
+                "@call": {
+                    "const": "formatCurrency"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "currency": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The ISO 4217 currency code (e.g., 'USD', 'EUR')."
+                        },
+                        "decimals": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
+                        },
+                        "grouping": {
+                            "$ref": "#/$defs/DynamicBooleanArg",
+                            "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "The monetary amount."
+                        }
+                    },
+                    "required": [
+                        "currency",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatDate": {
+            "additionalProperties": false,
+            "description": "Formats a timestamp into a string using a pattern.",
+            "properties": {
+                "@call": {
+                    "const": "formatDate"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "format": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "A Unicode TR35 date pattern string.\n\nToken Reference:\n- Year: 'yy' (26), 'yyyy' (2026)\n- Month: 'M' (1), 'MM' (01), 'MMM' (Jan), 'MMMM' (January)\n- Day: 'd' (1), 'dd' (01), 'E' (Tue), 'EEEE' (Tuesday)\n- Hour (12h): 'h' (1-12), 'hh' (01-12) - requires 'a' for AM/PM\n- Hour (24h): 'H' (0-23), 'HH' (00-23) - Military Time\n- Minute: 'mm' (00-59)\n- Second: 'ss' (00-59)\n- Period: 'a' (AM/PM)\n\nExamples:\n- 'MMM dd, yyyy' -> 'Jan 16, 2026'\n- 'HH:mm' -> '14:30' (Military)\n- 'h:mm a' -> '2:30 PM'\n- 'EEEE, d MMMM' -> 'Friday, 16 January'"
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicValueArg",
+                            "description": "The date to format."
+                        }
+                    },
+                    "required": [
+                        "format",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatNumber": {
+            "additionalProperties": false,
+            "description": "Formats a number with the specified grouping and decimal precision.",
+            "properties": {
+                "@call": {
+                    "const": "formatNumber"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "decimals": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
+                        },
+                        "grouping": {
+                            "$ref": "#/$defs/DynamicBooleanArg",
+                            "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "The number to format."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "formatString": {
+            "additionalProperties": false,
+            "description": "Performs string interpolation of data model values and other functions in the catalog functions list and returns the resulting string. The value string can contain interpolated expressions in the `${expression}` format. Supported expression types include: JSON Pointer paths to the data model (e.g., `${/absolute/path}` or `${relative/path}`), and renderer-side function calls (e.g., `${now()}`). Function arguments must be named (e.g., `${formatDate(value:${/currentDate}, format:'MM-dd')}`). To include a literal `${` sequence, escape it as `\\${`. An expression can also be a literal: a quoted string (`'text'` or `\"text\"`), a number (e.g., `-3.14`), `true` or `false`.",
+            "properties": {
+                "@call": {
+                    "const": "formatString"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "value": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The template: text with embedded `${expression}` parts, where an expression is a JSON Pointer path, a literal (quoted string, number, `true` or `false`) or a function call with named arguments. Expressions nest, and `\\${` is a literal `${`."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "length": {
+            "additionalProperties": false,
+            "description": "Checks string length constraints.",
+            "properties": {
+                "@call": {
+                    "const": "length"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "anyOf": [
+                        {
+                            "required": [
+                                "min"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "max"
+                            ]
+                        }
+                    ],
+                    "properties": {
+                        "max": {
+                            "description": "The maximum allowed length. Constraint: minimum 0.",
+                            "type": "integer"
+                        },
+                        "min": {
+                            "description": "The minimum allowed length. Constraint: minimum 0.",
+                            "type": "integer"
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The string whose length is checked."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "not": {
+            "additionalProperties": false,
+            "description": "Performs a logical NOT operation on a boolean value.",
+            "properties": {
+                "@call": {
+                    "const": "not"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "value": {
+                            "$ref": "#/$defs/DynamicBooleanArg",
+                            "description": "The boolean value to negate."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "numeric": {
+            "additionalProperties": false,
+            "description": "Checks numeric range constraints.",
+            "properties": {
+                "@call": {
+                    "const": "numeric"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "anyOf": [
+                        {
+                            "required": [
+                                "min"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "max"
+                            ]
+                        }
+                    ],
+                    "properties": {
+                        "max": {
+                            "description": "The maximum allowed value.",
+                            "type": "number"
+                        },
+                        "min": {
+                            "description": "The minimum allowed value.",
+                            "type": "number"
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "The number whose range is checked."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "openUrl": {
+            "additionalProperties": false,
+            "description": "Opens the specified URL in a browser or handler (requires user activation). This function has no return value.",
+            "properties": {
+                "@call": {
+                    "const": "openUrl"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "url": {
+                            "anyOf": [
+                                {
+                                    "format": "uri",
+                                    "type": "string"
+                                },
+                                {
+                                    "$ref": "#/$defs/DataBinding"
+                                }
+                            ],
+                            "description": "The URL to open."
+                        }
+                    },
+                    "required": [
+                        "url"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "void",
+            "type": "object"
+        },
+        "or": {
+            "additionalProperties": false,
+            "description": "Performs a logical OR operation on a list of boolean values.",
+            "properties": {
+                "@call": {
+                    "const": "or"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "values": {
+                            "description": "The list of boolean values to evaluate. Constraint: minItems 2.",
+                            "items": {
+                                "$ref": "#/$defs/DynamicBooleanArg"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "required": [
+                        "values"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "boolean",
+            "type": "object"
+        },
+        "pluralize": {
+            "additionalProperties": false,
+            "description": "Returns a localized string based on the Common Locale Data Repository (CLDR) plural category of the count (zero, one, two, few, many, other). Requires an 'other' fallback. For English, just use 'one' and 'other'.",
+            "properties": {
+                "@call": {
+                    "const": "pluralize"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "few": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'few' category (e.g., small groups in Slavic languages)."
+                        },
+                        "many": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'many' category (e.g., large groups in various languages)."
+                        },
+                        "one": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'one' category (e.g., 1 item)."
+                        },
+                        "other": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The default/fallback string (used for general plural cases)."
+                        },
+                        "two": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'two' category (used in Arabic, Welsh, etc.)."
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicNumberArg",
+                            "description": "The numeric value used to determine the plural category."
+                        },
+                        "zero": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "String for the 'zero' category (e.g., 0 items)."
+                        }
+                    },
+                    "required": [
+                        "value",
+                        "other"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "string",
+            "type": "object"
+        },
+        "regex": {
+            "additionalProperties": false,
+            "description": "Checks that the value matches a regular expression string.",
+            "properties": {
+                "@call": {
+                    "const": "regex"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "pattern": {
+                            "description": "The regular expression to search for in the value. Uses the A2UI regex dialect: a portable subset of ECMAScript pattern syntax in Unicode mode with no flags. Matching is case-sensitive, '.' excludes line terminators, and '^' and '$' match only at the ends of the value. Backreferences, lookbehind, named groups and '\\p{...}' are not allowed. Patterns longer than 256 code points or that could backtrack catastrophically are rejected.",
+                            "type": "string"
+                        },
+                        "value": {
+                            "$ref": "#/$defs/DynamicStringArg",
+                            "description": "The string to test against the pattern."
+                        }
+                    },
+                    "required": [
+                        "value",
+                        "pattern"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        },
+        "required": {
+            "additionalProperties": false,
+            "description": "Checks that the value is not null, undefined, or empty.",
+            "properties": {
+                "@call": {
+                    "const": "required"
+                },
+                "args": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "value": {
+                            "description": "The value to check."
+                        }
+                    },
+                    "required": [
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "@call",
+                "args"
+            ],
+            "returnType": "validationResult",
+            "type": "object"
+        }
+    },
+    "instructions": "Lay out with DsColumn and DsRow; group related content in DsCard holding one DsColumn. Exactly one component has the id root; other ids are snake_case names of letters, digits and underscores that say what the component is (email_field, submit_button). A container lists its children as an array of ids in content. Bind a value with {\"@path\": \"/form/email\"} (RFC 6901, leading slash) and send the data in updateDataModel; DsTextField writes back to the path bound to value, is editable only when value is a path, and needs a label. DsButton takes its label as a child DsText and its handler as onClick: {\"event\": {\"name\": \"submit\"}}. Use DsText for all text and DsIcon for icons; give a meaningful DsIcon an accessibility.label. Style with theme tokens, never literal colors: write {\"type\":\"color\",\"value\":\"primary\"} and {\"type\":\"typography\",\"value\":\"title\"}, not \"#6750A4\". Leave light and dark to the host, or call setThemeMode. Pick a component's preset look with its variant property (DsButton). Send a theme only in createSurface or with setTheme, never inside a component; animate only through the theme's motion section.",
+    "protocolVersion": "1.0",
+    "x-nonNormative": true
+}

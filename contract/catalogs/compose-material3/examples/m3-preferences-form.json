@@ -1,0 +1,331 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "preferences",
+            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "preferences",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "M3Column",
+                    "spacing": 12,
+                    "modifier": [
+                        {
+                            "type": "padding",
+                            "all": 16
+                        }
+                    ],
+                    "content": [
+                        "title",
+                        "name_label",
+                        "name_field",
+                        "email_label",
+                        "email_field",
+                        "digest_row",
+                        "consent_row",
+                        "volume_label",
+                        "volume_slider",
+                        "rule",
+                        "data_row",
+                        "actions"
+                    ]
+                },
+                {
+                    "id": "title",
+                    "component": "M3Text",
+                    "text": "Preferences",
+                    "style": {
+                        "type": "typography",
+                        "value": "titleLarge"
+                    }
+                },
+                {
+                    "id": "name_label",
+                    "component": "M3Text",
+                    "text": "Display name",
+                    "style": {
+                        "type": "typography",
+                        "value": "labelMedium"
+                    }
+                },
+                {
+                    "id": "name_field",
+                    "component": "M3TextField",
+                    "value": {
+                        "@path": "/prefs/name"
+                    },
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        }
+                    ]
+                },
+                {
+                    "id": "email_label",
+                    "component": "M3Text",
+                    "text": "Email",
+                    "style": {
+                        "type": "typography",
+                        "value": "labelMedium"
+                    }
+                },
+                {
+                    "id": "email_field",
+                    "component": "M3OutlinedTextField",
+                    "value": {
+                        "@path": "/prefs/email"
+                    },
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        }
+                    ]
+                },
+                {
+                    "id": "digest_row",
+                    "component": "M3Row",
+                    "spacing": 8,
+                    "verticalAlignment": "centerVertically",
+                    "content": [
+                        "digest_daily",
+                        "digest_daily_label",
+                        "digest_weekly",
+                        "digest_weekly_label"
+                    ]
+                },
+                {
+                    "id": "digest_daily",
+                    "component": "M3RadioButton",
+                    "selected": {
+                        "@path": "/prefs/isDaily"
+                    },
+                    "onClick": {
+                        "event": {
+                            "name": "choose_digest",
+                            "context": {
+                                "digest": "daily"
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "digest_daily_label",
+                    "component": "M3Text",
+                    "text": "Daily digest",
+                    "style": {
+                        "type": "typography",
+                        "value": "bodyMedium"
+                    }
+                },
+                {
+                    "id": "digest_weekly",
+                    "component": "M3RadioButton",
+                    "selected": {
+                        "@path": "/prefs/isWeekly"
+                    },
+                    "onClick": {
+                        "event": {
+                            "name": "choose_digest",
+                            "context": {
+                                "digest": "weekly"
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "digest_weekly_label",
+                    "component": "M3Text",
+                    "text": "Weekly digest",
+                    "style": {
+                        "type": "typography",
+                        "value": "bodyMedium"
+                    }
+                },
+                {
+                    "id": "consent_row",
+                    "component": "M3Row",
+                    "spacing": 8,
+                    "verticalAlignment": "centerVertically",
+                    "content": [
+                        "consent_check",
+                        "consent_label"
+                    ]
+                },
+                {
+                    "id": "consent_check",
+                    "component": "M3Checkbox",
+                    "value": {
+                        "@path": "/prefs/shareUsage"
+                    }
+                },
+                {
+                    "id": "consent_label",
+                    "component": "M3Text",
+                    "text": "Share anonymous usage data",
+                    "style": {
+                        "type": "typography",
+                        "value": "bodyMedium"
+                    }
+                },
+                {
+                    "id": "volume_label",
+                    "component": "M3Text",
+                    "text": "Notification volume",
+                    "style": {
+                        "type": "typography",
+                        "value": "labelMedium"
+                    }
+                },
+                {
+                    "id": "volume_slider",
+                    "component": "M3Slider",
+                    "value": {
+                        "@path": "/prefs/volume"
+                    },
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        }
+                    ]
+                },
+                {
+                    "id": "rule",
+                    "component": "M3Divider"
+                },
+                {
+                    "id": "data_row",
+                    "component": "M3Row",
+                    "spacing": 8,
+                    "content": [
+                        "export_button",
+                        "preview_button"
+                    ]
+                },
+                {
+                    "id": "actions",
+                    "component": "M3Row",
+                    "spacing": 8,
+                    "horizontalArrangement": "end",
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        }
+                    ],
+                    "content": [
+                        "reset_button",
+                        "save_button"
+                    ]
+                },
+                {
+                    "id": "reset_button",
+                    "component": "M3TextButton",
+                    "onClick": {
+                        "event": {
+                            "name": "reset_preferences"
+                        }
+                    },
+                    "content": [
+                        "reset_label"
+                    ]
+                },
+                {
+                    "id": "reset_label",
+                    "component": "M3Text",
+                    "text": "Reset"
+                },
+                {
+                    "id": "export_button",
+                    "component": "M3OutlinedButton",
+                    "onClick": {
+                        "event": {
+                            "name": "export_preferences"
+                        }
+                    },
+                    "content": [
+                        "export_label"
+                    ]
+                },
+                {
+                    "id": "export_label",
+                    "component": "M3Text",
+                    "text": "Export my data"
+                },
+                {
+                    "id": "preview_button",
+                    "component": "M3FilledTonalButton",
+                    "onClick": {
+                        "event": {
+                            "name": "preview_digest"
+                        }
+                    },
+                    "content": [
+                        "preview_label"
+                    ]
+                },
+                {
+                    "id": "preview_label",
+                    "component": "M3Text",
+                    "text": "Preview digest"
+                },
+                {
+                    "id": "save_button",
+                    "component": "M3ElevatedButton",
+                    "onClick": {
+                        "event": {
+                            "name": "save_preferences",
+                            "context": {
+                                "name": {
+                                    "@path": "/prefs/name"
+                                },
+                                "email": {
+                                    "@path": "/prefs/email"
+                                },
+                                "isDaily": {
+                                    "@path": "/prefs/isDaily"
+                                },
+                                "isWeekly": {
+                                    "@path": "/prefs/isWeekly"
+                                },
+                                "shareUsage": {
+                                    "@path": "/prefs/shareUsage"
+                                },
+                                "volume": {
+                                    "@path": "/prefs/volume"
+                                }
+                            }
+                        }
+                    },
+                    "content": [
+                        "save_label"
+                    ]
+                },
+                {
+                    "id": "save_label",
+                    "component": "M3Text",
+                    "text": "Save"
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "preferences",
+            "path": "/prefs",
+            "value": {
+                "name": "Ada Lovelace",
+                "email": "ada@example.com",
+                "isDaily": true,
+                "isWeekly": false,
+                "shareUsage": false,
+                "volume": 0.6
+            }
+        }
+    }
+]

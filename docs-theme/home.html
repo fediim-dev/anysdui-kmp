@@ -1,0 +1,12 @@
+{% extends "main.html" %}
+
+{% block hero %}
+  <section class="fd-hero">
+    <div class="md-grid md-typeset fd-hero__inner">
+      <img class="fd-hero__logo" src="{{ 'assets/brand/brickbot-pink.svg' | url }}" alt="AnySDUI Brickbot logo" width="96" height="96">
+      <p class="fd-hero__title">{{ config.site_name }}</p>
+      <p class="fd-hero__lede">{{ config.site_description }}</p>
+      <a class="fd-hero__button" href="{{ 'get-started/install/' | url }}">Get started</a>
+    </div>
+  </section>
+{% endblock %}

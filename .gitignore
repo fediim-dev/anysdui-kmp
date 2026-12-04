@@ -1,0 +1,56 @@
+*.iml
+.kotlin
+.gradle
+**/build/
+xcuserdata
+!src/**/build/
+local.properties
+.idea
+.DS_Store
+captures
+.externalNativeBuild
+.cxx
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+
+site/
+server/contract/
+bin/
+**/bin/
+data/*
+**/data/*
+!/data/models/
+.gradle-home/
+.claude/*
+# fediim-generated config is tracked (listed in fediim.lock); local state stays ignored.
+!.claude/agents/
+!.claude/hooks/
+!.claude/rules/
+!.claude/skills/
+!.claude/settings.json
+# Third-party skills installed locally, not part of fediim.lock.
+.claude/skills/langfuse/
+.claude/skills/playwright-cli/
+node_modules/
+package.json
+package-lock.json
+# The docs check's locked dev tooling is tracked (#351); every other package.json stays local.
+!tools/docs-check/package.json
+!tools/docs-check/package-lock.json
+tools/docs-media/test-results/
+# make docs-media symlinks the docs-check install here; the trailing-slash rule above skips a symlink.
+tools/docs-media/node_modules
+# The Figma plugin's locked build tooling is tracked too (#1301).
+!tools/figma-plugin/package.json
+!tools/figma-plugin/package-lock.json
+.playwright/
+.playwright-cli/
+# docker compose reads .env beside compose.yaml for interpolation; local values stay untracked (#996).
+# .dockerignore lists them too, so they stay out of the image build context.
+.env
+.env.*
+!.env.example

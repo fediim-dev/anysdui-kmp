@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "surf_themed",
+    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "DsText",
+        "text": "Themed surface"
+      }
+    ],
+    "metadata": {
+      "extensions": {
+        "anysdui_theme": {
+          "mode": "dark",
+          "colors": {
+            "primary": "#112233"
+          }
+        }
+      }
+    }
+  }
+}

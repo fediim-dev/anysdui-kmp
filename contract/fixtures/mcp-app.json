@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "surf_mcp_app",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/mcp/catalog.json",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "Column",
+        "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "children": [
+          "app",
+          "call",
+          "result"
+        ]
+      },
+      {
+        "id": "app",
+        "component": "McpApp",
+        "title": "Greeter",
+        "htmlContent": "<!doctype html><html><body><p id='out'>waiting</p><script>function s(m){parent.postMessage(JSON.stringify(m),'*')}addEventListener('message',function(e){var m=e.data;if(typeof m==='string'){try{m=JSON.parse(m)}catch(x){return}}if(!m||typeof m!=='object')return;if(m.id===1&&m.result){s({jsonrpc:'2.0',id:5,method:'tools/call',params:{name:'greet',arguments:{ready:true}}})}if(m.id===3&&m.error){s({jsonrpc:'2.0',id:4,method:'tools/call',params:{name:'greet',arguments:{denied:m.error.code}}})}if(m.method==='ui/notifications/tool-result'){document.getElementById('out').textContent=m.params.content[0].text}});s({jsonrpc:'2.0',id:1,method:'ui/initialize',params:{}});s({jsonrpc:'2.0',method:'ui/notifications/initialized',params:{}});s({jsonrpc:'2.0',id:2,method:'tools/call',params:{name:'greet',arguments:{who:'world'}}});s({jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'deleteAll',arguments:{}}})</script></body></html>",
+        "allowedTools": [
+          "greet"
+        ],
+        "data": {
+          "paths": {
+            "toolResult": "/greeting"
+          }
+        }
+      },
+      {
+        "id": "call",
+        "component": "Button",
+        "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "child": "call_label",
+        "action": {
+          "functionCall": {
+            "@call": "callMcpTool",
+            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/mcp/catalog.json",
+            "args": {
+              "name": "greet",
+              "arguments": {
+                "who": "world"
+              },
+              "targetDataPath": "/greeting"
+            }
+          }
+        }
+      },
+      {
+        "id": "call_label",
+        "component": "Text",
+        "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "text": "Call greet through the agent"
+      },
+      {
+        "id": "result",
+        "component": "Text",
+        "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "text": {
+          "@path": "/greeting"
+        }
+      }
+    ]
+  }
+}

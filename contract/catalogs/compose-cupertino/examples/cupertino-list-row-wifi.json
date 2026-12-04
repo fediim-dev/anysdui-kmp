@@ -1,0 +1,42 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "wifi_row",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "wifi_row",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoListRow",
+                    "title": "Wi-Fi",
+                    "subtitle": "Home network",
+                    "trailing": "toggle"
+                },
+                {
+                    "id": "toggle",
+                    "component": "CupertinoSwitch",
+                    "label": "Wi-Fi",
+                    "value": {
+                        "@path": "/settings/wifi"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "wifi_row",
+            "path": "/settings",
+            "value": {
+                "wifi": true
+            }
+        }
+    }
+]

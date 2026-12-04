@@ -1,0 +1,133 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "upload",
+            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "upload",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "M3OutlinedCard",
+                    "modifier": [
+                        {
+                            "type": "padding",
+                            "all": 16
+                        }
+                    ],
+                    "content": [
+                        "upload_column"
+                    ]
+                },
+                {
+                    "id": "upload_column",
+                    "component": "M3Column",
+                    "spacing": 8,
+                    "modifier": [
+                        {
+                            "type": "padding",
+                            "all": 16
+                        }
+                    ],
+                    "content": [
+                        "upload_header",
+                        "upload_bar",
+                        "upload_status"
+                    ]
+                },
+                {
+                    "id": "upload_header",
+                    "component": "M3Row",
+                    "spacing": 12,
+                    "verticalAlignment": "centerVertically",
+                    "content": [
+                        "upload_spinner",
+                        "upload_name",
+                        "upload_cancel"
+                    ]
+                },
+                {
+                    "id": "upload_spinner",
+                    "component": "M3CircularProgressIndicator"
+                },
+                {
+                    "id": "upload_name",
+                    "component": "M3Text",
+                    "text": {
+                        "@path": "/upload/fileName"
+                    },
+                    "style": {
+                        "type": "typography",
+                        "value": "titleMedium"
+                    }
+                },
+                {
+                    "id": "upload_cancel",
+                    "component": "M3IconButton",
+                    "onClick": {
+                        "event": {
+                            "name": "cancel_upload",
+                            "context": {
+                                "uploadId": {
+                                    "@path": "/upload/id"
+                                }
+                            }
+                        }
+                    },
+                    "content": [
+                        "upload_cancel_icon"
+                    ]
+                },
+                {
+                    "id": "upload_cancel_icon",
+                    "component": "M3Icon",
+                    "image": {
+                        "type": "icon",
+                        "value": "close"
+                    }
+                },
+                {
+                    "id": "upload_bar",
+                    "component": "M3LinearProgressIndicator",
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        }
+                    ]
+                },
+                {
+                    "id": "upload_status",
+                    "component": "M3Text",
+                    "text": {
+                        "@path": "/upload/status"
+                    },
+                    "style": {
+                        "type": "typography",
+                        "value": "bodySmall"
+                    },
+                    "color": {
+                        "type": "color",
+                        "value": "onSurfaceVariant"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "upload",
+            "path": "/upload",
+            "value": {
+                "id": "u_19",
+                "fileName": "quarterly-report.pdf",
+                "status": "Uploading to the team drive"
+            }
+        }
+    }
+]

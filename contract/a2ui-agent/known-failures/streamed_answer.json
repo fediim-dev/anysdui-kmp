@@ -1,0 +1,26 @@
+{
+  "test_answer_keeps_text_and_surfaces_in_the_order_written": {
+    "issue": 820,
+    "reason": "standing deviation: the SDK has no StreamedAnswer (upstream agent_renderer_app); RFC-0008 has no renderer processor (AD-6)"
+  },
+  "test_answer_reads_past_a_rejected_block": {
+    "issue": 820,
+    "reason": "standing deviation: the SDK has no StreamedAnswer (upstream agent_renderer_app); RFC-0008 has no renderer processor (AD-6)"
+  },
+  "test_answer_keeps_a_surface_its_rejected_block_created_first": {
+    "issue": 820,
+    "reason": "standing deviation: the SDK has no StreamedAnswer (upstream agent_renderer_app); RFC-0008 has no renderer processor (AD-6)"
+  },
+  "test_answer_drops_a_surface_it_deletes": {
+    "issue": 820,
+    "reason": "standing deviation: the SDK has no StreamedAnswer (upstream agent_renderer_app); RFC-0008 has no renderer processor (AD-6)"
+  },
+  "test_answer_ends_with_an_error_part_for_a_block_still_open": {
+    "issue": 820,
+    "reason": "standing deviation: the SDK has no StreamedAnswer (upstream agent_renderer_app); RFC-0008 has no renderer processor (AD-6)"
+  },
+  "test_answer_rejects_a_renderer_with_other_catalogs": {
+    "issue": 820,
+    "reason": "standing deviation: the SDK has no StreamedAnswer (upstream agent_renderer_app); RFC-0008 has no renderer processor (AD-6)"
+  }
+}

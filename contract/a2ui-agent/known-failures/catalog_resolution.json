@@ -1,0 +1,6 @@
+{
+  "test_capabilities_without_the_catalogs_version_are_invalid": {
+    "issue": 820,
+    "reason": "standing deviation, to be stated in RFC-0008: the case expects ValidationError; capabilities are refused where they are read, by A2uiRendererCapabilities.fromJson, as A2uiCatalogException, and createProcessor takes capabilities that are already read"
+  }
+}

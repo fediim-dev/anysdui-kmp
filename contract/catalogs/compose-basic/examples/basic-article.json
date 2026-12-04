@@ -1,0 +1,109 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "article",
+            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "article",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Column",
+                    "children": [
+                        "header",
+                        "rule",
+                        "hero",
+                        "body_card",
+                        "tags"
+                    ]
+                },
+                {
+                    "id": "header",
+                    "component": "Row",
+                    "align": "center",
+                    "children": [
+                        "header_icon",
+                        "title"
+                    ]
+                },
+                {
+                    "id": "header_icon",
+                    "component": "Icon",
+                    "name": "info"
+                },
+                {
+                    "id": "title",
+                    "component": "Text",
+                    "text": {
+                        "@path": "/article/title"
+                    }
+                },
+                {
+                    "id": "rule",
+                    "component": "Divider"
+                },
+                {
+                    "id": "hero",
+                    "component": "Image",
+                    "url": {
+                        "@path": "/article/heroUrl"
+                    },
+                    "description": "A mountain lake at sunrise",
+                    "variant": "header"
+                },
+                {
+                    "id": "body_card",
+                    "component": "Card",
+                    "child": "body"
+                },
+                {
+                    "id": "body",
+                    "component": "Text",
+                    "text": "Plain text with **strong** and *emphasised* words.",
+                    "variant": "body"
+                },
+                {
+                    "id": "tags",
+                    "component": "List",
+                    "direction": "horizontal",
+                    "children": {
+                        "componentId": "tag",
+                        "path": "/article/tags"
+                    }
+                },
+                {
+                    "id": "tag",
+                    "component": "Text",
+                    "text": {
+                        "@path": "label"
+                    },
+                    "variant": "caption"
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "article",
+            "path": "/article",
+            "value": {
+                "title": "Weekend hikes",
+                "heroUrl": "https://example.com/images/hero.png",
+                "tags": [
+                    {
+                        "label": "outdoors"
+                    },
+                    {
+                        "label": "travel"
+                    }
+                ]
+            }
+        }
+    }
+]

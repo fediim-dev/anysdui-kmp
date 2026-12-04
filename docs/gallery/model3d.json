@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "gallery_model3d",
+    "catalogId": "urn:anysdui:compose-3d:1.0.0",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "Model3D",
+        "src": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/5bad5aaa0bbb5d0f9cdc934e626f27d0df1e79b8/Models/Box/glTF-Binary/Box.glb",
+        "alt": "Box sample model (Cesium, CC-BY 4.0)",
+        "onTap": {
+          "event": {
+            "name": "model_tapped"
+          }
+        },
+        "onLoadError": {
+          "event": {
+            "name": "model_load_failed"
+          }
+        },
+        "modifier": [
+          {
+            "type": "fillMaxWidth"
+          },
+          {
+            "type": "size",
+            "height": 320
+          }
+        ]
+      }
+    ]
+  }
+}

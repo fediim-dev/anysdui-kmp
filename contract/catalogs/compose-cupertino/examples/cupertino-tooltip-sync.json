@@ -1,0 +1,51 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "sync_tip",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "sync_tip",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoTooltipBox",
+                    "label": "About syncing",
+                    "tooltip": "tip",
+                    "content": "sync"
+                },
+                {
+                    "id": "tip",
+                    "component": "CupertinoTooltip",
+                    "title": "Sync",
+                    "text": "Keeps your files up to date on every device.",
+                    "action": "learn"
+                },
+                {
+                    "id": "learn",
+                    "component": "CupertinoButton",
+                    "label": "Learn more",
+                    "onClick": {
+                        "event": {
+                            "name": "learn_more"
+                        }
+                    }
+                },
+                {
+                    "id": "sync",
+                    "component": "CupertinoButton",
+                    "label": "Sync now",
+                    "onClick": {
+                        "event": {
+                            "name": "sync_tapped"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "error": {
+    "code": "MALFORMED_FRAME",
+    "message": "callRendererFunction missing required 'callFunction'",
+    "functionCallId": "fc_2"
+  }
+}

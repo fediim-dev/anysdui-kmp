@@ -1,0 +1,28 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <anysdui-kmp:anysdui-compose-charts>
+final object dev.fediim.anysdui.compose.charts.anysdui.generated/ComposeChartsRenderer : dev.fediim.anysdui.runtime/CatalogRenderer { // dev.fediim.anysdui.compose.charts.anysdui.generated/ComposeChartsRenderer|null[0]
+    final val catalogId // dev.fediim.anysdui.compose.charts.anysdui.generated/ComposeChartsRenderer.catalogId|{}catalogId[0]
+        final fun <get-catalogId>(): kotlin/String // dev.fediim.anysdui.compose.charts.anysdui.generated/ComposeChartsRenderer.catalogId.<get-catalogId>|<get-catalogId>(){}[0]
+    final val supportedComponentNames // dev.fediim.anysdui.compose.charts.anysdui.generated/ComposeChartsRenderer.supportedComponentNames|{}supportedComponentNames[0]
+        final fun <get-supportedComponentNames>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.compose.charts.anysdui.generated/ComposeChartsRenderer.supportedComponentNames.<get-supportedComponentNames>|<get-supportedComponentNames>(){}[0]
+
+    final fun Render(dev.fediim.anysdui.validation/ComponentNode, dev.fediim.anysdui.runtime/RenderScope, androidx.compose.runtime/Composer?, kotlin/Int) // dev.fediim.anysdui.compose.charts.anysdui.generated/ComposeChartsRenderer.Render|Render(dev.fediim.anysdui.validation.ComponentNode;dev.fediim.anysdui.runtime.RenderScope;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+}
+
+final object dev.fediim.anysdui.compose.charts/ComposeChartsCatalog // dev.fediim.anysdui.compose.charts/ComposeChartsCatalog|null[0]
+
+final val dev.fediim.anysdui.compose.charts.anysdui.generated/dev_fediim_anysdui_compose_charts_anysdui_generated_ComposeChartsRenderer$stableprop // dev.fediim.anysdui.compose.charts.anysdui.generated/dev_fediim_anysdui_compose_charts_anysdui_generated_ComposeChartsRenderer$stableprop|#static{}dev_fediim_anysdui_compose_charts_anysdui_generated_ComposeChartsRenderer$stableprop[0]
+final val dev.fediim.anysdui.compose.charts/dev_fediim_anysdui_compose_charts_ComposeChartsCatalog$stableprop // dev.fediim.anysdui.compose.charts/dev_fediim_anysdui_compose_charts_ComposeChartsCatalog$stableprop|#static{}dev_fediim_anysdui_compose_charts_ComposeChartsCatalog$stableprop[0]
+
+final fun dev.fediim.anysdui.compose.charts.anysdui.generated/dev_fediim_anysdui_compose_charts_anysdui_generated_ComposeChartsRenderer$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.charts.anysdui.generated/dev_fediim_anysdui_compose_charts_anysdui_generated_ComposeChartsRenderer$stableprop_getter|dev_fediim_anysdui_compose_charts_anysdui_generated_ComposeChartsRenderer$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.charts/BarChart(kotlinx.serialization.json/JsonElement?, kotlinx.serialization.json/JsonElement?, kotlin/String, kotlin/Boolean, kotlin/Function0<kotlin/Unit>?, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.fediim.anysdui.compose.charts/BarChart|BarChart(kotlinx.serialization.json.JsonElement?;kotlinx.serialization.json.JsonElement?;kotlin.String;kotlin.Boolean;kotlin.Function0<kotlin.Unit>?;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.fediim.anysdui.compose.charts/LineChart(kotlinx.serialization.json/JsonElement?, kotlinx.serialization.json/JsonElement?, kotlin/String, kotlin/Function0<kotlin/Unit>?, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.fediim.anysdui.compose.charts/LineChart|LineChart(kotlinx.serialization.json.JsonElement?;kotlinx.serialization.json.JsonElement?;kotlin.String;kotlin.Function0<kotlin.Unit>?;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.fediim.anysdui.compose.charts/PieChart(kotlinx.serialization.json/JsonElement?, kotlin/String, kotlin/Boolean, kotlin/Function0<kotlin/Unit>?, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.fediim.anysdui.compose.charts/PieChart|PieChart(kotlinx.serialization.json.JsonElement?;kotlin.String;kotlin.Boolean;kotlin.Function0<kotlin.Unit>?;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.fediim.anysdui.compose.charts/Sparkline(kotlinx.serialization.json/JsonElement?, kotlin/String, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.fediim.anysdui.compose.charts/Sparkline|Sparkline(kotlinx.serialization.json.JsonElement?;kotlin.String;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.fediim.anysdui.compose.charts/dev_fediim_anysdui_compose_charts_ComposeChartsCatalog$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.charts/dev_fediim_anysdui_compose_charts_ComposeChartsCatalog$stableprop_getter|dev_fediim_anysdui_compose_charts_ComposeChartsCatalog$stableprop_getter(){}[0]

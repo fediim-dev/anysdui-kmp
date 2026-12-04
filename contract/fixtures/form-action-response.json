@@ -1,0 +1,22 @@
+[
+  {
+    "version": "1.0",
+    "action": {
+      "name": "submitForm",
+      "surfaceId": "surf_profile",
+      "sourceComponentId": "btn_submit",
+      "timestamp": "2026-07-13T15:20:00Z",
+      "context": {
+        "input_field": "Ada"
+      }
+    }
+  },
+  {
+    "version": "1.0",
+    "updateDataModel": {
+      "surfaceId": "surf_profile",
+      "path": "/form/status",
+      "value": "Submitted"
+    }
+  }
+]

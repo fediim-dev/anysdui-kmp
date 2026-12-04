@@ -1,0 +1,80 @@
+name: a2ui-drift
+
+# Weekly check that the vendored A2UI v1.0 pin (contract/a2ui/, contract/a2ui-conformance/)
+# still matches upstream, and whether upstream has moved past it. On upstream change it
+# opens, or updates, one issue titled "A2UI upstream drift". It never changes the repository.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+
+      - name: Self-test the drift checker
+        run: node tools/check-a2ui-drift.mjs --self-test
+
+      - name: Check vendored files against the pin
+        run: node tools/check-a2ui-drift.mjs
+
+      - name: Compare the pin with upstream main
+        id: drift
+        run: |
+          set +e
+          node tools/check-a2ui-drift.mjs --upstream --ref main --summary-file drift.md
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 1 means drift found (handled below); 2 means upstream could not be read.
+          if [ "$code" -ge 2 ]; then exit "$code"; fi
+          exit 0
+
+      - name: Open or update the drift issue
+        if: steps.drift.outputs.code == '1'
+        run: |
+          {
+            echo "## Goal"
+            echo "Decide whether to re-vendor the pinned A2UI v1.0 (contract/a2ui/PROVENANCE.md), now that upstream main has changed watched paths since the pin."
+            echo
+            echo "Changed watched directories (pin -> main tree SHA):"
+            echo
+            cat drift.md
+            echo
+            echo "## Tasks"
+            echo "- [ ] Review the upstream changes under each changed directory."
+            echo "- [ ] Either re-vendor at a new commit (follow contract/a2ui/PROVENANCE.md, Re-vendoring) or record why the pin stays."
+            echo
+            echo "## Definition of Done / Acceptance Criteria"
+            echo "- [ ] \`node tools/check-a2ui-drift.mjs\` reports no drift for the chosen pin."
+            echo "- [ ] \`./gradlew :anysdui-runtime:jvmTest --tests \"*A2uiUpstreamConformanceTest*\"\` passes with known-failures.json reconciled."
+            echo
+            echo "## Priority"
+            echo "P2"
+            echo
+            echo "## Related (optional)"
+            echo "- Opened by .github/workflows/a2ui-drift.yml."
+          } > body.md
+          gh label create "priority:P2" > /dev/null 2>&1 || true
+          NUM=$(gh issue list --state open --author "app/github-actions" --search "A2UI upstream drift in:title" --json number,title \
+            --jq '.[] | select(.title == "A2UI upstream drift") | .number' | head -n1)
+          if [ -n "$NUM" ]; then
+            gh issue edit "$NUM" --body-file body.md
+          else
+            gh issue create --title "A2UI upstream drift" --body-file body.md --label "priority:P2"
+          fi

@@ -1,0 +1,219 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <anysdui-kmp:anysdui-annotations>
+open annotation class dev.fediim.anysdui.annotations/SduiAction : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiAction|null[0]
+    constructor <init>(kotlin/String = ...) // dev.fediim.anysdui.annotations/SduiAction.<init>|<init>(kotlin.String){}[0]
+
+    final val name // dev.fediim.anysdui.annotations/SduiAction.name|{}name[0]
+        final fun <get-name>(): kotlin/String // dev.fediim.anysdui.annotations/SduiAction.name.<get-name>|<get-name>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiCatalog : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiCatalog|null[0]
+    constructor <init>(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ...) // dev.fediim.anysdui.annotations/SduiCatalog.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
+
+    final val catalogId // dev.fediim.anysdui.annotations/SduiCatalog.catalogId|{}catalogId[0]
+        final fun <get-catalogId>(): kotlin/String // dev.fediim.anysdui.annotations/SduiCatalog.catalogId.<get-catalogId>|<get-catalogId>(){}[0]
+    final val description // dev.fediim.anysdui.annotations/SduiCatalog.description|{}description[0]
+        final fun <get-description>(): kotlin/String // dev.fediim.anysdui.annotations/SduiCatalog.description.<get-description>|<get-description>(){}[0]
+    final val instructions // dev.fediim.anysdui.annotations/SduiCatalog.instructions|{}instructions[0]
+        final fun <get-instructions>(): kotlin/String // dev.fediim.anysdui.annotations/SduiCatalog.instructions.<get-instructions>|<get-instructions>(){}[0]
+    final val title // dev.fediim.anysdui.annotations/SduiCatalog.title|{}title[0]
+        final fun <get-title>(): kotlin/String // dev.fediim.anysdui.annotations/SduiCatalog.title.<get-title>|<get-title>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiCheckable : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiCheckable|null[0]
+    constructor <init>() // dev.fediim.anysdui.annotations/SduiCheckable.<init>|<init>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiChild : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiChild|null[0]
+    constructor <init>() // dev.fediim.anysdui.annotations/SduiChild.<init>|<init>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiChildren : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiChildren|null[0]
+    constructor <init>() // dev.fediim.anysdui.annotations/SduiChildren.<init>|<init>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiComponent : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiComponent|null[0]
+    constructor <init>(kotlin/String = ...) // dev.fediim.anysdui.annotations/SduiComponent.<init>|<init>(kotlin.String){}[0]
+
+    final val name // dev.fediim.anysdui.annotations/SduiComponent.name|{}name[0]
+        final fun <get-name>(): kotlin/String // dev.fediim.anysdui.annotations/SduiComponent.name.<get-name>|<get-name>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiDefault : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiDefault|null[0]
+    constructor <init>(kotlin/String) // dev.fediim.anysdui.annotations/SduiDefault.<init>|<init>(kotlin.String){}[0]
+
+    final val expression // dev.fediim.anysdui.annotations/SduiDefault.expression|{}expression[0]
+        final fun <get-expression>(): kotlin/String // dev.fediim.anysdui.annotations/SduiDefault.expression.<get-expression>|<get-expression>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiExample : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiExample|null[0]
+    constructor <init>(kotlin/String, kotlin/String) // dev.fediim.anysdui.annotations/SduiExample.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val json // dev.fediim.anysdui.annotations/SduiExample.json|{}json[0]
+        final fun <get-json>(): kotlin/String // dev.fediim.anysdui.annotations/SduiExample.json.<get-json>|<get-json>(){}[0]
+    final val name // dev.fediim.anysdui.annotations/SduiExample.name|{}name[0]
+        final fun <get-name>(): kotlin/String // dev.fediim.anysdui.annotations/SduiExample.name.<get-name>|<get-name>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiIgnore : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiIgnore|null[0]
+    constructor <init>() // dev.fediim.anysdui.annotations/SduiIgnore.<init>|<init>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiPreferred : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiPreferred|null[0]
+    constructor <init>() // dev.fediim.anysdui.annotations/SduiPreferred.<init>|<init>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiReadyWhenResolved : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiReadyWhenResolved|null[0]
+    constructor <init>() // dev.fediim.anysdui.annotations/SduiReadyWhenResolved.<init>|<init>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiRes : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiRes|null[0]
+    constructor <init>(dev.fediim.anysdui.annotations/ResType) // dev.fediim.anysdui.annotations/SduiRes.<init>|<init>(dev.fediim.anysdui.annotations.ResType){}[0]
+
+    final val type // dev.fediim.anysdui.annotations/SduiRes.type|{}type[0]
+        final fun <get-type>(): dev.fediim.anysdui.annotations/ResType // dev.fediim.anysdui.annotations/SduiRes.type.<get-type>|<get-type>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiSchema : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiSchema|null[0]
+    constructor <init>(kotlin/String) // dev.fediim.anysdui.annotations/SduiSchema.<init>|<init>(kotlin.String){}[0]
+
+    final val json // dev.fediim.anysdui.annotations/SduiSchema.json|{}json[0]
+        final fun <get-json>(): kotlin/String // dev.fediim.anysdui.annotations/SduiSchema.json.<get-json>|<get-json>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiTheme : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiTheme|null[0]
+    constructor <init>(dev.fediim.anysdui.annotations/ResType) // dev.fediim.anysdui.annotations/SduiTheme.<init>|<init>(dev.fediim.anysdui.annotations.ResType){}[0]
+
+    final val type // dev.fediim.anysdui.annotations/SduiTheme.type|{}type[0]
+        final fun <get-type>(): dev.fediim.anysdui.annotations/ResType // dev.fediim.anysdui.annotations/SduiTheme.type.<get-type>|<get-type>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiUsage : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiUsage|null[0]
+    constructor <init>(kotlin/String) // dev.fediim.anysdui.annotations/SduiUsage.<init>|<init>(kotlin.String){}[0]
+
+    final val text // dev.fediim.anysdui.annotations/SduiUsage.text|{}text[0]
+        final fun <get-text>(): kotlin/String // dev.fediim.anysdui.annotations/SduiUsage.text.<get-text>|<get-text>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiUserGesture : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiUserGesture|null[0]
+    constructor <init>() // dev.fediim.anysdui.annotations/SduiUserGesture.<init>|<init>(){}[0]
+}
+
+final enum class dev.fediim.anysdui.annotations/ResType : kotlin/Enum<dev.fediim.anysdui.annotations/ResType> { // dev.fediim.anysdui.annotations/ResType|null[0]
+    enum entry COLOR // dev.fediim.anysdui.annotations/ResType.COLOR|null[0]
+    enum entry ICON // dev.fediim.anysdui.annotations/ResType.ICON|null[0]
+    enum entry SHAPE // dev.fediim.anysdui.annotations/ResType.SHAPE|null[0]
+    enum entry STRING // dev.fediim.anysdui.annotations/ResType.STRING|null[0]
+    enum entry TYPOGRAPHY // dev.fediim.anysdui.annotations/ResType.TYPOGRAPHY|null[0]
+
+    final val entries // dev.fediim.anysdui.annotations/ResType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.annotations/ResType> // dev.fediim.anysdui.annotations/ResType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.annotations/ResType // dev.fediim.anysdui.annotations/ResType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.annotations/ResType> // dev.fediim.anysdui.annotations/ResType.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.annotations/SduiAlignment : kotlin/Enum<dev.fediim.anysdui.annotations/SduiAlignment> { // dev.fediim.anysdui.annotations/SduiAlignment|null[0]
+    enum entry BottomCenter // dev.fediim.anysdui.annotations/SduiAlignment.BottomCenter|null[0]
+    enum entry BottomEnd // dev.fediim.anysdui.annotations/SduiAlignment.BottomEnd|null[0]
+    enum entry BottomStart // dev.fediim.anysdui.annotations/SduiAlignment.BottomStart|null[0]
+    enum entry Center // dev.fediim.anysdui.annotations/SduiAlignment.Center|null[0]
+    enum entry CenterEnd // dev.fediim.anysdui.annotations/SduiAlignment.CenterEnd|null[0]
+    enum entry CenterStart // dev.fediim.anysdui.annotations/SduiAlignment.CenterStart|null[0]
+    enum entry TopCenter // dev.fediim.anysdui.annotations/SduiAlignment.TopCenter|null[0]
+    enum entry TopEnd // dev.fediim.anysdui.annotations/SduiAlignment.TopEnd|null[0]
+    enum entry TopStart // dev.fediim.anysdui.annotations/SduiAlignment.TopStart|null[0]
+
+    final val entries // dev.fediim.anysdui.annotations/SduiAlignment.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.annotations/SduiAlignment> // dev.fediim.anysdui.annotations/SduiAlignment.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.annotations/SduiAlignment // dev.fediim.anysdui.annotations/SduiAlignment.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.annotations/SduiAlignment> // dev.fediim.anysdui.annotations/SduiAlignment.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.annotations/SduiHorizontalAlignment : kotlin/Enum<dev.fediim.anysdui.annotations/SduiHorizontalAlignment> { // dev.fediim.anysdui.annotations/SduiHorizontalAlignment|null[0]
+    enum entry CenterHorizontally // dev.fediim.anysdui.annotations/SduiHorizontalAlignment.CenterHorizontally|null[0]
+    enum entry End // dev.fediim.anysdui.annotations/SduiHorizontalAlignment.End|null[0]
+    enum entry Start // dev.fediim.anysdui.annotations/SduiHorizontalAlignment.Start|null[0]
+
+    final val entries // dev.fediim.anysdui.annotations/SduiHorizontalAlignment.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.annotations/SduiHorizontalAlignment> // dev.fediim.anysdui.annotations/SduiHorizontalAlignment.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.annotations/SduiHorizontalAlignment // dev.fediim.anysdui.annotations/SduiHorizontalAlignment.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.annotations/SduiHorizontalAlignment> // dev.fediim.anysdui.annotations/SduiHorizontalAlignment.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.annotations/SduiHorizontalArrangement : kotlin/Enum<dev.fediim.anysdui.annotations/SduiHorizontalArrangement> { // dev.fediim.anysdui.annotations/SduiHorizontalArrangement|null[0]
+    enum entry Center // dev.fediim.anysdui.annotations/SduiHorizontalArrangement.Center|null[0]
+    enum entry End // dev.fediim.anysdui.annotations/SduiHorizontalArrangement.End|null[0]
+    enum entry SpaceAround // dev.fediim.anysdui.annotations/SduiHorizontalArrangement.SpaceAround|null[0]
+    enum entry SpaceBetween // dev.fediim.anysdui.annotations/SduiHorizontalArrangement.SpaceBetween|null[0]
+    enum entry SpaceEvenly // dev.fediim.anysdui.annotations/SduiHorizontalArrangement.SpaceEvenly|null[0]
+    enum entry Start // dev.fediim.anysdui.annotations/SduiHorizontalArrangement.Start|null[0]
+
+    final val entries // dev.fediim.anysdui.annotations/SduiHorizontalArrangement.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.annotations/SduiHorizontalArrangement> // dev.fediim.anysdui.annotations/SduiHorizontalArrangement.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.annotations/SduiHorizontalArrangement // dev.fediim.anysdui.annotations/SduiHorizontalArrangement.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.annotations/SduiHorizontalArrangement> // dev.fediim.anysdui.annotations/SduiHorizontalArrangement.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.annotations/SduiTextAlign : kotlin/Enum<dev.fediim.anysdui.annotations/SduiTextAlign> { // dev.fediim.anysdui.annotations/SduiTextAlign|null[0]
+    enum entry Center // dev.fediim.anysdui.annotations/SduiTextAlign.Center|null[0]
+    enum entry End // dev.fediim.anysdui.annotations/SduiTextAlign.End|null[0]
+    enum entry Justify // dev.fediim.anysdui.annotations/SduiTextAlign.Justify|null[0]
+    enum entry Left // dev.fediim.anysdui.annotations/SduiTextAlign.Left|null[0]
+    enum entry Right // dev.fediim.anysdui.annotations/SduiTextAlign.Right|null[0]
+    enum entry Start // dev.fediim.anysdui.annotations/SduiTextAlign.Start|null[0]
+
+    final val entries // dev.fediim.anysdui.annotations/SduiTextAlign.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.annotations/SduiTextAlign> // dev.fediim.anysdui.annotations/SduiTextAlign.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.annotations/SduiTextAlign // dev.fediim.anysdui.annotations/SduiTextAlign.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.annotations/SduiTextAlign> // dev.fediim.anysdui.annotations/SduiTextAlign.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.annotations/SduiTextOverflow : kotlin/Enum<dev.fediim.anysdui.annotations/SduiTextOverflow> { // dev.fediim.anysdui.annotations/SduiTextOverflow|null[0]
+    enum entry Clip // dev.fediim.anysdui.annotations/SduiTextOverflow.Clip|null[0]
+    enum entry Ellipsis // dev.fediim.anysdui.annotations/SduiTextOverflow.Ellipsis|null[0]
+    enum entry Visible // dev.fediim.anysdui.annotations/SduiTextOverflow.Visible|null[0]
+
+    final val entries // dev.fediim.anysdui.annotations/SduiTextOverflow.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.annotations/SduiTextOverflow> // dev.fediim.anysdui.annotations/SduiTextOverflow.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.annotations/SduiTextOverflow // dev.fediim.anysdui.annotations/SduiTextOverflow.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.annotations/SduiTextOverflow> // dev.fediim.anysdui.annotations/SduiTextOverflow.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.annotations/SduiVerticalAlignment : kotlin/Enum<dev.fediim.anysdui.annotations/SduiVerticalAlignment> { // dev.fediim.anysdui.annotations/SduiVerticalAlignment|null[0]
+    enum entry Bottom // dev.fediim.anysdui.annotations/SduiVerticalAlignment.Bottom|null[0]
+    enum entry CenterVertically // dev.fediim.anysdui.annotations/SduiVerticalAlignment.CenterVertically|null[0]
+    enum entry Top // dev.fediim.anysdui.annotations/SduiVerticalAlignment.Top|null[0]
+
+    final val entries // dev.fediim.anysdui.annotations/SduiVerticalAlignment.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.annotations/SduiVerticalAlignment> // dev.fediim.anysdui.annotations/SduiVerticalAlignment.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.annotations/SduiVerticalAlignment // dev.fediim.anysdui.annotations/SduiVerticalAlignment.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.annotations/SduiVerticalAlignment> // dev.fediim.anysdui.annotations/SduiVerticalAlignment.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.annotations/SduiVerticalArrangement : kotlin/Enum<dev.fediim.anysdui.annotations/SduiVerticalArrangement> { // dev.fediim.anysdui.annotations/SduiVerticalArrangement|null[0]
+    enum entry Bottom // dev.fediim.anysdui.annotations/SduiVerticalArrangement.Bottom|null[0]
+    enum entry Center // dev.fediim.anysdui.annotations/SduiVerticalArrangement.Center|null[0]
+    enum entry SpaceAround // dev.fediim.anysdui.annotations/SduiVerticalArrangement.SpaceAround|null[0]
+    enum entry SpaceBetween // dev.fediim.anysdui.annotations/SduiVerticalArrangement.SpaceBetween|null[0]
+    enum entry SpaceEvenly // dev.fediim.anysdui.annotations/SduiVerticalArrangement.SpaceEvenly|null[0]
+    enum entry Top // dev.fediim.anysdui.annotations/SduiVerticalArrangement.Top|null[0]
+
+    final val entries // dev.fediim.anysdui.annotations/SduiVerticalArrangement.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.annotations/SduiVerticalArrangement> // dev.fediim.anysdui.annotations/SduiVerticalArrangement.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.annotations/SduiVerticalArrangement // dev.fediim.anysdui.annotations/SduiVerticalArrangement.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.annotations/SduiVerticalArrangement> // dev.fediim.anysdui.annotations/SduiVerticalArrangement.values|values#static(){}[0]
+}

@@ -1,0 +1,13 @@
+{
+  "color": {
+    "$type": "color",
+    "brand": {
+      "blue": { "$value": { "colorSpace": "srgb", "components": [0.5, 0.7, 1], "hex": "#80B3FF" } },
+      "ink": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.9 } }
+    },
+    "primary": { "$value": "{color.brand.blue}" },
+    "accent": { "$value": "{color.primary}" },
+    "onPrimary": { "$value": "{color.brand.ink}" }
+  },
+  "space": { "$type": "dimension", "md": { "$value": { "value": 12, "unit": "px" } } }
+}

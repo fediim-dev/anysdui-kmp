@@ -1,0 +1,114 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "confirm_delete",
+            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "confirm_delete",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Card",
+                    "child": "body"
+                },
+                {
+                    "id": "body",
+                    "component": "Column",
+                    "children": [
+                        "heading",
+                        "question",
+                        "choices"
+                    ]
+                },
+                {
+                    "id": "heading",
+                    "component": "Row",
+                    "align": "center",
+                    "children": [
+                        "heading_icon",
+                        "heading_text"
+                    ]
+                },
+                {
+                    "id": "heading_icon",
+                    "component": "Icon",
+                    "name": "warning"
+                },
+                {
+                    "id": "heading_text",
+                    "component": "Text",
+                    "text": "**Delete this project?**"
+                },
+                {
+                    "id": "question",
+                    "component": "Text",
+                    "text": {
+                        "@path": "/project/summary"
+                    }
+                },
+                {
+                    "id": "choices",
+                    "component": "Row",
+                    "justify": "end",
+                    "children": [
+                        "cancel",
+                        "confirm"
+                    ]
+                },
+                {
+                    "id": "confirm",
+                    "component": "Button",
+                    "child": "confirm_label",
+                    "variant": "primary",
+                    "action": {
+                        "event": {
+                            "name": "confirm_delete",
+                            "context": {
+                                "projectId": {
+                                    "@path": "/project/id"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "confirm_label",
+                    "component": "Text",
+                    "text": "Delete"
+                },
+                {
+                    "id": "cancel",
+                    "component": "Button",
+                    "child": "cancel_label",
+                    "variant": "borderless",
+                    "action": {
+                        "event": {
+                            "name": "cancel_delete"
+                        }
+                    }
+                },
+                {
+                    "id": "cancel_label",
+                    "component": "Text",
+                    "text": "Keep it"
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "confirm_delete",
+            "path": "/project",
+            "value": {
+                "id": "p_42",
+                "summary": "Atlas and its 12 files will be removed. This cannot be undone."
+            }
+        }
+    }
+]

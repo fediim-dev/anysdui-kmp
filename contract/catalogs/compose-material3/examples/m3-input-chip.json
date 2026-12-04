@@ -1,0 +1,36 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "recipients",
+            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "recipients",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "M3InputChip",
+                    "selected": true,
+                    "onClick": {
+                        "event": {
+                            "name": "remove_recipient",
+                            "context": {
+                                "id": "ada"
+                            }
+                        }
+                    },
+                    "label": "label"
+                },
+                {
+                    "id": "label",
+                    "component": "M3Text",
+                    "text": "Ada"
+                }
+            ]
+        }
+    }
+]

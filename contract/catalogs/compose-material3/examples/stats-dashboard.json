@@ -1,0 +1,161 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "stats_dashboard",
+            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "stats_dashboard",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "M3Column",
+                    "spacing": 16,
+                    "modifier": [
+                        {
+                            "type": "padding",
+                            "all": 16
+                        }
+                    ],
+                    "content": [
+                        "dashboard_title",
+                        "stats_row"
+                    ]
+                },
+                {
+                    "id": "dashboard_title",
+                    "component": "M3Text",
+                    "text": "Today",
+                    "style": {
+                        "type": "typography",
+                        "value": "headlineSmall"
+                    }
+                },
+                {
+                    "id": "stats_row",
+                    "component": "M3Row",
+                    "spacing": 16,
+                    "content": [
+                        "users_card",
+                        "revenue_card"
+                    ]
+                },
+                {
+                    "id": "users_card",
+                    "component": "M3ElevatedCard",
+                    "content": [
+                        "users_column"
+                    ]
+                },
+                {
+                    "id": "users_column",
+                    "component": "M3Column",
+                    "spacing": 4,
+                    "modifier": [
+                        {
+                            "type": "padding",
+                            "all": 16
+                        }
+                    ],
+                    "content": [
+                        "users_label",
+                        "users_value"
+                    ]
+                },
+                {
+                    "id": "users_label",
+                    "component": "M3Text",
+                    "text": "Active users",
+                    "style": {
+                        "type": "typography",
+                        "value": "labelLarge"
+                    },
+                    "color": {
+                        "type": "color",
+                        "value": "onSurfaceVariant"
+                    }
+                },
+                {
+                    "id": "users_value",
+                    "component": "M3Text",
+                    "text": {
+                        "@path": "/stats/activeUsers"
+                    },
+                    "style": {
+                        "type": "typography",
+                        "value": "headlineMedium"
+                    },
+                    "color": {
+                        "type": "color",
+                        "value": "primary"
+                    }
+                },
+                {
+                    "id": "revenue_card",
+                    "component": "M3ElevatedCard",
+                    "content": [
+                        "revenue_column"
+                    ]
+                },
+                {
+                    "id": "revenue_column",
+                    "component": "M3Column",
+                    "spacing": 4,
+                    "modifier": [
+                        {
+                            "type": "padding",
+                            "all": 16
+                        }
+                    ],
+                    "content": [
+                        "revenue_label",
+                        "revenue_value"
+                    ]
+                },
+                {
+                    "id": "revenue_label",
+                    "component": "M3Text",
+                    "text": "Revenue",
+                    "style": {
+                        "type": "typography",
+                        "value": "labelLarge"
+                    },
+                    "color": {
+                        "type": "color",
+                        "value": "onSurfaceVariant"
+                    }
+                },
+                {
+                    "id": "revenue_value",
+                    "component": "M3Text",
+                    "text": {
+                        "@path": "/stats/revenue"
+                    },
+                    "style": {
+                        "type": "typography",
+                        "value": "headlineMedium"
+                    },
+                    "color": {
+                        "type": "color",
+                        "value": "primary"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "stats_dashboard",
+            "path": "/stats",
+            "value": {
+                "activeUsers": "1,284",
+                "revenue": "48,200 USD"
+            }
+        }
+    }
+]

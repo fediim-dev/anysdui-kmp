@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AnySDUI">
+<style>
+.e{transform-box:fill-box;transform-origin:center;animation:e 4.5s ease-in-out infinite}
+@keyframes e{0%,25%{transform:none}32%,52%{transform:translateX(3px)}60%,86%{transform:none}90%{transform:scaleY(.12)}94%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.e{animation:none}}
+</style>
+<rect width="64" height="64" rx="15" fill="#ff3d8b"/><rect x="17" y="16" width="11" height="9" rx="2.5" fill="#fff"/><rect x="36" y="16" width="11" height="9" rx="2.5" fill="#fff"/><rect x="10" y="22" width="44" height="30" rx="7" fill="#fff"/>
+<rect class="e" x="21.5" y="31" width="6.5" height="11" rx="3.25" fill="#ff3d8b"/><rect class="e" x="36" y="31" width="6.5" height="11" rx="3.25" fill="#ff3d8b"/>
+</svg>

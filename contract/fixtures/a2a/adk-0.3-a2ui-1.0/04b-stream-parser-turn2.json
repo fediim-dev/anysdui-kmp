@@ -1,0 +1,145 @@
+{
+  "parser": "DirectJsonStreamParserV10",
+  "chunkSize": 16,
+  "parts": [
+    {
+      "kind": "text",
+      "text": "Thanks, you are "
+    },
+    {
+      "kind": "text",
+      "text": "on the list.\n"
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "loading_"
+              ]
+            },
+            {
+              "id": "loading_",
+              "component": "Row",
+              "children": []
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "title"
+              ]
+            },
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Join the beta"
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "title"
+              ]
+            },
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Thanks,"
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "title"
+              ]
+            },
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Thanks, you are on the l"
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    },
+    {
+      "data": {
+        "version": "v1.0",
+        "updateComponents": {
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "title"
+              ]
+            },
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Thanks, you are on the list"
+            }
+          ],
+          "surfaceId": "spike_form"
+        }
+      },
+      "kind": "data",
+      "metadata": {
+        "mimeType": "application/a2ui+json"
+      }
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,274 @@
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "surf_basic_all",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "Column",
+        "children": [
+          "title",
+          "intro",
+          "hero_row",
+          "divider",
+          "form_card",
+          "items_title",
+          "items",
+          "media_tabs",
+          "about"
+        ]
+      },
+      {
+        "id": "title",
+        "component": "Text",
+        "text": "# Basic catalog"
+      },
+      {
+        "id": "intro",
+        "component": "Text",
+        "variant": "caption",
+        "text": "Every component of the A2UI basic catalog on one surface."
+      },
+      {
+        "id": "hero_row",
+        "component": "Row",
+        "align": "center",
+        "children": [
+          "hero_icon",
+          "hero_image"
+        ]
+      },
+      {
+        "id": "hero_icon",
+        "component": "Icon",
+        "name": "info"
+      },
+      {
+        "id": "hero_image",
+        "component": "Image",
+        "url": "https://example.com/basic/hero.png",
+        "description": "A placeholder hero image",
+        "variant": "smallFeature",
+        "weight": 1
+      },
+      {
+        "id": "divider",
+        "component": "Divider"
+      },
+      {
+        "id": "form_card",
+        "component": "Card",
+        "child": "form"
+      },
+      {
+        "id": "form",
+        "component": "Column",
+        "children": [
+          "name_field",
+          "terms",
+          "plan",
+          "seats",
+          "start",
+          "submit"
+        ]
+      },
+      {
+        "id": "name_field",
+        "component": "TextField",
+        "label": "Full name",
+        "placeholder": "Ada Lovelace",
+        "value": {
+          "@path": "/form/name"
+        },
+        "@checks": [
+          {
+            "condition": {
+              "@call": "required",
+              "args": {
+                "value": {
+                  "@path": "/form/name"
+                }
+              }
+            },
+            "message": "Enter your name"
+          }
+        ]
+      },
+      {
+        "id": "terms",
+        "component": "CheckBox",
+        "label": "I accept the terms",
+        "value": {
+          "@path": "/form/accepted"
+        }
+      },
+      {
+        "id": "plan",
+        "component": "ChoicePicker",
+        "label": "Plan",
+        "variant": "mutuallyExclusive",
+        "options": [
+          {
+            "label": "Free",
+            "value": "free"
+          },
+          {
+            "label": "Team",
+            "value": "team"
+          }
+        ],
+        "value": {
+          "@path": "/form/plan"
+        }
+      },
+      {
+        "id": "seats",
+        "component": "Slider",
+        "label": "Seats",
+        "min": 1,
+        "max": 20,
+        "steps": 19,
+        "value": {
+          "@path": "/form/seats"
+        }
+      },
+      {
+        "id": "start",
+        "component": "DateTimeInput",
+        "label": "Start date",
+        "enableDate": true,
+        "value": {
+          "@path": "/form/start"
+        }
+      },
+      {
+        "id": "submit",
+        "component": "Button",
+        "variant": "primary",
+        "child": "submit_label",
+        "action": {
+          "event": {
+            "name": "submit",
+            "context": {
+              "name": {
+                "@path": "/form/name"
+              },
+              "accepted": {
+                "@path": "/form/accepted"
+              },
+              "plan": {
+                "@path": "/form/plan"
+              },
+              "seats": {
+                "@path": "/form/seats"
+              },
+              "start": {
+                "@path": "/form/start"
+              }
+            }
+          }
+        },
+        "@checks": [
+          {
+            "condition": {
+              "@call": "required",
+              "args": {
+                "value": {
+                  "@path": "/form/name"
+                }
+              }
+            },
+            "message": "Fill in your name to continue"
+          }
+        ]
+      },
+      {
+        "id": "submit_label",
+        "component": "Text",
+        "text": "Submit"
+      },
+      {
+        "id": "items_title",
+        "component": "Text",
+        "text": "## Items"
+      },
+      {
+        "id": "items",
+        "component": "List",
+        "children": {
+          "componentId": "item",
+          "path": "/items"
+        }
+      },
+      {
+        "id": "item",
+        "component": "Text",
+        "text": {
+          "@path": "name"
+        }
+      },
+      {
+        "id": "media_tabs",
+        "component": "Tabs",
+        "tabs": [
+          {
+            "title": "Video",
+            "child": "video"
+          },
+          {
+            "title": "Audio",
+            "child": "audio"
+          }
+        ]
+      },
+      {
+        "id": "video",
+        "component": "Video",
+        "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      },
+      {
+        "id": "audio",
+        "component": "AudioPlayer",
+        "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3",
+        "description": "T-Rex roar"
+      },
+      {
+        "id": "about",
+        "component": "Modal",
+        "trigger": "about_trigger",
+        "content": "about_body"
+      },
+      {
+        "id": "about_trigger",
+        "component": "Text",
+        "text": "About this surface"
+      },
+      {
+        "id": "about_body",
+        "component": "Text",
+        "text": "Inputs write to `/form`; the name check fails until a name is entered."
+      }
+    ],
+    "dataModel": {
+      "form": {
+        "name": "",
+        "accepted": false,
+        "plan": [
+          "free"
+        ],
+        "seats": 3,
+        "start": "2026-10-05"
+      },
+      "items": [
+        {
+          "name": "First item"
+        },
+        {
+          "name": "Second item"
+        }
+      ]
+    }
+  }
+}

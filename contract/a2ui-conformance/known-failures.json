@@ -1,0 +1,134 @@
+{
+  "actions.yaml#test_action_event_with_data_binding": {
+    "issue": 1205,
+    "reason": "at 1.0 the stable rules keep a bare {\"path\"} literal (reserved_keys.yaml, common_types.json DataBinding requires `@path`, actions.yaml literal path/call keys), and the case has no protocolVersion: AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9, where a bare path binds (plan #1580 L10; contract/DEVIATIONS.md section 2 and \"Reserved keys @path and @call (#1205)\")"
+  },
+  "actions.yaml#test_action_event_with_relative_scope": {
+    "issue": 1205,
+    "reason": "at 1.0 the stable rules keep a bare {\"path\"} literal (reserved_keys.yaml, common_types.json DataBinding requires `@path`, actions.yaml literal path/call keys), and the case has no protocolVersion: AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9, where a bare path binds (plan #1580 L10; contract/DEVIATIONS.md section 2 and \"Reserved keys @path and @call (#1205)\")"
+  },
+  "agent_function_routing.yaml#test_agent_routing_cancelled_call_is_sent_again_when_its_value_is_rewritten": {
+    "issue": 1582,
+    "reason": "W4 #1582: the case rewrites /pair with an equal value and expects the binding to ask again, but a structurally equal data-model write invalidates no reader (DataModel.set, pinned by BindingIsolationTest.aStructurallyEqualWriteRecomposesNothing), so nothing re-reads the cancelled binding; the case's own description (agent_function_routing.yaml:1248) names test_agent_routing_cancelled_call_is_sent_again_on_unrelated_change for a core like this one, which passes"
+  },
+  "agent_function_routing.yaml#test_agent_routing_template_part_does_not_fall_back_to_default_catalog": {
+    "issue": 1682,
+    "reason": "upstream #4027/#4031 template-call catalog inheritance is not implemented: AnySDUI falls back to the default catalog for a formatString template part, so step 0 raises no error where the case expects one (plan #1682 A5/L4)"
+  },
+  "functions.yaml#test_evaluate_function_email_invalid_no_domain": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_email_invalid_single_char_tld": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_email_valid": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_length_array_count_too_short": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_length_array_count_valid": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_length_string_too_long": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_length_string_too_short": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_length_string_valid": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_numeric_too_large": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_numeric_too_small": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_numeric_unparseable_string": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_numeric_valid_float": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_numeric_valid_string": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_required_array_empty": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_required_array_valid": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_required_null": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_required_object_empty": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_required_string_empty": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_required_string_valid": {
+    "issue": 1590,
+    "reason": "the unversioned case expects a bare boolean; at 1.0 the function returns a ValidationResult (a2ui_protocol.md :1130, basic_catalog.json returnType \"validationResult\", functions.yaml:1267-1268); AnySDUI's applicability rule 2 runs it as 1.0, where it fails by design, while upstream's harness defaults it to v0.9 (plan #1590 L3)"
+  },
+  "functions.yaml#test_evaluate_function_v10_format_string_index_stays_catalogless_without_default": {
+    "issue": 1682,
+    "reason": "upstream #4025 (v1.0 @index system function) is not implemented: AnySDUI raises a CatalogError for the catalogless @index call instead of the expected ExpressionError (plan #1682 A5/L4)"
+  },
+  "functions.yaml#test_evaluate_function_v10_format_string_template_call_inherits_catalog_nested": {
+    "issue": 1682,
+    "reason": "upstream #4027/#4031 (v1.0 formatString template calls inherit the enclosing formatString's catalogId) is not implemented: AnySDUI resolves a template call that names no catalogId against the default catalog only (plan #1682 A5/L4)"
+  },
+  "functions.yaml#test_evaluate_function_v10_format_string_template_call_inherits_catalog_without_default": {
+    "issue": 1682,
+    "reason": "upstream #4027/#4031 (v1.0 formatString template calls inherit the enclosing formatString's catalogId) is not implemented: AnySDUI resolves a template call that names no catalogId against the default catalog only (plan #1682 A5/L4)"
+  },
+  "functions.yaml#test_evaluate_function_v10_format_string_template_call_missing_in_inherited_catalog_errors": {
+    "issue": 1682,
+    "reason": "upstream #4027/#4031 (v1.0 formatString template calls inherit the enclosing formatString's catalogId) is not implemented: AnySDUI resolves a template call that names no catalogId against the default catalog only (plan #1682 A5/L4); it raises a CatalogError instead of the expected missing-function ExpressionError"
+  },
+  "message_processor_v1_0.yaml#test_batch_atomic_rollback_on_candidate_topology_cycle": {
+    "issue": 1574,
+    "reason": "W5 #1574 (L3): expects IntegrityError for a cycle (message_processor_v1_0.yaml:490), but error_responses.yaml#test_error_response_update_components_circular_reference (:454) expects RecursionError for the same code, phase and check; the guide (:98) and the blueprint (:1361) give RecursionError for a back edge, so the runtime answers RECURSION_LIMIT_EXCEEDED and one of the two cases cannot pass"
+  },
+  "multi_catalog.yaml#test_multi_catalog_format_string_index_and_catalog_call_without_default": {
+    "issue": 1682,
+    "reason": "upstream #4025/#4027 (@index and template-call catalog inheritance) are not implemented: AnySDUI rejects the catalogless pluralize call with CatalogError(VALIDATION_FAILED) (plan #1682 A5/L4)"
+  },
+  "node_resolution.yaml#event_property_is_not_an_action": {
+    "issue": 1682,
+    "reason": "upstream #4087 (an object binds as an inline action only when it has the Action shape) is not implemented: AnySDUI resolves the label to {\"value\":\"Color\",\"writable\":false} where the case expects the plain string (plan #1682 A5/L4)"
+  },
+  "rpc_functions.yaml#test_rpc_call_renderer_function_nested_template_user_activation_allowed": {
+    "issue": 520,
+    "reason": "an agent's call is never a user activation (#520), and since #1916 that holds for every call evaluated for its arguments: the case (rpc_functions.yaml:872) expects the template part agentSecret(), which requires user activation, to run with userActivationPresent: true; the runtime refuses it as it refuses the outer call in test_rpc_call_renderer_function_requires_user_activation"
+  },
+  "rpc_functions.yaml#test_rpc_call_renderer_function_requires_user_activation": {
+    "issue": 520,
+    "reason": "an agent's call is never a user activation (#520): the case (rpc_functions.yaml:87-90) expects openExternalUrl to run with userActivationPresent: true, which breaks catalog_definition.json:160-169 and the spec (a2ui_protocol.md:327-328) that rejects a requiresUserActivation function called by the agent, so the runtime refuses it"
+  },
+  "validator_v1_0.yaml#test_v10_validate_at_checks_on_non_checkable_component_error": {
+    "issue": 1682,
+    "reason": "pre-existing gap: TreeValidation's envelope fallback accepts `@checks` on every component, so a component whose schema is not Checkable raises no ValidationError; removing the fallback breaks custom components that never declare Checkable (plan #1682 L15)"
+  }
+}

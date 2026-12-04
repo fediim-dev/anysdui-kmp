@@ -1,0 +1,164 @@
+{
+  "entries": [
+    {
+      "id": "android-studio",
+      "file": "android-studio.mp4",
+      "poster": null,
+      "caption": "The Studio launch screen on an Android emulator, recorded for 8 seconds.",
+      "alt": "AnySDUI Studio launch screen on an Android emulator, screen recording",
+      "scenario": "studio",
+      "platform": "android",
+      "capturedAt": "2026-11-20T19:04:00.784Z"
+    },
+    {
+      "id": "android-studio-dark",
+      "file": "android-studio-dark.png",
+      "poster": null,
+      "caption": "The Studio launch screen on an Android emulator (dark theme).",
+      "alt": "AnySDUI Studio launch screen on an Android emulator, dark theme",
+      "scenario": "studio",
+      "platform": "android",
+      "capturedAt": "2026-11-20T19:04:00.784Z"
+    },
+    {
+      "id": "android-studio-light",
+      "file": "android-studio-light.png",
+      "poster": null,
+      "caption": "The Studio launch screen on an Android emulator (light theme).",
+      "alt": "AnySDUI Studio launch screen on an Android emulator, light theme",
+      "scenario": "studio",
+      "platform": "android",
+      "capturedAt": "2026-11-20T19:04:00.784Z"
+    },
+    {
+      "id": "counter-web",
+      "file": "counter-web.webm",
+      "poster": "counter-web.poster.png",
+      "caption": "The counter scenario: the Increment button updates the count over the live WebSocket.",
+      "alt": "AnySDUI Studio showing a profile card with an Increment button and a count that rises to 3",
+      "scenario": "counter",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:02:04.314Z"
+    },
+    {
+      "id": "counter-web-dark",
+      "file": "counter-web-dark.png",
+      "poster": null,
+      "caption": "The counter scenario: the Increment button updates the count over the live WebSocket. (dark theme)",
+      "alt": "AnySDUI Studio showing a profile card with an Increment button and a count that rises to 3, dark theme",
+      "scenario": "counter",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:01:45.247Z"
+    },
+    {
+      "id": "counter-web-light",
+      "file": "counter-web-light.png",
+      "poster": null,
+      "caption": "The counter scenario: the Increment button updates the count over the live WebSocket. (light theme)",
+      "alt": "AnySDUI Studio showing a profile card with an Increment button and a count that rises to 3, light theme",
+      "scenario": "counter",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:01:43.815Z"
+    },
+    {
+      "id": "form-web",
+      "file": "form-web.webm",
+      "poster": "form-web.poster.png",
+      "caption": "The form scenario: a valid email is submitted and the server answers Submitted.",
+      "alt": "AnySDUI Studio showing an email field and a Submit button with the status Submitted",
+      "scenario": "form",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:02:41.887Z"
+    },
+    {
+      "id": "form-web-dark",
+      "file": "form-web-dark.png",
+      "poster": null,
+      "caption": "The form scenario: a valid email is submitted and the server answers Submitted. (dark theme)",
+      "alt": "AnySDUI Studio showing an email field and a Submit button with the status Submitted, dark theme",
+      "scenario": "form",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:02:20.973Z"
+    },
+    {
+      "id": "form-web-light",
+      "file": "form-web-light.png",
+      "poster": null,
+      "caption": "The form scenario: a valid email is submitted and the server answers Submitted. (light theme)",
+      "alt": "AnySDUI Studio showing an email field and a Submit button with the status Submitted, light theme",
+      "scenario": "form",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:02:19.288Z"
+    },
+    {
+      "id": "gallery-charts-web",
+      "file": "gallery-charts-web.webm",
+      "poster": "gallery-charts-web.poster.png",
+      "caption": "The live gallery's charts entry, rendered by the web viewer.",
+      "alt": "AnySDUI web viewer showing the charts gallery entry",
+      "scenario": "gallery-charts",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:03:38.259Z"
+    },
+    {
+      "id": "gallery-counter-web",
+      "file": "gallery-counter-web.webm",
+      "poster": "gallery-counter-web.poster.png",
+      "caption": "The live gallery's counter entry, rendered by the web viewer.",
+      "alt": "AnySDUI web viewer showing the counter gallery entry",
+      "scenario": "gallery-counter",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:02:52.876Z"
+    },
+    {
+      "id": "gallery-cupertino-web",
+      "file": "gallery-cupertino-web.webm",
+      "poster": "gallery-cupertino-web.poster.png",
+      "caption": "The live gallery's cupertino entry, rendered by the web viewer.",
+      "alt": "AnySDUI web viewer showing the cupertino gallery entry",
+      "scenario": "gallery-cupertino",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:03:49.413Z"
+    },
+    {
+      "id": "gallery-form-web",
+      "file": "gallery-form-web.webm",
+      "poster": "gallery-form-web.poster.png",
+      "caption": "The live gallery's form entry, rendered by the web viewer.",
+      "alt": "AnySDUI web viewer showing the form gallery entry",
+      "scenario": "gallery-form",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:03:03.858Z"
+    },
+    {
+      "id": "gallery-model3d-web",
+      "file": "gallery-model3d-web.webm",
+      "poster": "gallery-model3d-web.poster.png",
+      "caption": "The live gallery's model3d entry, rendered by the web viewer.",
+      "alt": "AnySDUI web viewer showing the model3d gallery entry",
+      "scenario": "gallery-model3d",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:04:00.771Z"
+    },
+    {
+      "id": "gallery-theming-dark-web",
+      "file": "gallery-theming-dark-web.webm",
+      "poster": "gallery-theming-dark-web.poster.png",
+      "caption": "The live gallery's theming-dark entry, rendered by the web viewer.",
+      "alt": "AnySDUI web viewer showing the theming-dark gallery entry",
+      "scenario": "gallery-theming-dark",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:03:26.969Z"
+    },
+    {
+      "id": "gallery-theming-light-web",
+      "file": "gallery-theming-light-web.webm",
+      "poster": "gallery-theming-light-web.poster.png",
+      "caption": "The live gallery's theming-light entry, rendered by the web viewer.",
+      "alt": "AnySDUI web viewer showing the theming-light gallery entry",
+      "scenario": "gallery-theming-light",
+      "platform": "web",
+      "capturedAt": "2026-11-20T19:03:15.823Z"
+    }
+  ]
+}

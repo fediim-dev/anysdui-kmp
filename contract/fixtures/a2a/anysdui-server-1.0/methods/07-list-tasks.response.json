@@ -1,0 +1,54 @@
+{
+  "id": 7,
+  "result": {
+    "tasks": [
+      {
+        "id": "task-uuid",
+        "status": {
+          "state": "TASK_STATE_COMPLETED",
+          "message": {
+            "messageId": "task-uuid-TASK_STATE_COMPLETED",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "Here is the counter."
+              }
+            ],
+            "contextId": "context-uuid",
+            "taskId": "task-uuid"
+          },
+          "timestamp": "2026-09-28T12:00:00Z"
+        },
+        "contextId": "context-uuid",
+        "history": [
+          {
+            "messageId": "msg-1",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "text": "counter"
+              }
+            ],
+            "contextId": "context-uuid",
+            "taskId": "task-uuid"
+          },
+          {
+            "messageId": "task-uuid-TASK_STATE_COMPLETED",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "Here is the counter."
+              }
+            ],
+            "contextId": "context-uuid",
+            "taskId": "task-uuid"
+          }
+        ]
+      }
+    ],
+    "nextPageToken": "",
+    "pageSize": 20,
+    "totalSize": 1
+  },
+  "jsonrpc": "2.0"
+}

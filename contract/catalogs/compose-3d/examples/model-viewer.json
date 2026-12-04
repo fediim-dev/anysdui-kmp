@@ -1,0 +1,61 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "product_model",
+            "catalogId": "urn:anysdui:compose-3d:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "product_model",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Model3D",
+                    "src": {
+                        "@path": "/product/modelUrl"
+                    },
+                    "alt": {
+                        "@path": "/product/name"
+                    },
+                    "autoRotate": true,
+                    "cameraDistance": 6,
+                    "cameraElevation": 20,
+                    "modifier": [
+                        {
+                            "type": "fillMaxWidth"
+                        },
+                        {
+                            "type": "size",
+                            "height": 280
+                        }
+                    ],
+                    "onTap": {
+                        "event": {
+                            "name": "model_tapped",
+                            "context": {
+                                "productId": {
+                                    "@path": "/product/id"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "product_model",
+            "path": "/product",
+            "value": {
+                "id": "chair_12",
+                "name": "Oak dining chair",
+                "modelUrl": "https://example.com/models/chair.glb"
+            }
+        }
+    }
+]

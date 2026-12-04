@@ -1,0 +1,27 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "compose",
+            "catalogId": "urn:anysdui:compose-cupertino:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "compose",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "CupertinoFloatingButton",
+                    "label": "Add",
+                    "onClick": {
+                        "event": {
+                            "name": "add_tapped"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+]

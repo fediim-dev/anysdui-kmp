@@ -1,0 +1,127 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "signup",
+            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "signup",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Column",
+                    "children": [
+                        "name",
+                        "terms",
+                        "plan",
+                        "seats",
+                        "start",
+                        "submit"
+                    ]
+                },
+                {
+                    "id": "name",
+                    "component": "TextField",
+                    "label": "Full name",
+                    "value": {
+                        "@path": "/form/name"
+                    },
+                    "placeholder": "Ada Lovelace"
+                },
+                {
+                    "id": "terms",
+                    "component": "CheckBox",
+                    "label": "I accept the terms",
+                    "value": {
+                        "@path": "/form/accepted"
+                    }
+                },
+                {
+                    "id": "plan",
+                    "component": "ChoicePicker",
+                    "label": "Plan",
+                    "options": [
+                        {
+                            "label": "Free",
+                            "value": "free"
+                        },
+                        {
+                            "label": "Team",
+                            "value": "team"
+                        }
+                    ],
+                    "value": {
+                        "@path": "/form/plan"
+                    }
+                },
+                {
+                    "id": "seats",
+                    "component": "Slider",
+                    "label": "Seats",
+                    "value": {
+                        "@path": "/form/seats"
+                    },
+                    "min": 1,
+                    "max": 20,
+                    "steps": 19
+                },
+                {
+                    "id": "start",
+                    "component": "DateTimeInput",
+                    "label": "Start date",
+                    "value": {
+                        "@path": "/form/start"
+                    },
+                    "enableDate": true
+                },
+                {
+                    "id": "submit",
+                    "component": "Button",
+                    "child": "submit_label",
+                    "variant": "primary",
+                    "action": {
+                        "event": {
+                            "name": "submit_signup",
+                            "context": {
+                                "name": {
+                                    "@path": "/form/name"
+                                },
+                                "plan": {
+                                    "@path": "/form/plan"
+                                },
+                                "seats": {
+                                    "@path": "/form/seats"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "submit_label",
+                    "component": "Text",
+                    "text": "Create account"
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "signup",
+            "path": "/form",
+            "value": {
+                "name": "",
+                "accepted": false,
+                "plan": [
+                    "free"
+                ],
+                "seats": 3,
+                "start": ""
+            }
+        }
+    }
+]
