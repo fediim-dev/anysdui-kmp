@@ -4,8 +4,8 @@ Ktor WebSocket transport.
 > Compiled automatically — do not edit. (SAKL-JSON schema v2 / AI-First Documentation spec v1.0)
 
 ## L1 — Symbol Index
-class dev.fediim.anysdui.transport.ktor.WebSocketConnectionState — Connection lifecycle states for [WebSocketTransport]. (anysdui-transport-ktor/src/commonMain/kotlin/dev/fediim/anysdui/transport/ktor/WebSocketTransport.kt:40-57)
-class dev.fediim.anysdui.transport.ktor.WebSocketTransport — Real WebSocket client transport implementing [SduiTransport]. (anysdui-transport-ktor/src/commonMain/kotlin/dev/fediim/anysdui/transport/ktor/WebSocketTransport.kt:113)
+class dev.fediim.anysdui.transport.ktor.WebSocketConnectionState — Connection lifecycle states for [WebSocketTransport]. (anysdui-transport-ktor/src/commonMain/kotlin/dev/fediim/anysdui/transport/ktor/WebSocketTransport.kt:39-56)
+class dev.fediim.anysdui.transport.ktor.WebSocketTransport — Real WebSocket client transport implementing [SduiTransport]. (anysdui-transport-ktor/src/commonMain/kotlin/dev/fediim/anysdui/transport/ktor/WebSocketTransport.kt:112)
 
 ## L2 — Signatures & Contracts
 ```kotlin
