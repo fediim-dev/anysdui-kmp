@@ -1,6 +1,6 @@
 # Themes and states
 
-## Interactive Component State Consistency ([RFC-0002 §4.3, §8](../../rfc/0002-theming-styling-and-states.md#43-adopted-state-vocabulary))
+## Interactive Component State Consistency (RFC-0002 §4.3, §8)
 
 All interactive components across all four standard catalogs (`sample-designsystem`, `compose-foundation`, `compose-material`, `compose-material3`) expose a unified, consistent state property vocabulary:
 
@@ -20,7 +20,7 @@ All interactive components across all four standard catalogs (`sample-designsyst
 5. **Container Isolation**:
    - Structural and layout containers (`Card`, `Column`, `Row`, `Box`) do not claim interactive action states (`pressed`, `hovered`, `focused`), ensuring state styling in `ThemeSpec` only targets genuine interactive elements.
 
-## Material 3 Token Set: Shapes & Disabled Containers ([RFC-0002 §9 Seq 10](../../rfc/0002-theming-styling-and-states.md#9-rollout))
+## Material 3 Token Set: Shapes & Disabled Containers (RFC-0002 §9 Seq 10)
 
 The `compose-material3` catalog provides full coverage for Material 3 shape scale and per-component disabled styling tokens:
 
@@ -38,7 +38,7 @@ The `compose-material3` catalog provides full coverage for Material 3 shape scal
    - `M3Card`, `M3ElevatedCard`, and `M3OutlinedCard` support `enabled`, `disabledContainerColor`, and `disabledContentColor`, automatically switching to disabled tokens when `enabled = false`.
    - `M3TextField` and `M3OutlinedTextField` support `containerColor` and `disabledContainerColor`.
 
-## Playground Theme Creator, State Matrix & Contrast Warnings ([RFC-0002 §9 Seq 12](../../rfc/0002-theming-styling-and-states.md#9-rollout))
+## Playground Theme Creator, State Matrix & Contrast Warnings (RFC-0002 §9 Seq 12)
 
 The AnySDUI Playground incorporates a visual Theme Creator, synchronized side-by-side light and dark preview, component state matrix, and automated WCAG contrast validation:
 
@@ -66,7 +66,7 @@ The AnySDUI Playground incorporates a visual Theme Creator, synchronized side-by
 6. **Reduce-motion preview**:
    - The Motion sub-tab has a "Reduce motion preview" toggle that sets `MotionPolicy.REDUCED` on the preview canvas only, so a padding or slide change snaps while colour and opacity still fade. Off follows the device setting (`MotionPolicy.SYSTEM`); the toggle never turns reduced motion off against it. It is not part of the theme, the undo history or the editor sync, and does not affect the Server Client pane.
 
-## Server ThemeSpec Validation, Broadcast & ThemePolicy Enforcement ([RFC-0002 §9 Seq 13](../../rfc/0002-theming-styling-and-states.md#9-rollout), [RFC-0002 §5.6](../../rfc/0002-theming-styling-and-states.md#56-delivery-and-precedence-of-themes))
+## Server ThemeSpec Validation, Broadcast & ThemePolicy Enforcement (RFC-0002 §9 Seq 13, RFC-0002 §5.6)
 
 The server enforces strict `ThemeSpec` validation, room-level broadcast, and host/agent conflict resolution across all connected clients and editors:
 
@@ -97,7 +97,7 @@ The server enforces strict `ThemeSpec` validation, room-level broadcast, and hos
      ```
    - **Peer Web Editors (`/playground/ws`)**: Collaborative editors in the same room receive synchronized `themeSynced` (for `updateTheme`) or `layoutSynced` (for `updateLayout`) WebSocket frames containing the effective theme and incremented `revision`; `layoutSynced` also carries `previewHeld` while paired clients are not being sent the components and `from`, the sender's editor id.
 4. **`ThemePolicy` Enforcement**:
-   - Handlers enforce the configured `ThemePolicy` ([RFC-0002 §5.6](../../rfc/0002-theming-styling-and-states.md#56-delivery-and-precedence-of-themes)), defaulting to `ThemePolicy.MERGE` per operator decision:
+   - Handlers enforce the configured `ThemePolicy` (RFC-0002 §5.6), defaulting to `ThemePolicy.MERGE` per operator decision:
      - `ThemePolicy.HOST_ONLY`: Host theme is immutable. Agent/editor theme updates are ignored and overridden with the host theme.
      - `ThemePolicy.MERGE` (Default): Overrides and additions in the agent/editor theme are deep-merged on top of the host baseline tokens and component overrides.
      - `ThemePolicy.AGENT_WINS`: The agent/editor theme completely replaces any host theme.

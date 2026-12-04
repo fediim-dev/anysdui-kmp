@@ -1,7 +1,7 @@
 # Modifiers
 
 ## `ModifierOps`
-Encodes Compose layout modifier chains as an ordered JSON array per [RFC-0002 §5.1](../../rfc/0002-theming-styling-and-states.md#51-extension-profile-anysdui-ext-2). Supports padding, sizing (`fillMaxWidth`, `fillMaxHeight`, `fillMaxSize` with optional `fraction`; `size`; `sizeIn`), content alignment (`wrapContentWidth`, `wrapContentHeight`, `wrapContentSize`), layout transformations (`offset`, `rotate`, `scale`, `zIndex`, `aspectRatio`), a graphics layer (`graphicsLayer`), styling (`border`, `clip`, `shadow`, `alpha`, `background` with solid colors or brush gradients and shapes), interactive (`clickable` with `enabled`, `role`, `indication`), and test metadata (`testTag`):
+Encodes Compose layout modifier chains as an ordered JSON array per RFC-0002 §5.1. Supports padding, sizing (`fillMaxWidth`, `fillMaxHeight`, `fillMaxSize` with optional `fraction`; `size`; `sizeIn`), content alignment (`wrapContentWidth`, `wrapContentHeight`, `wrapContentSize`), layout transformations (`offset`, `rotate`, `scale`, `zIndex`, `aspectRatio`), a graphics layer (`graphicsLayer`), styling (`border`, `clip`, `shadow`, `alpha`, `background` with solid colors or brush gradients and shapes), interactive (`clickable` with `enabled`, `role`, `indication`), and test metadata (`testTag`):
 ```json
 "modifier": [
   { "type": "padding", "all": 16 },

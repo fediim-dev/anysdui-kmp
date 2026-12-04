@@ -1,7 +1,7 @@
 # Vendored A2UI agent blueprint and conformance suites — provenance
 
 These files are copied byte-for-byte from the upstream A2UI repository. They are what the Kotlin agent SDK
-(`anysdui-agent`, [RFC-0008](../../docs/rfc/0008-kotlin-agent-sdk.md)) implements and is measured against.
+(`anysdui-agent`, RFC-0008) implements and is measured against.
 
 **This is the agent pin, not the wire pin.** The wire schemas in `contract/a2ui/` and the renderer suite in
 `contract/a2ui-conformance/` stay at the commit `contract/a2ui/PROVENANCE.md` records (CONSTRAINTS C2). The agent
@@ -102,7 +102,7 @@ generated skills, and the files the `export_to_directory` cases write).
 `direct_json_compiler.json`), each mapping a case name to an issue and a reason. The issue is the one that will make the case pass or, for a
 standing deviation, the one that recorded it: the entries under
 #820 are listed in
-[RFC-0008 §16](../../docs/rfc/0008-kotlin-agent-sdk.md); no issue is expected to make them pass: since
+RFC-0008 §16; no issue is expected to make them pass: since
 #1205 the wire pin reads `@call` and `@path`, so no entry waits for a
 wire re-pin. These files are ours, not upstream's.
 

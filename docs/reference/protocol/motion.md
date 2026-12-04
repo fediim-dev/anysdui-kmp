@@ -1,12 +1,12 @@
 # Motion
 
-## Theme motion (`ThemeSpec.motion`, [RFC-0006](../../rfc/0006-motion-and-transitions.md) MD-1, MD-2)
+## Theme motion (`ThemeSpec.motion`, RFC-0006 MD-1, MD-2)
 
-`motion` is an optional section of a `ThemeSpec`. A theme without it animates nothing. Every transition is declared here, never on a node, under `ThemeSpec.components` or in a style block ([RFC-0006 §6.2](../../rfc/0006-motion-and-transitions.md#62-md-2-where-transitions-are-declared-accepted)):
+`motion` is an optional section of a `ThemeSpec`. A theme without it animates nothing. Every transition is declared here, never on a node, under `ThemeSpec.components` or in a style block (RFC-0006 §6.2):
 
-- `durations`, `easings`, `springs`: named tokens, each a value (`{"value": 300}`, `{"cubic": [0.2, 0, 0, 1]}`, `{"dampingRatio": 1.0, "stiffness": 1500}`) or an alias (`{"ref": "short2"}`) ([§6.1](../../rfc/0006-motion-and-transitions.md#61-md-1-motion-tokens-in-themespecmotion-accepted)).
+- `durations`, `easings`, `springs`: named tokens, each a value (`{"value": 300}`, `{"cubic": [0.2, 0, 0, 1]}`, `{"dampingRatio": 1.0, "stiffness": 1500}`) or an alias (`{"ref": "short2"}`) (§6.1).
 - `defaultTransition`: the transition every state change uses unless a component names its own. A transition names a `duration` and an `easing`, or a `spring`.
-- `components.<type>`: `transition` for that component's state changes, `states.<state>` for one state, and `enter` / `exit` with `presets` for children joining or leaving a list that provides its own Column or Row scope ([§6.5](../../rfc/0006-motion-and-transitions.md#65-md-5-enter-and-exit-for-children-accepted)).
+- `components.<type>`: `transition` for that component's state changes, `states.<state>` for one state, and `enter` / `exit` with `presets` for children joining or leaving a list that provides its own Column or Row scope (§6.5).
 
 ```json
 "motion": {
@@ -19,11 +19,11 @@
 
 The full shape is the `$defs/ThemeSpec/properties/motion` schema in each catalog's `contract/catalogs/anysdui_types.<slug>.json`, and the limits are the `motion` rows of the [agent theme bounds](messages.md#theme-on-the-wire-rfc-0004-a3). How a renderer plays them: [State transitions](#state-transitions-rfc-0006-md-2-to-md-4-md-7), [Enter and exit for children](#enter-and-exit-for-children-rfc-0006-md-5-md-7) and [Reduced motion](#reduced-motion-rfc-0006-md-6).
 
-## State transitions ([RFC-0006](../../rfc/0006-motion-and-transitions.md) MD-2 to MD-4, MD-7)
+## State transitions (RFC-0006 MD-2 to MD-4, MD-7)
 
 A theme without `ThemeSpec.motion` animates nothing: a state change shows its new style in the same frame, as before. With `motion`, the renderer plays the change from the old style to the new one. This is renderer behaviour; no message, field or function carries it ([a2ui-conformance](../a2ui-conformance.md#features-extensions)).
 
-1. **One spec per change.** When the set of active states changes (model states from the node's properties and transient states from input), the renderer takes the states that became active or stopped being active, picks the latest of them in the [state precedence](../../rfc/0002-theming-styling-and-states.md#43-adopted-state-vocabulary) order, and uses its entry in `motion.components[type].states`; else the component's `transition`, else `motion.defaultTransition`; else the change snaps. A token the theme does not define takes the Material 3 value of that name, then a default (0 ms, linear, a critically damped spring), with one diagnostic that names the kind and never the value.
+1. **One spec per change.** When the set of active states changes (model states from the node's properties and transient states from input), the renderer takes the states that became active or stopped being active, picks the latest of them in the state precedence order, and uses its entry in `motion.components[type].states`; else the component's `transition`, else `motion.defaultTransition`; else the change snaps. A token the theme does not define takes the Material 3 value of that name, then a default (0 ms, linear, a critically damped spring), with one diagnostic that names the kind and never the value.
 2. **The op chain.** The chain is built in segments (`defaults`, `variant`, one per active state, then the node's own ops) and ordered by the theme's `modifierOrder` (RFC-0002 §5.3), and every op has a key: its segment and its index in it (a `stateLayer` is index 0 of its state). The transition keeps that order. Across the change, per key:
 
    | Case | Effect |
@@ -37,9 +37,9 @@ A theme without `ThemeSpec.motion` animates nothing: a state change shows its ne
 3. **Semantics never animate.** `enabled`, `selected`, the error state and every other semantics property, `clickable.enabled` and hit-testing take the new state in the frame it changes, whatever the appearance is still doing.
 4. **Component parameters.** A generated renderer reads each `Color`, each `Dp` with a fallback, and each `Float` the catalog lists in the KSP option `anysdui.animatedFloats` through `RenderScope.animatedColor`, `animatedDp` and `animatedFloat`, which resolve the node for all active states and animate a change of states with the spec above. The returned value is held between the start value and the target on every frame. The first value, a value of the node's own, a data or `updateComponents` change, a start or target that is `Color.Unspecified` or not finite, and a component with no transition snap. A component that animates its own state colours is listed in `anysdui.animatesInternally` and reads `resolvedColor`, `resolvedDp` and `resolvedFloat`, which do not animate. Every other parameter type and an unlisted `Float` snap and see model states only: `RenderScope.string`, `boolean`, `number` and `resourceToken` never see a transient state.
 5. **Two changes for every theme, with or without `motion`.** A theme's `states.<state>.properties` (`hovered`, `pressed`, `focused`, `dragged`) now reach the `Color`, `Dp` and listed `Float` parameters of a generated renderer, at once when there is no `motion`; they never reach a plain number, a boolean or a string, so a theme cannot change what a component does on hover or press. And a theme's `colors` are read before the catalog's tokens on those parameters (shipped ahead of this).
-6. **Bounds at runtime** ([RFC-0006](../../rfc/0006-motion-and-transitions.md) MD-7). A change into or out of `disabled`, `error` or `focused` plays for at most 200 ms, and a spring there becomes a 200 ms tween on the Material 3 `standard` curve. Nothing runs longer than one second: a transition still moving one second after its first frame (wall time, under any duration scale) is set to its end. The platform's duration scale applies on top: a scale of 0 snaps and a scale of 2 doubles the time. Every animated modifier value is held in its domain on every frame (padding, size, border width and elevation at least 0, alpha, fill fractions and colour channels in 0 to 1). At most 256 placements of a surface animate at once, a placement counting once however many of its values move (one id placed twice counts twice); the rest snap. A chain whose old and new ops together exceed the 32-op cap snaps, so no op of the node is cut off mid-animation.
+6. **Bounds at runtime** (RFC-0006 MD-7). A change into or out of `disabled`, `error` or `focused` plays for at most 200 ms, and a spring there becomes a 200 ms tween on the Material 3 `standard` curve. Nothing runs longer than one second: a transition still moving one second after its first frame (wall time, under any duration scale) is set to its end. The platform's duration scale applies on top: a scale of 0 snaps and a scale of 2 doubles the time. Every animated modifier value is held in its domain on every frame (padding, size, border width and elevation at least 0, alpha, fill fractions and colour channels in 0 to 1). At most 256 placements of a surface animate at once, a placement counting once however many of its values move (one id placed twice counts twice); the rest snap. A chain whose old and new ops together exceed the 32-op cap snaps, so no op of the node is cut off mid-animation.
 
-## Enter and exit for children ([RFC-0006](../../rfc/0006-motion-and-transitions.md) MD-5, MD-7)
+## Enter and exit for children (RFC-0006 MD-5, MD-7)
 
 A theme without `motion`, or with `motion` that declares no `enter` or `exit`, changes nothing: a child that joins a list appears in the same frame, and one that leaves is gone in it. With `motion.components[type].enter` or `.exit`, a child of that type that joins or leaves a list of a Column or Row animates. This is renderer behaviour; no message, field or function carries it.
 
@@ -51,7 +51,7 @@ A theme without `motion`, or with `motion` that declares no `enter` or `exit`, c
 6. **Caps.** At most 32 children of a surface enter or leave at once, counted per placement and not per id; a child past the cap appears or vanishes at once. A copy takes a place in the surface's render budget and is removed when it is refused. `createSurface` and `deleteSurface` remove every copy.
 7. **Weights.** The Material 3 and Material 2 `Column` and `Row` now provide their scopes, so a child's `weight` takes effect inside them (it was reported and ignored); their `Box` provides none, so a `weight` inside it is reported once and ignored.
 
-## Reduced motion ([RFC-0006](../../rfc/0006-motion-and-transitions.md) MD-6)
+## Reduced motion (RFC-0006 MD-6)
 
 A surface with a theme `motion` has reduced motion when the platform's reduce-motion setting is on or its host constructs its `SurfaceHost` with `motionPolicy = MotionPolicy.REDUCED`. A theme without `motion` is not affected. This is renderer behaviour; no message, field or function carries it.
 

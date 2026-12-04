@@ -15,7 +15,7 @@ The open-source SDK (`fediim-dev/anysdui-kmp`) contains **25 modules** (21 publi
 *   [`/anysdui-processor`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-processor): KSP code generator emitting `<Slug>Renderer`, `catalog.json`, `anysdui_types.<slug>.json`, and `catalog.bundle.json`. Published as `dev.fediim:anysdui-processor`.
 *   [`/anysdui-transport-ktor`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-transport-ktor): Ktor WebSocket transport (`WebSocketTransport`), frame limits, and circuit-breaker backoff. Published as `dev.fediim:anysdui-transport-ktor`.
 *   [`/anysdui-a2a`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-a2a): A2A v0.3 / v1.0 JSON-RPC + SSE client transport and models. Published as `dev.fediim:anysdui-a2a`.
-*   [`/anysdui-agent`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-agent): Kotlin Agent SDK ([RFC-0008](../rfc/0008-kotlin-agent-sdk.md)) for catalog negotiation, prompts, streaming Direct JSON parsing, and validation. Published as `dev.fediim:anysdui-agent`.
+*   [`/anysdui-agent`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-agent): Kotlin Agent SDK (RFC-0008) for catalog negotiation, prompts, streaming Direct JSON parsing, and validation. Published as `dev.fediim:anysdui-agent`.
 *   [`/anysdui-compose-testing`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-compose-testing): Headless Compose UI test harness (`SduiTestController`, `SduiTestSurface`). Published as `dev.fediim:anysdui-compose-testing`.
 *   [`/anysdui-bom`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-bom): POM bill of materials aligning versions across all 20 published library modules. Published as `dev.fediim:anysdui-bom`.
 

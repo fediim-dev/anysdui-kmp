@@ -14,7 +14,7 @@ The docs are Markdown pages under `docs/`, built by MkDocs with the Material the
 | Guide | Steps to reach one result, in the order a reader does them: install, use, test. One topic per page. | [Quickstart](../get-started/quickstart.md) |
 | Reference | Exact behaviour a reader looks up: wire format, options, rules. It says what holds, not how to get there. | [Protocol](../reference/protocol/index.md) |
 | Tutorial | One worked example from start to end, with every step shown. | [Design-system chatbot](../tutorials/design-system-chatbot.md) |
-| RFC | A design proposal with its decision and the alternatives it rejected. | [RFCs](../rfc/index.md) |
+| RFC | A design proposal with its decision and the alternatives it rejected. | RFCs |
 
 ## Callouts
 
