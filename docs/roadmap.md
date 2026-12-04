@@ -46,10 +46,10 @@ Operator decisions, 2026-09-27 and 2026-09-28 (RD-5, RD-27 and RD-28, closing th
   - KSP generates catalogs and renderers.
   - Component and property descriptions come from KDoc, and CI gates catalog documentation.
   - Eleven component-emitting catalogs ship 159 components (`compose-foundation` 17, `compose-material` 20, `compose-material3` 60, `compose-basic` 18, `sample-designsystem` 8, `compose-3d` 1, `compose-charts` 4, `compose-cupertino` 28, `compose-markdown` 1, `compose-mcp` 1, `compose-xr` 1), alongside `anysdui-compose-media` (`Video` and `AudioPlayer` extensions). `anysdui-compose-markdown` renders full GFM with code highlighting and opt-in, bounded images; Mermaid and LaTeX rendering were spiked.
-- **3D models** ([RFC-0001](rfc/0001-3d-model-rendering.md)): `Model3D` on Android, iOS, Web and Desktop. Desktop renders through sceneview's Filament JNI path on JDK 21, except on macOS x64, which draws the placeholder.
-- **Theming and states** ([RFC-0002](rfc/0002-theming-styling-and-states.md)):
+- **3D models** (RFC-0001): `Model3D` on Android, iOS, Web and Desktop. Desktop renders through sceneview's Filament JNI path on JDK 21, except on macOS x64, which draws the placeholder.
+- **Theming and states** (RFC-0002):
   - Shipped, rollout Seq 1–15: extended modifier operations, a runtime `ThemeSpec`, component states, `Checkable.checks`, DTCG and AGenUI token import (`anysdui-theme-import`), and the runtime theming docs.
-- **AI helper** ([RFC-0003 §13](rfc/0003-llm-grade-catalogs.md#13-online-ai-helper-pipeline)):
+- **AI helper** (RFC-0003 §13):
   - AIH-01 to AIH-08, AIH-10 and AIH-11 shipped, measured against the golden-prompt eval baseline.
   - AIH-09 is backlog.
   - BYOK behind an HTTPS reverse proxy: the first `X-Forwarded-Proto` value counts as TLS only with `AI_TRUSTED_PROXY=true` (security ruling in the consult); see the `AI_TRUSTED_PROXY` row in Server configuration.
@@ -100,14 +100,14 @@ Pillars keep their original numbers. Pillar 4 is the top priority.
 - **Closing the agent gap ourselves** (operator, 2026-09-28):
   - **A. Own v1.0 support in the Python agent SDK — P1, Phase 1.** A v1.0 streaming parser and a 1.0 basic-catalog path on top of `a2ui-agent-sdk`. The ADK spike delivered the parser as a sample (`samples/adk-a2ui-agent/parser_v10.py`). The basic-catalog path and the upstream pull request are prepared in `samples/adk-a2ui-agent/UPSTREAM_PR.md` and wait for operator approval to be opened. About 2–4 agent-hours.
   - **B. The AnySDUI server as a v1.0 A2A agent — P1, Phase 1.** Agent card, JSON-RPC and SSE, task store, A2UI data parts, capability negotiation and the action round trip, on top of the existing AI layout pipeline. It is the live v1.0 agent the renderer client is tested against, and it makes AnySDUI's scenarios and pipeline reachable from any A2A client, ADK orchestrators included. About 25–40 agent-hours across the envelope migration, the A2A model and the server binding. Shipped with bearer-token authentication; push notifications are not served (`ListTasks`).
-  - **C. A general Kotlin agent SDK for third-party agents — P3, Phase 5 spike.** Prompt generation, parsing, validation and skills for any catalog at v1.0. Spiked in AGT-00, whose report recommended parking it; the operator ordered the build on 2026-10-10, and it is in progress under [RFC-0008](rfc/0008-kotlin-agent-sdk.md) (issues labelled `kotlin-agent-sdk`). `dev.fediim:anysdui-agent` publishes since `1.0.0-alpha04` with Direct JSON repair, streaming, skill export and design guides; `anysdui-agent-a2a` is exported but not yet published (RFC-0008 AD-11). Estimated at about 40–70 agent-hours on 2026-09-28; the spike sizes it at 52–88 without the Express format.
+  - **C. A general Kotlin agent SDK for third-party agents — P3, Phase 5 spike.** Prompt generation, parsing, validation and skills for any catalog at v1.0. Spiked in AGT-00, whose report recommended parking it; the operator ordered the build on 2026-10-10, and it is in progress under RFC-0008 (issues labelled `kotlin-agent-sdk`). `dev.fediim:anysdui-agent` publishes since `1.0.0-alpha04` with Direct JSON repair, streaming, skill export and design guides; `anysdui-agent-a2a` is exported but not yet published (RFC-0008 AD-11). Estimated at about 40–70 agent-hours on 2026-09-28; the spike sizes it at 52–88 without the Express format.
 - **Evidence.**
   - Upstream's conformance suite runs in CI with a known-failures list that may only shrink.
   - Recorded and spec-derived A2A conversations are replayed against the client in CI on every PR.
   - The AnySDUI server, as a v1.0 A2A agent, drives the renderer end to end.
 
 **Gates.**
-- RFC-0004 (A2UI v1.0 conformance, A2A/ADK and LLM-fast catalogs, one RFC): [accepted](rfc/0004-a2ui-v1-conformance-and-a2a.md).
+- RFC-0004 (A2UI v1.0 conformance, A2A/ADK and LLM-fast catalogs, one RFC): accepted.
 - Amendments to C2, and to C7 for `anysdui-compose-basic` and `anysdui-a2a`: applied with RFC-0004.
 
 ### Pillar 1: Figma-to-AnySDUI pipeline
@@ -166,7 +166,7 @@ Multiplayer editing needs user identity, which RFC-0003 §13.6 lists as a non-go
 
 ### Pillar 6: Motion and micro-interactions
 
-Motion is a non-goal of RFC-0002, so it has its own [RFC-0006](rfc/0006-motion-and-transitions.md), accepted on MOT-00, covering:
+Motion is a non-goal of RFC-0002, so it has its own RFC-0006, accepted on MOT-00, covering:
 - duration, easing and spring tokens in `ThemeSpec`;
 - state transitions, and enter and exit for list children;
 - the platforms' reduce-motion settings (shipped);
@@ -174,11 +174,11 @@ Motion is a non-goal of RFC-0002, so it has its own [RFC-0006](rfc/0006-motion-a
 
 ### Pillar 7: Spatial computing and XR
 
-- **Android XR.** An opt-in catalog (`anysdui-compose-xr`) built on Jetpack XR Compose (`1.0.0-beta02`), specified in [RFC-0013](rfc/0013-spatial-computing-and-xr.md). Spiked in XR-00 (report, verdict: proceed with an RFC; closed at the three-day timebox by operator decision, with the emulator run moved to implementation). Other targets draw a 2D fallback or a placeholder that names the platform and the reason (C1).
-- **Surface settings.** XR panel settings (`anysdui_xr_panel`) travel in `createSurface.metadata.extensions` and are retained on `SurfaceState.extensions` ([RFC-0013 §3–§4](rfc/0013-spatial-computing-and-xr.md#3-surface-extension-anysdui_xr_panel-xd-1)), now that `surfaceProperties` is gone.
+- **Android XR.** An opt-in catalog (`anysdui-compose-xr`) built on Jetpack XR Compose (`1.0.0-beta02`), specified in RFC-0013. Spiked in XR-00 (report, verdict: proceed with an RFC; closed at the three-day timebox by operator decision, with the emulator run moved to implementation). Other targets draw a 2D fallback or a placeholder that names the platform and the reason (C1).
+- **Surface settings.** XR panel settings (`anysdui_xr_panel`) travel in `createSurface.metadata.extensions` and are retained on `SurfaceState.extensions` (RFC-0013 §3–§4), now that `surfaceProperties` is gone.
 - **visionOS.** No Compose Multiplatform visionOS target was found, and C1 doesn't include visionOS. A native SwiftUI renderer of the A2UI wire was spiked in XR-01 (report, verdict: park). Upstream A2UI is building an official Swift renderer, which can already draw basic-catalog surfaces from AnySDUI over C2. Reopen when upstream tags a Swift release with visionOS in its CI, and an AnySDUI-specific catalog is needed in Swift.
 
-**Gate.** A spike first, then [RFC-0013](rfc/0013-spatial-computing-and-xr.md).
+**Gate.** A spike first, then RFC-0013.
 
 ### Pillar 8: Domain catalogs, edge AI and distribution
 
@@ -239,7 +239,7 @@ Every decision is tracked in the issue tracker.
 - ratifying the spec pin and update policy that MIG-00 implemented;
 - the protocol API break policy, a hard break.
 
-[RFC-0004](rfc/0004-a2ui-v1-conformance-and-a2a.md) §13 lists the rest.
+RFC-0004 §13 lists the rest.
 
 **Open, gating Phase 1 (to be decided):**
 - the deconstruction strategy.
@@ -274,10 +274,10 @@ Every item links its issues. Phase 1 items are filed with implementation plans a
 | Figma screens to devices | P1 | 3 | RFC-0012 | (RFC, accepted) |
 | State benchmark, then a sharding RFC if needed | P2 | 2–3 | C4 amendment | (shipped) (PRF-01: five re-runs, two idle and three near-idle, met no criterion, so no RFC) (per-path recomposition isolation, shipped) (template lists, shipped) |
 | Material 3 parity (content, navigation, overlays) | P2 | 3 | — | (scoping, scope) (M3P-01 content tier, delivered) (M3P-02 navigation tier, delivered) (M3P-03 overlay tier, delivered) |
-| Motion and transitions | P3 | 3 | RFC-0006 | (RFC, [accepted](rfc/0006-motion-and-transitions.md); MOT-01 to MOT-05 (state transitions, enter and exit for children, reduce motion, Playground editor) filed, the rest to be filed; the `setTheme` themePolicy prerequisite is fixed) |
+| Motion and transitions | P3 | 3 | RFC-0006 | (RFC, accepted; MOT-01 to MOT-05 (state transitions, enter and exit for children, reduce motion, Playground editor) filed, the rest to be filed; the `setTheme` themePolicy prerequisite is fixed) |
 | Public release, package rename, Maven Central | P2 | 4 | Open-core SDK split & Maven Central `1.0.0-alpha04` release (C7) | (decision) (`1.0.0-alpha04` on Maven Central, shipped) |
 | Brownfield Android and iOS embedding | P3 | 4 | Public-release decision | (scoping) (SDK-02, SwiftUI) |
 | Charts and Cupertino catalogs | P3 | 4 | Per-catalog decision | (scoping, scope) (charts, Vico, delivered) (Cupertino, hand-built, delivered) |
-| Android XR, edge AI, collaboration | P3 | 5 | Spikes, then RFCs; Android XR: [RFC-0013](rfc/0013-spatial-computing-and-xr.md); collaboration: RFC-0011 | (Android XR spike, proceed with an RFC) (visionOS SwiftUI spike, parked) (RFC-0013)– (`XR-03`–`XR-05`) |
-| General Kotlin agent SDK for third-party agents (option C) | P3 | 5 | In progress under [RFC-0008](rfc/0008-kotlin-agent-sdk.md); spike report | (spike) (RFC) (`anysdui-agent` published in `1.0.0-alpha04`) |
-| A2UI v1.0 MCP topologies, bug fixes, and extensible rendering | P2 | 4–5 | [RFC-0014](rfc/0014-a2ui-v1-mcp-and-extensible-rendering.md) (proposed) | (RFC-0014) |
+| Android XR, edge AI, collaboration | P3 | 5 | Spikes, then RFCs; Android XR: RFC-0013; collaboration: RFC-0011 | (Android XR spike, proceed with an RFC) (visionOS SwiftUI spike, parked) (RFC-0013)– (`XR-03`–`XR-05`) |
+| General Kotlin agent SDK for third-party agents (option C) | P3 | 5 | In progress under RFC-0008; spike report | (spike) (RFC) (`anysdui-agent` published in `1.0.0-alpha04`) |
+| A2UI v1.0 MCP topologies, bug fixes, and extensible rendering | P2 | 4–5 | RFC-0014 (proposed) | (RFC-0014) |

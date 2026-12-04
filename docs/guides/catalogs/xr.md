@@ -8,7 +8,7 @@ description: Register the opt-in spatial computing and Android XR catalog in you
 
 ### The XR catalog
 
-`anysdui-compose-xr` (`urn:anysdui:compose-xr:1.0.0`) is the opt-in spatial computing and Android XR catalog specified by [RFC-0013](../../rfc/0013-spatial-computing-and-xr.md). It is published as `dev.fediim:anysdui-compose-xr` ([Publishing & Consuming the Libraries](../release/publishing.md)); on Android it brings the beta `androidx.xr.compose`, so Android consumers inherit a pre-release dependency.
+`anysdui-compose-xr` (`urn:anysdui:compose-xr:1.0.0`) is the opt-in spatial computing and Android XR catalog specified by RFC-0013. It is published as `dev.fediim:anysdui-compose-xr` ([Publishing & Consuming the Libraries](../release/publishing.md)); on Android it brings the beta `androidx.xr.compose`, so Android consumers inherit a pre-release dependency.
 
 **Registration.** Register `ComposeXrRenderer` (package `dev.fediim.anysdui.compose.xr.anysdui.generated`) with a `CatalogValidator` built from `contract/catalogs/compose-xr-catalog.json`, and advertise `urn:anysdui:compose-xr:1.0.0` in `supportedCatalogIds`.
 

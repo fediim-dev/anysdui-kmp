@@ -1,6 +1,6 @@
 # Project
 
-Roadmap, design proposals, plans and evaluations.
+Roadmap, development and contributing to the docs.
 
 <div class="grid cards" markdown>
 
@@ -15,18 +15,5 @@ Roadmap, design proposals, plans and evaluations.
 - **[Contributing to the docs](contributing-docs.md)**
 
     Page types, callouts and where a new page goes.
-
-- **[RFCs](../rfc/index.md)**
-
-    Design proposals.
-
-
-    The technical analysis behind the design.
-
-
-    Decision briefs, spikes and scopes.
-
-
-    Benchmarks and baselines.
 
 </div>

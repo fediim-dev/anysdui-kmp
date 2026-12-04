@@ -17,24 +17,24 @@ All artifacts share the group `dev.fediim` and the version in `VERSION_NAME` in 
 |---|---|---|
 | `anysdui-annotations` | `@SduiComponent`, `@SduiCatalog`, `@SduiTheme` and friends; zero dependencies | Android, JVM, JS, WasmJs, iosArm64, iosSimulatorArm64 |
 | `anysdui-protocol` | A2UI v1.0 envelopes, DTOs and serializers | same |
-| `anysdui-validation` | The catalog model (`RcCatalog`), the catalog and message validators (`CatalogValidator`, `CompositeCatalogValidator`), the expression evaluator, the checks evaluator (`ChecksEvaluator`, `CheckScope`), the modifier model, the theme model (`ThemeSpec`), the function registry (`FunctionRegistry`, `FunctionHost`) and the catalog registration (`CatalogRegistration`, `CatalogIdentity`); no Compose, no Ktor ([RFC-0009](../../rfc/0009-runtime-logic-ui-separation.md)) | same |
+| `anysdui-validation` | The catalog model (`RcCatalog`), the catalog and message validators (`CatalogValidator`, `CompositeCatalogValidator`), the expression evaluator, the checks evaluator (`ChecksEvaluator`, `CheckScope`), the modifier model, the theme model (`ThemeSpec`), the function registry (`FunctionRegistry`, `FunctionHost`) and the catalog registration (`CatalogRegistration`, `CatalogIdentity`); no Compose, no Ktor (RFC-0009) | same |
 | `anysdui-runtime` | `SduiSurface`, `SurfaceHost`, data model, rendering, the `SduiTransport` interface; brings `anysdui-validation`; no Ktor | same |
 | `anysdui-transport-ktor` | `WebSocketTransport`: the runtime's WebSocket transport on the Ktor client | same |
-| `anysdui-a2a` | A2A 0.3 and 1.0 wire models, A2UI extension helpers and the A2A client over Ktor ([RFC-0004](../../rfc/0004-a2ui-v1-conformance-and-a2a.md) B.2) | same |
-| `anysdui-agent` | The Kotlin agent SDK for A2UI v1.0: catalog negotiation, prompt snippet, Direct JSON parsing with streaming, renderer-grade validation, skill generation ([guide](../../agent-sdk/index.md), [RFC-0008](../../rfc/0008-kotlin-agent-sdk.md)) | same |
+| `anysdui-a2a` | A2A 0.3 and 1.0 wire models, A2UI extension helpers and the A2A client over Ktor (RFC-0004 B.2) | same |
+| `anysdui-agent` | The Kotlin agent SDK for A2UI v1.0: catalog negotiation, prompt snippet, Direct JSON parsing with streaming, renderer-grade validation, skill generation ([guide](../../agent-sdk/index.md), RFC-0008) | same |
 | `anysdui-processor` | KSP processor that generates renderers, `catalog.json`, `anysdui_types.<catalog-slug>.json` and `<catalog-slug>.generation-profile.json` | JVM (KSP classpath) |
 | `anysdui-compose-foundation` | Compose Foundation catalog | Android, JVM, JS, WasmJs, iosArm64, iosSimulatorArm64 |
 | `anysdui-compose-material` | Compose Material (M2) catalog | same |
 | `anysdui-compose-material3` | Compose Material3 catalog | same |
-| `anysdui-compose-3d` | `Model3D` catalog ([RFC-0001](../../rfc/0001-3d-model-rendering.md)) | same |
-| `anysdui-compose-basic` | The A2UI v1.0 basic catalog in Material 3 style ([RFC-0004](../../rfc/0004-a2ui-v1-conformance-and-a2a.md) A.7), all 18 components | same |
+| `anysdui-compose-3d` | `Model3D` catalog (RFC-0001) | same |
+| `anysdui-compose-basic` | The A2UI v1.0 basic catalog in Material 3 style (RFC-0004 A.7), all 18 components | same |
 | `anysdui-compose-charts` | `LineChart`, `BarChart`, `PieChart` and `Sparkline` drawn with Vico ([usage](../catalogs/charts.md#the-charts-catalog)) | same |
 | `anysdui-compose-cupertino` | `CupertinoSwitch`, `CupertinoSegmentedControl`, `CupertinoSlider`, `CupertinoButton`, `CupertinoActivityIndicator`, `CupertinoAlertDialog`, `CupertinoNavigationBar`, `CupertinoToolbar`, `CupertinoTabBar`, `CupertinoTabBarItem`, `CupertinoBadge`, `CupertinoBadgedBox`, `CupertinoSidebar`, `CupertinoSidebarItem`, `CupertinoModalSidebar`, `CupertinoListRow`, `CupertinoPullDownMenu`, `CupertinoPullDownMenuItem`, `CupertinoSheet`, `CupertinoTooltipBox`, `CupertinoTooltip`, `CupertinoToast`, `CupertinoToastHost`, `CupertinoProgressView`, `CupertinoMultiSegmentedControl`, `CupertinoFloatingButton`, `CupertinoChip` and `CupertinoScaffold` drawn with Compose foundation ([usage](../catalogs/cupertino.md#the-cupertino-catalog)) | same |
 | `anysdui-compose-markdown` | The `Markdown` component and the `Markdown` composable: GFM headings, lists, task lists, quotes, code, tables and links ([usage](../catalogs/markdown.md#the-markdown-catalog)) | same |
 | `anysdui-compose-mcp` | The `McpApp` component and MCP data functions (`callMcpTool`, `transformData`, `updateDataModel`, `split`, `regexCapture`) ([usage](../catalogs/mcp.md#the-mcp-catalog)) | same |
 | `anysdui-compose-media` | Players for the basic catalog's `Video` and `AudioPlayer`: Media3 on Android, AVPlayer on iOS, HTML elements on the web ([usage](../catalogs/media.md#the-media-players)) | same |
 | `anysdui-compose-testing` | The test kit for catalog components: `SduiTestController`, stubs by id and by component name, and `SduiTestSurface` that fails the test on a render error; on Compose `ui-test` ([usage](../catalog/testing.md#testing-catalog-components)) | same |
-| `anysdui-compose-xr` | `XrSpatialSurface` and `XrOrbiter`: Android XR spatial panels and orbiters, 2D fallbacks on every other target ([usage](../catalogs/xr.md#the-xr-catalog), [RFC-0013](../../rfc/0013-spatial-computing-and-xr.md)) | same |
+| `anysdui-compose-xr` | `XrSpatialSurface` and `XrOrbiter`: Android XR spatial panels and orbiters, 2D fallbacks on every other target ([usage](../catalogs/xr.md#the-xr-catalog), RFC-0013) | same |
 | `anysdui-bom` | The bill of materials: a pom-packaged platform that constrains each library above to this version, so you write the version once. It has no code, sources jar or javadoc jar, and publishes a POM and Gradle module metadata | none |
 
 `sample-designsystem`, `anysdui-theme-import`, `anysdui-agent-a2a` are not published.
