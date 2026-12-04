@@ -27,170 +27,9 @@ class CatalogTest {
     }
 
     @Test
-    fun testCatalogJsonExistsAndParses() {
-        val fileCandidates =
-            listOf(
-                File("contract/catalogs/sample-designsystem-catalog.json"),
-                File("../contract/catalogs/sample-designsystem-catalog.json"),
-            )
-        val file = fileCandidates.firstOrNull { it.exists() }
-        assertNotNull(
-            file,
-            "Catalog JSON file not found in candidates: ${fileCandidates.map { it.absolutePath }}",
-        )
-
-        val content = file.readText()
-        val jsonElement = json.parseToJsonElement(content)
-        val root = jsonElement.jsonObject
-
-        // 1. Verify top level fields
-        assertEquals(
-            "urn:anysdui:sample-designsystem:1.0.0",
-            root["catalogId"]?.jsonPrimitive?.content,
-        )
-        assertEquals("Sample Design System", root["title"]?.jsonPrimitive?.content)
-        assertNotNull(root["description"]?.jsonPrimitive?.content)
-        assertNotNull(root["instructions"]?.jsonPrimitive?.content)
-
-        // 2. Verify functions and defs
-        val functions = root["functions"]?.jsonObject
-        assertNotNull(functions, "Missing functions section")
-        assertTrue(functions.containsKey("formatString"), "Missing formatString function")
-
-        val defs = root["\$defs"]?.jsonObject
-        assertNotNull(defs, "Missing \$defs section")
-        assertTrue(defs.containsKey("anyComponent"), "Missing anyComponent in \$defs")
-        assertTrue(defs.containsKey("anyFunction"), "Missing anyFunction in \$defs")
-        assertFalse(
-            defs.containsKey("surfaceProperties"),
-            "v1.0 catalogs close \$defs to anyComponent and anyFunction",
-        )
-
-        // 3. Verify all 7 components are declared
-        val components = root["components"]?.jsonObject
-        assertNotNull(components, "Missing components section")
-        val expectedComponents =
-            listOf(
-                "DsText",
-                "DsButton",
-                "DsCard",
-                "DsColumn",
-                "DsRow",
-                "DsTextField",
-                "DsIcon",
-            )
-        for (comp in expectedComponents) {
-            assertTrue(components.containsKey(comp), "Missing component in catalog: $comp")
-        }
-
-        // 4. Verify sibling anysdui_types.sample-designsystem.json
-        val typesFileCandidates =
-            listOf(
-                File("contract/catalogs/anysdui_types.sample-designsystem.json"),
-                File("../contract/catalogs/anysdui_types.sample-designsystem.json"),
-            )
-        val typesFile = typesFileCandidates.firstOrNull { it.exists() }
-        assertNotNull(typesFile, "anysdui_types.sample-designsystem.json file not found")
-        val typesRoot = json.parseToJsonElement(typesFile.readText()).jsonObject
-        assertEquals(
-            "anysdui_types.sample-designsystem.json",
-            typesRoot["\$id"]?.jsonPrimitive?.content,
-        )
-        assertEquals("1.1.0", typesRoot["schemaVersion"]?.jsonPrimitive?.content)
-        assertEquals("1.0", typesRoot["a2uiVersion"]?.jsonPrimitive?.content)
-        assertEquals(
-            "anysdui-ext-2",
-            typesRoot["\$id"]?.let { typesRoot["x-profile"]?.jsonPrimitive?.content },
-        )
-        val typesDefs = typesRoot["\$defs"]?.jsonObject
-        assertNotNull(typesDefs, "Missing \$defs in anysdui_types.sample-designsystem.json")
-        val expectedExtensionDefs =
-            listOf(
-                "ColorRef",
-                "TypographyRef",
-                "IconRef",
-                "ModifierOps",
-                "DimenRef",
-                "ShapeRef",
-                "ElevationRef",
-                "BrushRef",
-                "TextStyleOverride",
-            )
-        for (def in expectedExtensionDefs) {
-            assertTrue(typesDefs.containsKey(def), "Missing extension definition: $def")
-        }
-    }
-
-    @Test
-    fun testGeneratedCatalogMatchesContractExactly() {
-        val contractFileCandidates =
-            listOf(
-                File("contract/catalogs/sample-designsystem-catalog.json"),
-                File("../contract/catalogs/sample-designsystem-catalog.json"),
-            )
-        val contractFile = contractFileCandidates.firstOrNull { it.exists() }
-        assertNotNull(contractFile, "Contract catalog JSON file not found")
-
-        val generatedFileCandidates =
-            listOf(
-                File(
-                    "sample-designsystem/build/generated/ksp/metadata/commonMain/resources/catalog.json"
-                ),
-                File(
-                    "../sample-designsystem/build/generated/ksp/metadata/commonMain/resources/catalog.json"
-                ),
-            )
-        val generatedFile = generatedFileCandidates.firstOrNull { it.exists() }
-        assertNotNull(
-            generatedFile,
-            "Generated catalog JSON file not found. Run ./gradlew :sample-designsystem:kspCommonMainKotlinMetadata first.",
-        )
-
-        val contractBytes = contractFile.readBytes()
-        val generatedBytes = generatedFile.readBytes()
-
-        assertTrue(
-            contractBytes.contentEquals(generatedBytes),
-            "Generated catalog.json must be byte-identical to contract/catalogs/sample-designsystem-catalog.json",
-        )
-
-        val typesContractFile =
-            listOf(
-                    File("contract/catalogs/anysdui_types.sample-designsystem.json"),
-                    File("../contract/catalogs/anysdui_types.sample-designsystem.json"),
-                )
-                .firstOrNull { it.exists() }
-        assertNotNull(
-            typesContractFile,
-            "Contract anysdui_types.sample-designsystem.json file not found",
-        )
-
-        val generatedTypesFile =
-            listOf(
-                    File(
-                        "sample-designsystem/build/generated/ksp/metadata/commonMain/resources/anysdui_types.sample-designsystem.json"
-                    ),
-                    File(
-                        "../sample-designsystem/build/generated/ksp/metadata/commonMain/resources/anysdui_types.sample-designsystem.json"
-                    ),
-                )
-                .firstOrNull { it.exists() }
-        assertNotNull(
-            generatedTypesFile,
-            "Generated anysdui_types.sample-designsystem.json file not found",
-        )
-
-        assertTrue(
-            typesContractFile.readBytes().contentEquals(generatedTypesFile.readBytes()),
-            "Generated anysdui_types.sample-designsystem.json must be byte-identical to contract/catalogs/anysdui_types.sample-designsystem.json",
-        )
-    }
-
-    @Test
     fun testCardComponentsExposeColorProperties() {
         val cardsByCatalog =
             mapOf(
-                "sample-designsystem-catalog.json" to ("sample-designsystem" to listOf("DsCard")),
                 "compose-material3-catalog.json" to
                     ("compose-material3" to listOf("M3Card", "M3ElevatedCard", "M3OutlinedCard")),
                 "compose-material-catalog.json" to ("compose-material" to listOf("M2Card")),
@@ -255,12 +94,6 @@ class CatalogTest {
 
     private val catalogs =
         listOf(
-            CatalogEntry(
-                "sample-designsystem",
-                "sample-designsystem",
-                "sample-designsystem-catalog.json",
-                "anysdui_types.sample-designsystem.json",
-            ),
             CatalogEntry(
                 "anysdui-compose-material",
                 "compose-material",
@@ -461,16 +294,6 @@ class CatalogTest {
     fun testColorRefResolutionYieldsExactDeclaredTokensPerCatalog() {
         val expectedTokensByCatalog =
             mapOf(
-                "sample-designsystem-catalog.json" to
-                    listOf(
-                        "accent",
-                        "error",
-                        "onAccent",
-                        "onPrimary",
-                        "onSurface",
-                        "primary",
-                        "surface",
-                    ),
                 "compose-material3-catalog.json" to
                     listOf(
                         "background",
@@ -736,8 +559,8 @@ class CatalogTest {
         assertTrue(pages.isNotEmpty(), "No *.md pages found under $pagesDir")
         val docs = pages
 
-        val types = repoFile("contract/catalogs/anysdui_types.sample-designsystem.json")
-        assertNotNull(types, "contract/catalogs/anysdui_types.sample-designsystem.json not found")
+        val types = repoFile("contract/catalogs/anysdui_types.compose-material3.json")
+        assertNotNull(types, "contract/catalogs/anysdui_types.compose-material3.json not found")
 
         val defs = json.parseToJsonElement(types.readText()).jsonObject["\$defs"]!!.jsonObject
 
@@ -793,18 +616,18 @@ class CatalogTest {
 
     @Test
     fun testValueRefsValidateCleanlyAgainstVendoredSchemas() {
-        val typesFile = repoFile("contract/catalogs/anysdui_types.sample-designsystem.json")
+        val typesFile = repoFile("contract/catalogs/anysdui_types.compose-material3.json")
         assertNotNull(
             typesFile,
-            "contract/catalogs/anysdui_types.sample-designsystem.json not found",
+            "contract/catalogs/anysdui_types.compose-material3.json not found",
         )
 
-        val schemaUri = "https://anysdui.org/schemas/anysdui_types.sample-designsystem.json"
+        val schemaUri = "https://anysdui.org/schemas/anysdui_types.compose-material3.json"
         val schemaContent =
             typesFile
                 .readText()
                 .replace(
-                    """"${'$'}id": "anysdui_types.sample-designsystem.json"""",
+                    """"${'$'}id": "anysdui_types.compose-material3.json"""",
                     """"${'$'}id": "$schemaUri"""",
                 )
 
@@ -864,7 +687,7 @@ class CatalogTest {
         assertInvalid("ElevationRef", """{"type": "elevation", "value": 10}""")
 
         // 3. ShapeRef
-        assertValid("ShapeRef", """{"type": "shape", "value": "button.shape"}""")
+        assertValid("ShapeRef", """{"type": "shape", "value": "medium"}""")
         assertValid("ShapeRef", """{"type": "roundedCorner", "all": 8.0}""")
         assertValid(
             "ShapeRef",
@@ -890,7 +713,7 @@ class CatalogTest {
             "BrushRef",
             """{
             "type": "linearGradient",
-            "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "accent"}],
+            "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "secondary"}],
             "angleDegrees": 45.0
         }""",
         )
@@ -898,7 +721,7 @@ class CatalogTest {
             "BrushRef",
             """{
             "type": "radialGradient",
-            "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "accent"}],
+            "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "secondary"}],
             "radius": 120.0
         }""",
         )
@@ -906,7 +729,7 @@ class CatalogTest {
             "BrushRef",
             """{
             "type": "sweepGradient",
-            "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "accent"}],
+            "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "secondary"}],
             "stops": [0.0, 1.0]
         }""",
         )
@@ -915,14 +738,14 @@ class CatalogTest {
             """{
             "type": "shader",
             "preset": "aurora",
-            "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "accent"}],
+            "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "secondary"}],
             "uniforms": {"intensity": 0.5},
             "speed": 1.0
         }""",
         )
         assertValid(
             "BrushRef",
-            """{"type": "shader", "preset": "liquidGradient", "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "accent"}]}""",
+            """{"type": "shader", "preset": "liquidGradient", "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "secondary"}]}""",
         )
         // #1459: the mesh gradient brush, rows by columns patches, one color per vertex.
         fun meshColors(count: Int) =
@@ -958,15 +781,15 @@ class CatalogTest {
         // Negative BrushRef
         assertInvalid(
             "BrushRef",
-            """{"type": "shader", "preset": "meshGradient", "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "accent"}]}""",
+            """{"type": "shader", "preset": "meshGradient", "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "secondary"}]}""",
         )
         assertInvalid(
             "BrushRef",
-            """{"type": "shader", "preset": "plasma", "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "accent"}]}""",
+            """{"type": "shader", "preset": "plasma", "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "secondary"}]}""",
         )
         assertInvalid(
             "BrushRef",
-            """{"type": "shader", "preset": "aurora", "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "accent"}], "source": "half4 main() {}"}""",
+            """{"type": "shader", "preset": "aurora", "colors": [{"type": "color", "value": "primary"}, {"type": "color", "value": "secondary"}], "source": "half4 main() {}"}""",
         )
         assertInvalid(
             "BrushRef",
@@ -984,7 +807,7 @@ class CatalogTest {
         assertValid(
             "TextStyleOverride",
             """{
-            "base": {"type": "typography", "value": "title"},
+            "base": {"type": "typography", "value": "titleLarge"},
             "color": {"type": "color", "value": "primary"},
             "fontSize": 14.5,
             "fontWeight": 700,
@@ -1008,7 +831,6 @@ class CatalogTest {
 
     @Test
     fun testInteractiveConsistencyPass() {
-        val sampleCatalog = repoFile("contract/catalogs/sample-designsystem-catalog.json")!!
         val foundationCatalog = repoFile("contract/catalogs/compose-foundation-catalog.json")!!
         val materialCatalog = repoFile("contract/catalogs/compose-material-catalog.json")!!
         val material3Catalog = repoFile("contract/catalogs/compose-material3-catalog.json")!!
@@ -1037,7 +859,6 @@ class CatalogTest {
         // 1. Verify loading parameter and stateSupport on all button and action components
         val buttons =
             listOf(
-                sampleCatalog to listOf("DsButton"),
                 materialCatalog to
                     listOf("M2Button", "M2OutlinedButton", "M2TextButton", "M2IconButton", "M2FAB"),
                 material3Catalog to
@@ -1069,7 +890,6 @@ class CatalogTest {
         // 2. Verify readOnly parameter and stateSupport on all text input components
         val inputs =
             listOf(
-                sampleCatalog to listOf("DsTextField"),
                 foundationCatalog to listOf("BasicTextField", "DateTimeInput"),
                 materialCatalog to listOf("M2TextField", "M2OutlinedTextField"),
                 material3Catalog to listOf("M3TextField", "M3OutlinedTextField"),
@@ -1092,7 +912,6 @@ class CatalogTest {
         // 3. Verify enabled parameter and disabled stateSupport on all interactive components
         val interactive =
             listOf(
-                sampleCatalog to listOf("DsButton", "DsTextField"),
                 foundationCatalog to
                     listOf(
                         "BasicTextField",
@@ -1151,7 +970,6 @@ class CatalogTest {
         // 4. Verify non-interactive container components do NOT claim interactive action states
         val containers =
             listOf(
-                sampleCatalog to listOf("DsCard", "DsColumn", "DsRow"),
                 materialCatalog to listOf("M2Box", "M2Column", "M2Row"),
                 material3Catalog to
                     listOf(

@@ -45,7 +45,7 @@ class dev.fediim.anysdui.agent.processor.A2uiRendererCapabilities — What a ren
 class dev.fediim.anysdui.agent.processor.A2uiRequestProcessor — One renderer session: the prompt snippet for its active catalogs, and the model's responses read into text and A2UI messages checked as a STRICT renderer holding those catalogs would check them. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/A2uiRequestProcessor.kt:45-123)
 class dev.fediim.anysdui.agent.processor.A2uiResponseStream — One streamed response of an [A2uiRequestProcessor]: text as it arrives, and each A2UI message once it has closed and been validated. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/A2uiRequestProcessor.kt:142-210)
 class dev.fediim.anysdui.agent.processor.CatalogConfig — One catalog an agent supports, with the transformers to apply to it before it is negotiated, shown to the model and used for validation. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/CatalogConfig.kt:10-18)
-fun dev.fediim.anysdui.agent.processor.resolveCatalogs — Negotiates the catalogs active for one renderer: the registered catalogs it names and, when accepted, the catalogs it sent inline. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/CatalogResolver.kt:38-78)
+fun dev.fediim.anysdui.agent.processor.resolveCatalogs — Negotiates the catalogs active for one renderer: the registered catalogs it names and, when accepted, the catalogs it sent inline. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/CatalogResolver.kt:45-86)
 interface dev.fediim.anysdui.agent.prompt.PromptGenerator — Renders the system prompt snippet of one inference format: its instructions, the active catalogs and the examples. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/prompt/PromptGenerator.kt:10-13)
 class dev.fediim.anysdui.agent.skill.SkillGenerator — Renders agent skills (`SKILL.md` files) that teach a coding agent to write A2UI Direct JSON for the catalogs: `a2ui-core` with the format's rules and a pre-return lint checklist, and one `a2ui-<name>` per catalog with its components, functions, types and examples, or one `a2ui` skill with… (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/skill/SkillGenerator.kt:45)
 fun dev.fediim.anysdui.agent.skill.exportSkills — Writes [skills] (relative filename to text, as [SkillGenerator.generate] returns) under [outputDirectory], creating it when absent, and returns [skills]. (anysdui-agent/src/jvmMain/kotlin/dev/fediim/anysdui/agent/skill/SkillExport.kt:25-65)
@@ -589,15 +589,21 @@ class CatalogConfig {
  *    session would have nothing to render.
  *  - Registered catalogs are the transformed ones; inline catalogs carry no transformers.
  *    has been built from it once, so a later validator build cannot fail or overflow the stack.
- *    false: a malformed one is refused in both modes. The registered catalogs are not modified.
+ *    false: a malformed one, or one holding a local `$ref` that resolves neither inside itself nor
+ *    to a common-types definition, is refused in both modes. The registered catalogs are not
+ *    modified.
+ *  - An accepted inline catalog whose id is already active (a registered catalog the renderer named,
+ *    or an earlier inline catalog) is dropped; one whose id is a registered catalog the renderer did
+ *    not name is refused.
  * 
  *  @param rendererCapabilities null only when the request carried no capabilities object.
  *  @param acceptsInlineCatalogs True lets the renderer add catalogs of its own. Their `instructions`
  *    and every `description` in them then reach the system prompt, so turn it on only for renderers
  *    trusted to write there.
  *  @throws A2uiCatalogException for two registered catalogs with one id, an inline catalog over a
- *    limit, malformed or reusing an id, an empty result or an active catalog a validator cannot be
- *    built from.
+ *    limit, malformed, holding an unresolvable local `$ref` or taking the id of a registered catalog
+ *    the renderer did not name, an empty result or an active catalog a validator cannot be built
+ *    from.
  */
 // [Invariant] Every catalog returned has passed the `$ref` chain check and a `CatalogValidator`
 // [Invariant] Inline catalogs are bounded and shape-checked even when [acceptsInlineCatalogs] is

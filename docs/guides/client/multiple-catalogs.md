@@ -17,7 +17,7 @@ description: Combine components from several catalogs in one surface tree, inclu
     val registrations = remember {
         listOf(
             CatalogRegistration(ComposeFoundationRenderer, foundationValidator),
-            CatalogRegistration(SampleDesignsystemRenderer, designSystemValidator)
+            CatalogRegistration(ComposeMaterial3Renderer, designSystemValidator)
         )
     }
     ```
@@ -57,7 +57,7 @@ When a single surface mixes components from multiple catalogs (e.g., foundation 
 val registrations = remember {
     listOf(
         CatalogRegistration(ComposeFoundationRenderer, foundationValidator),
-        CatalogRegistration(SampleDesignsystemRenderer, designSystemValidator)
+        CatalogRegistration(ComposeMaterial3Renderer, designSystemValidator)
     )
 }
 
@@ -88,7 +88,7 @@ SduiSurface(
 Alternatively, you can aggregate renderers and validators individually using `CompositeCatalogRenderer` and `CompositeCatalogValidator`:
 
 ```kotlin
-val renderers = remember { listOf(ComposeFoundationRenderer, SampleDesignsystemRenderer) }
+val renderers = remember { listOf(ComposeFoundationRenderer, ComposeMaterial3Renderer) }
 
 val compositeValidator = remember { CompositeCatalogValidator.of(foundationValidator, designSystemValidator) }
 
@@ -114,7 +114,7 @@ SduiSurface(
 
 ```json
 [
-  { "id": "hero", "component": "DsCard", "content": ["label"] },
+  { "id": "hero", "component": "M3Card", "content": ["label"] },
   { "id": "label", "component": "BasicText", "@catalogId": "urn:anysdui:compose-foundation:1.12.0", "text": "Hello" }
 ]
 ```
@@ -191,5 +191,5 @@ What the address check covers differs per target. On JVM and Android a name that
 
 The companion app and the Playground provide no policy, so their basic-catalog images draw the placeholder.
 
-Validating outside a `SurfaceHost`, pass the surface default yourself: `compositeValidator.validateTree(components, surfaceId, ValidationMode.STRICT, defaultCatalogId = "urn:anysdui:sample-designsystem:1.0.0")`. A multi-catalog validator has no default of its own.
+Validating outside a `SurfaceHost`, pass the surface default yourself: `compositeValidator.validateTree(components, surfaceId, ValidationMode.STRICT, defaultCatalogId = "urn:anysdui:compose-material3:1.12.0-alpha03")`. A multi-catalog validator has no default of its own.
 

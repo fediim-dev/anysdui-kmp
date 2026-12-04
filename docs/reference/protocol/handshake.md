@@ -10,7 +10,7 @@ The client initiates the WebSocket session with its renderer capabilities in the
   "type": "hello",
   "a2uiRendererCapabilities": {
     "1.0": {
-      "supportedCatalogIds": ["urn:anysdui:sample-designsystem:1.0.0", "urn:anysdui:compose-3d:1.0.0"]
+      "supportedCatalogIds": ["urn:anysdui:compose-material3:1.12.0-alpha03", "urn:anysdui:compose-3d:1.0.0"]
     }
   },
   "assetFormats": ["usdz", "glb"],
@@ -32,7 +32,7 @@ If the client advertises all catalog IDs required by the active scenario (or def
 ```json
 {
   "type": "helloAck",
-  "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+  "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
 }
 ```
 

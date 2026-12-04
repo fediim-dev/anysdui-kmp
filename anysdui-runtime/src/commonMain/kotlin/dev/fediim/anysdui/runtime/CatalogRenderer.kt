@@ -9,7 +9,8 @@ import dev.fediim.anysdui.validation.ComponentNode
 @Stable
 public interface CatalogRenderer : CatalogIdentity {
     /**
-     * The unique catalog ID this renderer supports (e.g. "urn:anysdui:sample-designsystem:1.0.0").
+     * The unique catalog ID this renderer supports (e.g.
+     * "urn:anysdui:compose-material3:1.12.0-alpha03").
      */
     override val catalogId: String
 

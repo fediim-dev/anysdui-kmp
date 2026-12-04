@@ -10,7 +10,9 @@ import dev.fediim.anysdui.validation.ComponentNode
 import dev.fediim.anysdui.validation.catalog.RcCatalog
 import dev.fediim.anysdui.validation.catalog.isUax31Identifier
 import dev.fediim.anysdui.validation.echoedId
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 
 /**
  * A component catalog declared in code (C5's manual path; KSP is preferred): one value that is the
@@ -19,7 +21,9 @@ import kotlinx.serialization.json.JsonObject
  * [Invariant] The same declarations give the same [document], byte for byte once printed; no
  * reflection. [Invariant] The document is the `catalog.json` shape only: no extension profile, no
  * theme. Unlike a KSP catalog it is not a `ResourceResolver`. [Invariant] A node whose component is
- * not declared draws as unknown and counts as ready.
+ * not declared draws as unknown and counts as ready. [Invariant] A non-empty [title] or
+ * [description] is the document's top-level `title` or `description`; a null or empty one adds no
+ * key and changes nothing else.
  *
  * @param functions function schemas carried into the document as given.
  * @throws IllegalArgumentException when two [components] share a name (the message names it), or
@@ -32,6 +36,8 @@ public class CodeFirstCatalog(
     components: List<CatalogComponent>,
     functions: Map<String, JsonObject> = emptyMap(),
     instructions: String? = null,
+    title: String? = null,
+    description: String? = null,
 ) : CatalogRenderer {
     private val byName: Map<String, CatalogComponent>
 
@@ -70,6 +76,18 @@ public class CodeFirstCatalog(
                 declaredProtocolVersion = "1.0",
             )
             .toSchema()
+            .let { schema ->
+                val named = LinkedHashMap<String, JsonElement>()
+                for ((key, value) in schema) {
+                    named[key] = value
+                    if (key == "catalogId") {
+                        if (!title.isNullOrEmpty()) named["title"] = JsonPrimitive(title)
+                        if (!description.isNullOrEmpty())
+                            named["description"] = JsonPrimitive(description)
+                    }
+                }
+                JsonObject(named)
+            }
 
     /** This catalog with a STRICT-capable validator built from [document]. */
     public fun registration(): CatalogRegistration<CatalogRenderer> =

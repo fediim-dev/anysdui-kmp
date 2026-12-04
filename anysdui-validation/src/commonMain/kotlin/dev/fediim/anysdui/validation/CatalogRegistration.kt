@@ -5,7 +5,9 @@ package dev.fediim.anysdui.validation
  * `CatalogRenderer` is one; a host that validates without drawing can register any other.
  */
 interface CatalogIdentity {
-    /** The catalog id this side serves (for example "urn:anysdui:sample-designsystem:1.0.0"). */
+    /**
+     * The catalog id this side serves (for example "urn:anysdui:compose-material3:1.12.0-alpha03").
+     */
     val catalogId: String
 
     /**

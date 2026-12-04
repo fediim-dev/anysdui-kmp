@@ -65,7 +65,7 @@ class ModifierOpsCompositionTest {
 
     /** Mirrors the generated renderer's decode-then-route shape for a component with a modifier. */
     private class ModifierToyRenderer : CatalogRenderer {
-        override val catalogId = "urn:anysdui:sample-designsystem:1.0.0"
+        override val catalogId = "urn:anysdui:compose-material3:1.12.0-alpha03"
         override val supportedComponentNames = setOf("DsText", "DsContainer")
 
         val renderedTexts = mutableListOf<String>()
@@ -112,7 +112,7 @@ class ModifierOpsCompositionTest {
 
     @Test
     fun testMalformedModifierOpRendersErrorAndLeavesSiblingsIntact() {
-        val state = SurfaceState("surf_mod", "urn:anysdui:sample-designsystem:1.0.0")
+        val state = SurfaceState("surf_mod", "urn:anysdui:compose-material3:1.12.0-alpha03")
 
         val container =
             node(
@@ -152,7 +152,7 @@ class ModifierOpsCompositionTest {
         state.apply(
             CreateSurface(
                 "surf_mod",
-                "urn:anysdui:sample-designsystem:1.0.0",
+                "urn:anysdui:compose-material3:1.12.0-alpha03",
                 components = listOf(container, styledChild, badChild, plainChild),
             )
         )

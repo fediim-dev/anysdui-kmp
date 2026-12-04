@@ -59,7 +59,7 @@ class ToyRendererTest {
      * property lookups, and degrades gracefully on decode failures.
      */
     class ToyRenderer : CatalogRenderer {
-        override val catalogId = "urn:anysdui:sample-designsystem:1.0.0"
+        override val catalogId = "urn:anysdui:compose-material3:1.12.0-alpha03"
         override val supportedComponentNames = setOf("DsText", "DsContainer")
 
         var lastRenderedComponent: String? = null
@@ -103,7 +103,7 @@ class ToyRendererTest {
 
     @Test
     fun testRendererSpiSetup() {
-        val state = SurfaceState("surf_hello", "urn:anysdui:sample-designsystem:1.0.0")
+        val state = SurfaceState("surf_hello", "urn:anysdui:compose-material3:1.12.0-alpha03")
 
         // Parse a component JSON matching C1 hello.json
         val componentJson =
@@ -121,7 +121,7 @@ class ToyRendererTest {
         state.apply(
             CreateSurface(
                 "surf_hello",
-                "urn:anysdui:sample-designsystem:1.0.0",
+                "urn:anysdui:compose-material3:1.12.0-alpha03",
                 components = listOf(componentJson),
             )
         )
@@ -136,7 +136,7 @@ class ToyRendererTest {
 
     @Test
     fun testMalformedNodeLeavesSiblingsRendered() {
-        val state = SurfaceState("surf_siblings", "urn:anysdui:sample-designsystem:1.0.0")
+        val state = SurfaceState("surf_siblings", "urn:anysdui:compose-material3:1.12.0-alpha03")
 
         val containerJson =
             Json.parseToJsonElement(
@@ -189,7 +189,7 @@ class ToyRendererTest {
         state.apply(
             CreateSurface(
                 "surf_siblings",
-                "urn:anysdui:sample-designsystem:1.0.0",
+                "urn:anysdui:compose-material3:1.12.0-alpha03",
                 components = listOf(containerJson, child1Json, badChildJson, child2Json),
             )
         )

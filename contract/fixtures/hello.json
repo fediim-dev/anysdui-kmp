@@ -2,12 +2,12 @@
   "version": "1.0",
   "createSurface": {
     "surfaceId": "surf_hello",
-    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+    "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
     "sendDataModel": false,
     "components": [
       {
         "id": "root",
-        "component": "DsText",
+        "component": "M3Text",
         "text": "Hello World"
       }
     ]

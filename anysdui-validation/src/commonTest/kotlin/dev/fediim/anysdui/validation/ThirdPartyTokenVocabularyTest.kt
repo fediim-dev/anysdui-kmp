@@ -139,6 +139,33 @@ class ThirdPartyTokenVocabularyTest {
     }
 
     @Test
+    fun theFormerSampleSlugUsesItsOwnTypesDocument() {
+        val id = "urn:anysdui:sample-designsystem:1.0.0"
+        val withTypes = CatalogValidator.fromJsonString(catalog(id), types())
+        assertEquals(emptyList(), errorsFor(withTypes, "color", "color", "muted", id))
+        assertEquals(emptyList(), errorsFor(withTypes, "style", "typography", "headline", id))
+        assertEquals(emptyList(), errorsFor(withTypes, "icon", "icon", "cart", id))
+        for ((property, type, builtInOnly) in
+            listOf(
+                Triple("color", "color", "accent"),
+                Triple("style", "typography", "caption"),
+                Triple("icon", "icon", "user"),
+            )) {
+            assertTrue(
+                errorsFor(withTypes, property, type, builtInOnly, id).any {
+                    "Unknown $type token '$builtInOnly'" in it
+                },
+                builtInOnly,
+            )
+        }
+
+        val bare = CatalogValidator.fromJsonString(catalog(id))
+        assertEquals(emptySet(), bare.colorTokens)
+        assertEquals(emptySet(), bare.typographyTokens)
+        assertEquals(emptySet(), bare.iconTokens)
+    }
+
+    @Test
     fun theCatalogsOwnDefsWinOverTheTypesDocument() {
         val own = """"${'$'}defs": {"ColorRef": ${ref("color", "own")}},"""
         val validator =

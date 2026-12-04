@@ -39,9 +39,13 @@ fun mergedCatalog(basicDocument: JsonObject): CodeFirstCatalog {
         catalogId = "urn:example:basic-with-badge:1.0.0",
         components = basic.componentsRenderedBy(ComposeBasicRenderer) + badge,
         functions = basic.functions,
+        title = "Basic with badge",
+        description = "The basic catalog plus a Badge.",
     )
 }
 ```
+
+`title` and `description` are optional; when set they are the document's top-level `title` and `description`.
 
 ## Register it on a SurfaceHost
 

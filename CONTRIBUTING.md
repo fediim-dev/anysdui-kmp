@@ -39,7 +39,6 @@ Thank you for your interest in contributing to AnySDUI (`fediim-dev/anysdui-kmp`
 ### Companion Public Modules (4 Modules)
 
 - `anysdui-theme-import`: JVM CLI tool for importing DTCG and Figma token exports into AnySDUI themes.
-- `sample-designsystem`: Reference KMP design-system catalog demonstrating `@SduiCatalog` / `@SduiComponent` KSP integration.
 - `anysdui-compose-mcp`: Compose host bridge and sandboxed UI primitives for MCP Apps.
 - `anysdui-agent-a2a`: Adapter conversions mapping `anysdui-agent` capabilities/parts to `anysdui-a2a` wire types.
 

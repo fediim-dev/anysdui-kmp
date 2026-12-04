@@ -26,7 +26,6 @@ class GenerationProfileTest {
 
     private val catalogs =
         listOf(
-            Profiled("sample-designsystem", "sample-designsystem"),
             Profiled("anysdui-compose-material", "compose-material"),
             Profiled("anysdui-compose-material3", "compose-material3"),
             Profiled("anysdui-compose-foundation", "compose-foundation"),

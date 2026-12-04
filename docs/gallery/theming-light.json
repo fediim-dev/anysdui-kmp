@@ -2,32 +2,33 @@
   "version": "1.0",
   "createSurface": {
     "surfaceId": "gallery_theming_light",
-    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+    "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
     "sendDataModel": false,
     "components": [
       {
         "id": "root",
-        "component": "DsCard",
+        "component": "M3Card",
         "content": [
           "col"
         ]
       },
       {
         "id": "col",
-        "component": "DsColumn",
+        "component": "M3Column",
         "content": [
           "title",
           "btn"
-        ]
+        ],
+        "spacing": 8
       },
       {
         "id": "title",
-        "component": "DsText",
+        "component": "M3Text",
         "text": "Themed surface"
       },
       {
         "id": "btn",
-        "component": "DsButton",
+        "component": "M3Button",
         "onClick": {
           "event": {
             "name": "noop"
@@ -39,7 +40,7 @@
       },
       {
         "id": "btn_text",
-        "component": "DsText",
+        "component": "M3Text",
         "text": "Themed button"
       }
     ],

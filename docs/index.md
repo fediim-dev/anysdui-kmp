@@ -4,7 +4,7 @@
 
 AnySDUI bridges native Compose Multiplatform design systems and dynamic, server- or agent-controlled layouts across **6 targets** (`Android`, `JVM`, `iosArm64`, `iosSimulatorArm64`, `JS`, `WasmJs`). By leveraging compile-time Kotlin Symbol Processing (KSP), AnySDUI scans your `@Composable` components, emits a versioned **A2UI v1.0** catalog schema, and generates a type-safe runtime renderer.
 
-Published artifacts (`1.0.0-alpha04`) resolve directly from **Maven Central** under `Apache-2.0` — zero GitHub PATs required.
+Published artifacts (`1.0.0-alpha05`) resolve directly from **Maven Central** under `Apache-2.0` — zero GitHub PATs required.
 
 <div class="grid cards" markdown>
 
@@ -12,7 +12,7 @@ Published artifacts (`1.0.0-alpha04`) resolve directly from **Maven Central** un
 
     ---
 
-    Add `dev.fediim:anysdui-bom:1.0.0-alpha04` from `mavenCentral()`, annotate a composable, and run the standalone samples.
+    Add `dev.fediim:anysdui-bom:1.0.0-alpha05` from `mavenCentral()`, annotate a composable, and run the standalone samples.
 
     [:octicons-arrow-right-24: Get Started](get-started/index.md)
 
@@ -68,11 +68,11 @@ Published artifacts (`1.0.0-alpha04`) resolve directly from **Maven Central** un
 
 ## Architecture Overview
 
-AnySDUI separates compile-time catalog generation, protocol validation, Compose runtime rendering, and agent orchestration cleanly across 25 open-source modules. See [How It Works](get-started/how-it-works.md) for the full module diagram.
+AnySDUI separates compile-time catalog generation, protocol validation, Compose runtime rendering, and agent orchestration cleanly across 24 open-source modules. See [How It Works](get-started/how-it-works.md) for the full module diagram.
 
 ## Commercial Studio & Enterprise Offerings
 
-While the 25-module AnySDUI SDK is open source under Apache 2.0, teams looking for hosted visual editing, team room collaboration, enterprise SSO/VPC deployment, or hands-on integration delivery can use:
+While the 24-module AnySDUI SDK is open source under Apache 2.0, teams looking for hosted visual editing, team room collaboration, enterprise SSO/VPC deployment, or hands-on integration delivery can use:
 
 - **[Live Hosted BYOK Studio Demo](https://studio.anysdui.dev)** — instant browser workspace using your own model key.
 - **[Studio Cloud & Self-Hosted Studio Pro](https://anysdui.dev/pricing.html)** — Docker distribution (`anysdui-server`, `anysdui-web`, Figma plugin) and *Design-System-to-AI-Catalog* / *Agent-to-Mobile* integration sprints.

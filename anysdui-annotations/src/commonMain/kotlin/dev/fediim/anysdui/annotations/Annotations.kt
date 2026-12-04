@@ -12,12 +12,12 @@ package dev.fediim.anysdui.annotations
  * Example:
  * ```kotlin
  * @SduiCatalog(
- *     catalogId = "urn:anysdui:sample-designsystem:1.0.0",
- *     title = "Sample Design System",
- *     description = "Core components for sample UI",
- *     instructions = "Use DsRow and DsColumn for container layouts."
+ *     catalogId = "urn:anysdui:compose-material3:1.12.0-alpha03",
+ *     title = "Compose Material 3",
+ *     description = "Material 3 components",
+ *     instructions = "Use M3Row and M3Column for container layouts."
  * )
- * class SampleDesignSystemCatalog
+ * class Material3Catalog
  * ```
  */
 @Target(AnnotationTarget.CLASS, AnnotationTarget.FILE)

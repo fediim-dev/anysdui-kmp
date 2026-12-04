@@ -32,7 +32,6 @@ class CatalogFunctionCoverageTest {
 
     private val catalogFiles =
         listOf(
-            "sample-designsystem-catalog.json",
             "compose-foundation-catalog.json",
             "compose-material-catalog.json",
             "compose-material3-catalog.json",
@@ -102,9 +101,9 @@ class CatalogFunctionCoverageTest {
                 compared++
             }
         }
-        // openUrl, formatString, setTheme and setThemeMode in each of the ten, plus three camera
+        // openUrl, formatString, setTheme and setThemeMode in each of the nine, plus three camera
         // commands in one.
-        assertEquals(43, compared)
+        assertEquals(39, compared)
         assertEquals(CallableFrom.RENDERER_ONLY, registry.get("openUrl")!!.callableFrom)
         assertEquals(true, registry.get("openUrl")!!.requiresUserActivation)
         assertEquals(CallableFrom.AGENT_ONLY, registry.get("setTheme")!!.callableFrom)

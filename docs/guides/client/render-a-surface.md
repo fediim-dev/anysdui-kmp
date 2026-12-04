@@ -20,14 +20,14 @@ description: Show a server-driven screen in a Compose Multiplatform app and wire
         WebSocketTransport(
             host = "localhost",
             port = 8081,
-            supportedCatalogIds = listOf("urn:anysdui:sample-designsystem:1.0.0")
+            supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03")
         )
     }
 
     val surfaceState = remember(transport) {
         SurfaceState(
             surfaceId = "my_dynamic_screen",
-            catalogId = "urn:anysdui:sample-designsystem:1.0.0",
+            catalogId = "urn:anysdui:compose-material3:1.12.0-alpha03",
             transport = transport
         )
     }
@@ -48,7 +48,7 @@ description: Show a server-driven screen in a Compose Multiplatform app and wire
     ```kotlin
     SduiSurface(
         state = surfaceState,
-        renderer = SampleDesignsystemRenderer
+        renderer = ComposeMaterial3Renderer
     )
     ```
 
@@ -84,14 +84,14 @@ val transport = remember {
     WebSocketTransport(
         host = "localhost",
         port = 8081,
-        supportedCatalogIds = listOf("urn:anysdui:sample-designsystem:1.0.0")
+        supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03")
     )
 }
 
 val surfaceState = remember(transport) {
     SurfaceState(
         surfaceId = "my_dynamic_screen",
-        catalogId = "urn:anysdui:sample-designsystem:1.0.0",
+        catalogId = "urn:anysdui:compose-material3:1.12.0-alpha03",
         transport = transport
     )
 }
@@ -108,11 +108,11 @@ LaunchedEffect(surfaceState, transport) {
 ```
 
 ### Step 3: Render the Surface
-Place the `SduiSurface` host composable in your UI tree, passing in your generated catalog renderer (e.g., `SampleDesignsystemRenderer`):
+Place the `SduiSurface` host composable in your UI tree, passing in your generated catalog renderer (e.g., `ComposeMaterial3Renderer`):
 ```kotlin
 SduiSurface(
     state = surfaceState,
-    renderer = SampleDesignsystemRenderer
+    renderer = ComposeMaterial3Renderer
 )
 ```
 
@@ -123,7 +123,7 @@ SduiSurface(
 ```kotlin
 SduiSurface(
     state = surfaceState,
-    renderer = SampleDesignsystemRenderer,
+    renderer = ComposeMaterial3Renderer,
     errorComponent = { node, error -> MyErrorTile(node.id, error) },
     loadingComponent = { componentId -> MySkeleton() }
 )

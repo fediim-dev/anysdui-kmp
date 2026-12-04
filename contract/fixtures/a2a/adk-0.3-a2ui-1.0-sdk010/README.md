@@ -1,6 +1,6 @@
 # ADK over A2A 0.3 with A2UI v1.0: re-recording with a2ui-agent-sdk 0.10.0 (#436, #1584)
 
-These files are **recordings** of path S. They were produced by `samples/adk-a2ui-agent/` (see its README) with `a2ui-agent-sdk` 0.10.0, `a2ui-adk` 0.2.0, `a2ui-a2a` 0.2.0, `google-adk` 2.10.0 and `a2a-sdk` 0.3.26, on Python 3.12.12. Every agent response comes from the scripted model; no LLM was called and no key was set. The script binds with `@path` (#1205) and writes the bare `"1.0"` version (#1567).
+These files are **recordings** of path S. They were produced by `adk-a2ui-agent/` in [anysdui-samples](https://github.com/fediim-dev/anysdui-samples) (see its README) with `a2ui-agent-sdk` 0.10.0, `a2ui-adk` 0.2.0, `a2ui-a2a` 0.2.0, `google-adk` 2.10.0 and `a2a-sdk` 0.3.26, on Python 3.12.12. Every agent response comes from the scripted model; no LLM was called and no key was set. The script binds with `@path` (#1205) and writes the bare `"1.0"` version (#1567).
 
 The replay suite (`anysdui-a2a/src/jvmTest/.../replay/`) uses this folder only through `A2aReplayRenderTest`, which replays the conversation through the A2A 0.3 client into a STRICT `SurfaceHost` and draws every turn. A variant is replayed only when [`validation.json`](validation.json) marks every response file `valid` and every request `valid` or `n/a`. Both variants qualify.
 

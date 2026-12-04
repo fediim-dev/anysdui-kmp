@@ -5,7 +5,7 @@ SduiSurface host, registry, data model, theming, transport API.
 
 ## L1 — Symbol Index
 interface dev.fediim.anysdui.runtime.ActionInterceptor — Host or component code that sees an event action before it is sent to the agent. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ActionInterceptor.kt:17-28)
-interface dev.fediim.anysdui.runtime.CatalogRenderer — Service Provider Interface (SPI) for rendering SDUI components mapped to a specific Catalog. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/CatalogRenderer.kt:10-45)
+interface dev.fediim.anysdui.runtime.CatalogRenderer — Service Provider Interface (SPI) for rendering SDUI components mapped to a specific Catalog. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/CatalogRenderer.kt:10-46)
 enum dev.fediim.anysdui.runtime.ChildRenderState — What [RenderScope.childState] reports for a child component before it is composed. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ChildRenderState.kt:9-25)
 class dev.fediim.anysdui.runtime.ComponentThemeCheck — The verdict of [checkComponentTheme]: the [theme] that may apply, or the [refusal] that says why none does. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ThemeScope.kt:128)
 class dev.fediim.anysdui.runtime.CompositeCatalogRenderer — Aggregates multiple [CatalogRenderer] instances, enabling a single SDUI surface to mix components from multiple catalogs simultaneously. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/CompositeCatalogRenderer.kt:28-95)
@@ -52,7 +52,7 @@ fun dev.fediim.anysdui.runtime.bindValue — Binds an input's raw property [elem
 fun dev.fediim.anysdui.runtime.bindValue — [bindValue] for the property [prop] of [node]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/TwoWayBinding.kt:144)
 fun dev.fediim.anysdui.runtime.checkComponentTheme — Checks a theme an agent sent inside a component (`ThemeScope.theme`) as the `createSurface` theme is checked: nesting, then size against the host's `maxThemeChars`, then that it is an object, then [checkThemeSpec], then [decodeThemeSpec]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ThemeScope.kt:141-159)
 interface dev.fediim.anysdui.runtime.codefirst.CatalogComponent — A component of a [CodeFirstCatalog]: the schema its document entry carries and the code that draws it, held together so they cannot drift. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CatalogComponent.kt:21-30)
-class dev.fediim.anysdui.runtime.codefirst.CodeFirstCatalog — A component catalog declared in code (C5's manual path; KSP is preferred): one value that is the renderer and, through [document], the `catalog.json` the validator and an agent read. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CodeFirstCatalog.kt:30-86)
+class dev.fediim.anysdui.runtime.codefirst.CodeFirstCatalog — A component catalog declared in code (C5's manual path; KSP is preferred): one value that is the renderer and, through [document], the `catalog.json` the validator and an agent read. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CodeFirstCatalog.kt:34)
 class dev.fediim.anysdui.runtime.codefirst.CodeFirstComponent — A component declared in code: [properties] build [schema], [content] draws it from the same [ComponentProperty] names. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CatalogComponent.kt:45-49)
 class dev.fediim.anysdui.runtime.codefirst.ComponentProperty — One declared property of a [CodeFirstComponent]: its name, whether the document lists it in `required`, and the JSON Schema the document carries for it. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/ComponentProperty.kt:18)
 fun dev.fediim.anysdui.runtime.codefirst.componentsRenderedBy — Each component of this loaded catalog as a [CatalogComponent] whose schema is the entry as loaded and whose drawing and readiness are [renderer]'s, so a base catalog can be merged into a [CodeFirstCatalog]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CatalogComponent.kt:102-119)
@@ -959,7 +959,9 @@ interface CatalogComponent {
 /**
  * reflection. [Invariant] The document is the `catalog.json` shape only: no extension profile, no
  *  theme. Unlike a KSP catalog it is not a `ResourceResolver`. [Invariant] A node whose component is
- *  not declared draws as unknown and counts as ready.
+ *  not declared draws as unknown and counts as ready. [Invariant] A non-empty [title] or
+ *  [description] is the document's top-level `title` or `description`; a null or empty one adds no
+ *  key and changes nothing else.
  * 
  *  @param functions function schemas carried into the document as given.
  *  @throws IllegalArgumentException when two [components] share a name (the message names it), or
@@ -974,7 +976,7 @@ class CodeFirstCatalog : CatalogRenderer {
     fun registration(): CatalogRegistration<CatalogRenderer>
     override fun isReady(node: ComponentNode, scope: RenderScope): Boolean
     override fun Render(node: ComponentNode, scope: RenderScope): Unit
-    constructor(catalogId: String, components: List<CatalogComponent>, functions: Map<String, JsonObject>, instructions: String?)
+    constructor(catalogId: String, components: List<CatalogComponent>, functions: Map<String, JsonObject>, instructions: String?, title: String?, description: String?)
 }
 
 /**
