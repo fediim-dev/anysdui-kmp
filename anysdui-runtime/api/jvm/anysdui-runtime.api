@@ -191,6 +191,10 @@ public final class dev/fediim/anysdui/runtime/PlatformHoverKt {
 	public static final fun isPlatformHoverSupported ()Z
 }
 
+public final class dev/fediim/anysdui/runtime/PreviewSurfaceKt {
+	public static final fun SduiPreviewSurface (Ljava/util/List;Ljava/util/List;Landroidx/compose/runtime/Composer;I)V
+}
+
 public final class dev/fediim/anysdui/runtime/RenderScope : dev/fediim/anysdui/validation/CheckScope {
 	public static final field $stable I
 	public final fun RenderChild (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)V

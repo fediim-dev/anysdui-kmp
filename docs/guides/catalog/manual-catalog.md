@@ -82,6 +82,41 @@ fun agentCatalog(document: JsonObject): RcCatalog = InMemoryCatalogProvider(docu
 
 The document keeps refs to `common_types.json`, which agents accept. `RcCatalog.validationSchema()` gives the self-contained form if an agent needs one.
 
+## Preview a payload
+
+`SduiPreviewSurface` renders a surface from raw A2UI JSON messages, for a `@Preview` or a screenshot test. Hold the registrations in a stable value: a new list on every recomposition rebuilds the host.
+
+```kotlin
+private val previewRegistrations =
+    listOf(
+        CatalogRegistration(
+            ComposeBasicRenderer,
+            CatalogValidator.fromJsonString(basicCatalogJson),
+        )
+    )
+
+@Preview
+@Composable
+fun GreetingPreview() {
+    SduiPreviewSurface(
+        previewRegistrations,
+        listOf(
+            """{"version":"1.0","createSurface":{"surfaceId":"s","catalogId":"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}}""",
+            """{"version":"1.0","updateComponents":{"surfaceId":"s","components":[{"id":"root","component":"Text","text":{"@path":"/greeting"}}]}}""",
+            """{"version":"1.0","updateDataModel":{"surfaceId":"s","path":"/greeting","value":"Hello"}}""",
+        ),
+    )
+}
+```
+
+The messages are applied in order to a STRICT host with no transport. It throws `IllegalArgumentException` when:
+
+- no message is a `createSurface` message;
+- a message does not decode (the text names its index);
+- the STRICT host refuses a message (the text names the first error's code and message), so a half-applied surface never renders silently.
+
+The host's scope is cancelled when the messages change or the preview leaves the composition.
+
 ## Limits
 
 - A component meant for a basic Row or Column and declared in code has no `weight` unless you declare it with `ComponentProperty.custom("weight", ..., schema)`. STRICT rejects an undeclared `weight` as an unknown property.

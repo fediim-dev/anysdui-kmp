@@ -27,6 +27,7 @@ enum dev.fediim.anysdui.runtime.MotionPolicy — How a host treats a theme's mot
 enum dev.fediim.anysdui.runtime.OpenMode — How an overlay reads its `open` property; see [openModeOf]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/CatalogHelpers.kt:13-17)
 class dev.fediim.anysdui.runtime.RenderScope — Provides access to UI state, dynamic property resolution, child rendering, and standard UI error fallback handlers. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/RenderScope.kt:297)
 interface dev.fediim.anysdui.runtime.ResourceResolver — Service Provider Interface (SPI) for resolving theme-token references to concrete platform assets. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ResourceResolver.kt:18-115)
+fun dev.fediim.anysdui.runtime.SduiPreviewSurface — Renders the surface that the raw A2UI JSON [jsonMessages] build, for a Compose preview or a screenshot test. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/PreviewSurface.kt:33-41)
 fun dev.fediim.anysdui.runtime.SduiSurface — Displays an active SDUI surface managed by [SurfaceHost] with multiple catalog renderers. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SduiSurface.kt:125-133)
 fun dev.fediim.anysdui.runtime.SduiSurface — Displays an active SDUI surface managed by [SurfaceHost] with catalog registrations. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SduiSurface.kt:145-153)
 fun dev.fediim.anysdui.runtime.SduiSurface — Host composable displaying the SDUI screen layout from a specific [SurfaceState]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SduiSurface.kt:188)
@@ -552,6 +553,25 @@ interface ResourceResolver {
     // [Invariant] Never throws. Default implementation resolves standard spacing tokens with
     fun resolveDimen(token: String): Dp
 }
+
+/**
+ * Display-only: it has no transport and the surface cannot call an agent.
+ * 
+ *  The messages are applied in order to a [ValidationMode.STRICT] host, so each passes the same
+ *  ingress rules as [SurfaceHost.apply]; there is no mode parameter. [Invariant] A surface that is
+ *  not fully applied never renders: the first refusal is thrown, so no half-applied surface shows
+ *  silently.
+ * 
+ *  The host is rebuilt when [registrations] or [jsonMessages] change by equality, and its scope is
+ *  cancelled when they change or the composition is left. [Anti-Pattern] A new [registrations] list
+ *  on every recomposition rebuilds the host each time; hold it in a stable value.
+ * 
+ *  @throws IllegalArgumentException if a message does not decode (the text names its index), if none
+ *    of the messages is a `createSurface` message, if [registrations] is empty, or if the STRICT
+ *    host refuses a message (the text names the first error's code and message and the number of
+ *    errors).
+ */
+fun SduiPreviewSurface(registrations: List<CatalogRegistration<CatalogRenderer>>, jsonMessages: List<String>): Unit
 
 /**
  * Collapses single-element [renderers] directly or aggregates them via [CompositeCatalogRenderer].
