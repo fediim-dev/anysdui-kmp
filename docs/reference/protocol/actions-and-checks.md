@@ -47,7 +47,7 @@ On web the `urlOpener` must open with `noopener,noreferrer`; the runtime cannot 
 
 ## `Checkable.checks` (Validation & Error State)
 
-Standard A2UI v1.0 `Checkable.checks` enables declarative, renderer-side validation driven by data updates against the `DataModel` per [RFC-0002 §4.3](../../rfc/0002-theming-styling-and-states.md#43-adopted-state-vocabulary):
+Standard A2UI v1.0 `Checkable.checks` enables declarative, renderer-side validation driven by data updates against the `DataModel` per RFC-0002 §4.3:
 
 ```json
 "@checks": [

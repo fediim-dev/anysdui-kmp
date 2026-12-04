@@ -50,7 +50,7 @@ When a host application supplies a custom `HttpClient` via `WebSocketTransport(c
 
 ## A2A 1.0 agent binding
 
-Besides `/a2ui`, AnySDUI's commercial Studio server (`anysdui-server`) serves its demo scenarios and AI layout pipeline as an A2A 1.0 agent over JSON-RPC and SSE ([RFC-0004 B.6](../../rfc/0004-a2ui-v1-conformance-and-a2a.md#b6-the-server-as-a-v10-a2a-agent-rd-20)), deployed per the A2A guide. The wire contract matches the recorded fixtures in `contract/fixtures/a2a/anysdui-server-1.0/`, which the open-source `anysdui-a2a` client replays on every PR, and follows the protocol decisions in [RFC-0004](../../rfc/0004-a2ui-v1-conformance-and-a2a.md).
+Besides `/a2ui`, AnySDUI's commercial Studio server (`anysdui-server`) serves its demo scenarios and AI layout pipeline as an A2A 1.0 agent over JSON-RPC and SSE (RFC-0004 B.6), deployed per the A2A guide. The wire contract matches the recorded fixtures in `contract/fixtures/a2a/anysdui-server-1.0/`, which the open-source `anysdui-a2a` client replays on every PR, and follows the protocol decisions in RFC-0004.
 
 **Modes.** The modes are exclusive. The server refuses to start on a conflicting configuration.
 
@@ -88,7 +88,7 @@ Besides `/a2ui`, AnySDUI's commercial Studio server (`anysdui-server`) serves it
 
 **Headers.**
 - `A2A-Version: 1.0` is required on every request; anything else is -32009.
-- `A2A-Extensions` is echoed when the request lists the A2UI extension. Activation is optional ([RFC-0004 B.3](../../rfc/0004-a2ui-v1-conformance-and-a2a.md#b3-a2ui-extension-handling)).
+- `A2A-Extensions` is echoed when the request lists the A2UI extension. Activation is optional (RFC-0004 B.3).
 - The caller's catalogs are read from `message.metadata.a2uiRendererCapabilities`: the registered, non-supplemental ids among its first 16 advertised ids.
 - Bring-your-own-key: `X-AnySDUI-Writer-Key` (16–512 visible ASCII characters), with the writer (`gemini`, `claude` or `openai`) in `X-AnySDUI-Writer`.
   - These headers are accepted in BEARER mode over a secure transport only. The key is never read from message content, and never stored or logged.
@@ -141,7 +141,7 @@ A turn the pipeline routes to a new layout on a context that already has the lay
 
 In an edit turn, removing a component also removes the components it named that nothing else names, and theirs in turn (`LayoutPatch.apply`). "Names" is the renderer's reachability edge: any string value, at any depth, equal to a component's id, so a child a tab shows stays. The canvas's root is never removed this way, and a first-component root stays the first component even when a patch removes and re-adds it.
 
-**Bounds.** The values are `A2aServerLimits` (`server/src/main/kotlin/dev/fediim/anysdui/server/a2a/A2aServerConfig.kt`); the RFC's ingress rules are [B.6](../../rfc/0004-a2ui-v1-conformance-and-a2a.md#b6-the-server-as-a-v10-a2a-agent-rd-20) and [B.8](../../rfc/0004-a2ui-v1-conformance-and-a2a.md#b8-ingress-bounds-and-url-fetch-policy-accepted-new). The ones a caller meets:
+**Bounds.** The values are `A2aServerLimits` (`server/src/main/kotlin/dev/fediim/anysdui/server/a2a/A2aServerConfig.kt`); the RFC's ingress rules are B.6 and B.8. The ones a caller meets:
 
 | Bound | Value | Over it |
 |---|---|---|

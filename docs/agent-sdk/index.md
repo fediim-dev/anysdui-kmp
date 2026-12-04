@@ -1,6 +1,6 @@
 # Kotlin Agent SDK
 
-`dev.fediim:anysdui-agent` is the agent side of A2UI v1.0 in Kotlin: it tells a model how to write UI for the catalogs a renderer supports, reads the model's response, and checks the surface messages in it with the validators the AnySDUI renderer itself runs before returning them. It is specified by [RFC-0008](../rfc/0008-kotlin-agent-sdk.md) and follows upstream's agent blueprint; where it differs, the RFC's "As built" section says how.
+`dev.fediim:anysdui-agent` is the agent side of A2UI v1.0 in Kotlin: it tells a model how to write UI for the catalogs a renderer supports, reads the model's response, and checks the surface messages in it with the validators the AnySDUI renderer itself runs before returning them. It is specified by RFC-0008 and follows upstream's agent blueprint; where it differs, the RFC's "As built" section says how.
 
 The SDK does not call a model and has no transport. You bring the model client and the connection to the renderer; the SDK sits between them:
 
@@ -284,6 +284,6 @@ fun skillFiles(catalog: RcCatalog): Map<String, String> =
 - The Express format, protocol versions before 1.0 and upstream's framework adapters (RFC-0008 §3).
 - Upstream agent conformance cases outside Direct JSON. The SDK runs the top-level `conformance/agent/*.yaml` suites and `direct_json/` at the agent pin; `streamed_answer.yaml` is vendored and listed, because the SDK has no `StreamedAnswer`, and the `direct_json/scaling.yaml` timing cases run in `jvmTest`; `skill.yaml` holds 16 Express cases, which are known failures under AGT-12, and 2 monolithic, 1 skill-set and 4 export cases that run and pass. `express/`, `builder/`, `macros/` and `legacy/` are not vendored: they are non-goals (RFC-0008 AD-12) and apply only if the RFC adopts them. The pin and file list are in [`contract/a2ui-agent/PROVENANCE.md`](https://github.com/fediim-dev/anysdui-kmp/blob/main/contract/a2ui-agent/PROVENANCE.md); every case that fails, with its reason and issue, is in [`known-failures/`](https://github.com/fediim-dev/anysdui-kmp/tree/main/contract/a2ui-agent/known-failures).
 - An A2A server: `anysdui-agent-a2a` converts capabilities and parts only (above).
-- Differences from upstream's blueprint that you may notice when comparing behaviour (the stream returns a message when it closes, the messages of one block that close in one call together, instead of a message per chunk, and heals nothing in the processor's streams; curly quotes are not read as JSON quotes; numbers are respelled as the protocol's encoder writes them) are listed in [RFC-0008, "As built"](../rfc/0008-kotlin-agent-sdk.md#16-as-built).
+- Differences from upstream's blueprint that you may notice when comparing behaviour (the stream returns a message when it closes, the messages of one block that close in one call together, instead of a message per chunk, and heals nothing in the processor's streams; curly quotes are not read as JSON quotes; numbers are respelled as the protocol's encoder writes them) are listed in RFC-0008, "As built".
 
 The Kotlin blocks on this page are compiled and run by the SDK's tests (`GuideSnippets.kt`, `A2aGuideSnippet.kt`).
