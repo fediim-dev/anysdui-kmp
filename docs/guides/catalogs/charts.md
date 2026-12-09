@@ -36,7 +36,7 @@ Details: [The charts catalog](charts.md#the-charts-catalog).
 
 ### The charts catalog
 
-`anysdui-compose-charts` (`urn:anysdui:compose-charts:1.0.0`) draws `LineChart`, `BarChart`, `PieChart` and `Sparkline` with [Vico](https://github.com/patrykandpatrick/vico) 3.3.1 on all six targets. Add `dev.fediim:anysdui-compose-charts`, register `ComposeChartsRenderer` (package `dev.fediim.anysdui.compose.charts.anysdui.generated`) with a validator built from `contract/catalogs/compose-charts-catalog.json`, and advertise the id in `supportedCatalogIds`. The companion app registers it, and the server lists it in its A2A agent card.
+`anysdui-compose-charts` (`urn:anysdui:compose-charts:1.0.0`) draws `LineChart`, `BarChart`, `PieChart` and `Sparkline` with [Vico](https://github.com/patrykandpatrick/vico) 3.4.0 on all six targets. Add `dev.fediim:anysdui-compose-charts`, register `ComposeChartsRenderer` (package `dev.fediim.anysdui.compose.charts.anysdui.generated`) with a validator built from `contract/catalogs/compose-charts-catalog.json`, and advertise the id in `supportedCatalogIds`. The companion app registers it, and the server lists it in its A2A agent card.
 
 **Binding series.** Each chart reads its numbers through one `JsonElement` parameter that is a literal array or a `{"@path": …}` binding, so an agent binds a whole series and updates it with `updateDataModel`:
 
@@ -52,7 +52,7 @@ A series is `{"name": …, "values": […]}`. `BarChart` takes `categories`, `Pi
 
 **A gap is bridged, never a break.** A value that is not a plain JSON number (a string, `null`, `NaN`, a number above the bound) is a gap that keeps its x position, and the line is drawn through it to the next value. A series with no value at all is dropped together with its legend entry; the others keep their colours in order. `PieChart` keeps the first 50 entries, drops any that is negative, 0, not a number or above the bound, and then draws the largest first.
 
-**Selection carries no index.** `onPointSelected` and `onBarSelected` fire when a tap selects a point or bar and shows its marker; a second tap on the same one clears the marker and sends nothing, and a data update never sends an action. `onSliceSelected` fires on every tap on the pie, because Vico 3.3.1 has no slice hit-testing. None of the actions says which point, bar or slice was selected, and `Sparkline` is not interactive.
+**Selection carries no index.** `onPointSelected` and `onBarSelected` fire when a tap selects a point or bar and shows its marker; a second tap on the same one clears the marker and sends nothing, and a data update never sends an action. `onSliceSelected` fires on every tap on the pie, because Vico has no slice hit-testing (observed on 3.3.1). None of the actions says which point, bar or slice was selected, and `Sparkline` is not interactive.
 
 **The `label`** is the chart's `contentDescription`: a screen reader announces it for the whole chart. Write what the chart shows, not how it looks.
 

@@ -68,7 +68,7 @@ enum SduiAlignment : Enum<SduiAlignment> {
  *  Example:
  *  ```kotlin
  *  @SduiCatalog(
- *      catalogId = "urn:anysdui:compose-material3:1.12.0-alpha03",
+ *      catalogId = "urn:anysdui:compose-material3:1.13.0",
  *      title = "Compose Material 3",
  *      description = "Material 3 components",
  *      instructions = "Use M3Row and M3Column for container layouts."

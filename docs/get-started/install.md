@@ -7,7 +7,7 @@ The AnySDUI open-source SDK (`1.0.0-alpha05`) is published to **Maven Central** 
 *   **JDK 21**: Required for KSP compilation, Gradle builds, and Kotlin Multiplatform tooling.
 *   **Kotlin Multiplatform / Compose Multiplatform**: Supported across **6 targets** (`Android`, `JVM`, `iosArm64`, `iosSimulatorArm64`, `JS`, `WasmJs`).
 *   **Android SDK** *(optional)*: Needed when targeting Android or building Android samples such as `brand-chatbot` in [anysdui-samples](https://github.com/fediim-dev/anysdui-samples) (`ANDROID_HOME` configured).
-*   **macOS & Xcode** *(optional)*: Needed when compiling Apple targets (`iosArm64`, `iosSimulatorArm64`).
+*   **macOS on Apple silicon & Xcode** *(optional)*: Needed when compiling Apple targets (`iosArm64`, `iosSimulatorArm64`); Kotlin 2.5 has no Kotlin/Native host on Intel Macs.
 
 ## Using the Libraries (`1.0.0-alpha05`)
 

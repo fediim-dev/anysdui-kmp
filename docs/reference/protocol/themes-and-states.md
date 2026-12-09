@@ -86,7 +86,7 @@ The server enforces strict `ThemeSpec` validation, room-level broadcast, and hos
          "functionCallId": "0b7e6f0e-3c2a-4a55-9d61-1f2a8f5c9e10",
          "callFunction": {
            "@call": "setTheme",
-           "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+           "catalogId": "urn:anysdui:compose-material3:1.13.0",
            "args": {
              "surfaceId": "surf_playground",
              "theme": { ... }

@@ -18,7 +18,7 @@ Interactive and data model state tokens are defined by the closed `SduiState` en
   "version": "1.0",
   "createSurface": {
     "surfaceId": "surf_counter",
-    "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+    "catalogId": "urn:anysdui:compose-material3:1.13.0",
     "metadata": { "extensions": { "anysdui_theme": { "mode": "dark" } } },
     "components": [
       {
@@ -294,7 +294,7 @@ Asks the renderer to run one of its registered functions (e.g. `setThemeMode`) f
     "functionCallId": "fc_1",
     "callFunction": {
       "@call": "setThemeMode",
-      "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+      "catalogId": "urn:anysdui:compose-material3:1.13.0",
       "args": { "mode": "dark" }
     }
   }

@@ -27,7 +27,7 @@ description: Combine components from several catalogs in one surface tree, inclu
 4. In the layout, give a component from a catalog other than the surface's default its own `@catalogId`:
 
     ```json
-    { "id": "label", "component": "BasicText", "@catalogId": "urn:anysdui:compose-foundation:1.12.0", "text": "Hello" }
+    { "id": "label", "component": "BasicText", "@catalogId": "urn:anysdui:compose-foundation:1.13.0", "text": "Hello" }
     ```
 
 Details: [Composing Multiple Catalogs](multiple-catalogs.md#composing-multiple-catalogs); [Catalog resolution](../../reference/protocol/messages.md#catalog-resolution-mig-04).
@@ -115,7 +115,7 @@ SduiSurface(
 ```json
 [
   { "id": "hero", "component": "M3Card", "content": ["label"] },
-  { "id": "label", "component": "BasicText", "@catalogId": "urn:anysdui:compose-foundation:1.12.0", "text": "Hello" }
+  { "id": "label", "component": "BasicText", "@catalogId": "urn:anysdui:compose-foundation:1.13.0", "text": "Hello" }
 ]
 ```
 
@@ -191,5 +191,5 @@ What the address check covers differs per target. On JVM and Android a name that
 
 The companion app and the Playground provide no policy, so their basic-catalog images draw the placeholder.
 
-Validating outside a `SurfaceHost`, pass the surface default yourself: `compositeValidator.validateTree(components, surfaceId, ValidationMode.STRICT, defaultCatalogId = "urn:anysdui:compose-material3:1.12.0-alpha03")`. A multi-catalog validator has no default of its own.
+Validating outside a `SurfaceHost`, pass the surface default yourself: `compositeValidator.validateTree(components, surfaceId, ValidationMode.STRICT, defaultCatalogId = "urn:anysdui:compose-material3:1.13.0")`. A multi-catalog validator has no default of its own.
 

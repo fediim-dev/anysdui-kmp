@@ -17,7 +17,7 @@ import { createHash } from "node:crypto";
 export const UPSTREAM_REPO = "a2ui-project/a2ui";
 
 /** Pinned upstream commit (RD-5, RD-17). Re-vendoring changes this, `contract/a2ui/PROVENANCE.md` and `contract/a2ui-conformance/NOTICE.md` together. */
-export const PIN = "780bb6f0803d90a237d47e9bf733d3389680968f";
+export const PIN = "5086aa3822426e875ad2951a2c8e1a272e01f581";
 
 /** Upstream directories whose change `--upstream` reports. */
 export const WATCHED_PATHS = [

@@ -1,0 +1,51 @@
+public final class dev/fediim/anysdui/compose/xr/ComposeXrCatalog {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/compose/xr/ComposeXrCatalog;
+}
+
+public final class dev/fediim/anysdui/compose/xr/XrOrbiterAlignment : java/lang/Enum {
+	public static final field Center Ldev/fediim/anysdui/compose/xr/XrOrbiterAlignment;
+	public static final field End Ldev/fediim/anysdui/compose/xr/XrOrbiterAlignment;
+	public static final field Start Ldev/fediim/anysdui/compose/xr/XrOrbiterAlignment;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/xr/XrOrbiterAlignment;
+	public static fun values ()[Ldev/fediim/anysdui/compose/xr/XrOrbiterAlignment;
+}
+
+public final class dev/fediim/anysdui/compose/xr/XrOrbiterEdge : java/lang/Enum {
+	public static final field Bottom Ldev/fediim/anysdui/compose/xr/XrOrbiterEdge;
+	public static final field End Ldev/fediim/anysdui/compose/xr/XrOrbiterEdge;
+	public static final field Start Ldev/fediim/anysdui/compose/xr/XrOrbiterEdge;
+	public static final field Top Ldev/fediim/anysdui/compose/xr/XrOrbiterEdge;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/xr/XrOrbiterEdge;
+	public static fun values ()[Ldev/fediim/anysdui/compose/xr/XrOrbiterEdge;
+}
+
+public final class dev/fediim/anysdui/compose/xr/XrOrbiterFallback2d : java/lang/Enum {
+	public static final field Inline Ldev/fediim/anysdui/compose/xr/XrOrbiterFallback2d;
+	public static final field Omit Ldev/fediim/anysdui/compose/xr/XrOrbiterFallback2d;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/xr/XrOrbiterFallback2d;
+	public static fun values ()[Ldev/fediim/anysdui/compose/xr/XrOrbiterFallback2d;
+}
+
+public final class dev/fediim/anysdui/compose/xr/XrOrbiterKt {
+	public static final fun XrOrbiter (Ldev/fediim/anysdui/compose/xr/XrOrbiterEdge;FLdev/fediim/anysdui/compose/xr/XrOrbiterAlignment;Ldev/fediim/anysdui/compose/xr/XrOrbiterFallback2d;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/fediim/anysdui/compose/xr/XrSpatialSurfaceKt {
+	public static final fun XrSpatialSurface (Ldev/fediim/anysdui/runtime/SurfaceState;Ldev/fediim/anysdui/runtime/CatalogRenderer;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/fediim/anysdui/compose/xr/anysdui/generated/ComposeXrRenderer : dev/fediim/anysdui/runtime/CatalogRenderer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/compose/xr/anysdui/generated/ComposeXrRenderer;
+	public fun Render (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;Landroidx/compose/runtime/Composer;I)V
+	public fun canRender (Ljava/lang/String;)Z
+	public fun getCatalogId ()Ljava/lang/String;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+	public fun getSupportedComponentNames ()Ljava/util/Set;
+	public fun isReady (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;)Z
+}
+

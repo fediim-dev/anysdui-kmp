@@ -174,7 +174,7 @@ Motion is a non-goal of RFC-0002, so it has its own RFC-0006, accepted on MOT-00
 
 ### Pillar 7: Spatial computing and XR
 
-- **Android XR.** An opt-in catalog (`anysdui-compose-xr`) built on Jetpack XR Compose (`1.0.0-beta02`), specified in RFC-0013. Spiked in XR-00 (report, verdict: proceed with an RFC; closed at the three-day timebox by operator decision, with the emulator run moved to implementation). Other targets draw a 2D fallback or a placeholder that names the platform and the reason (C1).
+- **Android XR.** An opt-in catalog (`anysdui-compose-xr`) built on Jetpack XR Compose (`1.0.0-rc01`), specified in RFC-0013. Spiked in XR-00 (report, verdict: proceed with an RFC; closed at the three-day timebox by operator decision, with the emulator run moved to implementation). Other targets draw a 2D fallback or a placeholder that names the platform and the reason (C1).
 - **Surface settings.** XR panel settings (`anysdui_xr_panel`) travel in `createSurface.metadata.extensions` and are retained on `SurfaceState.extensions` (RFC-0013 §3–§4), now that `surfaceProperties` is gone.
 - **visionOS.** No Compose Multiplatform visionOS target was found, and C1 doesn't include visionOS. A native SwiftUI renderer of the A2UI wire was spiked in XR-01 (report, verdict: park). Upstream A2UI is building an official Swift renderer, which can already draw basic-catalog surfaces from AnySDUI over C2. Reopen when upstream tags a Swift release with visionOS in its CI, and an AnySDUI-specific catalog is needed in Swift.
 

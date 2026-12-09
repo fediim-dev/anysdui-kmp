@@ -216,7 +216,7 @@ class CaseApplicabilityTest {
     }
 
     private companion object {
-        const val TOTAL = 879
-        const val RUN = 656
+        const val TOTAL = 934
+        const val RUN = 707
     }
 }

@@ -1,61 +1,64 @@
 [versions]
-agp = "9.4.0"
+agp = "9.5.3"
 android-compileSdk = "37"
 android-minSdk = "28"
 android-targetSdk = "36"
 androidx-activity = "1.13.0"
 androidx-appcompat = "1.8.0"
 androidx-benchmark = "1.5.0"
-androidx-core = "1.19.0"
-androidx-datastore = "1.3.0-alpha11"
+androidx-core = "1.19.1"
+androidx-datastore = "1.3.0"
 androidx-espresso = "3.7.0"
 androidx-lifecycle = "2.11.0"
-androidx-navigationevent = "1.1.1"
+androidx-navigationevent = "1.2.0"
 androidx-testExt = "1.3.0"
-composeMultiplatform = "1.12.0"
+composeMultiplatform = "1.13.0"
 junit = "4.13.2"
-kotlin = "2.4.0"
-kotlin-wrappers = "2026.9.1"
-kotlinx-benchmark = "0.4.19"
+kotlin = "2.5.0"
+kotlin-wrappers = "2026.12.0"
+kotlinx-benchmark = "0.5.0"
 kotlinx-coroutines = "1.11.0"
-kotlinx-serialization = "1.11.0"
+kotlinx-serialization = "1.13.0"
 kotlinx-datetime = "0.8.0"
-material3 = "1.12.0-alpha03"
-compose-adaptive = "1.3.0-rc01"
-ksp = "2.3.10"
+material3 = "1.13.0"
+compose-adaptive = "1.3.0"
+ksp = "2.3.15"
 kotlinpoet = "2.4.0"
-kotlinCompileTesting = "0.13.0"
-ktor = "3.5.2"
-koog = "1.2.0"
-# Koog publishes its Google client only with a -beta suffix; it depends on the same 1.2.0 core (D3).
-koog-google = "1.2.0-beta"
+kotlinCompileTesting = "0.16.0"
+ktor = "3.6.2"
+koog = "1.4.0"
+# Koog publishes its Google client only with a -beta suffix; it depends on the same 1.4.0 core (D3).
+koog-google = "1.4.0-beta"
 # LangChain4j for the benchmark-only server-ai-langchain4j module (#1486); human gate 2 approved at
 # #1480
-langchain4j = "1.22.0"
+langchain4j = "1.24.1"
 jsonSchemaValidator = "3.0.7"
 snakeyamlEngine = "3.2"
 # JetBrains Markdown parser for the opt-in anysdui-compose-markdown module only (#1640); human gate 2
 # approved at #1640
 markdown = "0.7.18"
+# Roborazzi iOS screenshot goldens (#1992): test-only, used by the unpublished screenshot module only, never in a POM;
+# human gate 2 approved by the operator in chat on 2026-12-06 (#1992)
+roborazzi = "1.81.0"
 # syntax highlighter for anysdui-compose-markdown only (#1641); human gate 2 approved at
 # #1640
 highlights = "1.2.0"
-sceneview = "4.72.0"
-vico = "3.3.1"
+sceneview = "4.79.0"
+vico = "3.4.0"
 # Optional player module only (#1446); Android's ExoPlayer and PlayerView.
 media3 = "1.11.1"
-androidx-xr-compose = "1.0.0-beta02"
+androidx-xr-compose = "1.0.0-rc01"
 androidx-xr-scenecore = "1.0.0"
 mavenPublish = "0.37.0"
 # Dokka API reference and javadoc jars (#1688); human gate 2 approval pending (operator comment URL goes here)
 dokka = "2.3.0"
-exposed = "1.6.0"
-flyway = "13.11.1"
-postgresql = "42.7.14"
-sqlite-jdbc = "3.53.4.0"
+exposed = "1.6.1"
+flyway = "13.13.0"
+postgresql = "42.7.15"
+sqlite-jdbc = "3.54.1.0"
 h2 = "2.5.252"
-embedded-postgres = "2.2.2"
-embedded-postgres-binaries = "18.6.0"
+embedded-postgres = "2.2.3"
+embedded-postgres-binaries = "18.7.0"
 
 [libraries]
 dokka-base = { module = "org.jetbrains.dokka:dokka-base", version.ref = "dokka" }
@@ -102,6 +105,7 @@ kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.
 json-schema-validator = { module = "com.networknt:json-schema-validator", version.ref = "jsonSchemaValidator" }
 snakeyaml-engine = { module = "org.snakeyaml:snakeyaml-engine", version.ref = "snakeyamlEngine" }
 sceneview-compose = { module = "io.github.sceneview:sceneview-compose", version.ref = "sceneview" }
+roborazzi-compose-ios = { module = "io.github.takahirom.roborazzi:roborazzi-compose-ios", version.ref = "roborazzi" }
 jetbrains-markdown = { module = "org.jetbrains:markdown", version.ref = "markdown" }
 snipme-highlights = { module = "dev.snipme:highlights", version.ref = "highlights" }
 vico-compose = { module = "com.patrykandpatrick.vico:compose", version.ref = "vico" }
@@ -164,3 +168,4 @@ kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", versio
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 mavenPublish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }

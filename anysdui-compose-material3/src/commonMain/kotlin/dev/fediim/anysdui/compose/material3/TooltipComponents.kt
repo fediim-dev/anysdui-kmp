@@ -1,5 +1,9 @@
+// Material3 1.13.0 marks TooltipBox, TooltipScope and the tooltip defaults experimental again.
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package dev.fediim.anysdui.compose.material3
 
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.PlainTooltip as ComposePlainTooltip
 import androidx.compose.material3.RichTooltip as ComposeRichTooltip
 import androidx.compose.material3.Text as ComposeText

@@ -9,7 +9,7 @@ class CatalogValidatorTest {
     private val sampleCatalogJson =
         """
         {
-          "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+          "catalogId": "urn:anysdui:compose-material3:1.13.0",
           "${'$'}defs": {
             "ComponentCommon": {
               "properties": {
@@ -274,7 +274,7 @@ class CatalogValidatorTest {
               "version": "1.0",
               "createSurface": {
                 "surfaceId": "surf_profile",
-                "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+                "catalogId": "urn:anysdui:compose-material3:1.13.0",
                 "sendDataModel": false,
                 "components": [
                   {
@@ -1781,7 +1781,7 @@ class CatalogValidatorTest {
         val catalogWithRefs =
             """
             {
-              "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+              "catalogId": "urn:anysdui:compose-material3:1.13.0",
               "${'$'}defs": {
                 "ComponentCommon": {
                   "properties": {
@@ -2734,7 +2734,7 @@ class CatalogValidatorTest {
     private val M3_CARD_CATALOG_JSON =
         """
         {
-          "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+          "catalogId": "urn:anysdui:compose-material3:1.13.0",
           "components": {
             "M3Card": {
               "allOf": [

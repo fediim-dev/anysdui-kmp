@@ -11,7 +11,7 @@ class CatalogValidatorRuntimeTest {
     private val sampleCatalogJson =
         """
         {
-          "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+          "catalogId": "urn:anysdui:compose-material3:1.13.0",
           "${'$'}defs": {
             "ComponentCommon": {
               "properties": {
@@ -144,17 +144,17 @@ class CatalogValidatorRuntimeTest {
         val hostStrict =
             SurfaceHost(validator = sduiValidator, validationMode = ValidationMode.STRICT)
 
-        assertTrue(sduiValidator.canValidate("urn:anysdui:compose-material3:1.12.0-alpha03"))
+        assertTrue(sduiValidator.canValidate("urn:anysdui:compose-material3:1.13.0"))
         assertFalse(sduiValidator.canValidate("urn:anysdui:unknown:1.0.0"))
         assertEquals(
-            listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+            listOf("urn:anysdui:compose-material3:1.13.0"),
             sduiValidator.supportedCatalogIds,
         )
 
         val validMsg =
             dev.fediim.anysdui.protocol.CreateSurface(
                 surfaceId = "s1",
-                catalogId = "urn:anysdui:compose-material3:1.12.0-alpha03",
+                catalogId = "urn:anysdui:compose-material3:1.13.0",
                 components =
                     listOf(
                         buildJsonObject {
@@ -170,7 +170,7 @@ class CatalogValidatorRuntimeTest {
         val invalidMsg =
             dev.fediim.anysdui.protocol.CreateSurface(
                 surfaceId = "s2",
-                catalogId = "urn:anysdui:compose-material3:1.12.0-alpha03",
+                catalogId = "urn:anysdui:compose-material3:1.13.0",
                 components =
                     listOf(
                         buildJsonObject {

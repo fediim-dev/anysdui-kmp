@@ -142,7 +142,7 @@ class WebSocketTransportTest {
                             // Send HelloAck
                             val ack = buildJsonObject {
                                 put("type", "helloAck")
-                                put("catalogId", "urn:anysdui:compose-material3:1.12.0-alpha03")
+                                put("catalogId", "urn:anysdui:compose-material3:1.13.0")
                             }
                             send(Frame.Text(ack.toString()))
                         }
@@ -160,7 +160,7 @@ class WebSocketTransportTest {
                                       "version": "1.0",
                                       "createSurface": {
                                         "surfaceId": "surf_test",
-                                        "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+                                        "catalogId": "urn:anysdui:compose-material3:1.13.0",
                                         "components": []
                                       }
                                     }
@@ -198,7 +198,7 @@ class WebSocketTransportTest {
                 host = "127.0.0.1",
                 port = serverPort,
                 path = "/a2ui",
-                supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                 client = httpClient,
             )
 
@@ -252,7 +252,7 @@ class WebSocketTransportTest {
                         if (json["type"]?.jsonPrimitive?.content == "hello") {
                             val ack = buildJsonObject {
                                 put("type", "helloAck")
-                                put("catalogId", "urn:anysdui:compose-material3:1.12.0-alpha03")
+                                put("catalogId", "urn:anysdui:compose-material3:1.13.0")
                             }
                             send(Frame.Text(ack.toString()))
                         }
@@ -268,7 +268,7 @@ class WebSocketTransportTest {
                           "version": "1.0",
                           "createSurface": {
                             "surfaceId": "surf_recovery",
-                            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+                            "catalogId": "urn:anysdui:compose-material3:1.13.0",
                             "components": []
                           }
                         }
@@ -304,7 +304,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customPort,
                     path = "/a2ui_recovery",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     client = httpClient,
                 )
 
@@ -356,7 +356,7 @@ class WebSocketTransportTest {
                         if (json["type"]?.jsonPrimitive?.content == "hello") {
                             val ack = buildJsonObject {
                                 put("type", "helloAck")
-                                put("catalogId", "urn:anysdui:compose-material3:1.12.0-alpha03")
+                                put("catalogId", "urn:anysdui:compose-material3:1.13.0")
                             }
                             send(Frame.Text(ack.toString()))
                         }
@@ -385,7 +385,7 @@ class WebSocketTransportTest {
                           "version": "1.0",
                           "createSurface": {
                             "surfaceId": "surf_after_fn",
-                            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+                            "catalogId": "urn:anysdui:compose-material3:1.13.0",
                             "components": []
                           }
                         }
@@ -421,7 +421,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customPort,
                     path = "/a2ui_callfunction",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     client = httpClient,
                 )
 
@@ -486,7 +486,7 @@ class WebSocketTransportTest {
                     path = "/a2ui_rc_hello",
                     supportedCatalogIds =
                         listOf(
-                            "urn:anysdui:compose-material3:1.12.0-alpha03",
+                            "urn:anysdui:compose-material3:1.13.0",
                             "urn:anysdui:compose-3d:1.0.0",
                         ),
                 )
@@ -509,7 +509,7 @@ class WebSocketTransportTest {
             val capabilities = assertNotNull(hello["a2uiRendererCapabilities"]?.jsonObject)
             assertEquals(
                 listOf(
-                    "urn:anysdui:compose-material3:1.12.0-alpha03",
+                    "urn:anysdui:compose-material3:1.13.0",
                     "urn:anysdui:compose-3d:1.0.0",
                 ),
                 capabilities["1.0"]?.jsonObject?.get("supportedCatalogIds")?.jsonArray?.map {
@@ -575,7 +575,7 @@ class WebSocketTransportTest {
                     )
                     send(
                         Frame.Text(
-                            """{"version":"1.0","createSurface":{"surfaceId":"surf_after_rpc","catalogId":"urn:anysdui:compose-material3:1.12.0-alpha03"}}"""
+                            """{"version":"1.0","createSurface":{"surfaceId":"surf_after_rpc","catalogId":"urn:anysdui:compose-material3:1.13.0"}}"""
                         )
                     )
 
@@ -604,7 +604,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customServer.port,
                     path = "/a2ui_bad_rpc",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     client = httpClient,
                 )
 
@@ -664,8 +664,7 @@ class WebSocketTransportTest {
                         host = "127.0.0.1",
                         port = customServer.port,
                         path = "/a2ui_long_bad",
-                        supportedCatalogIds =
-                            listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                        supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                         client =
                             HttpClient(io.ktor.client.engine.okhttp.OkHttp) {
                                 install(io.ktor.client.plugins.websocket.WebSockets)
@@ -724,7 +723,7 @@ class WebSocketTransportTest {
                         if (json["type"]?.jsonPrimitive?.content == "hello") {
                             val ack = buildJsonObject {
                                 put("type", "helloAck")
-                                put("catalogId", "urn:anysdui:compose-material3:1.12.0-alpha03")
+                                put("catalogId", "urn:anysdui:compose-material3:1.13.0")
                             }
                             send(Frame.Text(ack.toString()))
                         }
@@ -759,7 +758,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customPort,
                     path = "/a2ui_circuit_breaker",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     maxConsecutiveDecodeFailures = 3,
                     client = httpClient,
                 )
@@ -871,7 +870,7 @@ class WebSocketTransportTest {
                         if (json["type"]?.jsonPrimitive?.content == "hello") {
                             val ack = buildJsonObject {
                                 put("type", "helloAck")
-                                put("catalogId", "urn:anysdui:compose-material3:1.12.0-alpha03")
+                                put("catalogId", "urn:anysdui:compose-material3:1.13.0")
                             }
                             send(Frame.Text(ack.toString()))
                         }
@@ -898,7 +897,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customPort,
                     path = "/a2ui_oversized_frame",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     maxFrameSizeBytes = 1024L,
                     maxPayloadSizeBytes = 1024,
                     maxConsecutiveDecodeFailures = 1,
@@ -940,7 +939,7 @@ class WebSocketTransportTest {
                         if (json["type"]?.jsonPrimitive?.content == "hello") {
                             val ack = buildJsonObject {
                                 put("type", "helloAck")
-                                put("catalogId", "urn:anysdui:compose-material3:1.12.0-alpha03")
+                                put("catalogId", "urn:anysdui:compose-material3:1.13.0")
                             }
                             send(Frame.Text(ack.toString()))
                         }
@@ -971,7 +970,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customServer.port,
                     path = "/a2ui_payload_cap",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     maxFrameSizeBytes = 1024L,
                     maxPayloadSizeBytes = 256,
                 )
@@ -1016,7 +1015,7 @@ class WebSocketTransportTest {
                             // helloAck with 300 bytes of padding (> 256 cap)
                             val ack = buildJsonObject {
                                 put("type", "helloAck")
-                                put("catalogId", "urn:anysdui:compose-material3:1.12.0-alpha03")
+                                put("catalogId", "urn:anysdui:compose-material3:1.13.0")
                                 put("padding", "x".repeat(300))
                             }
                             send(Frame.Text(ack.toString()))
@@ -1039,7 +1038,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customServer.port,
                     path = "/a2ui_handshake_cap",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     maxFrameSizeBytes = 1024L,
                     maxPayloadSizeBytes = 256,
                     maxConsecutiveDecodeFailures = 1,
@@ -1077,7 +1076,7 @@ class WebSocketTransportTest {
                         if (json["type"]?.jsonPrimitive?.content == "hello") {
                             val ack = buildJsonObject {
                                 put("type", "helloAck")
-                                put("catalogId", "urn:anysdui:compose-material3:1.12.0-alpha03")
+                                put("catalogId", "urn:anysdui:compose-material3:1.13.0")
                             }
                             send(Frame.Text(ack.toString()))
                         }
@@ -1107,7 +1106,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customServer.port,
                     path = "/a2ui_injected_cap",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     maxFrameSizeBytes = 1024L,
                     client = injectedClient,
                     maxConsecutiveDecodeFailures = 1,
@@ -1146,7 +1145,7 @@ class WebSocketTransportTest {
                         if (json["type"]?.jsonPrimitive?.content == "hello") {
                             val ack = buildJsonObject {
                                 put("type", "helloAck")
-                                put("catalogId", "urn:anysdui:compose-material3:1.12.0-alpha03")
+                                put("catalogId", "urn:anysdui:compose-material3:1.13.0")
                             }
                             send(Frame.Text(ack.toString()))
                         }
@@ -1154,7 +1153,7 @@ class WebSocketTransportTest {
 
                     // Send valid small payload (150 bytes < 256 cap)
                     val validMsg =
-                        """{"version":"1.0","createSurface":{"surfaceId":"surf_ok","catalogId":"urn:anysdui:compose-material3:1.12.0-alpha03","components":[]}}"""
+                        """{"version":"1.0","createSurface":{"surfaceId":"surf_ok","catalogId":"urn:anysdui:compose-material3:1.13.0","components":[]}}"""
                     send(Frame.Text(validMsg))
                 } catch (e: ClosedReceiveChannelException) {
                     // ignore
@@ -1168,7 +1167,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customServer.port,
                     path = "/a2ui_valid_below_limits",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     maxFrameSizeBytes = 1024L,
                     maxPayloadSizeBytes = 256,
                 )
@@ -1204,7 +1203,7 @@ class WebSocketTransportTest {
                         if (json["type"]?.jsonPrimitive?.content == "hello") {
                             val ack = buildJsonObject {
                                 put("type", "helloAck")
-                                put("catalogId", "urn:anysdui:compose-material3:1.12.0-alpha03")
+                                put("catalogId", "urn:anysdui:compose-material3:1.13.0")
                             }
                             send(Frame.Text(ack.toString()))
                         }
@@ -1229,7 +1228,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customServer.port,
                     path = "/a2ui_binary_frame",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     maxFrameSizeBytes = 1024L,
                     maxPayloadSizeBytes = 256,
                 )
@@ -1266,7 +1265,7 @@ class WebSocketTransportTest {
                         if (json["type"]?.jsonPrimitive?.content == "hello") {
                             val ack = buildJsonObject {
                                 put("type", "helloAck")
-                                put("catalogId", "urn:anysdui:compose-material3:1.12.0-alpha03")
+                                put("catalogId", "urn:anysdui:compose-material3:1.13.0")
                             }
                             send(Frame.Text(ack.toString()))
                         }
@@ -1291,7 +1290,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customServer.port,
                     path = "/a2ui_oversized_binary",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     maxFrameSizeBytes = 1024L,
                     maxPayloadSizeBytes = 256,
                 )
@@ -1328,7 +1327,7 @@ class WebSocketTransportTest {
                         if (json["type"]?.jsonPrimitive?.content == "hello") {
                             val ack = buildJsonObject {
                                 put("type", "helloAck")
-                                put("catalogId", "urn:anysdui:compose-material3:1.12.0-alpha03")
+                                put("catalogId", "urn:anysdui:compose-material3:1.13.0")
                             }
                             send(Frame.Text(ack.toString()))
                         }
@@ -1358,7 +1357,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customServer.port,
                     path = "/a2ui_malformed_utf8",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                 )
 
             withTimeout(10_000) {
@@ -1405,7 +1404,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customServer.port,
                     path = "/a2ui_state_success",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     onStateChanged = { observedStates.add(it) },
                 )
 
@@ -1445,7 +1444,7 @@ class WebSocketTransportTest {
                 host = "127.0.0.1",
                 port = 65431, // Unreachable port
                 path = "/a2ui",
-                supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                 onStateChanged = { observedStates.add(it) },
             )
 
@@ -1492,7 +1491,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customServer.port,
                     path = "/a2ui_state_reject",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                     onStateChanged = { observedStates.add(it) },
                 )
 
@@ -1944,13 +1943,13 @@ class WebSocketTransportTest {
                     incoming.receive() // hello
                     send(
                         Frame.Text(
-                            """{"type":"helloAck","catalogId":"urn:anysdui:compose-material3:1.12.0-alpha03"}"""
+                            """{"type":"helloAck","catalogId":"urn:anysdui:compose-material3:1.13.0"}"""
                         )
                     )
                     send(Frame.Text("[".repeat(50_000)))
                     send(
                         Frame.Text(
-                            """{"version":"1.0","createSurface":{"surfaceId":"surf_after","catalogId":"urn:anysdui:compose-material3:1.12.0-alpha03","components":[]}}"""
+                            """{"version":"1.0","createSurface":{"surfaceId":"surf_after","catalogId":"urn:anysdui:compose-material3:1.13.0","components":[]}}"""
                         )
                     )
                     for (incomingFrame in incoming) {
@@ -1970,7 +1969,7 @@ class WebSocketTransportTest {
                     host = "127.0.0.1",
                     port = customServer.port,
                     path = "/a2ui_depth",
-                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+                    supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
                 )
             val outcome =
                 withTimeoutOrNull(10_000) {
@@ -2291,7 +2290,7 @@ class WebSocketTransportTest {
         WebSocketTransport(
             host = "127.0.0.1",
             port = port,
-            supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03"),
+            supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0"),
             maxConsecutiveDecodeFailures = maxDecodeFailures,
             maxPayloadSizeBytes = maxPayload,
             onStateChanged = { synchronized(states) { states.add(it) } },

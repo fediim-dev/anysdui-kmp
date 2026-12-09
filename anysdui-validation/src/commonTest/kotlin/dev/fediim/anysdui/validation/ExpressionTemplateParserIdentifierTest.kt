@@ -4,6 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.JsonPrimitive
 
 /**
  * #1583: the template scanner reads by code point. Keywords, `@` names, paths and argument names
@@ -41,7 +42,30 @@ class ExpressionTemplateParserIdentifierTest {
     @Test
     fun anArgumentNameIsXidContinueFollowedByAColon() {
         refused("\${add(\u00BD: 1)}", "after argument name")
-        refused("\${f(: 1)}", "Expected an argument name")
+        refused("\${f(: 1)}", "Expected argument name before ':'")
+    }
+
+    @Test
+    fun aFunctionNameIsAUax31Identifier() {
+        for (t in listOf("\${foo.bar()}", "\${foo-bar()}", "\${/foo()}", "\${\u0660foo()}")) {
+            refused(t, "Invalid function name")
+        }
+        refused("\${add(0a: 1)}", "after argument name")
+        refused("\${add(1: 2)}", "after argument name")
+        assertEquals(
+            listOf<ExpressionPart>(
+                ExpressionPart.Call(
+                    "_fn",
+                    mapOf("_arg" to ExpressionPart.Literal(JsonPrimitive(1))),
+                )
+            ),
+            parsed("\${_fn(_arg: 1)}"),
+        )
+        // The `@` path keeps its own ASCII rule, outside the UAX #31 name check.
+        assertEquals(
+            listOf<ExpressionPart>(ExpressionPart.Call("@index", emptyMap())),
+            parsed("\${@index()}"),
+        )
     }
 
     @Test

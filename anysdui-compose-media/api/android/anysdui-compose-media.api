@@ -1,0 +1,5 @@
+public final class dev/fediim/anysdui/compose/media/MediaPlayers_androidKt {
+	public static final fun getPlatformAudioPlayerRenderer ()Ldev/fediim/anysdui/compose/basic/AudioPlayerRenderer;
+	public static final fun getPlatformVideoRenderer ()Ldev/fediim/anysdui/compose/basic/VideoRenderer;
+}
+

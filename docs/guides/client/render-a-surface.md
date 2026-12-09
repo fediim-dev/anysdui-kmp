@@ -20,14 +20,14 @@ description: Show a server-driven screen in a Compose Multiplatform app and wire
         WebSocketTransport(
             host = "localhost",
             port = 8081,
-            supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03")
+            supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0")
         )
     }
 
     val surfaceState = remember(transport) {
         SurfaceState(
             surfaceId = "my_dynamic_screen",
-            catalogId = "urn:anysdui:compose-material3:1.12.0-alpha03",
+            catalogId = "urn:anysdui:compose-material3:1.13.0",
             transport = transport
         )
     }
@@ -84,14 +84,14 @@ val transport = remember {
     WebSocketTransport(
         host = "localhost",
         port = 8081,
-        supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.12.0-alpha03")
+        supportedCatalogIds = listOf("urn:anysdui:compose-material3:1.13.0")
     )
 }
 
 val surfaceState = remember(transport) {
     SurfaceState(
         surfaceId = "my_dynamic_screen",
-        catalogId = "urn:anysdui:compose-material3:1.12.0-alpha03",
+        catalogId = "urn:anysdui:compose-material3:1.13.0",
         transport = transport
     )
 }

@@ -59,7 +59,7 @@ On connection, the agent sends `CreateSurface` followed by `UpdateComponents` de
 ```kotlin
 createSurface(
     surfaceId = "main_surface",
-    catalogId = "urn:anysdui:compose-material3:1.12.0-alpha03"
+    catalogId = "urn:anysdui:compose-material3:1.13.0"
 )
 
 updateComponents(surfaceId = "main_surface") {

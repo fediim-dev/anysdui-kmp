@@ -1,0 +1,22 @@
+public final class dev/fediim/anysdui/compose/markdown/ComposeMarkdownCatalog {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/compose/markdown/ComposeMarkdownCatalog;
+}
+
+public final class dev/fediim/anysdui/compose/markdown/MarkdownKt {
+	public static final fun Markdown (Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun MarkdownComponent (Ljava/lang/String;ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getLocalMarkdownImageLoading ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class dev/fediim/anysdui/compose/markdown/anysdui/generated/ComposeMarkdownRenderer : dev/fediim/anysdui/runtime/CatalogRenderer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/compose/markdown/anysdui/generated/ComposeMarkdownRenderer;
+	public fun Render (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;Landroidx/compose/runtime/Composer;I)V
+	public fun canRender (Ljava/lang/String;)Z
+	public fun getCatalogId ()Ljava/lang/String;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+	public fun getSupportedComponentNames ()Ljava/util/Set;
+	public fun isReady (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;)Z
+}
+

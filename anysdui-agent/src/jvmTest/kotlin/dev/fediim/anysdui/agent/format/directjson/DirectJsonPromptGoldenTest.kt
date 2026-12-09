@@ -26,13 +26,13 @@ class DirectJsonPromptGoldenTest {
             "compose-cupertino-catalog.bundle.json" to
                 "0f604907b9c28044c0c7c6f41d6ee46fb5bcffb9ddff41f001faed7644d4a779",
             "compose-foundation-catalog.bundle.json" to
-                "24acc73a8693f042ce7224b99924bce373c96035d30620eeca8d1477fbaf8e5a",
+                "2ddd5b2b34bb2cfacceefdd8c5eac1a43645a0f613bdf1d5ffc495d8ce7639dc",
             "compose-markdown-catalog.bundle.json" to
                 "f68d8a4898802a80ae67b007ed6dbb2970d8a6b6325993c57e9cc79007e91fae",
             "compose-material-catalog.bundle.json" to
-                "9c1fb424d0bfb7764ecc4631503b5c7b02bcb663562e4f1fdf85c26fab6a0b45",
+                "1528758bc96b7b3fc637c8ce7404292b6ec51237ff0af146f0d58d7f8cb07303",
             "compose-material3-catalog.bundle.json" to
-                "a2903b5032362248891c77990fb7d1376b5da902c05e9d820185326b3205a96b",
+                "3295cba52b4206f6d7553ef0d325ca231146e59255aedeff8ceab5fe7a6ed116",
             "compose-mcp-catalog.bundle.json" to
                 "d6163cb1370810eab25961d4b725c74592b01b9a63b23c6d3d84984c96066ce4",
             "compose-xr-catalog.bundle.json" to

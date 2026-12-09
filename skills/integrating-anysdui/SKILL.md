@@ -209,4 +209,4 @@ Loading/error slots, action interceptors and runtime theming: [`docs/guides/clie
 | `Direct local .aar file dependencies are not supported when building an AAR` | The wrapper module depends on a local `.aar` file. Publish the design system to a Maven repository, or put the wrapper in the app module. |
 | `Could not find dev.fediim:…` | Repository from step 1 missing, or iOS variants published from a non-macOS host. |
 | Server rejects a valid-looking layout | Its copy of `catalog.json` is stale. |
-| Unexpected pre-release dependency | `anysdui-compose-material3` pulls Material3 `1.12.0-alpha03`; `anysdui-compose-3d` adds Filament native jars on Desktop. |
+| Unexpected pre-release dependency | `anysdui-compose-xr` pulls `androidx.xr.compose` `1.0.0-rc01` on Android; `anysdui-compose-3d` adds Filament native jars on Desktop. |

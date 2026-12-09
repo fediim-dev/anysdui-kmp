@@ -7,7 +7,7 @@ object Fixtures {
           "version": "1.0",
           "createSurface": {
             "surfaceId": "surf_hello",
-            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+            "catalogId": "urn:anysdui:compose-material3:1.13.0",
             "sendDataModel": false,
             "components": [
               {
@@ -27,7 +27,7 @@ object Fixtures {
           "version": "1.0",
           "createSurface": {
             "surfaceId": "surf_profile",
-            "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+            "catalogId": "urn:anysdui:compose-material3:1.13.0",
             "sendDataModel": false,
             "components": [
               {
@@ -225,7 +225,7 @@ object Fixtures {
             "functionCallId": "fc_1",
             "callFunction": {
               "@call": "setThemeMode",
-              "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03",
+              "catalogId": "urn:anysdui:compose-material3:1.13.0",
               "args": { "mode": "dark" }
             }
           }

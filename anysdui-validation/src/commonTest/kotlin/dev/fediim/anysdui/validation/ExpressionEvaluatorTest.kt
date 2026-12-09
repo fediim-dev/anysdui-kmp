@@ -393,8 +393,9 @@ class ExpressionEvaluatorTest {
                 }
             )
         assertEquals(JsonPrimitive("8"), formatNumber(token("8")))
+        // #1948: a value that is no number formats as "" (upstream functions.yaml).
         for (text in listOf("+8", "08", "8.", "8f", "0x8")) assertEquals(
-            JsonNull,
+            JsonPrimitive(""),
             formatNumber(token(text)),
             text,
         )
@@ -411,8 +412,11 @@ class ExpressionEvaluatorTest {
         assertEquals(JsonPrimitive("1"), evaluate(formatString("\${1.}")))
         assertEquals(JsonPrimitive("-0.5"), evaluate(formatString("\${-.5}")))
         assertEquals(JsonPrimitive("100"), evaluate(formatString("\${1e2}")))
-        // The lexer's isDigit() admits a full-width digit; no target's parser reads it.
-        assertEquals(JsonNull, evaluate(formatString("\${\uFF11}")))
+        // #1948: only an ASCII digit starts a number, so a full-width digit is a path segment.
+        assertEquals(
+            listOf<ExpressionPart>(ExpressionPart.Path("\uFF11")),
+            ExpressionTemplateParser.parse("\${\uFF11}"),
+        )
     }
 
     private fun call(name: String, args: JsonElement, catalogId: String? = null) = buildJsonObject {

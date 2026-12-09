@@ -22,10 +22,10 @@
             "urn:anysdui:compose-3d:1.0.0",
             "urn:anysdui:compose-charts:1.0.0",
             "urn:anysdui:compose-cupertino:1.0.0",
-            "urn:anysdui:compose-foundation:1.12.0",
+            "urn:anysdui:compose-foundation:1.13.0",
             "urn:anysdui:compose-markdown:1.0.0",
-            "urn:anysdui:compose-material3:1.12.0-alpha03",
-            "urn:anysdui:compose-material:1.12.0",
+            "urn:anysdui:compose-material3:1.13.0",
+            "urn:anysdui:compose-material:1.13.0",
             "urn:anysdui:compose-xr:1.0.0"
           ]
         }

@@ -3,13 +3,13 @@ package dev.fediim.anysdui.compose.xr
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.xr.compose.platform.LocalSession
 import androidx.xr.compose.platform.LocalSpatialCapabilities
-import androidx.xr.compose.spatial.ContentEdge
 import androidx.xr.compose.spatial.Orbiter
+import androidx.xr.compose.spatial.OrbiterDefaults
+import androidx.xr.compose.spatial.OrbiterPosition
 import androidx.xr.compose.spatial.Subspace
 import androidx.xr.compose.subspace.SpatialPanel
 import androidx.xr.compose.subspace.layout.SubspaceModifier
@@ -18,6 +18,7 @@ import androidx.xr.compose.subspace.layout.movable
 import androidx.xr.compose.subspace.layout.offset
 import androidx.xr.compose.subspace.layout.resizable
 import androidx.xr.compose.subspace.layout.width
+import androidx.xr.compose.unit.DpVolumeOffset
 import androidx.xr.scenecore.SpatialEnvironment
 import androidx.xr.scenecore.scene
 import dev.fediim.anysdui.runtime.CatalogRenderer
@@ -96,41 +97,104 @@ internal actual fun PlatformXrOrbiter(
         )
         return
     }
-    when (edge) {
-        XrOrbiterEdge.Top,
-        XrOrbiterEdge.Bottom -> {
-            val horizontalEdge =
-                if (edge == XrOrbiterEdge.Top) ContentEdge.Top else ContentEdge.Bottom
-            val horizontalAlignment =
-                when (alignment) {
-                    XrOrbiterAlignment.Start -> Alignment.Start
-                    XrOrbiterAlignment.Center -> Alignment.CenterHorizontally
-                    XrOrbiterAlignment.End -> Alignment.End
-                }
-            Orbiter(
-                position = horizontalEdge,
-                offset = clampedOffsetDp.dp,
-                alignment = horizontalAlignment,
-            ) {
-                Box(modifier = modifier) { child() }
+    Orbiter(position = orbiterPosition(edge, clampedOffsetDp, alignment)) {
+        Box(modifier = modifier) { child() }
+    }
+}
+
+/**
+ * Maps an edge, an outward gap and an alignment along that edge onto an rc01 [OrbiterPosition].
+ *
+ * [Invariant] The orbiter sits outside [edge] and `clampedOffsetDp` further out; along the edge,
+ * Start and End keep it inside the panel's corresponding corner. The rc01 offset is in world space:
+ * y grows upward and x grows toward the layout's End, so Top is `+y` and Start is `-x`; z keeps the
+ * default orbiter elevation.
+ */
+private fun orbiterPosition(
+    edge: XrOrbiterEdge,
+    clampedOffsetDp: Float,
+    alignment: XrOrbiterAlignment,
+): OrbiterPosition {
+    val gap = clampedOffsetDp.dp
+    val zero = 0.dp
+    val elevation = OrbiterDefaults.Elevation
+    val outside = OrbiterPosition.EdgeAlignment.Outside
+    val inside = OrbiterPosition.EdgeAlignment.Inside
+    return when (edge) {
+        XrOrbiterEdge.Top -> {
+            val offset = DpVolumeOffset(x = zero, y = gap, z = elevation)
+            when (alignment) {
+                XrOrbiterAlignment.Start ->
+                    OrbiterPosition.TopStart(
+                        horizontalEdgeAlignment = inside,
+                        verticalEdgeAlignment = outside,
+                        offset = offset,
+                    )
+                XrOrbiterAlignment.Center ->
+                    OrbiterPosition.TopCenter(verticalEdgeAlignment = outside, offset = offset)
+                XrOrbiterAlignment.End ->
+                    OrbiterPosition.TopEnd(
+                        horizontalEdgeAlignment = inside,
+                        verticalEdgeAlignment = outside,
+                        offset = offset,
+                    )
             }
         }
-        XrOrbiterEdge.Start,
+        XrOrbiterEdge.Bottom -> {
+            val offset = DpVolumeOffset(x = zero, y = -gap, z = elevation)
+            when (alignment) {
+                XrOrbiterAlignment.Start ->
+                    OrbiterPosition.BottomStart(
+                        horizontalEdgeAlignment = inside,
+                        verticalEdgeAlignment = outside,
+                        offset = offset,
+                    )
+                XrOrbiterAlignment.Center ->
+                    OrbiterPosition.BottomCenter(verticalEdgeAlignment = outside, offset = offset)
+                XrOrbiterAlignment.End ->
+                    OrbiterPosition.BottomEnd(
+                        horizontalEdgeAlignment = inside,
+                        verticalEdgeAlignment = outside,
+                        offset = offset,
+                    )
+            }
+        }
+        XrOrbiterEdge.Start -> {
+            val offset = DpVolumeOffset(x = -gap, y = zero, z = elevation)
+            when (alignment) {
+                XrOrbiterAlignment.Start ->
+                    OrbiterPosition.TopStart(
+                        horizontalEdgeAlignment = outside,
+                        verticalEdgeAlignment = inside,
+                        offset = offset,
+                    )
+                XrOrbiterAlignment.Center ->
+                    OrbiterPosition.CenterStart(horizontalEdgeAlignment = outside, offset = offset)
+                XrOrbiterAlignment.End ->
+                    OrbiterPosition.BottomStart(
+                        horizontalEdgeAlignment = outside,
+                        verticalEdgeAlignment = inside,
+                        offset = offset,
+                    )
+            }
+        }
         XrOrbiterEdge.End -> {
-            val verticalEdge =
-                if (edge == XrOrbiterEdge.Start) ContentEdge.Start else ContentEdge.End
-            val verticalAlignment =
-                when (alignment) {
-                    XrOrbiterAlignment.Start -> Alignment.Top
-                    XrOrbiterAlignment.Center -> Alignment.CenterVertically
-                    XrOrbiterAlignment.End -> Alignment.Bottom
-                }
-            Orbiter(
-                position = verticalEdge,
-                offset = clampedOffsetDp.dp,
-                alignment = verticalAlignment,
-            ) {
-                Box(modifier = modifier) { child() }
+            val offset = DpVolumeOffset(x = gap, y = zero, z = elevation)
+            when (alignment) {
+                XrOrbiterAlignment.Start ->
+                    OrbiterPosition.TopEnd(
+                        horizontalEdgeAlignment = outside,
+                        verticalEdgeAlignment = inside,
+                        offset = offset,
+                    )
+                XrOrbiterAlignment.Center ->
+                    OrbiterPosition.CenterEnd(horizontalEdgeAlignment = outside, offset = offset)
+                XrOrbiterAlignment.End ->
+                    OrbiterPosition.BottomEnd(
+                        horizontalEdgeAlignment = outside,
+                        verticalEdgeAlignment = inside,
+                        offset = offset,
+                    )
             }
         }
     }

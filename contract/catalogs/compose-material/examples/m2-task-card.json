@@ -3,7 +3,7 @@
         "version": "1.0",
         "createSurface": {
             "surfaceId": "task",
-            "catalogId": "urn:anysdui:compose-material:1.12.0"
+            "catalogId": "urn:anysdui:compose-material:1.13.0"
         }
     },
     {
