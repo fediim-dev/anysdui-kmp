@@ -7,9 +7,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.patrykandpatrick.vico.compose.common.Legend
 import com.patrykandpatrick.vico.compose.common.MeasuringContext
 import com.patrykandpatrick.vico.compose.common.rememberHorizontalLegend
 import com.patrykandpatrick.vico.compose.common.vicoTheme
@@ -79,17 +81,25 @@ fun PieChart(
             rowSpacing = 2.dp,
             columnSpacing = 8.dp,
         )
+    val circleKeeping = remember(legend) { CircleKeepingLegend(legend) }
     val chart =
         rememberPieChart(
             innerSize = if (donut) HalfHole else PieSize.Inner.Zero,
-            legend = legend,
+            legend = circleKeeping,
         )
     PieChartHost(
         chart,
         model,
         modifier
             .semantics { contentDescription = label }
-            .pointerInput(Unit) { detectTapGestures { currentOnSliceSelected() } },
+            .pointerInput(Unit) { detectTapGestures { currentOnSliceSelected() } }
+            .layout { measurable, constraints ->
+                circleKeeping.maxHeightPx =
+                    if (constraints.hasBoundedHeight) constraints.maxHeight.toFloat()
+                    else Float.POSITIVE_INFINITY
+                val placeable = measurable.measure(constraints)
+                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+            },
     )
 }
 
@@ -110,3 +120,34 @@ internal object HalfHole : PieSize.Inner {
         availableHeight: Float,
     ): Float = minOf(availableWidth, availableHeight) / 4
 }
+
+/**
+ * A [legend] that leaves the circle room when the chart's height is limited. Vico gives the legend
+ * its full height and draws nothing at all when no height is left for the circle, which a few dozen
+ * labels do in a short box.
+ *
+ * [Invariant] The legend is cut only when it would leave the circle less than [MIN_CIRCLE] (or half
+ * of [maxHeightPx], if that is less); with no height limit it keeps its full height. Rows past the
+ * cut are clipped to the legend's bounds and never drawn past the chart's bottom edge.
+ */
+internal class CircleKeepingLegend(
+    private val legend: Legend<PieChartMeasuringContext, PieChartDrawingContext>
+) : Legend<PieChartMeasuringContext, PieChartDrawingContext> by legend {
+    /** The chart's maximum height from its layout constraints; infinite when it is unbounded. */
+    var maxHeightPx: Float = Float.POSITIVE_INFINITY
+
+    override fun getHeight(context: PieChartMeasuringContext, maxWidth: Float): Float {
+        val limit = maxOf(maxHeightPx - with(context) { MIN_CIRCLE.pixels }, maxHeightPx / 2)
+        return minOf(legend.getHeight(context, maxWidth), limit)
+    }
+
+    override fun draw(context: PieChartDrawingContext) {
+        context.canvas.save()
+        context.canvas.clipRect(bounds)
+        legend.draw(context)
+        context.canvas.restore()
+    }
+}
+
+/** The smallest circle a height-limited pie keeps beside a long legend. */
+private val MIN_CIRCLE = 48.dp

@@ -18,6 +18,9 @@ All notable changes to the published `dev.fediim` artifacts are listed here, new
 ### Added
 - A `CodeFirstCatalog` may state a `title` and a `description`, written into its `catalog.json` document as the A2UI v1.0 catalog definition allows (#1958).
 
+### Fixed
+- A `PieChart` with a long legend in a box of limited height, such as 50 slices at 180 dp, drew nothing at all. When the legend would leave the circle less than 48 dp (or half the box, if that is less), the legend is now cut there; a chart free to grow keeps its whole legend as before (#2005).
+
 ## [1.0.0-alpha04] - 2026-11-29
 
 ### Breaking
