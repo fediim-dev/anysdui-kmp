@@ -1,16 +1,23 @@
 package dev.fediim.anysdui.a2a.codefirst
 
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
 import dev.fediim.anysdui.a2a.A2aAgentConnection
 import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.contract.A2uiSchemas
+import dev.fediim.anysdui.runtime.SduiPreviewSurface
 import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.runtime.codefirst.CodeFirstCatalog
 import dev.fediim.anysdui.runtime.codefirst.CodeFirstComponent
 import dev.fediim.anysdui.runtime.codefirst.ComponentProperty
 import dev.fediim.anysdui.runtime.codefirst.componentsRenderedBy
+import dev.fediim.anysdui.validation.CatalogRegistration
+import dev.fediim.anysdui.validation.CatalogValidator
 import dev.fediim.anysdui.validation.ValidationMode
 import dev.fediim.anysdui.validation.catalog.RcCatalog
 import io.ktor.client.engine.HttpClientEngine
+import java.io.File
 import kotlinx.serialization.json.JsonObject
 
 // The Kotlin blocks of docs/guides/catalog/manual-catalog.md that run in the client, compiled here.
@@ -42,6 +49,8 @@ fun mergedCatalog(basicDocument: JsonObject): CodeFirstCatalog {
         catalogId = "urn:example:basic-with-badge:1.0.0",
         components = basic.componentsRenderedBy(ComposeBasicRenderer) + badge,
         functions = basic.functions,
+        title = "Basic with badge",
+        description = "The basic catalog plus a Badge.",
     )
 }
 
@@ -61,3 +70,29 @@ fun connectionFor(
         engine,
         inlineCatalogs = mapOf(catalog.catalogId to catalog.document),
     )
+
+// The basic catalog.json the app ships; the guide's preview block reads it by this name.
+val basicCatalogJson: String
+    get() = File(A2uiSchemas.repoRoot, "contract/catalogs/compose-basic-catalog.json").readText()
+
+// A surface from raw A2UI JSON messages, for a @Preview or a screenshot test.
+private val previewRegistrations =
+    listOf(
+        CatalogRegistration(
+            ComposeBasicRenderer,
+            CatalogValidator.fromJsonString(basicCatalogJson),
+        )
+    )
+
+@Preview
+@Composable
+fun GreetingPreview() {
+    SduiPreviewSurface(
+        previewRegistrations,
+        listOf(
+            """{"version":"1.0","createSurface":{"surfaceId":"s","catalogId":"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}}""",
+            """{"version":"1.0","updateComponents":{"surfaceId":"s","components":[{"id":"root","component":"Text","text":{"@path":"/greeting"}}]}}""",
+            """{"version":"1.0","updateDataModel":{"surfaceId":"s","path":"/greeting","value":"Hello"}}""",
+        ),
+    )
+}

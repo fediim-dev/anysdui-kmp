@@ -652,9 +652,10 @@ self_test_checks() {
         mkdir -p "$dst/$mod/api"
         printf 'public final class Example {}\n' > "$dst/$mod/api/$mod.api"
       else
-        mkdir -p "$dst/$mod/api/jvm"
+        mkdir -p "$dst/$mod/api/jvm" "$dst/$mod/api/android"
         printf '// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]\n' > "$dst/$mod/api/$mod.klib.api"
         printf 'public final class Example {}\n' > "$dst/$mod/api/jvm/$mod.api"
+        printf 'public final class Example {}\n' > "$dst/$mod/api/android/$mod.api"
       fi
     done
   }
@@ -941,7 +942,8 @@ check_abi_dumps() {
     if [[ "$module" == "anysdui-processor" ]]; then
       expected="$module.api"
     else
-      expected="$(printf '%s\n' "$module.klib.api" "jvm/$module.api" | LC_ALL=C sort)"
+      # AGP 9.5's androidMultiplatformLibrary target adds an android/ dump (#1987).
+      expected="$(printf '%s\n' "$module.klib.api" "jvm/$module.api" "android/$module.api" | LC_ALL=C sort)"
       grep -q '^// Targets: \[iosArm64, iosSimulatorArm64, js, wasmJs\]$' "$api_dir/$module.klib.api" 2>/dev/null || {
         echo "FAIL: $module/api/$module.klib.api missing expected target header [iosArm64, iosSimulatorArm64, js, wasmJs]" >&2
         return 1

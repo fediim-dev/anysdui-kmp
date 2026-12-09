@@ -110,7 +110,7 @@ A settings card in compose-material3: padding and gaps on the containers only, o
     "version": "1.0",
     "createSurface": {
       "surfaceId": "notifications",
-      "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+      "catalogId": "urn:anysdui:compose-material3:1.13.0"
     }
   },
   {

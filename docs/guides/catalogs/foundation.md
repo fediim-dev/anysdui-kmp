@@ -10,7 +10,7 @@ description: Lay out unstyled Compose Foundation components such as Row, Column,
 
 ## Use
 
-1. Register `ComposeFoundationRenderer` (package `dev.fediim.anysdui.compose.foundation.anysdui.generated`) with a validator built from `contract/catalogs/compose-foundation-catalog.json`, and advertise `urn:anysdui:compose-foundation:1.12.0` in `supportedCatalogIds`.
+1. Register `ComposeFoundationRenderer` (package `dev.fediim.anysdui.compose.foundation.anysdui.generated`) with a validator built from `contract/catalogs/compose-foundation-catalog.json`, and advertise `urn:anysdui:compose-foundation:1.13.0` in `supportedCatalogIds`.
 2. Send a surface whose components come from this catalog, laid out under one component with the id `root`.
 
 Details: [The Foundation catalog](#the-foundation-catalog).
@@ -29,7 +29,7 @@ Details: [The Foundation catalog](#the-foundation-catalog).
 
 ### The Foundation catalog
 
-`anysdui-compose-foundation` (`urn:anysdui:compose-foundation:1.12.0`) provides 17 components. The Studio's Playground registers its renderer together with the other catalogs.
+`anysdui-compose-foundation` (`urn:anysdui:compose-foundation:1.13.0`) provides 17 components. The Studio's Playground registers its renderer together with the other catalogs.
 
 **Components.** `AudioPlayer`, `BasicText`, `BasicTextField`, `Box`, `ChoicePicker`, `Column`, `DateTimeInput`, `FlowColumn`, `FlowRow`, `Image`, `List`, `Modal`, `Row`, `Spacer`, `Tabs`, `ThemeScope` and `Video`.
 

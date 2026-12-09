@@ -13,7 +13,7 @@ It is a Kotlin Multiplatform library (Android, JVM, JS, WasmJs, iOS). Reading a 
 ## Dependency
 
 ```
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha04")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
 
 dependencies {
     implementation(anysduiBom)
@@ -21,7 +21,7 @@ dependencies {
 }
 ```
 
-Resolve `1.0.0-alpha04` directly from `mavenCentral()` with zero GitHub PATs required. *(Optional)* To test unreleased `-SNAPSHOT` CI builds from GitHub Packages (`read:packages` token) or local builds via `./gradlew publishToMavenLocal`, see [Publishing & Consuming the Libraries](../guides/release/publishing.md). Which module fits your stack, including agents written in other languages, is in [Integrating agents with your infrastructure](integration.md). The SDK exposes `anysdui-protocol` (the message types) and `anysdui-validation` (the catalog type and the validators; their Kotlin packages are `dev.fediim.anysdui.validation` and below). Neither Compose nor Ktor comes with the SDK. **Earlier releases of the SDK brought `anysdui-runtime`:** if your agent uses a runtime type it reached that way (`SurfaceHost`, `SduiTransport`), declare `dev.fediim:anysdui-runtime` yourself.
+Resolve `1.0.0-alpha05` directly from `mavenCentral()` with zero GitHub PATs required. *(Optional)* To test unreleased `-SNAPSHOT` CI builds from GitHub Packages (`read:packages` token) or local builds via `./gradlew publishToMavenLocal`, see [Publishing & Consuming the Libraries](../guides/release/publishing.md). Which module fits your stack, including agents written in other languages, is in [Integrating agents with your infrastructure](integration.md). The SDK exposes `anysdui-protocol` (the message types) and `anysdui-validation` (the catalog type and the validators; their Kotlin packages are `dev.fediim.anysdui.validation` and below). Neither Compose nor Ktor comes with the SDK. **Earlier releases of the SDK brought `anysdui-runtime`:** if your agent uses a runtime type it reached that way (`SurfaceHost`, `SduiTransport`), declare `dev.fediim:anysdui-runtime` yourself.
 
 ## Quick start: a whole response
 
@@ -68,7 +68,7 @@ fun answer(
 `capabilitiesJson` is the renderer capabilities object of A2UI v1.0, keyed by protocol version. `A2uiRendererCapabilities.fromJson` reads only the `v1.0` entry:
 
 ```json
-{"1.0": {"supportedCatalogIds": ["urn:anysdui:compose-material3:1.12.0-alpha03"], "inlineCatalogs": []}}
+{"1.0": {"supportedCatalogIds": ["urn:anysdui:compose-material3:1.13.0"], "inlineCatalogs": []}}
 ```
 
 `supportedCatalogIds` is required; `inlineCatalogs` is optional and ignored unless the generator accepts inline catalogs ([trust](#trust-what-the-sdk-checks-and-what-it-leaves-to-you)). How it reaches the agent depends on the transport: the `a2uiRendererCapabilities` member of the `hello` frame on AnySDUI's WebSocket binding ([below](#behind-anysduis-websocket-binding)), `message.metadata` over A2A ([below](#over-a2a)), or a field of your own envelope, as in the [chatbot tutorial](../tutorials/design-system-chatbot.md#8-the-agent). The processor offers the model only the registered catalogs whose ids the renderer listed; when it lists none of them, `createProcessor` throws `A2uiCatalogException`.

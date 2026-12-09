@@ -72,7 +72,7 @@ An inbox in an expanded window: a navigation rail, a 360dp fixed list pane and a
     "version": "1.0",
     "createSurface": {
       "surfaceId": "inbox",
-      "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+      "catalogId": "urn:anysdui:compose-material3:1.13.0"
     }
   },
   {

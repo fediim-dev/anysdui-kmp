@@ -2,15 +2,15 @@
 
 You will build a chat in which a model answers with text and with your company's own design-system components. The model writes A2UI for your catalog; the agent checks it with `anysdui-agent` and sends it over a WebSocket; a Compose chat app draws the text bubbles and, inline, native components such as a product card. A tap on a component goes back to the agent as the next user turn.
 
-The company in the tutorial is "Acme". Acme's design system holds eight chat components and ships either as a binary Android library (AAR) or as Kotlin Multiplatform source; the tutorial follows both. Everything you read below is copied from the compiling sample, [`samples/brand-chatbot`](https://github.com/fediim-dev/anysdui-kmp/tree/main/samples/brand-chatbot), and a test checks that every code block still matches its source file.
+The company in the tutorial is "Acme". Acme's design system holds eight chat components and ships either as a binary Android library (AAR) or as Kotlin Multiplatform source; the tutorial follows both. Everything you read below is copied from the compiling sample, [`brand-chatbot`](https://github.com/fediim-dev/anysdui-samples/tree/main/brand-chatbot) in the anysdui-samples repository, and a test checks that every code block still matches its source file.
 
 The sample needs no API key: a scripted model answers by default, so every step runs offline.
 
 ## 1. Prerequisites
 
 - JDK 21 (`java -version`).
-- The Android SDK. The sample is a standalone Gradle build, started from the repository root with `-p`, and a `-p` build does not read the repository's `local.properties`. Export the SDK path first, for example `export ANDROID_HOME=$HOME/Library/Android/sdk`, or put `sdk.dir=<path>` into a git-ignored `samples/brand-chatbot/local.properties`.
-- The repository checked out: the sample builds the AnySDUI modules from the working tree.
+- The Android SDK. The sample is a standalone Gradle build, started from the anysdui-samples root with `-p`, and a `-p` build does not read the repository's `local.properties`. Export the SDK path first, for example `export ANDROID_HOME=$HOME/Library/Android/sdk`, or put `sdk.dir=<path>` into a git-ignored `brand-chatbot/local.properties`.
+- A clone of [anysdui-samples](https://github.com/fediim-dev/anysdui-samples). The sample resolves the published `dev.fediim` artifacts; until they are on Maven Central, run `make publish-local` in a clone of anysdui-kmp first, which puts them in `mavenLocal()`.
 
 The sample's `gradle.properties` holds the one switch you will use, the design-system variant:
 
@@ -25,7 +25,7 @@ ksp.useKSP2=true
 acme.variant=android
 ```
 
-Check: `./gradlew -p samples/brand-chatbot :chat-wire:compileKotlin` ends with `BUILD SUCCESSFUL`.
+Check: `./gradlew -p brand-chatbot :chat-wire:compileKotlin` ends with `BUILD SUCCESSFUL`.
 
 ## 2. Choose the chat subset
 
@@ -78,36 +78,23 @@ fun AcmeProductCard(
 }
 ```
 
-Check: `./gradlew -p samples/brand-chatbot :acme-designsystem:compileDebugKotlin`.
+Check: `./gradlew -p brand-chatbot :acme-designsystem:compileDebugKotlin`.
 
 ## 3. Wire the design-system module
 
 AnySDUI reads annotations, so it needs a module whose source carries them. How you get one depends on how your company holds its design system. Both branches serve the same catalog id, `urn:acme:brand:1.0.0`, and the same component names, so the agent and the app work with either.
 
-The sample is a standalone build. Its `settings.gradle.kts` takes the AnySDUI modules from the working tree; in your own project you depend on the published `dev.fediim` artifacts instead (see [Publishing](../guides/release/publishing.md)).
+The sample is a standalone build. Its `settings.gradle.kts` resolves the published `dev.fediim` artifacts, as your own project does (see [Publishing](../guides/release/publishing.md)).
 
 <!-- source: settings.gradle.kts -->
 ```kotlin
-if (!useMaven) {
-    // The AnySDUI modules come from the working tree unless -PanysduiUseMaven=true is passed.
-    includeBuild("../..") {
-        dependencySubstitution {
-            listOf(
-                    "anysdui-annotations",
-                    "anysdui-processor",
-                    "anysdui-runtime",
-                    "anysdui-protocol",
-                    "anysdui-validation",
-                    "anysdui-agent",
-                    "anysdui-compose-basic",
-                    "anysdui-compose-testing",
-                )
-                .forEach { module ->
-                    substitute(module("dev.fediim:$module")).using(project(":$module"))
-                }
-        }
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        // Until AnySDUI is on Maven Central: run `make publish-local` in anysdui-kmp first.
+        mavenLocal { content { includeGroup("dev.fediim") } }
     }
-}
 ```
 
 ### Branch A: the design system is an Android-only AAR
@@ -146,14 +133,14 @@ ksp {
 
 dependencies {
     implementation(project(":acme-designsystem"))
-    implementation("dev.fediim:anysdui-annotations:1.0.0-alpha04")
-    api("dev.fediim:anysdui-runtime:1.0.0-alpha04")
+    implementation("dev.fediim:anysdui-annotations:1.0.0-alpha05")
+    api("dev.fediim:anysdui-runtime:1.0.0-alpha05")
     implementation(libs.compose.foundation)
-    ksp("dev.fediim:anysdui-processor:1.0.0-alpha04")
+    ksp("dev.fediim:anysdui-processor:1.0.0-alpha05")
 }
 ```
 
-Check: `./gradlew -p samples/brand-chatbot :acme-sdui-android:compileDebugKotlin`.
+Check: `./gradlew -p brand-chatbot :acme-sdui-android:compileDebugKotlin`.
 
 ### Branch B: the design system is Kotlin Multiplatform source
 
@@ -186,8 +173,8 @@ kotlin {
         commonMain {
             kotlin.srcDir(layout.buildDirectory.dir("generated/ksp/metadata/commonMain/kotlin"))
             dependencies {
-                implementation("dev.fediim:anysdui-annotations:1.0.0-alpha04")
-                api("dev.fediim:anysdui-runtime:1.0.0-alpha04")
+                implementation("dev.fediim:anysdui-annotations:1.0.0-alpha05")
+                api("dev.fediim:anysdui-runtime:1.0.0-alpha05")
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)
                 implementation(libs.compose.ui)
@@ -212,7 +199,7 @@ ksp {
 }
 
 dependencies {
-    add("kspCommonMainMetadata", "dev.fediim:anysdui-processor:1.0.0-alpha04")
+    add("kspCommonMainMetadata", "dev.fediim:anysdui-processor:1.0.0-alpha05")
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
@@ -222,7 +209,7 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().con
 }
 ```
 
-Check: `./gradlew -p samples/brand-chatbot :acme-sdui-kmp:compileKotlinJvm`.
+Check: `./gradlew -p brand-chatbot :acme-sdui-kmp:compileKotlinJvm`.
 
 ## 4. Annotate: usage and examples are the prompt
 
@@ -387,7 +374,7 @@ fun AcmeTheme(content: @Composable () -> Unit) {
 
 One limit to know: the sample applies the theme through the design system's own `CompositionLocal`; it does not use `anysdui-theme-import`, because a `ThemeSpec` reaches only token-typed parameters and Acme has no design-token export (see [Importing design tokens](../guides/catalog/design-tokens.md#importing-design-tokens-dtcg-agenui) if you do). The brand colour tokens reach both validators through the build: KSP writes their names to `anysdui_types.brand.json` and inlines them into `catalog.bundle.json`. The app passes the types file to `CatalogValidator.fromJsonString(catalogJson, typesJson)`, and the agent loads the bundle. So `{"type":"color","value":"muted"}` is accepted on `AcmeText.color`, while a token the catalog does not declare is refused (`Unknown color token`). `AcmeText` keeps `Color.Unspecified` as its default, so the button still colours its label.
 
-Check: `./gradlew -p samples/brand-chatbot :acme-sdui-android:compileDebugKotlin`.
+Check: `./gradlew -p brand-chatbot :acme-sdui-android:compileDebugKotlin`.
 
 ## 6. Catalog instructions
 
@@ -398,7 +385,7 @@ Check: `./gradlew -p samples/brand-chatbot :acme-sdui-android:compileDebugKotlin
 You are the Acme shop assistant: friendly, short, no jargon. Write one or two sentences of text, then the UI. Every message creates one new surface with a new surfaceId (m1, m2, m3, in order); never reuse a surfaceId. Exactly one component has the id root; other ids are snake_case names. A container lists its children as an array of ids in content. Use AcmeProductCard only for a product the user asked about, and take its title and price only from the user's question or from data you were given; never invent a price or a sku. A Buy action is the event buy with the product's sku in its context: {"onBuy": {"event": {"name": "buy", "context": {"sku": "trail-runner"}}}}. After a buy, answer with an AcmeOrderStatus, an AcmeText summary interpolated with formatString, and an AcmeTextField for a delivery note with a required check. Offer next steps as AcmeQuickReplies holding AcmeButtons whose onClick is the event reply with the button text in its context. Set a colour only on AcmeText.color or AcmeIcon.tint, and only to one of the five brand tokens (primary, onPrimary, surface, onSurface, muted) as {"type": "color", "value": "muted"}; set AcmeText.style to a typography token (title, body, caption) as {"type": "typography", "value": "caption"}; set AcmeIcon.icon to an icon token (check, cart, truck) as {"type": "icon", "value": "cart"}. You may mix a basic-catalog Divider inside an AcmeCard by setting its @catalogId to "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json".
 ```
 
-Check: `grep -c "Acme shop assistant" samples/brand-chatbot/acme-sdui-android/build/generated/ksp/debug/resources/catalog.json` prints `1`.
+Check: `grep -c "Acme shop assistant" brand-chatbot/acme-sdui-android/build/generated/ksp/debug/resources/catalog.json` prints `1`.
 
 ## 7. Build and copy the catalog
 
@@ -427,14 +414,14 @@ val syncAcmeCatalog by
             include("catalog.json", "anysdui_types.brand.json", "catalog.bundle.json")
         }
         // The basic catalog is mixed in alongside the brand catalog (multi-catalog rendering).
-        from(layout.projectDirectory.dir("../../contract/catalogs")) {
+        from(layout.projectDirectory.dir("../contract/catalogs")) {
             include("compose-basic-catalog.json", "compose-basic-catalog.bundle.json")
         }
         into(layout.buildDirectory.dir("acme-catalog"))
     }
 ```
 
-Check: `./gradlew -p samples/brand-chatbot syncAcmeCatalog`, then `grep -o "urn:acme:brand:1.0.0" samples/brand-chatbot/build/acme-catalog/catalog.json` and `ls samples/brand-chatbot/build/acme-catalog` lists the three files. Add `-Pacme.variant=kmp` to use the KMP variant.
+Check: `./gradlew -p brand-chatbot syncAcmeCatalog`, then `grep -o "urn:acme:brand:1.0.0" brand-chatbot/build/acme-catalog/catalog.json` and `ls brand-chatbot/build/acme-catalog` lists the three files. Add `-Pacme.variant=kmp` to use the KMP variant.
 
 ## 8. The agent
 
@@ -602,7 +589,7 @@ fun selectModel(
 }
 ```
 
-Check: `env -u ANTHROPIC_API_KEY ./gradlew -p samples/brand-chatbot :chat-agent:run` prints `Chat agent on port 8090 using the scripted model`. Stop it with Ctrl+C.
+Check: `env -u ANTHROPIC_API_KEY ./gradlew -p brand-chatbot :chat-agent:run` prints `Chat agent on port 8090 using the scripted model`. Stop it with Ctrl+C.
 
 ## 9. The chat app
 
@@ -707,15 +694,15 @@ The design-system variant is chosen at build time by two lines of `chat-app/buil
 tasks.named("preBuild") { dependsOn(rootProject.tasks.named("syncAcmeCatalog")) }
 ```
 
-Check: `./gradlew -p samples/brand-chatbot :chat-app:assembleDebug` (or with `-Pacme.variant=kmp`), then `unzip -p samples/brand-chatbot/chat-app/build/outputs/apk/debug/chat-app-debug.apk assets/catalog.json` contains the catalog id, and `assets/anysdui_types.brand.json` is in the APK too.
+Check: `./gradlew -p brand-chatbot :chat-app:assembleDebug` (or with `-Pacme.variant=kmp`), then `unzip -p brand-chatbot/chat-app/build/outputs/apk/debug/chat-app-debug.apk assets/catalog.json` contains the catalog id, and `assets/anysdui_types.brand.json` is in the APK too.
 
 ## 10. Run and test
 
-1. Start the agent: `./gradlew -p samples/brand-chatbot :chat-agent:run`.
-2. Install the app on an emulator with `./gradlew -p samples/brand-chatbot :chat-app:installDebug`. The app connects to `ws://10.0.2.2:8090/chat`, which is the emulator's name for your computer.
+1. Start the agent: `./gradlew -p brand-chatbot :chat-agent:run`.
+2. Install the app on an emulator with `./gradlew -p brand-chatbot :chat-app:installDebug`. The app connects to `ws://10.0.2.2:8090/chat`, which is the emulator's name for your computer.
 3. Say hello, tap "Running shoes", tap Buy: the agent answers with an order status and a delivery note field.
 
-The tests run the same conversation without an emulator: `./gradlew -p samples/brand-chatbot :chat-agent:test :chat-app:testDebugUnitTest`. They drive the scripted conversation through the agent, check that every A2UI part passes `parseResponse`, draw the scripted surfaces on the KMP variant with `anysdui-compose-testing`, compare the two variants' catalogs, pin the Claude request, and check that this page matches the sources.
+The tests run the same conversation without an emulator: `./gradlew -p brand-chatbot :chat-agent:test :chat-app:testDebugUnitTest`. They drive the scripted conversation through the agent, check that every A2UI part passes `parseResponse`, draw the scripted surfaces on the KMP variant with `anysdui-compose-testing`, compare the two variants' catalogs, pin the Claude request, and check that this page matches the sources.
 
 To talk to Claude instead, export your key in the shell that starts the agent (`export ANTHROPIC_API_KEY=<your key>`; never write it into a file) and set `AI_CLAUDE_MODEL` to change the model. The agent prints which model it uses and never prints the key.
 

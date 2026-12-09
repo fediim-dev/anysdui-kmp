@@ -1506,7 +1506,7 @@
         }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "catalogId": "urn:anysdui:compose-foundation:1.12.0",
+    "catalogId": "urn:anysdui:compose-foundation:1.13.0",
     "components": {
         "AudioPlayer": {
             "additionalProperties": false,

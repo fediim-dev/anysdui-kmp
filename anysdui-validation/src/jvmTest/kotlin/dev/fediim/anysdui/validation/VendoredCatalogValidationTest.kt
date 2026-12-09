@@ -10,8 +10,8 @@ class VendoredCatalogValidationTest {
 
     private val catalogFile: File =
         listOf(
-                File("contract/catalogs/sample-designsystem-catalog.json"),
-                File("../contract/catalogs/sample-designsystem-catalog.json"),
+                File("contract/catalogs/compose-material3-catalog.json"),
+                File("../contract/catalogs/compose-material3-catalog.json"),
             )
             .first { it.exists() }
 
@@ -20,10 +20,10 @@ class VendoredCatalogValidationTest {
     }
 
     @Test
-    fun testDsCardWithSpecShapedAccessibilityValidatesInStrictModeAgainstVendoredCatalog() {
+    fun testM3CardWithSpecShapedAccessibilityValidatesInStrictModeAgainstVendoredCatalog() {
         val validCard = buildJsonObject {
             put("id", "card_1")
-            put("component", "DsCard")
+            put("component", "M3Card")
             put("content", buildJsonArray { add(JsonPrimitive("child_1")) })
             put(
                 "accessibility",
@@ -38,7 +38,7 @@ class VendoredCatalogValidationTest {
             validator.validateComponent(validCard, surfaceId = "surf_1", componentIndex = 0)
         assertTrue(
             errors.isEmpty(),
-            "DsCard with accessibility should validate with 0 errors in STRICT mode against vendored catalog: $errors",
+            "M3Card with accessibility should validate with 0 errors in STRICT mode against vendored catalog: $errors",
         )
     }
 
@@ -46,7 +46,7 @@ class VendoredCatalogValidationTest {
     fun testNodeWithUndeclaredPropertyIsRejectedInStrictModeAgainstVendoredCatalog() {
         val cardWithUndeclared = buildJsonObject {
             put("id", "card_1")
-            put("component", "DsCard")
+            put("component", "M3Card")
             put("content", buildJsonArray { add(JsonPrimitive("child_1")) })
             put(
                 "accessibility",
@@ -65,7 +65,7 @@ class VendoredCatalogValidationTest {
             )
         assertEquals(1, errors.size)
         assertEquals(
-            "Unknown property 'inventedProp' for component 'DsCard'",
+            "Unknown property 'inventedProp' for component 'M3Card'",
             errors.first().message,
         )
         assertEquals("/components/0/inventedProp", errors.first().path)
@@ -79,7 +79,7 @@ class VendoredCatalogValidationTest {
     fun basicFunctionCallValidatesAgainstVendoredCatalog() {
         val text = buildJsonObject {
             put("id", "text_1")
-            put("component", "DsText")
+            put("component", "M3Text")
             put(
                 "text",
                 buildJsonObject {
@@ -142,7 +142,6 @@ class VendoredCatalogValidationTest {
     fun agentOnlyFunctionBoundInAClickableOpFailsStrictValidationAgainstEveryVendoredCatalog() {
         val catalogFiles =
             listOf(
-                "sample-designsystem-catalog.json",
                 "compose-foundation-catalog.json",
                 "compose-material-catalog.json",
                 "compose-material3-catalog.json",

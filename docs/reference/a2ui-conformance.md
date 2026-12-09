@@ -8,7 +8,7 @@ AnySDUI-KMP is an **A2UI-inspired** framework implementing a **partial v1.0 subs
 
 ## Upstream Conformance Suite (v1.0)
 
-AnySDUI pins the stable A2UI v1.0 specification at upstream commit [`780bb6f080`](https://github.com/a2ui-project/a2ui/tree/780bb6f0803d90a237d47e9bf733d3389680968f) (main, 2026-11-30; stable declared 2026-11-06), re-pinned from `36725eee04` (earlier pins: `5ff1b05f02`, `0d3ebdcd30`, `3ed9601862`, `07aa6a72f9`, `ccf5dc20d0`, `dec736f237`, `409ded29cc`, `ba4c47baba` and `c2d84268ff`). The spec schemas are vendored in `contract/a2ui/` and upstream's language-neutral core suite in `contract/a2ui-conformance/`, both byte-for-byte. `A2uiUpstreamConformanceTest` in `:anysdui-runtime` runs every applicable case through `SurfaceHost` (STRICT), `CatalogValidator`, `DataModel` and `RenderScope` value resolution:
+AnySDUI pins the stable A2UI v1.0 specification at upstream commit [`5086aa3822`](https://github.com/a2ui-project/a2ui/tree/5086aa3822426e875ad2951a2c8e1a272e01f581) (main, 2026-12-08; stable declared 2026-11-06), re-pinned from `780bb6f080` (earlier pins: `36725eee04`, `5ff1b05f02`, `0d3ebdcd30`, `3ed9601862`, `07aa6a72f9`, `ccf5dc20d0`, `dec736f237`, `409ded29cc`, `ba4c47baba` and `c2d84268ff`). The spec schemas are vendored in `contract/a2ui/` and upstream's language-neutral core suite in `contract/a2ui-conformance/`, both byte-for-byte. `A2uiUpstreamConformanceTest` in `:anysdui-runtime` runs every applicable case through `SurfaceHost` (STRICT), `CatalogValidator`, `DataModel` and `RenderScope` value resolution:
 
 ```bash
 make test-a2ui-conformance
@@ -16,13 +16,13 @@ make test-a2ui-conformance
 
 | | Cases |
 |---|---|
-| Core cases at the pin | 879 |
-| Skipped (a v0.8 or v0.9 format, or no AnySDUI counterpart) | 223 |
-| Applicable | 656 |
-| Pass | 623 |
+| Core cases at the pin | 934 |
+| Skipped (a v0.8 or v0.9 format, or no AnySDUI counterpart) | 227 |
+| Applicable | 707 |
+| Pass | 674 |
 | Known failures | 33 |
 
-The v1.0 readers accept both the `@`-prefixed component envelope keys (`@catalogId`, `@accessibility`, `@metadata`, `@checks`) and the legacy bare keys, as upstream does during its transition, and reject a component that carries both forms of one key with a `ValidationError`. A bare key the component's own schema declares stays a component property. Function-call `catalogId` and `createSurface` `catalogId`/`metadata` stay bare.
+The v1.0 readers accept both the `@`-prefixed component envelope keys (`@catalogId`, `@accessibility`, `@metadata`, `@checks`) and the legacy bare keys, as upstream does during its transition, and reject a component that carries both forms of one key with a `ValidationError`. A bare key the component's own schema declares stays a component property. A v1.0 catalog may declare the four `@` envelope keys as component properties, as a flattened validation schema does; any other `@`-prefixed property name is refused when the catalog loads. Function-call `catalogId` and `createSurface` `catalogId`/`metadata` stay bare.
 
 Every failing case is listed, with the issue that fixes it (or, for a by-design deviation, the closed issue whose ledger decided it), in [`known-failures.json`](https://github.com/fediim-dev/anysdui-kmp/blob/main/contract/a2ui-conformance/known-failures.json). The build fails when a case fails without being listed, when a listed case starts passing, or when the list's size differs from [`known-failures.baseline.txt`](https://github.com/fediim-dev/anysdui-kmp/blob/main/contract/a2ui-conformance/known-failures.baseline.txt).
 

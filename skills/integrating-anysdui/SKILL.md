@@ -7,7 +7,7 @@ description: Use when adding AnySDUI (anysdui-kmp, dev.fediim:anysdui-*) to a Ko
 
 AnySDUI renders A2UI v1.0 server-driven screens with native Compose Multiplatform components. You annotate your composables; a KSP processor generates a `CatalogRenderer`, `catalog.json` and a types file; the app renders with `SduiSurface`.
 
-Source of truth: [`docs/guides/index.md`](https://github.com/fediim-dev/anysdui-kmp/blob/main/docs/guides/index.md) and [`docs/guides/release/publishing.md`](https://github.com/fediim-dev/anysdui-kmp/blob/main/docs/guides/release/publishing.md) in `fediim-dev/anysdui-kmp`. Working examples there: [`sample-designsystem/`](https://github.com/fediim-dev/anysdui-kmp/tree/main/sample-designsystem) (a design system) and [`contract/publishing-smoke/`](https://github.com/fediim-dev/anysdui-kmp/tree/main/contract/publishing-smoke) (an external consumer), and [`contract/android-smoke/`](https://github.com/fediim-dev/anysdui-kmp/tree/main/contract/android-smoke) (an Android-only consumer wrapping a binary design system). Read them before guessing an API; the library is pre-1.0 and changes.
+Source of truth: [`docs/guides/index.md`](https://github.com/fediim-dev/anysdui-kmp/blob/main/docs/guides/index.md) and [`docs/guides/release/publishing.md`](https://github.com/fediim-dev/anysdui-kmp/blob/main/docs/guides/release/publishing.md) in `fediim-dev/anysdui-kmp`. Working examples there: [`anysdui-compose-material3/`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-compose-material3) (a design system) and [`contract/publishing-smoke/`](https://github.com/fediim-dev/anysdui-kmp/tree/main/contract/publishing-smoke) (an external consumer), and [`contract/android-smoke/`](https://github.com/fediim-dev/anysdui-kmp/tree/main/contract/android-smoke) (an Android-only consumer wrapping a binary design system). Read them before guessing an API; the library is pre-1.0 and changes.
 
 ## 1. Resolve the artifacts
 
@@ -15,7 +15,7 @@ Group `dev.fediim`, releases starting at `1.0.0-alpha03` on **Maven Central** (n
 
 | Source | Setup |
 |---|---|
-| Maven Central *(releases `1.0.0-alpha03+`)* | Token-free. In the consumer `settings.gradle.kts`: `google()` and `mavenCentral()`. Recommend aligning versions with `val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha04")`. |
+| Maven Central *(releases `1.0.0-alpha03+`)* | Token-free. In the consumer `settings.gradle.kts`: `google()` and `mavenCentral()`. Recommend aligning versions with `val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")`. |
 | mavenLocal | In `anysdui-kmp`: `./gradlew publishToMavenLocal` (on macOS, for the iOS targets). In the consumer `settings.gradle.kts`: `mavenLocal()` before `google()`. |
 
 ## 2. Wire the design-system module
@@ -55,7 +55,7 @@ The runtime catalog id is `<catalogId>:<libraryVersion>`, here `urn:yourco:desig
 
 Optional KSP options: `anysdui.instructions` (agent-facing catalog guidance, usually `providers.fileContents(layout.projectDirectory.file("catalog-instructions.md")).asText.get()`), `anysdui.catalogSlug` (required when the catalog id is a URL, not a URN), `anysdui.schemaStyle`.
 
-Desktop JAR manifest: a design system's `jvmJar` must carry `AnySDUI-Version` (resolved `dev.fediim:anysdui-runtime` version; the marketplace rejects a JAR without it) and `AnySDUI-Dependencies` (comma-separated direct runtime dependencies as JVM `group:artifact:version`, minus the AnySDUI core — `anysdui-protocol`, `-validation`, `-runtime`, `-annotations`, `-compose-foundation` — Compose and `kotlin-stdlib*`; other `anysdui-compose-*` modules **are** listed). Copy the `// Desktop JAR manifest stamp` block from [`sample-designsystem/build.gradle.kts`](https://github.com/fediim-dev/anysdui-kmp/blob/main/sample-designsystem/build.gradle.kts), never hand-type the values; check with `unzip -p build/libs/*-jvm*.jar META-INF/MANIFEST.MF`. Details: [`docs/guides/catalog/generate-catalog.md#desktop-jar-manifest`](https://github.com/fediim-dev/anysdui-kmp/blob/main/docs/guides/catalog/generate-catalog.md#desktop-jar-manifest).
+Desktop JAR manifest: a design system's `jvmJar` must carry `AnySDUI-Version` (resolved `dev.fediim:anysdui-runtime` version; the marketplace rejects a JAR without it) and `AnySDUI-Dependencies` (comma-separated direct runtime dependencies as JVM `group:artifact:version`, minus the AnySDUI core — `anysdui-protocol`, `-validation`, `-runtime`, `-annotations`, `-compose-foundation` — Compose and `kotlin-stdlib*`; other `anysdui-compose-*` modules **are** listed). Copy the `// Desktop JAR manifest stamp` block from [`docs/guides/catalog/generate-catalog.md#desktop-jar-manifest`](https://github.com/fediim-dev/anysdui-kmp/blob/main/docs/guides/catalog/generate-catalog.md#desktop-jar-manifest), never hand-type the values; check with `unzip -p build/libs/*-jvm*.jar META-INF/MANIFEST.MF`. Details: [`docs/guides/catalog/generate-catalog.md#desktop-jar-manifest`](https://github.com/fediim-dev/anysdui-kmp/blob/main/docs/guides/catalog/generate-catalog.md#desktop-jar-manifest).
 
 ### Android-only (no KMP)
 
@@ -209,4 +209,4 @@ Loading/error slots, action interceptors and runtime theming: [`docs/guides/clie
 | `Direct local .aar file dependencies are not supported when building an AAR` | The wrapper module depends on a local `.aar` file. Publish the design system to a Maven repository, or put the wrapper in the app module. |
 | `Could not find dev.fediim:…` | Repository from step 1 missing, or iOS variants published from a non-macOS host. |
 | Server rejects a valid-looking layout | Its copy of `catalog.json` is stale. |
-| Unexpected pre-release dependency | `anysdui-compose-material3` pulls Material3 `1.12.0-alpha03`; `anysdui-compose-3d` adds Filament native jars on Desktop. |
+| Unexpected pre-release dependency | `anysdui-compose-xr` pulls `androidx.xr.compose` `1.0.0-rc01` on Android; `anysdui-compose-3d` adds Filament native jars on Desktop. |

@@ -41,7 +41,7 @@ The SDK owns steps 2 to 4. It calls no model and opens no connection, so it fits
 | Compose apps on `SurfaceHost` with `WebSocketTransport`, and you want a model to drive them | `anysdui-agent` behind AnySDUI's WebSocket binding | [Behind AnySDUI's WebSocket binding](index.md#behind-anysduis-websocket-binding) |
 | A chat product with its own wire format | `anysdui-agent`; the capabilities and the A2UI messages ride your envelope | [Design-system chatbot tutorial](../tutorials/design-system-chatbot.md) |
 | A Kotlin agent that must speak A2A | `anysdui-agent` + `anysdui-agent-a2a`, under your A2A server | [Over A2A](index.md#over-a2a) |
-| An A2A agent in another language (Python ADK, TypeScript, Go) | Render it with `anysdui-a2a`'s client; the agent writes A2UI v1.0 for the AnySDUI catalogs | [Render an agent](../get-started/how-it-works.md#3a-anysdui-a2a), [ADK sample](https://github.com/fediim-dev/anysdui-kmp/tree/main/samples/adk-a2ui-agent) |
+| An A2A agent in another language (Python ADK, TypeScript, Go) | Render it with `anysdui-a2a`'s client; the agent writes A2UI v1.0 for the AnySDUI catalogs | [Render an agent](../get-started/how-it-works.md#3a-anysdui-a2a), [ADK sample](https://github.com/fediim-dev/anysdui-samples/tree/main/adk-a2ui-agent) |
 | An agent framework that loads skills (ADK, Gemini CLI, Claude Code) | The generated `SKILL.md` files of `contract/skills/` | Agent skills |
 | No agent yet: you want a ready Studio/demo server to try against | The **[Live Hosted BYOK Studio Demo](https://studio.anysdui.dev)** or **Self-Hosted Studio Pro** (`anysdui-server`) | Server scenarios, AI helper, Serving A2A 1.0 |
 | A coding agent that should add AnySDUI to another project | The hand-written `integrating-anysdui` skill | Integration skill |
@@ -50,7 +50,7 @@ When the agent is not written in Kotlin, the renderer is still the line of defen
 
 ## Install
 
-Every module below is a Kotlin Multiplatform library under the group `dev.fediim` (`1.0.0-alpha04` on Maven Central, zero GitHub PATs required).
+Every module below is a Kotlin Multiplatform library under the group `dev.fediim` (`1.0.0-alpha05` on Maven Central, zero GitHub PATs required).
 
 | Module | Side | Maven Central | Brings |
 |---|---|---|---|
@@ -60,8 +60,8 @@ Every module below is a Kotlin Multiplatform library under the group `dev.fediim
 | `anysdui-transport-ktor` | renderer | yes | `WebSocketTransport` on the Ktor client |
 | `anysdui-runtime` and a catalog module | renderer | yes | `SurfaceHost`, Compose |
 
-1. **Published modules (`1.0.0-alpha04`).** Add `mavenCentral()` to your repositories, then align dependencies with the BOM (`platform("dev.fediim:anysdui-bom:1.0.0-alpha04")`) plus `implementation("dev.fediim:anysdui-agent")`. *(Optional)* Unreleased `-SNAPSHOT` CI builds are available from GitHub Packages (requires a `read:packages` token) or via `./gradlew publishToMavenLocal`; see [Publishing & Consuming the Libraries](../guides/release/publishing.md).
-2. **`anysdui-agent-a2a` (companion source module).** It is open source in this repository and not published to Maven Central (RFC-0008 AD-11). Build it from source with a composite build: `includeBuild("<path to anysdui-kmp>")` in your `settings.gradle.kts`, with a `dependencySubstitution` that maps `dev.fediim:anysdui-agent-a2a` to `project(":anysdui-agent-a2a")`. The [brand-chatbot sample's settings](https://github.com/fediim-dev/anysdui-kmp/blob/main/samples/brand-chatbot/settings.gradle.kts) demonstrates composite substitution alongside published `mavenCentral()` resolution (`-PanysduiUseMaven=true`).
+1. **Published modules (`1.0.0-alpha05`).** Add `mavenCentral()` to your repositories, then align dependencies with the BOM (`platform("dev.fediim:anysdui-bom:1.0.0-alpha05")`) plus `implementation("dev.fediim:anysdui-agent")`. *(Optional)* Unreleased `-SNAPSHOT` CI builds are available from GitHub Packages (requires a `read:packages` token) or via `./gradlew publishToMavenLocal`; see [Publishing & Consuming the Libraries](../guides/release/publishing.md).
+2. **`anysdui-agent-a2a` (companion source module).** It is open source in this repository and not published to Maven Central (RFC-0008 AD-11). Build it from source with a composite build: `includeBuild("<path to anysdui-kmp>")` in your `settings.gradle.kts`, with a `dependencySubstitution` that maps `dev.fediim:anysdui-agent-a2a` to `project(":anysdui-agent-a2a")`.
 3. **Catalogs.** Ship the renderer's catalog document with the agent, as a resource or a file it reads at start. Update both sides together: a component the agent's copy has and the renderer's lacks is refused by the renderer.
 4. **Skills.** Copy `contract/skills/a2ui-core` and the `a2ui-<slug>` folder of each catalog into the agent framework's skills directory (Loading a skill).
 

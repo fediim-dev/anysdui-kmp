@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "catalog-skills"))
 
 from a2ui.inference_formats.direct_json import DirectJsonFormat  # noqa: E402
-from generate import load_catalog, load_examples  # noqa: E402
+from generate import load_catalog, load_examples, load_profile, restore_envelope_keys  # noqa: E402
 
 CATALOG_DIR = ROOT / "contract" / "catalogs"
 BUDGET_FILE = ROOT / "tools" / "prompt-size" / "budget.txt"
@@ -49,10 +49,14 @@ def render(slug: str, profile: bool, with_examples: bool) -> str:
 
     SDK 0.10.0 has no one-call system prompt: this is `ROLE` plus `DirectJsonPromptGenerator.generate()`, which
     ends with the examples when the format holds any. A profile is not a catalog: its examples are never validated
-    against it (RFC-0003 §12.3), and the SDK does not validate examples when it renders a prompt.
+    against it (RFC-0003 §12.3), and the SDK does not validate examples when it renders a prompt. A profile loads
+    through `load_profile`, which masks its `@` envelope keys for the SDK; they are restored in the returned text.
     """
     path = CATALOG_DIR / (f"{slug}{PROFILE_SUFFIX}" if profile else f"{slug}-catalog.json")
     examples = load_examples(CATALOG_DIR, slug) if with_examples else None
+    if profile:
+        fmt = DirectJsonFormat([load_profile(path, CATALOG_DIR)], examples=examples)
+        return f"{ROLE}\n\n{restore_envelope_keys(fmt.prompt_generator.generate())}"
     fmt = DirectJsonFormat([load_catalog(path, CATALOG_DIR)], examples=examples)
     return f"{ROLE}\n\n{fmt.prompt_generator.generate()}"
 

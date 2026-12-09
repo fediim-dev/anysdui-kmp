@@ -2,49 +2,51 @@
   "version": "1.0",
   "createSurface": {
     "surfaceId": "gallery_counter",
-    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+    "catalogId": "urn:anysdui:compose-material3:1.13.0",
     "sendDataModel": false,
     "components": [
       {
         "id": "root",
-        "component": "DsCard",
+        "component": "M3Card",
         "content": [
           "column_1"
         ]
       },
       {
         "id": "column_1",
-        "component": "DsColumn",
+        "component": "M3Column",
         "content": [
           "text_name",
           "text_email",
           "row_1"
-        ]
+        ],
+        "spacing": 8
       },
       {
         "id": "text_name",
-        "component": "DsText",
+        "component": "M3Text",
         "text": {
           "@path": "/user/name"
         }
       },
       {
         "id": "text_email",
-        "component": "DsText",
+        "component": "M3Text",
         "text": {
           "@path": "/user/email"
         }
       },
       {
         "id": "row_1",
-        "component": "DsRow",
+        "component": "M3Row",
         "content": [
           "btn_increment"
-        ]
+        ],
+        "spacing": 8
       },
       {
         "id": "btn_increment",
-        "component": "DsButton",
+        "component": "M3Button",
         "onClick": {
           "event": {
             "name": "increment"
@@ -56,7 +58,7 @@
       },
       {
         "id": "btn_text",
-        "component": "DsText",
+        "component": "M3Text",
         "text": {
           "@path": "/counter/value"
         }

@@ -45,14 +45,13 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 
 /**
- * #791: the eleven shipped `anysdui_types.<slug>.json` load into a [CatalogValidator], accept what
+ * #791: the ten shipped `anysdui_types.<slug>.json` load into a [CatalogValidator], accept what
  * `encodeThemeSpec` writes, and agree with a full JSON Schema validator on the same themes.
  */
 class ShippedThemeSchemaTest {
 
     private val slugs =
         listOf(
-            "sample-designsystem",
             "compose-material",
             "compose-material3",
             "compose-foundation",
@@ -167,13 +166,6 @@ class ShippedThemeSchemaTest {
 
     private val expectedCatalogSets =
         mapOf(
-            "sample-designsystem" to
-                Triple(
-                    "accent error onAccent onPrimary onSurface primary surface",
-                    "body button caption title",
-                    "add check close delete edit email favorite home info menu notifications refresh " +
-                        "search settings share star user warning",
-                ),
             "compose-material" to
                 Triple(
                     "background error onBackground onError onPrimary onSecondary onSurface primary " +
@@ -252,13 +244,6 @@ class ShippedThemeSchemaTest {
 
     private val expectedBundleSets =
         mapOf(
-            "sample-designsystem" to
-                Triple(
-                    "accent error onAccent onPrimary onSurface primary surface",
-                    "body button caption title",
-                    "add check close delete edit email favorite home info menu notifications refresh " +
-                        "search settings share star user warning",
-                ),
             "compose-material" to
                 Triple(
                     "background error onBackground onError onPrimary onSecondary onSurface primary " +

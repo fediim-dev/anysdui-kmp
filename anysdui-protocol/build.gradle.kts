@@ -69,11 +69,10 @@ kotlin {
 }
 
 // Every catalog module, because testEveryVendoredCatalogMatchesItsGeneratedOutput compares each
-// vendored catalog against the processor output it came from. Until #219 only sample-designsystem
+// vendored catalog against the processor output it came from. Until #219 only one catalog module
 // was wired, which is why the Material catalogs drifted unnoticed through #205 and #210.
 val catalogModules =
     listOf(
-        "sample-designsystem",
         "anysdui-compose-material",
         "anysdui-compose-material3",
         "anysdui-compose-foundation",

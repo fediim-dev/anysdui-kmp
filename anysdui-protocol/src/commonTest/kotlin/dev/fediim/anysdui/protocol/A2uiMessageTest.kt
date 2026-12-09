@@ -64,7 +64,7 @@ class A2uiMessageTest {
         val parsed = json.decodeFromString<A2uiMessage>(Fixtures.hello)
         assertIs<CreateSurface>(parsed)
         assertEquals("surf_hello", parsed.surfaceId)
-        assertEquals("urn:anysdui:sample-designsystem:1.0.0", parsed.catalogId)
+        assertEquals("urn:anysdui:compose-material3:1.13.0", parsed.catalogId)
         assertEquals(1, parsed.components?.size)
         assertEquals("DsText", parsed.components?.first()?.get("component")?.jsonPrimitive?.content)
     }
@@ -194,7 +194,7 @@ class A2uiMessageTest {
               "version": "v2.0",
               "createSurface": {
                 "surfaceId": "surf_hello",
-                "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+                "catalogId": "urn:anysdui:compose-material3:1.13.0"
               }
             }
             """
@@ -212,7 +212,7 @@ class A2uiMessageTest {
             {
               "createSurface": {
                 "surfaceId": "surf_hello",
-                "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+                "catalogId": "urn:anysdui:compose-material3:1.13.0"
               }
             }
             """
@@ -395,7 +395,7 @@ class A2uiMessageTest {
         assertEquals(
             FunctionInvocation(
                 call = "setThemeMode",
-                catalogId = "urn:anysdui:sample-designsystem:1.0.0",
+                catalogId = "urn:anysdui:compose-material3:1.13.0",
                 args = json.parseToJsonElement("""{"mode":"dark"}""").jsonObject,
             ),
             parsed.callFunction,

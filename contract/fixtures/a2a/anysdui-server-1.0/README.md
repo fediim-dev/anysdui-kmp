@@ -2,7 +2,7 @@
 
 These are recordings of the AnySDUI server serving A2A 1.0 (#348; the binding is in [`docs/reference/protocol/transport-security.md`](../../../../docs/reference/protocol/transport-security.md#a2a-10-agent-binding-348)). `A2aFixtureRecordingTest` (`server/src/test/.../a2a/`) makes them against the real server on Netty. Without a property it records them again and fails on any difference.
 
-The top level uses [`../spec-derived-1.0/`](../spec-derived-1.0/README.md)'s format and placeholders. The replay suite (`anysdui-a2a/src/jvmTest/.../replay/`) plays it against the A2A-02 client. It is recorded in DEV_LOOPBACK, so the client needs no credential. Each request advertises sample-designsystem in `a2uiRendererCapabilities` and sends `A2A-Extensions`, which the agent echoes in each `_headers` record.
+The top level uses [`../spec-derived-1.0/`](../spec-derived-1.0/README.md)'s format and placeholders. The replay suite (`anysdui-a2a/src/jvmTest/.../replay/`) plays it against the A2A-02 client. It is recorded in DEV_LOOPBACK, so the client needs no credential. Each request advertises compose-material3 in `a2uiRendererCapabilities` and sends `A2A-Extensions`, which the agent echoes in each `_headers` record.
 
 | Variant | Conversation |
 |---|---|

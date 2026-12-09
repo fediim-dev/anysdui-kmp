@@ -6,7 +6,7 @@ Thank you for your interest in contributing to AnySDUI (`fediim-dev/anysdui-kmp`
 
 - **JDK 21** (all Gradle modules emit JVM 21 bytecode).
 - **Android SDK** (`compileSdk` 37, `minSdk` 28) if building Android targets.
-- **Xcode / macOS** if compiling or testing Apple (`iosArm64`, `iosSimulatorArm64`) targets.
+- **Xcode / macOS on Apple silicon** if compiling or testing Apple (`iosArm64`, `iosSimulatorArm64`) targets; Kotlin 2.5 has no Kotlin/Native host on Intel Macs.
 - **Node.js / Chromium** (if running Kotlin/JS or WasmJs browser tests) and **Python / MkDocs** (`pip install -r docs/requirements.txt` or project venv) if editing documentation under `docs/`.
 
 ## Public SDK Module Layout (24 Modules)
@@ -39,7 +39,6 @@ Thank you for your interest in contributing to AnySDUI (`fediim-dev/anysdui-kmp`
 ### Companion Public Modules (4 Modules)
 
 - `anysdui-theme-import`: JVM CLI tool for importing DTCG and Figma token exports into AnySDUI themes.
-- `sample-designsystem`: Reference KMP design-system catalog demonstrating `@SduiCatalog` / `@SduiComponent` KSP integration.
 - `anysdui-compose-mcp`: Compose host bridge and sandboxed UI primitives for MCP Apps.
 - `anysdui-agent-a2a`: Adapter conversions mapping `anysdui-agent` capabilities/parts to `anysdui-a2a` wire types.
 
@@ -70,7 +69,7 @@ To publish artifacts locally for end-to-end consumer testing:
 
 ### Binary Compatibility (`checkKotlinAbi`)
 
-Every published code module uses Kotlin's built-in `abiValidation` (Kotlin 2.4.0) with `@AnysduiInternalApi` declarations excluded from public API stability guarantees.
+Every published code module uses Kotlin's built-in `abiValidation` (Kotlin 2.5.0) with `@AnysduiInternalApi` declarations excluded from public API stability guarantees.
 
 1. Verify committed ABI reference dumps match your changes:
    ```bash

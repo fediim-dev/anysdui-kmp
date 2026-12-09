@@ -34,7 +34,6 @@ class CatalogBundleTest {
 
     private val catalogs =
         listOf(
-            Bundled("sample-designsystem", "sample-designsystem"),
             Bundled("anysdui-compose-material", "compose-material"),
             Bundled("anysdui-compose-material3", "compose-material3"),
             Bundled("anysdui-compose-foundation", "compose-foundation"),

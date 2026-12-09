@@ -1,6 +1,8 @@
 package dev.fediim.anysdui.compose.charts
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import com.patrykandpatrick.vico.compose.cartesian.data.ColumnCartesianLayerModel
 import com.patrykandpatrick.vico.compose.cartesian.data.LineCartesianLayerModel
 import com.patrykandpatrick.vico.compose.cartesian.marker.ColumnCartesianLayerMarkerTarget
@@ -55,8 +57,12 @@ class ChartLabelsTest {
         assertEquals("-2.25", markerLabel(listOf(columnTarget(-2.25))).toString())
     }
 
+    @OptIn(InternalComposeUiApi::class)
     @Test
     fun aThemeWithoutColoursGivesTheLegendOneGreyInsteadOfDividingByZero() {
+        // Vico's components create a Paint; outside a Compose scene, Compose 1.13 has no
+        // graphics implementation until one is registered.
+        registerSkikoComposeImplementation()
         val items = mutableListOf<LegendItem>()
         legendItems(listOf("a", "b"), emptyList(), TextComponent())
             .invoke(AdditionScope { items += it }, MutableExtraStore())

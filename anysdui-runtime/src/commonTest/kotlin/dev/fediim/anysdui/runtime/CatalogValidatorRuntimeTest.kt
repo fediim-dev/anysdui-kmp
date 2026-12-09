@@ -11,13 +11,13 @@ class CatalogValidatorRuntimeTest {
     private val sampleCatalogJson =
         """
         {
-          "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+          "catalogId": "urn:anysdui:compose-material3:1.13.0",
           "${'$'}defs": {
             "ComponentCommon": {
               "properties": {
                 "id": { "type": "string" },
                 "component": { "type": "string" },
-                "modifier": { "${'$'}ref": "anysdui_types.sample-designsystem.json#/${'$'}defs/ModifierOps" }
+                "modifier": { "${'$'}ref": "anysdui_types.compose-material3.json#/${'$'}defs/ModifierOps" }
               },
               "required": ["id", "component"],
               "type": "object"
@@ -144,17 +144,17 @@ class CatalogValidatorRuntimeTest {
         val hostStrict =
             SurfaceHost(validator = sduiValidator, validationMode = ValidationMode.STRICT)
 
-        assertTrue(sduiValidator.canValidate("urn:anysdui:sample-designsystem:1.0.0"))
+        assertTrue(sduiValidator.canValidate("urn:anysdui:compose-material3:1.13.0"))
         assertFalse(sduiValidator.canValidate("urn:anysdui:unknown:1.0.0"))
         assertEquals(
-            listOf("urn:anysdui:sample-designsystem:1.0.0"),
+            listOf("urn:anysdui:compose-material3:1.13.0"),
             sduiValidator.supportedCatalogIds,
         )
 
         val validMsg =
             dev.fediim.anysdui.protocol.CreateSurface(
                 surfaceId = "s1",
-                catalogId = "urn:anysdui:sample-designsystem:1.0.0",
+                catalogId = "urn:anysdui:compose-material3:1.13.0",
                 components =
                     listOf(
                         buildJsonObject {
@@ -170,7 +170,7 @@ class CatalogValidatorRuntimeTest {
         val invalidMsg =
             dev.fediim.anysdui.protocol.CreateSurface(
                 surfaceId = "s2",
-                catalogId = "urn:anysdui:sample-designsystem:1.0.0",
+                catalogId = "urn:anysdui:compose-material3:1.13.0",
                 components =
                     listOf(
                         buildJsonObject {

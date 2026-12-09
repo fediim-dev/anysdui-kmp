@@ -69,7 +69,7 @@ A compact feed screen: 16dp window margin on the content column, a navigation ba
     "version": "1.0",
     "createSurface": {
       "surfaceId": "today",
-      "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+      "catalogId": "urn:anysdui:compose-material3:1.13.0"
     }
   },
   {

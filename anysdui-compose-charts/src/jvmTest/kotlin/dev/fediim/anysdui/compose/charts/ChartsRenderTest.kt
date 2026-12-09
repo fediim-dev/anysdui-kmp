@@ -320,23 +320,60 @@ class ChartsRenderTest {
         }
 
     @Test
-    fun aDonutWithFiftySlicesAndATallLegendKeepsTheCircleInTheTopHalf() {
+    fun aDonutWithFiftySlicesAndATallLegendKeepsTheCircleInTheTopHalf() =
+        assertFiftySliceDonutInTopHalf(220)
+
+    @Test
+    fun aShortDonutWithFiftySlicesStillDrawsItsCircle() {
+        // The 50-label legend is taller than these boxes on every platform.
+        assertFiftySliceDonutInTopHalf(160)
+        assertFiftySliceDonutInTopHalf(100)
+    }
+
+    @Test
+    fun aDonutWithFiftySlicesAndNoSetHeightKeepsItsWholeLegend() {
         val host = strictHost()
         create(
             host,
-            component("PieChart", "$pieProps,\"donut\":true", 220, 220),
+            """{"id":"root","component":"PieChart","label":"A chart",$pieProps,"donut":true,"modifier":[{"type":"size","width":220}]}""",
+            sliceData(List(50) { "Cat $it" to (it + 1).toString() }),
+        )
+        val frame = draw(host, SURFACE, 220, 800)
+        frame.assertNoErrorBox()
+        val lastRow =
+            (0 until 800).last { y -> (0 until 220).any { frame.pixels[y * 220 + it] != 0 } }
+        // With room to grow, Vico's 232-px chart area keeps the circle and the whole legend goes
+        // below it: far past 348, where a legend cut to half of that area would end.
+        assertTrue(lastRow in 379 until 799, "the chart ends at row $lastRow of 800")
+    }
+
+    private fun assertFiftySliceDonutInTopHalf(height: Int) {
+        val host = strictHost()
+        create(
+            host,
+            component("PieChart", "$pieProps,\"donut\":true", 220, height),
             sliceData(List(50) { "Cat $it" to (it + 1).toString() }),
         )
         assertEquals(emptyList(), host.emittedErrors.toList())
-        val frame = draw(host, SURFACE, 220, 220)
+        // The scene is 100 px taller than the chart, so a legend drawn past its bottom edge shows.
+        val frame = draw(host, SURFACE, 220, height + 100)
         frame.assertNoErrorBox()
-        assertTrue(frame.hasDrawing(), "the legend and the donut left nothing to draw")
-        val rows = donutRows(frame, 220, 220)
+        assertTrue(frame.hasDrawing(), "the legend and the donut left nothing to draw at $height")
+        val rows = donutRows(frame, 220, height)
         // Strictly below full height: the circle is drawn. At least half: the circle fits in the
-        // top half, so the legend has the rest. A legend that takes everything makes Vico draw
-        // nothing, and must not throw.
-        assertTrue(rows.isNotEmpty(), "no donut was drawn")
-        assertTrue(rows.max() < 110, "the donut reaches row ${rows.max()} of 220: $rows")
+        // top half, so the legend has the rest. A legend that would leave the circle no room is
+        // cut, so Vico always keeps a circle.
+        assertTrue(rows.isNotEmpty(), "no donut was drawn at $height")
+        assertTrue(rows.max() < height / 2, "the donut reaches row ${rows.max()} of $height: $rows")
+        val below =
+            (height until height + 100).filter { y ->
+                (0 until 220).any { frame.pixels[y * 220 + it] != 0 }
+            }
+        assertEquals(
+            emptyList(),
+            below,
+            "the legend is drawn past the chart's bottom edge at $height",
+        )
     }
 
     @Test

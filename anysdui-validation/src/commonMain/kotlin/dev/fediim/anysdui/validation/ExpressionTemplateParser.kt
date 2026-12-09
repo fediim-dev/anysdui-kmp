@@ -1,7 +1,9 @@
 package dev.fediim.anysdui.validation
 
 import dev.fediim.anysdui.validation.catalog.codePointAt
+import dev.fediim.anysdui.validation.catalog.isUax31Identifier
 import dev.fediim.anysdui.validation.catalog.isXidContinue
+import dev.fediim.anysdui.validation.catalog.isXidStart
 import kotlinx.serialization.json.JsonPrimitive
 
 /**
@@ -33,9 +35,11 @@ sealed interface ExpressionPart {
  * number (`[+-]?(digits[.[digits]] | .digits)[e±digits]`; a sign or a dot starts a number only when
  * a digit follows, so `-.` and `.foo` stay paths), `true`/`false`/`null` (an empty string) when the
  * next code point is not `XID_Continue`, a call `name(arg: expression, …)` with named arguments
- * only (names are `XID_Continue*`) and an optional trailing comma, or else a path of `XID_Continue`
- * code points and `/ . -`. A name after `@` is ASCII `[A-Za-z_][A-Za-z0-9_]*` and needs `(`, so a
- * bare `@index` is refused: write `@index()`. Text is read by code point.
+ * only and an optional trailing comma (the function name and each argument name are UAX #31
+ * identifiers: `_` or `XID_Start`, then `XID_Continue*`; else "Invalid function name" or "after
+ * argument name"), or else a path of `XID_Continue` code points and `/ . -`. A name after `@` is
+ * ASCII `[A-Za-z_][A-Za-z0-9_]*` and needs `(`, so a bare `@index` is refused: write `@index()`.
+ * Text is read by code point.
  *
  * A number outside the double range throws "out of range"; a letter or digit right after a number
  * throws "Unexpected characters"; a second `.` or an exponent without digits throws "Invalid number
@@ -141,7 +145,7 @@ object ExpressionTemplateParser {
             var j = i
             if (s[j] == '-' || s[j] == '+') j++
             if (j < s.length && s[j] == '.') j++
-            return j < s.length && s[j].isDigit()
+            return j < s.length && s[j] in '0'..'9'
         }
 
         private fun tokenExpression(depth: Int): ExpressionPart {
@@ -178,6 +182,8 @@ object ExpressionTemplateParser {
                     throw ExpressionParseException(
                         "Unexpected characters: '(' without a function name"
                     )
+                if (s[start] != '@' && !isUax31Identifier(token))
+                    throw ExpressionParseException("Invalid function name '${token.take(20)}'")
                 i++
                 return ExpressionPart.Call(token, arguments(depth))
             }
@@ -220,13 +226,16 @@ object ExpressionTemplateParser {
             while (true) {
                 skipWhitespace()
                 val start = i
-                while (i < s.length && isXidContinue(codePointAt(s, i))) i += width(i)
+                if (i < s.length && (s[i] == '_' || isXidStart(codePointAt(s, i)))) {
+                    i += width(i)
+                    while (i < s.length && isXidContinue(codePointAt(s, i))) i += width(i)
+                }
                 val name = s.substring(start, i)
                 skipWhitespace()
+                if (name.isEmpty() && i < s.length && s[i] == ':')
+                    throw ExpressionParseException("Expected argument name before ':'")
                 if (i >= s.length || s[i] != ':')
                     throw ExpressionParseException("Expected ':' after argument name '$name'")
-                if (name.isEmpty())
-                    throw ExpressionParseException("Expected an argument name after '(' or ','")
                 i++
                 args[name] = expression(depth + 1)
                 skipWhitespace()

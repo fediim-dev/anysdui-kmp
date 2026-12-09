@@ -191,6 +191,10 @@ public final class dev/fediim/anysdui/runtime/PlatformHoverKt {
 	public static final fun isPlatformHoverSupported ()Z
 }
 
+public final class dev/fediim/anysdui/runtime/PreviewSurfaceKt {
+	public static final fun SduiPreviewSurface (Ljava/util/List;Ljava/util/List;Landroidx/compose/runtime/Composer;I)V
+}
+
 public final class dev/fediim/anysdui/runtime/RenderScope : dev/fediim/anysdui/validation/CheckScope {
 	public static final field $stable I
 	public final fun RenderChild (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)V
@@ -458,8 +462,8 @@ public final class dev/fediim/anysdui/runtime/codefirst/CatalogComponentKt {
 
 public final class dev/fediim/anysdui/runtime/codefirst/CodeFirstCatalog : dev/fediim/anysdui/runtime/CatalogRenderer {
 	public static final field $stable I
-	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun Render (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;Landroidx/compose/runtime/Composer;I)V
 	public fun canRender (Ljava/lang/String;)Z
 	public fun getCatalogId ()Ljava/lang/String;

@@ -1,0 +1,94 @@
+public final class dev/fediim/anysdui/compose/threed/Compose3dCatalog {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/compose/threed/Compose3dCatalog;
+}
+
+public final class dev/fediim/anysdui/compose/threed/DefaultModelAssetLoader : dev/fediim/anysdui/compose/threed/ModelAssetLoader {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/compose/threed/DefaultModelAssetLoader;
+}
+
+public final class dev/fediim/anysdui/compose/threed/Model3DKt {
+	public static final fun Model3D (Ljava/lang/String;Ljava/lang/String;ZFFFZLjava/lang/String;FZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;III)V
+	public static final fun getLocalModelAssetLoader ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalModelSourcePolicy ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public class dev/fediim/anysdui/compose/threed/ModelAssetLoader : java/lang/AutoCloseable {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/compose/threed/ModelAssetLoader$Companion;
+	public static final field DEFAULT_CHUNK_SIZE I
+	public static final field DEFAULT_CONNECT_TIMEOUT_MS J
+	public static final field DEFAULT_MAX_HOPS I
+	public static final field DEFAULT_REQUEST_TIMEOUT_MS J
+	public static final field DEFAULT_SOCKET_TIMEOUT_MS J
+	public fun <init> ()V
+	public fun <init> (Lio/ktor/client/HttpClient;)V
+	public synthetic fun <init> (Lio/ktor/client/HttpClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public final fun getClient ()Lio/ktor/client/HttpClient;
+	public final fun loadModelAsset (Ljava/lang/String;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun loadModelAsset$default (Ldev/fediim/anysdui/compose/threed/ModelAssetLoader;Ljava/lang/String;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class dev/fediim/anysdui/compose/threed/ModelAssetLoader$Companion {
+}
+
+public abstract interface class dev/fediim/anysdui/compose/threed/ModelAssetResult {
+}
+
+public final class dev/fediim/anysdui/compose/threed/ModelAssetResult$Failure : dev/fediim/anysdui/compose/threed/ModelAssetResult {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/Throwable;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/Throwable;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Throwable;Ljava/lang/String;)Ldev/fediim/anysdui/compose/threed/ModelAssetResult$Failure;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/compose/threed/ModelAssetResult$Failure;Ljava/lang/Throwable;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/compose/threed/ModelAssetResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/Throwable;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/compose/threed/ModelAssetResult$Rejected : dev/fediim/anysdui/compose/threed/ModelAssetResult {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/compose/threed/ModelAssetResult$Rejected;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/compose/threed/ModelAssetResult$Rejected;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/compose/threed/ModelAssetResult$Rejected;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/compose/threed/ModelAssetResult$Success : dev/fediim/anysdui/compose/threed/ModelAssetResult {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;[B)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()[B
+	public final fun copy (Ljava/lang/String;[B)Ldev/fediim/anysdui/compose/threed/ModelAssetResult$Success;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/compose/threed/ModelAssetResult$Success;Ljava/lang/String;[BILjava/lang/Object;)Ldev/fediim/anysdui/compose/threed/ModelAssetResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()[B
+	public final fun getFinalUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/compose/threed/ModelUrlValidatorKt {
+	public static final fun isValidModelUrl (Ljava/lang/String;)Z
+}
+
+public final class dev/fediim/anysdui/compose/threed/anysdui/generated/Compose3dRenderer : dev/fediim/anysdui/runtime/CatalogRenderer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/compose/threed/anysdui/generated/Compose3dRenderer;
+	public fun Render (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;Landroidx/compose/runtime/Composer;I)V
+	public fun canRender (Ljava/lang/String;)Z
+	public fun getCatalogId ()Ljava/lang/String;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+	public fun getSupportedComponentNames ()Ljava/util/Set;
+	public fun isReady (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;)Z
+}
+

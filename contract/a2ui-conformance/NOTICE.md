@@ -5,8 +5,8 @@ The files in this directory, except `NOTICE.md`, `known-failures.json` and
 
 - Copyright 2024 Google LLC.
 - Licensed under the Apache License, Version 2.0: <https://www.apache.org/licenses/LICENSE-2.0>.
-- Source: <https://github.com/a2ui-project/a2ui/tree/780bb6f0803d90a237d47e9bf733d3389680968f/conformance>,
-  commit `780bb6f0803d90a237d47e9bf733d3389680968f` (2026-11-30), first vendored on 2026-09-28 for
+- Source: <https://github.com/a2ui-project/a2ui/tree/5086aa3822426e875ad2951a2c8e1a272e01f581/conformance>,
+  commit `5086aa3822426e875ad2951a2c8e1a272e01f581` (2026-12-08), first vendored on 2026-09-28 for
   issue #326 and re-vendored on 2026-10-20
   for issue #1205, on 2026-10-26 for issue
   #1282 and on 2026-10-27 for issue
@@ -17,7 +17,8 @@ The files in this directory, except `NOTICE.md`, `known-failures.json` and
   #1710 (v0.9 catalogs moved, `ChildList` and direct-binding cases) and on 2026-11-22 for issue
   #1731 (`add_catalog.yaml` and `Step.addCatalogPaths`) and on 2026-11-27 for issue
   #1876 (nested `callRendererFunction` caller boundary, no function-call nesting limit) and on 2026-12-01 for issue
-  #1940 (`conformance_schema.json` skill-case fields only).
+  #1940 (`conformance_schema.json` skill-case fields only) and on 2026-12-09 for issue
+  #1948 (UAX #31 expression names, numeric-string format bindings, `@` catalog property names, non-boolean `valid`).
 - No file was modified. Each file keeps its upstream licence header where upstream has one.
 
 `contract/a2ui/PROVENANCE.md` records the spec schemas vendored at the same commit and the
@@ -38,7 +39,7 @@ and the other core suites, and the `fixture` files of `core/node_resolution.yaml
 | `core/adapter_conformance.yaml` | `conformance/core/adapter_conformance.yaml` | `33890d5cd71d` |
 | `core/agent_function_routing.yaml` | `conformance/core/agent_function_routing.yaml` | `e77a8b2b0f37` |
 | `core/agent_to_renderer.yaml` | `conformance/core/agent_to_renderer.yaml` | `c41d201772ef` |
-| `core/catalog.yaml` | `conformance/core/catalog.yaml` | `b50500d2a9af` |
+| `core/catalog.yaml` | `conformance/core/catalog.yaml` | `9e65e001e673` |
 | `core/common_types.yaml` | `conformance/core/common_types.yaml` | `726103403baf` |
 | `core/composition_constraints.yaml` | `conformance/core/composition_constraints.yaml` | `935b29c3dfe2` |
 | `core/data_context.yaml` | `conformance/core/data_context.yaml` | `5647b683cb9b` |
@@ -46,23 +47,23 @@ and the other core suites, and the `fixture` files of `core/node_resolution.yaml
 | `core/data_model.yaml` | `conformance/core/data_model.yaml` | `7f93ee0fecc9` |
 | `core/data_model_pointers.yaml` | `conformance/core/data_model_pointers.yaml` | `17cc87671b67` |
 | `core/error_responses.yaml` | `conformance/core/error_responses.yaml` | `03733a387570` |
-| `core/expressions.yaml` | `conformance/core/expressions.yaml` | `f75b02088f6a` |
-| `core/functions.yaml` | `conformance/core/functions.yaml` | `eacedb7a8327` |
+| `core/expressions.yaml` | `conformance/core/expressions.yaml` | `59a2636285f0` |
+| `core/functions.yaml` | `conformance/core/functions.yaml` | `73e62779df9b` |
 | `core/index_function.yaml` | `conformance/core/index_function.yaml` | `3f9244c6024c` |
 | `core/message_processor_scaling.yaml` | `conformance/core/message_processor_scaling.yaml` | `eb211964d52b` |
 | `core/message_processor_v0_8.yaml` | `conformance/core/message_processor_v0_8.yaml` | `d2eac531d405` |
-| `core/message_processor_v0_9.yaml` | `conformance/core/message_processor_v0_9.yaml` | `e1c87908e584` |
-| `core/message_processor_v1_0.yaml` | `conformance/core/message_processor_v1_0.yaml` | `cebd7b67b5f4` |
+| `core/message_processor_v0_9.yaml` | `conformance/core/message_processor_v0_9.yaml` | `fa962d56633f` |
+| `core/message_processor_v1_0.yaml` | `conformance/core/message_processor_v1_0.yaml` | `1f07ac960a3f` |
 | `core/multi_catalog.yaml` | `conformance/core/multi_catalog.yaml` | `7180fb4d1228` |
 | `core/node_resolution.md` | `conformance/core/node_resolution.md` | `ad770bb23766` |
 | `core/node_resolution.yaml` | `conformance/core/node_resolution.yaml` | `ecb35cf60499` |
 | `core/reserved_keys.yaml` | `conformance/core/reserved_keys.yaml` | `d6646f8be8ba` |
 | `core/rpc_functions.yaml` | `conformance/core/rpc_functions.yaml` | `c614bf1cb2d0` |
-| `core/validation_result.yaml` | `conformance/core/validation_result.yaml` | `db1e876e57f0` |
+| `core/validation_result.yaml` | `conformance/core/validation_result.yaml` | `cad36c2cb9b7` |
 | `core/validator_v0_8.yaml` | `conformance/core/validator_v0_8.yaml` | `d5572fdd16d1` |
 | `core/validator_v0_9.yaml` | `conformance/core/validator_v0_9.yaml` | `ccb9cf3825b7` |
 | `core/validator_v1_0.yaml` | `conformance/core/validator_v1_0.yaml` | `66063f4425ff` |
-| `conformance_schema.json` | `conformance/conformance_schema.json` | `376057b0d390` |
+| `conformance_schema.json` | `conformance/conformance_schema.json` | `8f06480d8160` |
 | `test_data/catalogs/allowed_callers_catalog_v1_0.json` | `conformance/test_data/catalogs/allowed_callers_catalog_v1_0.json` | `cabfeef8cccc` |
 | `test_data/catalogs/component_metadata_catalog_v1_0.json` | `conformance/test_data/catalogs/component_metadata_catalog_v1_0.json` | `c472e201bbaa` |
 | `test_data/catalogs/component_metadata_invalid_key_catalog_v1_0.json` | `conformance/test_data/catalogs/component_metadata_invalid_key_catalog_v1_0.json` | `3b9ce6c06a6d` |

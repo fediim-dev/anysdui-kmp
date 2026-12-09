@@ -17,9 +17,9 @@ migrated the envelopes and removed the previous July 2026 draft snapshot.
 | | |
 |---|---|
 | Repository | <https://github.com/a2ui-project/a2ui> |
-| Commit | `780bb6f0803d90a237d47e9bf733d3389680968f` (`fix(triage): annotate pattern variables in analysis_comment.dart (#4446)`) |
-| Commit date | 2026-11-30T22:41:04Z |
-| Vendored on | 2026-12-01 (re-pinned from `36725eee04` for #1940) |
+| Commit | `5086aa3822426e875ad2951a2c8e1a272e01f581` (`fix(ci): improve api_surface for stacked PRs, TS worktrees, and Python (#4652)`) |
+| Commit date | 2026-12-08T23:51:49Z |
+| Vendored on | 2026-12-09 (re-pinned from `780bb6f080` for #1948) |
 | Licence | Apache-2.0 (see upstream `LICENSE`) |
 
 ## Files
@@ -44,7 +44,7 @@ compares it with upstream; it reports `no drift` while this table holds.
 | `sample.json` | `specification/v1_0/json/sample.json` | `ca54959a317e` |
 | `basic_catalog.json` | `catalogs/basic/v1/catalog.json` | `2b1bd647f95c` |
 | `mcp_catalog.json` | `catalogs/mcp/v1/catalog.json` | `e56b21899471` |
-| `mcp_app_specification.md` | `catalogs/mcp/v1/mcp_app_specification.md` | `33c5ceb1cb5f` |
+| `mcp_app_specification.md` | `catalogs/mcp/v1/mcp_app_specification.md` | `e800de478811` |
 | `catalogs/vegachart_catalog.json` | `catalogs/vegachart/v1/catalog.json` | `95ff70326d9d` |
 | `test/call_function_message.json` | `specification/v1_0/test/cases/call_function_message.json` | `a46529bf6a5f` |
 | `test/testing_catalog.json` | `specification/v1_0/test/testing_catalog.json` | `da74a6c37f45` |

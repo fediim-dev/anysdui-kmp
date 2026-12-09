@@ -29,7 +29,7 @@
                   "version": "1.0",
                   "createSurface": {
                     "surfaceId": "surf_profile",
-                    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+                    "catalogId": "urn:anysdui:compose-material3:1.13.0",
                     "sendDataModel": false,
                     "dataModel": {
                       "user": {
@@ -62,14 +62,15 @@
                     "components": [
                       {
                         "id": "card_1",
-                        "component": "DsCard",
+                        "component": "M3Card",
                         "content": [
                           "column_1"
                         ]
                       },
                       {
                         "id": "column_1",
-                        "component": "DsColumn",
+                        "component": "M3Column",
+                        "spacing": 8,
                         "content": [
                           "text_name",
                           "text_email",
@@ -79,21 +80,21 @@
                       },
                       {
                         "id": "text_name",
-                        "component": "DsText",
+                        "component": "M3Text",
                         "text": {
                           "@path": "/user/name"
                         }
                       },
                       {
                         "id": "text_email",
-                        "component": "DsText",
+                        "component": "M3Text",
                         "text": {
                           "@path": "/user/email"
                         }
                       },
                       {
                         "id": "text_counter",
-                        "component": "DsText",
+                        "component": "M3Text",
                         "text": {
                           "@call": "formatString",
                           "args": {
@@ -104,7 +105,8 @@
                       },
                       {
                         "id": "row_1",
-                        "component": "DsRow",
+                        "component": "M3Row",
+                        "spacing": 8,
                         "content": [
                           "btn_increment",
                           "btn_reset"
@@ -112,7 +114,7 @@
                       },
                       {
                         "id": "btn_increment",
-                        "component": "DsButton",
+                        "component": "M3Button",
                         "onClick": {
                           "event": {
                             "name": "increment",
@@ -129,13 +131,12 @@
                       },
                       {
                         "id": "btn_increment_text",
-                        "component": "DsText",
+                        "component": "M3Text",
                         "text": "Increment"
                       },
                       {
                         "id": "btn_reset",
-                        "component": "DsButton",
-                        "variant": "ghost",
+                        "component": "M3TextButton",
                         "onClick": {
                           "event": {
                             "name": "reset"
@@ -147,7 +148,7 @@
                       },
                       {
                         "id": "btn_reset_text",
-                        "component": "DsText",
+                        "component": "M3Text",
                         "text": "Reset"
                       }
                     ]
