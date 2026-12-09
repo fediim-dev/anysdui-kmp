@@ -22,7 +22,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -97,14 +97,14 @@ class RegistryExpressionRoutingTest {
     }
 
     @Test
-    fun writeFromActionOutsideAnActionWritesNothing() = runBlocking {
+    fun writeFromActionOutsideAnActionWritesNothing() = runTest {
         val state = surface("main")
         assertFalse(host.writeFromAction("/x", JsonPrimitive("new")))
         assertEquals(JsonPrimitive("old"), state.resolvePointer("/x"))
     }
 
     @Test
-    fun writeFromActionWithAnotherSurfacesActivationWritesNothing() = runBlocking {
+    fun writeFromActionWithAnotherSurfacesActivationWritesNothing() = runTest {
         val main = surface("main")
         val other = surface("other")
         val foreign =
@@ -132,7 +132,7 @@ class RegistryExpressionRoutingTest {
     }
 
     @Test
-    fun writeFromActionPastMaxDataModelBytesIsRefused() = runBlocking {
+    fun writeFromActionPastMaxDataModelBytesIsRefused() = runTest {
         val small =
             SurfaceHost(
                 transport = Sink(),
