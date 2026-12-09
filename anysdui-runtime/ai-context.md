@@ -5,7 +5,7 @@ SduiSurface host, registry, data model, theming, transport API.
 
 ## L1 — Symbol Index
 interface dev.fediim.anysdui.runtime.ActionInterceptor — Host or component code that sees an event action before it is sent to the agent. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ActionInterceptor.kt:17-28)
-interface dev.fediim.anysdui.runtime.CatalogRenderer — Service Provider Interface (SPI) for rendering SDUI components mapped to a specific Catalog. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/CatalogRenderer.kt:10-46)
+interface dev.fediim.anysdui.runtime.CatalogRenderer — Service Provider Interface (SPI) for rendering SDUI components mapped to a specific Catalog. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/CatalogRenderer.kt:10-45)
 enum dev.fediim.anysdui.runtime.ChildRenderState — What [RenderScope.childState] reports for a child component before it is composed. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ChildRenderState.kt:9-25)
 class dev.fediim.anysdui.runtime.ComponentThemeCheck — The verdict of [checkComponentTheme]: the [theme] that may apply, or the [refusal] that says why none does. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ThemeScope.kt:128)
 class dev.fediim.anysdui.runtime.CompositeCatalogRenderer — Aggregates multiple [CatalogRenderer] instances, enabling a single SDUI surface to mix components from multiple catalogs simultaneously. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/CompositeCatalogRenderer.kt:28-95)
