@@ -83,6 +83,10 @@ jobs:
           :anysdui-protocol:jvmTest :anysdui-runtime:jvmTest :anysdui-transport-ktor:jvmTest
           :anysdui-validation:jvmTest :anysdui-processor:test --console=plain
 
+      # Timed cases, alone: no other task runs beside them (contract/a2ui-agent/PROVENANCE.md).
+      - name: Run timed scaling conformance cases
+        run: ./gradlew :anysdui-agent:jvmScalingTest --console=plain
+
       - name: Verify signed publication locally
         run: tools/verify-publication.sh --signed
 

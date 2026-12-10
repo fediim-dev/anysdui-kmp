@@ -85,6 +85,10 @@ jobs:
       - name: Run Multi-Module JVM Unit Tests
         run: ./gradlew --continue :anysdui-protocol:jvmTest :anysdui-a2a:jvmTest :anysdui-agent:jvmTest :anysdui-agent-a2a:jvmTest :anysdui-runtime:jvmTest :anysdui-validation:jvmTest :anysdui-transport-ktor:jvmTest :anysdui-processor:test :anysdui-compose-material3:jvmTest :anysdui-compose-foundation:jvmTest :anysdui-compose-material:jvmTest :anysdui-compose-3d:jvmTest :anysdui-compose-charts:jvmTest :anysdui-compose-cupertino:jvmTest :anysdui-compose-markdown:jvmTest :anysdui-compose-basic:jvmTest :anysdui-compose-basic:jsBrowserTest :anysdui-compose-basic:wasmJsBrowserTest :anysdui-compose-mcp:jvmTest :anysdui-compose-mcp:jsBrowserTest :anysdui-compose-mcp:wasmJsBrowserTest :anysdui-compose-xr:jvmTest :anysdui-theme-import:test :anysdui-annotations:compileKotlinJvm :anysdui-compose-testing:compileKotlinJvm :anysdui-compose-media:compileKotlinJvm
 
+      # Timed cases, alone: no other task runs beside them (contract/a2ui-agent/PROVENANCE.md).
+      - name: Run timed scaling conformance cases
+        run: ./gradlew :anysdui-agent:jvmScalingTest --console=plain
+
       - name: Check Binary Compatibility (ABI)
         run: |
           tools/verify-publication.sh --check-abi-dumps

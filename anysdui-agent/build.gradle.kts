@@ -84,10 +84,16 @@ kotlin {
     }
 }
 
+// direct_json/scaling.yaml is timed: its cases run apart from the other tests and one at a time, as
+// the suite requires, in jvmScalingTest. Beside other test JVMs they measured ratios up to 13
+// against a max_ratio of 8 (about 4 alone), on CI and locally.
+val scalingTests = "dev.fediim.anysdui.agent.conformance.DirectJsonScalingConformanceTest"
+
 // The agent conformance harness (#812) reads the vendored blueprint suites and the known-failures
 // files from contract/a2ui-agent. Declared as an input so that editing any of them re-runs the
 // tests.
 tasks.named<Test>("jvmTest") {
+    filter { excludeTestsMatching(scalingTests) }
     inputs
         .dir(rootProject.layout.projectDirectory.dir("contract/a2ui-agent"))
         .withPropertyName("a2uiAgentSuites")
@@ -133,6 +139,19 @@ tasks.named<Test>("jvmTest") {
     inputs
         .dir(rootProject.layout.projectDirectory.dir("contract/design-guides"))
         .withPropertyName("designGuides")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
+tasks.register<Test>("jvmScalingTest") {
+    description = "Runs the timed direct_json/scaling conformance cases alone; run it on its own."
+    group = "verification"
+    val jvmTest = tasks.named<Test>("jvmTest").get()
+    testClassesDirs = jvmTest.testClassesDirs
+    classpath = jvmTest.classpath
+    filter { includeTestsMatching(scalingTests) }
+    inputs
+        .dir(rootProject.layout.projectDirectory.dir("contract/a2ui-agent"))
+        .withPropertyName("a2uiAgentSuites")
         .withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
