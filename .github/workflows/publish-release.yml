@@ -71,9 +71,6 @@ jobs:
           tools/verify-publication.sh --check-abi-dumps
           ./gradlew checkKotlinAbi -PabiValidationKeepUnsupportedTargets=false --console=plain
 
-      # One worker: the timed conformance cases (direct_json/scaling, validation timing) compare
-      # medians, and other modules' test JVMs running beside them on the small macOS runner push
-      # their ratios past max_ratio. Their rule is to run alone, never to retune or list them.
       - name: Run published modules' JVM tests
         run: >-
           ./gradlew
@@ -84,7 +81,11 @@ jobs:
           :anysdui-compose-material3:jvmTest :anysdui-compose-mcp:jvmTest
           :anysdui-compose-xr:jvmTest
           :anysdui-protocol:jvmTest :anysdui-runtime:jvmTest :anysdui-transport-ktor:jvmTest
-          :anysdui-validation:jvmTest :anysdui-processor:test --console=plain --max-workers=1
+          :anysdui-validation:jvmTest :anysdui-processor:test --console=plain
+
+      # Timed cases, alone: no other task runs beside them (contract/a2ui-agent/PROVENANCE.md).
+      - name: Run timed scaling conformance cases
+        run: ./gradlew :anysdui-agent:jvmScalingTest --console=plain
 
       - name: Verify signed publication locally
         run: tools/verify-publication.sh --signed

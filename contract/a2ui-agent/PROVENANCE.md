@@ -89,7 +89,7 @@ generated skills, and the files the `export_to_directory` cases write).
 - **`streamed_answer.yaml` tests `StreamedAnswer`, which the SDK does not have**: all six cases are listed as a standing
   deviation under #820, because the type belongs to upstream's
   optional `agent_renderer_app` and RFC-0008 has no renderer processor (AD-6).
-- **`direct_json/scaling.yaml` is timed**: the six cases that read a v1.0 catalog run in `:anysdui-agent:jvmTest`, and
+- **`direct_json/scaling.yaml` is timed**: the six cases that read a v1.0 catalog run alone in `:anysdui-agent:jvmScalingTest`, never beside other tasks, and
   the case that reads `streaming_catalog_v0_9.json` is listed under
   #820, since protocol 0.9 is out of scope. A timing case that
   turns red later, locally or in CI, is rerun alone on a quiet machine. It is never listed and never retuned; if it is
