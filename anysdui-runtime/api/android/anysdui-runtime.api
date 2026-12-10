@@ -1,0 +1,538 @@
+public abstract interface class dev/fediim/anysdui/runtime/ActionInterceptor {
+	public abstract fun intercept (Ldev/fediim/anysdui/protocol/Action;)Ldev/fediim/anysdui/protocol/Action;
+}
+
+public final class dev/fediim/anysdui/runtime/CatalogRegistrationRenderersKt {
+	public static final fun toPair (Ldev/fediim/anysdui/validation/CatalogRegistration$Companion;Ljava/util/List;)Lkotlin/Pair;
+	public static final fun toPair (Ljava/util/List;)Lkotlin/Pair;
+	public static final fun toRenderer (Ldev/fediim/anysdui/validation/CatalogRegistration$Companion;Ljava/util/List;)Ldev/fediim/anysdui/runtime/CatalogRenderer;
+	public static final fun toRenderer (Ljava/util/List;)Ldev/fediim/anysdui/runtime/CatalogRenderer;
+}
+
+public abstract interface class dev/fediim/anysdui/runtime/CatalogRenderer : dev/fediim/anysdui/validation/CatalogIdentity {
+	public abstract fun Render (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;Landroidx/compose/runtime/Composer;I)V
+	public fun canRender (Ljava/lang/String;)Z
+	public abstract fun getCatalogId ()Ljava/lang/String;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+	public abstract fun getSupportedComponentNames ()Ljava/util/Set;
+	public fun isReady (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;)Z
+}
+
+public final class dev/fediim/anysdui/runtime/CatalogRenderer$DefaultImpls {
+	public static fun canRender (Ldev/fediim/anysdui/runtime/CatalogRenderer;Ljava/lang/String;)Z
+	public static fun getSupportedCatalogIds (Ldev/fediim/anysdui/runtime/CatalogRenderer;)Ljava/util/List;
+	public static fun isReady (Ldev/fediim/anysdui/runtime/CatalogRenderer;Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;)Z
+}
+
+public final class dev/fediim/anysdui/runtime/ChildRenderState : java/lang/Enum {
+	public static final field FAILED Ldev/fediim/anysdui/runtime/ChildRenderState;
+	public static final field LOADING Ldev/fediim/anysdui/runtime/ChildRenderState;
+	public static final field READY Ldev/fediim/anysdui/runtime/ChildRenderState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/runtime/ChildRenderState;
+	public static fun values ()[Ldev/fediim/anysdui/runtime/ChildRenderState;
+}
+
+public final class dev/fediim/anysdui/runtime/CompositeCatalogRenderer : dev/fediim/anysdui/runtime/CatalogRenderer {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/runtime/CompositeCatalogRenderer$Companion;
+	public fun <init> (Ljava/util/List;)V
+	public fun Render (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;Landroidx/compose/runtime/Composer;I)V
+	public fun canRender (Ljava/lang/String;)Z
+	public fun getCatalogId ()Ljava/lang/String;
+	public final fun getRenderers ()Ljava/util/List;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+	public fun getSupportedComponentNames ()Ljava/util/Set;
+	public fun isReady (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;)Z
+}
+
+public final class dev/fediim/anysdui/runtime/CompositeCatalogRenderer$Companion {
+	public final fun of ([Ldev/fediim/anysdui/runtime/CatalogRenderer;)Ldev/fediim/anysdui/runtime/CompositeCatalogRenderer;
+}
+
+public final class dev/fediim/anysdui/runtime/DataModel {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/runtime/DataModel$Companion;
+	public fun <init> ()V
+	public fun <init> (Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun delete (Ljava/lang/String;)V
+	public final fun derived (Ljava/lang/String;)Landroidx/compose/runtime/State;
+	public final fun get (Ljava/lang/String;)Lkotlinx/serialization/json/JsonElement;
+	public final fun getRoot ()Lkotlinx/serialization/json/JsonObject;
+	public final fun reset (Lkotlinx/serialization/json/JsonObject;)V
+	public static synthetic fun reset$default (Ldev/fediim/anysdui/runtime/DataModel;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)V
+	public final fun set (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)V
+	public final fun trySet (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/runtime/DataModel$Companion {
+	public final fun decodePointer (Ljava/lang/String;)Ljava/util/List;
+	public final fun encodeSegment (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/runtime/DetectedPlatform_androidKt {
+	public static final fun detectedAnysduiPlatform ()Ldev/fediim/anysdui/protocol/AnysduiPlatform;
+}
+
+public final class dev/fediim/anysdui/runtime/FixtureTransport : dev/fediim/anysdui/runtime/SduiTransport {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/util/List;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getIncoming ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getSentMessages ()Ljava/util/List;
+	public fun send (Ldev/fediim/anysdui/protocol/A2uiMessage;)V
+}
+
+public final class dev/fediim/anysdui/runtime/GetCurrentIsoTimestampKt {
+	public static final fun getCurrentIsoTimestamp ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/runtime/ModelSourceGuard : dev/fediim/anysdui/validation/SduiValidator {
+	public static final field $stable I
+	public fun <init> (Ldev/fediim/anysdui/validation/SduiValidator;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ZLjava/util/List;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/validation/SduiValidator;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun canValidate (Ljava/lang/String;)Z
+	public fun childReferenceField (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public fun childReferences (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/List;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+	public fun validateComponent (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Ljava/util/List;
+	public fun validateTree (Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/validation/ValidationMode;Ljava/lang/String;)Ldev/fediim/anysdui/validation/ValidationResult;
+	public fun valueProperties (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/Set;
+}
+
+public final class dev/fediim/anysdui/runtime/ModelSourcePolicy {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/runtime/ModelSourcePolicy$Companion;
+	public static final field DEFAULT_COMPONENT_NAME Ljava/lang/String;
+	public static final field DEFAULT_MAX_BYTES J
+	public static final field DEFAULT_MAX_CONCURRENT_MODELS I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;JILjava/lang/String;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;JILjava/lang/String;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun component2 ()Ljava/util/Set;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()J
+	public final fun component5 ()I
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;JILjava/lang/String;Ljava/lang/Boolean;)Ldev/fediim/anysdui/runtime/ModelSourcePolicy;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/runtime/ModelSourcePolicy;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;JILjava/lang/String;Ljava/lang/Boolean;ILjava/lang/Object;)Ldev/fediim/anysdui/runtime/ModelSourcePolicy;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowedOrigins ()Ljava/util/Set;
+	public final fun getAllowedSchemes ()Ljava/util/Set;
+	public final fun getComponentName ()Ljava/lang/String;
+	public final fun getMaxBytes ()J
+	public final fun getMaxConcurrentModels ()I
+	public final fun getRequireSizeManifest ()Z
+	public final fun getSizeManifest ()Ljava/util/Map;
+	public fun hashCode ()I
+	public final fun modelNodeIds (Ljava/util/List;)Ljava/util/Set;
+	public fun toString ()Ljava/lang/String;
+	public final fun validateByteCount (J)Ldev/fediim/anysdui/runtime/ModelSourceVerdict;
+	public final fun validateModelSize (Ljava/lang/String;Ljava/lang/Long;)Ldev/fediim/anysdui/runtime/ModelSourceVerdict;
+	public static synthetic fun validateModelSize$default (Ldev/fediim/anysdui/runtime/ModelSourcePolicy;Ljava/lang/String;Ljava/lang/Long;ILjava/lang/Object;)Ldev/fediim/anysdui/runtime/ModelSourceVerdict;
+	public final fun validateModelSource (Ljava/lang/String;)Ldev/fediim/anysdui/runtime/ModelSourceVerdict;
+}
+
+public final class dev/fediim/anysdui/runtime/ModelSourcePolicy$Companion {
+	public final fun getDEFAULT_ALLOWED_SCHEMES ()Ljava/util/Set;
+}
+
+public abstract interface class dev/fediim/anysdui/runtime/ModelSourceVerdict {
+}
+
+public final class dev/fediim/anysdui/runtime/ModelSourceVerdict$Allowed : dev/fediim/anysdui/runtime/ModelSourceVerdict {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/runtime/ModelSourceVerdict$Allowed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/runtime/ModelSourceVerdict$Rejected : dev/fediim/anysdui/runtime/ModelSourceVerdict {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/runtime/ModelSourceVerdict$Rejected;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/runtime/ModelSourceVerdict$Rejected;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/runtime/ModelSourceVerdict$Rejected;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/runtime/ModifierOpsComposeKt {
+	public static final fun decodeFontWeight (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Landroidx/compose/ui/text/font/FontWeight;
+	public static final fun decodeFontWeight (Lkotlinx/serialization/json/JsonElement;)Landroidx/compose/ui/text/font/FontWeight;
+	public static final fun getColor (Ldev/fediim/anysdui/validation/ColorSpec$Literal;)J
+	public static final fun parseHexColorOrNull (Ljava/lang/String;)Landroidx/compose/ui/graphics/Color;
+}
+
+public final class dev/fediim/anysdui/runtime/MotionAccessorsKt {
+	public static final fun animatedColor-Bx497Mc (Ldev/fediim/anysdui/runtime/RenderScope;Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;JLandroidx/compose/runtime/Composer;I)J
+	public static final fun animatedDp-gwO9Abs (Ldev/fediim/anysdui/runtime/RenderScope;Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;FLandroidx/compose/runtime/Composer;I)F
+	public static final fun animatedFloat (Ldev/fediim/anysdui/runtime/RenderScope;Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;FLandroidx/compose/runtime/Composer;I)F
+	public static final fun resolvedColor-Bx497Mc (Ldev/fediim/anysdui/runtime/RenderScope;Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;JLandroidx/compose/runtime/Composer;I)J
+	public static final fun resolvedDp-gwO9Abs (Ldev/fediim/anysdui/runtime/RenderScope;Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;FLandroidx/compose/runtime/Composer;I)F
+	public static final fun resolvedFloat (Ldev/fediim/anysdui/runtime/RenderScope;Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;FLandroidx/compose/runtime/Composer;I)F
+}
+
+public final class dev/fediim/anysdui/runtime/MotionPolicy : java/lang/Enum {
+	public static final field REDUCED Ldev/fediim/anysdui/runtime/MotionPolicy;
+	public static final field SYSTEM Ldev/fediim/anysdui/runtime/MotionPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/runtime/MotionPolicy;
+	public static fun values ()[Ldev/fediim/anysdui/runtime/MotionPolicy;
+}
+
+public final class dev/fediim/anysdui/runtime/PlatformHoverKt {
+	public static final fun collectPlatformHoverAsState (Landroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;
+	public static final fun isPlatformHoverSupported ()Z
+}
+
+public final class dev/fediim/anysdui/runtime/PreviewSurfaceKt {
+	public static final fun SduiPreviewSurface (Ljava/util/List;Ljava/util/List;Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class dev/fediim/anysdui/runtime/RenderScope : dev/fediim/anysdui/validation/CheckScope {
+	public static final field $stable I
+	public final fun RenderChild (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)V
+	public final fun RenderChildren (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;Landroidx/compose/runtime/Composer;I)V
+	public final fun RenderErrorComponent (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/Throwable;Landroidx/compose/runtime/Composer;I)V
+	public final fun RenderErrorMessage (Ldev/fediim/anysdui/validation/ComponentNode;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public final fun RenderSlot (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;Landroidx/compose/runtime/Composer;I)V
+	public final fun UnknownComponent (Ldev/fediim/anysdui/validation/ComponentNode;Landroidx/compose/runtime/Composer;I)V
+	public final fun WithActionInterceptor (Ldev/fediim/anysdui/runtime/ActionInterceptor;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)V
+	public final fun action (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ZLdev/fediim/anysdui/protocol/A2uiMetadata;)Lkotlin/jvm/functions/Function0;
+	public static synthetic fun action$default (Ldev/fediim/anysdui/runtime/RenderScope;Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ZLdev/fediim/anysdui/protocol/A2uiMetadata;ILjava/lang/Object;)Lkotlin/jvm/functions/Function0;
+	public final fun boolean (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Ljava/lang/Boolean;
+	public final fun border (Ldev/fediim/anysdui/validation/BorderSpec;Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/BorderStroke;
+	public final fun brush (Ldev/fediim/anysdui/validation/BrushSpec;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Brush;
+	public final fun checkResults (Ldev/fediim/anysdui/validation/ComponentNode;)Ljava/util/List;
+	public final fun childState (Ljava/lang/String;)Ldev/fediim/anysdui/runtime/ChildRenderState;
+	public final fun dp-ccRj1GA (Ldev/fediim/anysdui/validation/DimenSpec;Landroidx/compose/runtime/Composer;I)F
+	public final fun evaluateChecks (Ldev/fediim/anysdui/validation/ComponentNode;)Ljava/util/List;
+	public final fun evaluateModelStates (Ldev/fediim/anysdui/validation/ComponentNode;)Ljava/util/Set;
+	public final fun getPathPrefix ()Ljava/lang/String;
+	public fun getRegexBudget ()Ldev/fediim/anysdui/validation/RegexStepBudget;
+	public final fun getState ()Ldev/fediim/anysdui/runtime/SurfaceState;
+	public final fun getTheme ()Ldev/fediim/anysdui/validation/ThemeSpec;
+	public final fun interactionSource (Ldev/fediim/anysdui/validation/ComponentNode;)Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public final fun isNodeChecked (Ldev/fediim/anysdui/validation/ComponentNode;)Z
+	public final fun isNodeEnabled (Ldev/fediim/anysdui/validation/ComponentNode;)Z
+	public final fun isNodeError (Ldev/fediim/anysdui/validation/ComponentNode;)Z
+	public final fun isNodeExpanded (Ldev/fediim/anysdui/validation/ComponentNode;)Z
+	public final fun isNodeLoading (Ldev/fediim/anysdui/validation/ComponentNode;)Z
+	public final fun isNodeReadOnly (Ldev/fediim/anysdui/validation/ComponentNode;)Z
+	public final fun isNodeSelected (Ldev/fediim/anysdui/validation/ComponentNode;)Z
+	public final fun isResolved (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Z
+	public final fun modifier (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+	public final fun modifier (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/util/List;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+	public final fun nodeErrorMessage (Ldev/fediim/anysdui/validation/ComponentNode;)Ljava/lang/String;
+	public final fun number (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Ljava/lang/Double;
+	public fun refusesText (Ljava/lang/String;)Z
+	public fun requiringAgentAnswers (Lkotlin/jvm/functions/Function0;)Z
+	public final fun resolveEffectiveNode (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/util/Set;)Ldev/fediim/anysdui/validation/ComponentNode;
+	public static synthetic fun resolveEffectiveNode$default (Ldev/fediim/anysdui/runtime/RenderScope;Ldev/fediim/anysdui/validation/ComponentNode;Ljava/util/Set;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ComponentNode;
+	public final fun resolveScopedPath (Ljava/lang/String;)Ljava/lang/String;
+	public fun resolveValue (Lkotlinx/serialization/json/JsonElement;)Lkotlinx/serialization/json/JsonElement;
+	public final fun resourceToken (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Ljava/lang/String;
+	public final fun sendEvent (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public final fun shape (Ldev/fediim/anysdui/validation/ShapeSpec;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;
+	public final fun string (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Ljava/lang/String;
+	public final fun textStyle (Ldev/fediim/anysdui/validation/TextStyleSpec;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
+	public final fun withIndex (ILjava/lang/String;)Ldev/fediim/anysdui/runtime/RenderScope;
+	public static synthetic fun withIndex$default (Ldev/fediim/anysdui/runtime/RenderScope;ILjava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/runtime/RenderScope;
+	public final fun writeScoped (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)Z
+}
+
+public final class dev/fediim/anysdui/runtime/RenderScopeKt {
+	public static final fun getLocalBoxScope ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalColumnScope ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalComponentId ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalRenderScope ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalRowScope ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public abstract interface class dev/fediim/anysdui/runtime/ResourceResolver {
+	public abstract fun resolveColor-XeAY9LY (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)J
+	public fun resolveDimen-ccRj1GA (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)F
+	public fun resolveElevation-ccRj1GA (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)F
+	public abstract fun resolveIcon (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/vector/ImageVector;
+	public fun resolveShape (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;
+	public abstract fun resolveTypography (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
+}
+
+public final class dev/fediim/anysdui/runtime/ResourceResolver$DefaultImpls {
+	public static fun resolveDimen-ccRj1GA (Ldev/fediim/anysdui/runtime/ResourceResolver;Ljava/lang/String;Landroidx/compose/runtime/Composer;I)F
+	public static fun resolveElevation-ccRj1GA (Ldev/fediim/anysdui/runtime/ResourceResolver;Ljava/lang/String;Landroidx/compose/runtime/Composer;I)F
+	public static fun resolveShape (Ldev/fediim/anysdui/runtime/ResourceResolver;Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;
+}
+
+public final class dev/fediim/anysdui/runtime/SduiSurfaceKt {
+	public static final fun SduiSurface (Ldev/fediim/anysdui/runtime/SurfaceHost;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SduiSurface (Ldev/fediim/anysdui/runtime/SurfaceHost;Ljava/lang/String;Ldev/fediim/anysdui/runtime/CatalogRenderer;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SduiSurface (Ldev/fediim/anysdui/runtime/SurfaceHost;Ljava/util/List;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SduiSurface (Ldev/fediim/anysdui/runtime/SurfaceState;Ldev/fediim/anysdui/runtime/CatalogRenderer;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SduiSurface (Ldev/fediim/anysdui/runtime/SurfaceState;Ljava/util/List;Landroidx/compose/runtime/Composer;I)V
+	public static final fun SduiSurfaceWithRegistrations (Ldev/fediim/anysdui/runtime/SurfaceHost;Ljava/util/List;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SduiSurfaceWithStateRegistrations (Ldev/fediim/anysdui/runtime/SurfaceState;Ljava/util/List;Landroidx/compose/runtime/Composer;I)V
+	public static final fun getLocalUrlHandOffTimeSource ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public abstract interface class dev/fediim/anysdui/runtime/SduiTransport {
+	public abstract fun getIncoming ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun send (Ldev/fediim/anysdui/protocol/A2uiMessage;)V
+}
+
+public final class dev/fediim/anysdui/runtime/SurfaceHost : dev/fediim/anysdui/validation/FunctionHost {
+	public static final field $stable I
+	public static final field CALL_LIMIT_EXCEEDED Ljava/lang/String;
+	public static final field CANCELLED Ljava/lang/String;
+	public static final field Companion Ldev/fediim/anysdui/runtime/SurfaceHost$Companion;
+	public static final field DEFAULT_AGENT_CALL_TIMEOUT_MS J
+	public static final field DEFAULT_MAX_THEME_CHARS I
+	public static final field DISPOSED Ljava/lang/String;
+	public static final field DUPLICATE Ljava/lang/String;
+	public static final field MAX_NESTING_DEPTH I
+	public static final field MAX_PENDING_AGENT_CALLS_PER_SURFACE I
+	public static final field MAX_RENDERED_COMPONENTS I
+	public static final field NO_LISTENER Ljava/lang/String;
+	public static final field SURFACE_DELETED Ljava/lang/String;
+	public static final field SURFACE_LIMIT_EXCEEDED Ljava/lang/String;
+	public static final field SURFACE_NOT_FOUND Ljava/lang/String;
+	public static final field TIMEOUT Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/validation/SduiValidator;Ldev/fediim/anysdui/validation/ValidationMode;Ldev/fediim/anysdui/validation/FunctionRegistry;Lkotlinx/coroutines/CoroutineScope;Ljava/util/List;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ILdev/fediim/anysdui/validation/ThemeSpec;Ldev/fediim/anysdui/validation/ThemePolicy;Ljava/util/List;Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ldev/fediim/anysdui/runtime/MotionPolicy;Z)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/validation/SduiValidator;Ldev/fediim/anysdui/validation/ValidationMode;Ldev/fediim/anysdui/validation/FunctionRegistry;Lkotlinx/coroutines/CoroutineScope;Ljava/util/List;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ILdev/fediim/anysdui/validation/ThemeSpec;Ldev/fediim/anysdui/validation/ThemePolicy;Ljava/util/List;Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ldev/fediim/anysdui/runtime/MotionPolicy;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/validation/ValidationMode;Ldev/fediim/anysdui/validation/FunctionRegistry;Lkotlinx/coroutines/CoroutineScope;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ILdev/fediim/anysdui/validation/ThemeSpec;Ldev/fediim/anysdui/validation/ThemePolicy;Ljava/util/List;Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ldev/fediim/anysdui/runtime/MotionPolicy;Z)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/validation/ValidationMode;Ldev/fediim/anysdui/validation/FunctionRegistry;Lkotlinx/coroutines/CoroutineScope;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ILdev/fediim/anysdui/validation/ThemeSpec;Ldev/fediim/anysdui/validation/ThemePolicy;Ljava/util/List;Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ldev/fediim/anysdui/runtime/MotionPolicy;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun addCatalog (Ldev/fediim/anysdui/validation/CatalogRegistration;)Ldev/fediim/anysdui/protocol/A2uiError$Surface;
+	public final fun addCatalog (Ldev/fediim/anysdui/validation/CatalogValidator;)Ldev/fediim/anysdui/protocol/A2uiError$Surface;
+	public final fun apply (Ldev/fediim/anysdui/protocol/A2uiMessage;)V
+	public final fun apply (Ldev/fediim/anysdui/protocol/A2uiMessage;Ldev/fediim/anysdui/validation/ValidationConfig;)V
+	public fun applyAgentMode (Ljava/lang/String;Ldev/fediim/anysdui/validation/ThemeMode;)Ldev/fediim/anysdui/validation/AgentThemeResult;
+	public fun applyAgentTheme (Ljava/lang/String;Ldev/fediim/anysdui/validation/ThemeSpec;)Ldev/fediim/anysdui/validation/AgentThemeResult;
+	public final fun beginTurn ()V
+	public final fun callAgentFunction (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;JLjava/lang/String;)Lkotlinx/coroutines/Deferred;
+	public static synthetic fun callAgentFunction$default (Ldev/fediim/anysdui/runtime/SurfaceHost;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;JLjava/lang/String;ILjava/lang/Object;)Lkotlinx/coroutines/Deferred;
+	public final fun endTurn ()V
+	public final fun getActionInterceptors ()Ljava/util/List;
+	public final fun getAllowCustomShaderSource ()Z
+	public final fun getAllowFallbackToFirstComponentAsRoot ()Z
+	public final fun getCoroutineScope ()Lkotlinx/coroutines/CoroutineScope;
+	public final fun getEmittedErrors ()Ljava/util/List;
+	public final fun getFunctionRegistry ()Ldev/fediim/anysdui/validation/FunctionRegistry;
+	public final fun getHostTheme ()Ldev/fediim/anysdui/validation/ThemeSpec;
+	public final fun getLimits ()Ldev/fediim/anysdui/runtime/SurfaceHostLimits;
+	public fun getMaxThemeChars ()I
+	public fun getModel3dController (Ljava/lang/String;)Ldev/fediim/anysdui/validation/Model3dCameraController;
+	public final fun getModelSourcePolicy ()Ldev/fediim/anysdui/runtime/ModelSourcePolicy;
+	public final fun getMotionPolicy ()Ldev/fediim/anysdui/runtime/MotionPolicy;
+	public final fun getRegisteredRenderer ()Ldev/fediim/anysdui/runtime/CatalogRenderer;
+	public final fun getRegistrations ()Ljava/util/List;
+	public final fun getSurface (Ljava/lang/String;)Ldev/fediim/anysdui/runtime/SurfaceState;
+	public static synthetic fun getSurface$default (Ldev/fediim/anysdui/runtime/SurfaceHost;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/runtime/SurfaceState;
+	public final fun getSurfaces ()Ljava/util/Map;
+	public fun getThemePolicy ()Ldev/fediim/anysdui/validation/ThemePolicy;
+	public final fun getTransport ()Ldev/fediim/anysdui/runtime/SduiTransport;
+	public final fun getValidationMode ()Ldev/fediim/anysdui/validation/ValidationMode;
+	public final fun getValidator ()Ldev/fediim/anysdui/validation/SduiValidator;
+	public fun offerUrlHandOff (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun registerModel3dController (Ljava/lang/String;Ldev/fediim/anysdui/validation/Model3dCameraController;)Lkotlin/jvm/functions/Function0;
+}
+
+public final class dev/fediim/anysdui/runtime/SurfaceHost$Companion {
+}
+
+public final class dev/fediim/anysdui/runtime/SurfaceHostLimits {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/runtime/SurfaceHostLimits$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Integer;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)Ldev/fediim/anysdui/runtime/SurfaceHostLimits;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Object;)Ldev/fediim/anysdui/runtime/SurfaceHostLimits;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxComponentsPerSurface ()Ljava/lang/Integer;
+	public final fun getMaxDataModelBytes ()Ljava/lang/Integer;
+	public final fun getMaxRepaintsPerSecond ()Ljava/lang/Integer;
+	public final fun getMaxSurfaces ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/runtime/SurfaceHostLimits$Companion {
+	public final fun getA2A ()Ldev/fediim/anysdui/runtime/SurfaceHostLimits;
+	public final fun getDEFAULT ()Ldev/fediim/anysdui/runtime/SurfaceHostLimits;
+}
+
+public final class dev/fediim/anysdui/runtime/SurfaceState {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/runtime/SurfaceHost;I)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/runtime/SurfaceHost;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun apply (Ldev/fediim/anysdui/protocol/A2uiMessage;)V
+	public final fun componentMetadata (Ljava/lang/String;)Ldev/fediim/anysdui/protocol/A2uiMetadata;
+	public final fun getAllowFallbackToFirstComponentAsRoot ()Z
+	public final fun getCatalogId ()Ljava/lang/String;
+	public final fun getComponents ()Ljava/util/Map;
+	public final fun getDataModel ()Ldev/fediim/anysdui/runtime/DataModel;
+	public final fun getExtensions ()Ljava/util/Map;
+	public final fun getHost ()Ldev/fediim/anysdui/runtime/SurfaceHost;
+	public final fun getMetadata ()Ldev/fediim/anysdui/protocol/A2uiMetadata;
+	public final fun getModeOverride ()Ldev/fediim/anysdui/validation/ThemeMode;
+	public final fun getRootComponentId ()Ljava/lang/String;
+	public final fun getSendDataModel ()Z
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public final fun getTheme ()Ldev/fediim/anysdui/validation/ThemeSpec;
+	public final fun getTransport ()Ldev/fediim/anysdui/runtime/SduiTransport;
+	public final fun interactionSourceFor (Ljava/lang/String;)Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public final fun removeComponentExtension (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun removeExtension (Ljava/lang/String;)V
+	public final fun resolvePointer (Ljava/lang/String;)Lkotlinx/serialization/json/JsonElement;
+	public final fun setComponentExtension (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)V
+	public final fun setComponentMetadata (Ljava/lang/String;Ldev/fediim/anysdui/protocol/A2uiMetadata;)V
+	public final fun setExtension (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)V
+	public final fun setMetadata (Ldev/fediim/anysdui/protocol/A2uiMetadata;)V
+	public final fun updateMode (Ldev/fediim/anysdui/validation/ThemeMode;)V
+	public final fun updateTheme (Ldev/fediim/anysdui/validation/ThemeSpec;)V
+}
+
+public final class dev/fediim/anysdui/runtime/SurfaceStateKt {
+	public static final fun onMetadataChanged (Ldev/fediim/anysdui/runtime/SurfaceState;Lkotlin/jvm/functions/Function2;)Ljava/lang/AutoCloseable;
+}
+
+public final class dev/fediim/anysdui/runtime/ThemeScopeKt {
+	public static final fun WithTheme (Ldev/fediim/anysdui/runtime/RenderScope;Ldev/fediim/anysdui/validation/ThemeSpec;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class dev/fediim/anysdui/runtime/ThemeSpecResolveKt {
+	public static final fun getLocalThemeMode ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalThemeSpec ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun resolveColor (Ldev/fediim/anysdui/validation/ThemeSpec;Ljava/lang/String;Z)Landroidx/compose/ui/graphics/Color;
+	public static final fun resolveDimen (Ldev/fediim/anysdui/validation/ThemeSpec;Ljava/lang/String;)Landroidx/compose/ui/unit/Dp;
+	public static final fun resolveElevation (Ldev/fediim/anysdui/validation/ThemeSpec;Ljava/lang/String;)Landroidx/compose/ui/unit/Dp;
+	public static final fun resolveShape (Ldev/fediim/anysdui/validation/ThemeSpec;Ljava/lang/String;)Landroidx/compose/ui/graphics/Shape;
+	public static final fun resolveThemeColorOrNull (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Color;
+	public static final fun resolveTypography (Ldev/fediim/anysdui/validation/ThemeSpec;Ljava/lang/String;)Landroidx/compose/ui/text/TextStyle;
+}
+
+public final class dev/fediim/anysdui/runtime/TwoWayBindingKt {
+	public static final fun bindValue (Ldev/fediim/anysdui/runtime/RenderScope;Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;Ldev/fediim/anysdui/runtime/TwoWayCodec;Landroidx/compose/runtime/Composer;I)Ldev/fediim/anysdui/runtime/ValueBinding;
+	public static final fun bindValue (Ldev/fediim/anysdui/runtime/RenderScope;Lkotlinx/serialization/json/JsonElement;Ldev/fediim/anysdui/runtime/TwoWayCodec;Landroidx/compose/runtime/Composer;I)Ldev/fediim/anysdui/runtime/ValueBinding;
+}
+
+public final class dev/fediim/anysdui/runtime/TwoWayCodec {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/runtime/TwoWayCodec$Companion;
+	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public final fun getDecode ()Lkotlin/jvm/functions/Function1;
+	public final fun getEncode ()Lkotlin/jvm/functions/Function1;
+}
+
+public final class dev/fediim/anysdui/runtime/TwoWayCodec$Companion {
+	public final fun getBool ()Ldev/fediim/anysdui/runtime/TwoWayCodec;
+	public final fun getNumber ()Ldev/fediim/anysdui/runtime/TwoWayCodec;
+	public final fun getStringList ()Ldev/fediim/anysdui/runtime/TwoWayCodec;
+	public final fun getText ()Ldev/fediim/anysdui/runtime/TwoWayCodec;
+}
+
+public final class dev/fediim/anysdui/runtime/ValueBinding {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)V
+	public final fun getUpdate ()Lkotlin/jvm/functions/Function1;
+	public final fun getValue ()Ljava/lang/Object;
+}
+
+public abstract interface class dev/fediim/anysdui/runtime/codefirst/CatalogComponent {
+	public abstract fun Render (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;Landroidx/compose/runtime/Composer;I)V
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun getSchema ()Lkotlinx/serialization/json/JsonObject;
+	public abstract fun isReady (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;)Z
+}
+
+public final class dev/fediim/anysdui/runtime/codefirst/CatalogComponentKt {
+	public static final fun componentsRenderedBy (Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ldev/fediim/anysdui/runtime/CatalogRenderer;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/runtime/codefirst/CodeFirstCatalog : dev/fediim/anysdui/runtime/CatalogRenderer {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun Render (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;Landroidx/compose/runtime/Composer;I)V
+	public fun canRender (Ljava/lang/String;)Z
+	public fun getCatalogId ()Ljava/lang/String;
+	public final fun getDocument ()Lkotlinx/serialization/json/JsonObject;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+	public fun getSupportedComponentNames ()Ljava/util/Set;
+	public fun isReady (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;)Z
+	public final fun registration ()Ldev/fediim/anysdui/validation/CatalogRegistration;
+}
+
+public final class dev/fediim/anysdui/runtime/codefirst/CodeFirstComponent : dev/fediim/anysdui/runtime/codefirst/CatalogComponent {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function4;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function4;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun Render (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;Landroidx/compose/runtime/Composer;I)V
+	public fun getName ()Ljava/lang/String;
+	public fun getSchema ()Lkotlinx/serialization/json/JsonObject;
+	public fun isReady (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;)Z
+}
+
+public final class dev/fediim/anysdui/runtime/codefirst/ComponentProperty {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public final fun getSchema ()Lkotlinx/serialization/json/JsonObject;
+}
+
+public final class dev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion {
+	public final fun action (Ljava/lang/String;Ljava/lang/String;Z)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public static synthetic fun action$default (Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public final fun childList (Ljava/lang/String;Ljava/lang/String;Z)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public static synthetic fun childList$default (Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public final fun custom (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Z)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public static synthetic fun custom$default (Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ZILjava/lang/Object;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public final fun dynamicString (Ljava/lang/String;Ljava/lang/String;Z)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public static synthetic fun dynamicString$default (Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public final fun enum (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Z)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public static synthetic fun enum$default (Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZILjava/lang/Object;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public final fun string (Ljava/lang/String;Ljava/lang/String;Z)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public static synthetic fun string$default (Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+}
+
+public abstract interface class dev/fediim/anysdui/runtime/search/CatalogComponentSearch {
+	public abstract fun search (Ljava/lang/String;Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun search$default (Ldev/fediim/anysdui/runtime/search/CatalogComponentSearch;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/runtime/search/CatalogComponentSearch$DefaultImpls {
+	public static synthetic fun search$default (Ldev/fediim/anysdui/runtime/search/CatalogComponentSearch;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/runtime/search/EmbeddingComponentSearch {
+	public static final field $stable I
+	public fun <init> (Ljava/util/Map;)V
+	public final fun search ([FLjava/lang/String;I)Ljava/util/List;
+	public static synthetic fun search$default (Ldev/fediim/anysdui/runtime/search/EmbeddingComponentSearch;[FLjava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/runtime/search/LexicalComponentSearch : dev/fediim/anysdui/runtime/search/CatalogComponentSearch {
+	public static final field $stable I
+	public static final field Companion Ldev/fediim/anysdui/runtime/search/LexicalComponentSearch$Companion;
+	public static final field MAX_QUERY_CHARS I
+	public fun <init> (Ljava/util/List;)V
+	public fun search (Ljava/lang/String;Ljava/lang/String;I)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/runtime/search/LexicalComponentSearch$Companion {
+	public final fun componentText (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Ljava/lang/String;
+}
+

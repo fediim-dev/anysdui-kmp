@@ -1,0 +1,150 @@
+public final class dev/fediim/anysdui/annotations/ResType : java/lang/Enum {
+	public static final field COLOR Ldev/fediim/anysdui/annotations/ResType;
+	public static final field ICON Ldev/fediim/anysdui/annotations/ResType;
+	public static final field SHAPE Ldev/fediim/anysdui/annotations/ResType;
+	public static final field STRING Ldev/fediim/anysdui/annotations/ResType;
+	public static final field TYPOGRAPHY Ldev/fediim/anysdui/annotations/ResType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/annotations/ResType;
+	public static fun values ()[Ldev/fediim/anysdui/annotations/ResType;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiAction : java/lang/annotation/Annotation {
+	public abstract fun name ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/annotations/SduiAlignment : java/lang/Enum {
+	public static final field BottomCenter Ldev/fediim/anysdui/annotations/SduiAlignment;
+	public static final field BottomEnd Ldev/fediim/anysdui/annotations/SduiAlignment;
+	public static final field BottomStart Ldev/fediim/anysdui/annotations/SduiAlignment;
+	public static final field Center Ldev/fediim/anysdui/annotations/SduiAlignment;
+	public static final field CenterEnd Ldev/fediim/anysdui/annotations/SduiAlignment;
+	public static final field CenterStart Ldev/fediim/anysdui/annotations/SduiAlignment;
+	public static final field TopCenter Ldev/fediim/anysdui/annotations/SduiAlignment;
+	public static final field TopEnd Ldev/fediim/anysdui/annotations/SduiAlignment;
+	public static final field TopStart Ldev/fediim/anysdui/annotations/SduiAlignment;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/annotations/SduiAlignment;
+	public static fun values ()[Ldev/fediim/anysdui/annotations/SduiAlignment;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiCatalog : java/lang/annotation/Annotation {
+	public abstract fun catalogId ()Ljava/lang/String;
+	public abstract fun description ()Ljava/lang/String;
+	public abstract fun instructions ()Ljava/lang/String;
+	public abstract fun title ()Ljava/lang/String;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiCheckable : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiChild : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiChildren : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiComponent : java/lang/annotation/Annotation {
+	public abstract fun name ()Ljava/lang/String;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiDefault : java/lang/annotation/Annotation {
+	public abstract fun expression ()Ljava/lang/String;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiExample : java/lang/annotation/Annotation {
+	public abstract fun json ()Ljava/lang/String;
+	public abstract fun name ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/annotations/SduiHorizontalAlignment : java/lang/Enum {
+	public static final field CenterHorizontally Ldev/fediim/anysdui/annotations/SduiHorizontalAlignment;
+	public static final field End Ldev/fediim/anysdui/annotations/SduiHorizontalAlignment;
+	public static final field Start Ldev/fediim/anysdui/annotations/SduiHorizontalAlignment;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/annotations/SduiHorizontalAlignment;
+	public static fun values ()[Ldev/fediim/anysdui/annotations/SduiHorizontalAlignment;
+}
+
+public final class dev/fediim/anysdui/annotations/SduiHorizontalArrangement : java/lang/Enum {
+	public static final field Center Ldev/fediim/anysdui/annotations/SduiHorizontalArrangement;
+	public static final field End Ldev/fediim/anysdui/annotations/SduiHorizontalArrangement;
+	public static final field SpaceAround Ldev/fediim/anysdui/annotations/SduiHorizontalArrangement;
+	public static final field SpaceBetween Ldev/fediim/anysdui/annotations/SduiHorizontalArrangement;
+	public static final field SpaceEvenly Ldev/fediim/anysdui/annotations/SduiHorizontalArrangement;
+	public static final field Start Ldev/fediim/anysdui/annotations/SduiHorizontalArrangement;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/annotations/SduiHorizontalArrangement;
+	public static fun values ()[Ldev/fediim/anysdui/annotations/SduiHorizontalArrangement;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiIgnore : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiPreferred : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiReadyWhenResolved : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiRes : java/lang/annotation/Annotation {
+	public abstract fun type ()Ldev/fediim/anysdui/annotations/ResType;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiSchema : java/lang/annotation/Annotation {
+	public abstract fun json ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/annotations/SduiTextAlign : java/lang/Enum {
+	public static final field Center Ldev/fediim/anysdui/annotations/SduiTextAlign;
+	public static final field End Ldev/fediim/anysdui/annotations/SduiTextAlign;
+	public static final field Justify Ldev/fediim/anysdui/annotations/SduiTextAlign;
+	public static final field Left Ldev/fediim/anysdui/annotations/SduiTextAlign;
+	public static final field Right Ldev/fediim/anysdui/annotations/SduiTextAlign;
+	public static final field Start Ldev/fediim/anysdui/annotations/SduiTextAlign;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/annotations/SduiTextAlign;
+	public static fun values ()[Ldev/fediim/anysdui/annotations/SduiTextAlign;
+}
+
+public final class dev/fediim/anysdui/annotations/SduiTextOverflow : java/lang/Enum {
+	public static final field Clip Ldev/fediim/anysdui/annotations/SduiTextOverflow;
+	public static final field Ellipsis Ldev/fediim/anysdui/annotations/SduiTextOverflow;
+	public static final field Visible Ldev/fediim/anysdui/annotations/SduiTextOverflow;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/annotations/SduiTextOverflow;
+	public static fun values ()[Ldev/fediim/anysdui/annotations/SduiTextOverflow;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiTheme : java/lang/annotation/Annotation {
+	public abstract fun type ()Ldev/fediim/anysdui/annotations/ResType;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiUsage : java/lang/annotation/Annotation {
+	public abstract fun text ()Ljava/lang/String;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiUserGesture : java/lang/annotation/Annotation {
+}
+
+public final class dev/fediim/anysdui/annotations/SduiVerticalAlignment : java/lang/Enum {
+	public static final field Bottom Ldev/fediim/anysdui/annotations/SduiVerticalAlignment;
+	public static final field CenterVertically Ldev/fediim/anysdui/annotations/SduiVerticalAlignment;
+	public static final field Top Ldev/fediim/anysdui/annotations/SduiVerticalAlignment;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/annotations/SduiVerticalAlignment;
+	public static fun values ()[Ldev/fediim/anysdui/annotations/SduiVerticalAlignment;
+}
+
+public final class dev/fediim/anysdui/annotations/SduiVerticalArrangement : java/lang/Enum {
+	public static final field Bottom Ldev/fediim/anysdui/annotations/SduiVerticalArrangement;
+	public static final field Center Ldev/fediim/anysdui/annotations/SduiVerticalArrangement;
+	public static final field SpaceAround Ldev/fediim/anysdui/annotations/SduiVerticalArrangement;
+	public static final field SpaceBetween Ldev/fediim/anysdui/annotations/SduiVerticalArrangement;
+	public static final field SpaceEvenly Ldev/fediim/anysdui/annotations/SduiVerticalArrangement;
+	public static final field Top Ldev/fediim/anysdui/annotations/SduiVerticalArrangement;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/annotations/SduiVerticalArrangement;
+	public static fun values ()[Ldev/fediim/anysdui/annotations/SduiVerticalArrangement;
+}
+

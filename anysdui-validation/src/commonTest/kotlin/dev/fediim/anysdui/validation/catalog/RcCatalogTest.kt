@@ -776,4 +776,27 @@ class RcCatalogTest {
             )
         }
     }
+
+    /** #1948 (upstream #4558): only the four `@` envelope mixin keys may name a property. */
+    @Test
+    fun onlyTheEnvelopeMixinKeysMayStartAPropertyNameWithAt() {
+        val loaded =
+            RcCatalog.fromJson(
+                json(
+                    """
+                {"catalogId": "c", "components": {"Card": {"type": "object", "properties": {
+                 "@catalogId": {"type": "string"}, "@metadata": {"type": "object"},
+                 "@accessibility": {"type": "object"}, "@checks": {"type": "array"}}}}}
+                """
+                ),
+                protocolVersion = "v1.0",
+            )
+        assertEquals(setOf("Card"), loaded.components.keys)
+        assertTrue(
+            "@custom" in
+                refusal(
+                    """{"catalogId": "c", "components": {"Card": {"type": "object", "properties": {"@custom": {"type": "string"}}}}}"""
+                )
+        )
+    }
 }

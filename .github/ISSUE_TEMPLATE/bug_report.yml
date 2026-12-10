@@ -13,7 +13,7 @@ body:
     attributes:
       label: AnySDUI Version
       description: Which version of AnySDUI are you using?
-      placeholder: "e.g., 1.0.0-alpha04"
+      placeholder: "e.g., 1.0.0-alpha05"
     validations:
       required: true
   - type: dropdown
@@ -40,7 +40,7 @@ body:
         - anysdui-compose-xr
         - anysdui-compose-testing
         - anysdui-compose-mcp
-        - anysdui-theme-import / sample-designsystem
+        - anysdui-theme-import
         - anysdui-bom / Gradle Setup
     validations:
       required: true

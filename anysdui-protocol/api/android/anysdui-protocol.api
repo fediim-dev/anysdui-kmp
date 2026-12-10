@@ -1,0 +1,1218 @@
+public final class dev/fediim/anysdui/protocol/A2uiDecodeException : kotlinx/serialization/SerializationException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getDetailCode ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+}
+
+public abstract interface class dev/fediim/anysdui/protocol/A2uiError : dev/fediim/anysdui/protocol/A2uiMessage {
+	public static final field CATALOG_ERROR Ljava/lang/String;
+	public static final field CATALOG_NOT_FOUND Ljava/lang/String;
+	public static final field CATALOG_UNRESOLVED Ljava/lang/String;
+	public static final field CIRCULAR_REFERENCE Ljava/lang/String;
+	public static final field CYCLIC_REFERENCE Ljava/lang/String;
+	public static final field Companion Ldev/fediim/anysdui/protocol/A2uiError$Companion;
+	public static final field DANGLING_REFERENCE Ljava/lang/String;
+	public static final field DATA_ERROR Ljava/lang/String;
+	public static final field DATA_WRITE_REJECTED Ljava/lang/String;
+	public static final field DUPLICATE_COMPONENT_ID Ljava/lang/String;
+	public static final field EXECUTION_ERROR Ljava/lang/String;
+	public static final field EXPRESSION_ERROR Ljava/lang/String;
+	public static final field INTEGRITY_ERROR Ljava/lang/String;
+	public static final field INVALID_ACTION Ljava/lang/String;
+	public static final field INVALID_FUNCTION_CALL Ljava/lang/String;
+	public static final field INVALID_VALUE Ljava/lang/String;
+	public static final field MISSING_FIELD Ljava/lang/String;
+	public static final field ORPHANED_COMPONENT Ljava/lang/String;
+	public static final field RECURSION_LIMIT Ljava/lang/String;
+	public static final field RECURSION_LIMIT_EXCEEDED Ljava/lang/String;
+	public static final field SELF_REFERENCE Ljava/lang/String;
+	public static final field SURFACE_NOT_FOUND Ljava/lang/String;
+	public static final field TYPE_MISMATCH Ljava/lang/String;
+	public static final field UNALLOWED_CHILD Ljava/lang/String;
+	public static final field UNALLOWED_PARENT Ljava/lang/String;
+	public static final field UNKNOWN_COMPONENT_TYPE Ljava/lang/String;
+	public static final field VALIDATION_FAILED Ljava/lang/String;
+	public abstract fun getCode ()Ljava/lang/String;
+	public abstract fun getMessage ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/A2uiError$Companion {
+	public static final field CATALOG_ERROR Ljava/lang/String;
+	public static final field CATALOG_NOT_FOUND Ljava/lang/String;
+	public static final field CATALOG_UNRESOLVED Ljava/lang/String;
+	public static final field CIRCULAR_REFERENCE Ljava/lang/String;
+	public static final field CYCLIC_REFERENCE Ljava/lang/String;
+	public static final field DANGLING_REFERENCE Ljava/lang/String;
+	public static final field DATA_ERROR Ljava/lang/String;
+	public static final field DATA_WRITE_REJECTED Ljava/lang/String;
+	public static final field DUPLICATE_COMPONENT_ID Ljava/lang/String;
+	public static final field EXECUTION_ERROR Ljava/lang/String;
+	public static final field EXPRESSION_ERROR Ljava/lang/String;
+	public static final field INTEGRITY_ERROR Ljava/lang/String;
+	public static final field INVALID_ACTION Ljava/lang/String;
+	public static final field INVALID_FUNCTION_CALL Ljava/lang/String;
+	public static final field INVALID_VALUE Ljava/lang/String;
+	public static final field MISSING_FIELD Ljava/lang/String;
+	public static final field ORPHANED_COMPONENT Ljava/lang/String;
+	public static final field RECURSION_LIMIT Ljava/lang/String;
+	public static final field RECURSION_LIMIT_EXCEEDED Ljava/lang/String;
+	public static final field SELF_REFERENCE Ljava/lang/String;
+	public static final field SURFACE_NOT_FOUND Ljava/lang/String;
+	public static final field TYPE_MISMATCH Ljava/lang/String;
+	public static final field UNALLOWED_CHILD Ljava/lang/String;
+	public static final field UNALLOWED_PARENT Ljava/lang/String;
+	public static final field UNKNOWN_COMPONENT_TYPE Ljava/lang/String;
+	public static final field VALIDATION_FAILED Ljava/lang/String;
+	public final fun getVALIDATION_CODES ()Ljava/util/Set;
+}
+
+public final class dev/fediim/anysdui/protocol/A2uiError$FunctionCall : dev/fediim/anysdui/protocol/A2uiError {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/A2uiError$FunctionCall;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/A2uiError$FunctionCall;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/A2uiError$FunctionCall;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCode ()Ljava/lang/String;
+	public final fun getFunctionCallId ()Ljava/lang/String;
+	public fun getMessage ()Ljava/lang/String;
+	public fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/A2uiError$Surface : dev/fediim/anysdui/protocol/A2uiError {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/A2uiError$Surface;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/A2uiError$Surface;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/A2uiError$Surface;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCode ()Ljava/lang/String;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/A2uiError$Validation : dev/fediim/anysdui/protocol/A2uiError {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/A2uiError$Validation;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/A2uiError$Validation;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/A2uiError$Validation;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCode ()Ljava/lang/String;
+	public final fun getDetailCode ()Ljava/lang/String;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/A2uiJsonKt {
+	public static final field A2UI_MEDIA_TYPE Ljava/lang/String;
+	public static final fun getA2uiJson ()Lkotlinx/serialization/json/Json;
+	public static final fun getA2uiPrettyJson ()Lkotlinx/serialization/json/Json;
+}
+
+public abstract interface class dev/fediim/anysdui/protocol/A2uiMessage {
+	public static final field Companion Ldev/fediim/anysdui/protocol/A2uiMessage$Companion;
+	public abstract fun getVersion ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/A2uiMessage$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/A2uiMessageSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/A2uiMessageSerializer;
+	public static final field KEY_ACTION Ljava/lang/String;
+	public static final field KEY_AGENT_FUNCTION_RESPONSE Ljava/lang/String;
+	public static final field KEY_ARGS Ljava/lang/String;
+	public static final field KEY_BINDING_PATH Ljava/lang/String;
+	public static final field KEY_CALL Ljava/lang/String;
+	public static final field KEY_CALL_AGENT_FUNCTION Ljava/lang/String;
+	public static final field KEY_CALL_FUNCTION Ljava/lang/String;
+	public static final field KEY_CALL_RENDERER_FUNCTION Ljava/lang/String;
+	public static final field KEY_CATALOG_ID Ljava/lang/String;
+	public static final field KEY_CREATE_SURFACE Ljava/lang/String;
+	public static final field KEY_DELETE_SURFACE Ljava/lang/String;
+	public static final field KEY_ERROR Ljava/lang/String;
+	public static final field KEY_FUNCTION_CALL_ID Ljava/lang/String;
+	public static final field KEY_RENDERER_FUNCTION_RESPONSE Ljava/lang/String;
+	public static final field KEY_SURFACE_ID Ljava/lang/String;
+	public static final field KEY_UPDATE_COMPONENTS Ljava/lang/String;
+	public static final field KEY_UPDATE_DATA_MODEL Ljava/lang/String;
+	public static final field KEY_VALUE Ljava/lang/String;
+	public static final field KEY_VERSION Ljava/lang/String;
+	public static final field VALUE_VERSION Ljava/lang/String;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/A2uiMessage;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/A2uiMessage;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class dev/fediim/anysdui/protocol/A2uiMetadata {
+	public static final field Companion Ldev/fediim/anysdui/protocol/A2uiMetadata$Companion;
+	public fun <init> ()V
+	public fun <init> (Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/protocol/A2uiMetadata;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/A2uiMetadata;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/A2uiMetadata;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExtensions ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/A2uiMetadata$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/A2uiMetadata$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/A2uiMetadata;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/A2uiMetadata;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/A2uiMetadata$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/Action : dev/fediim/anysdui/protocol/A2uiMessage {
+	public static final field Companion Ldev/fediim/anysdui/protocol/Action$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ldev/fediim/anysdui/protocol/A2uiMetadata;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ldev/fediim/anysdui/protocol/A2uiMetadata;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ldev/fediim/anysdui/protocol/A2uiMetadata;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ldev/fediim/anysdui/protocol/A2uiMetadata;)Ldev/fediim/anysdui/protocol/Action;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/Action;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ldev/fediim/anysdui/protocol/A2uiMetadata;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/Action;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContext ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getMetadata ()Ldev/fediim/anysdui/protocol/A2uiMetadata;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSourceComponentId ()Ljava/lang/String;
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public final fun getTimestamp ()Ljava/lang/String;
+	public final fun getUserMessage ()Ljava/lang/String;
+	public fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/Action$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/Action$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/Action;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/Action;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/Action$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/AgentFunctionResponse : dev/fediim/anysdui/protocol/A2uiMessage {
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionResult;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/protocol/FunctionResult;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionResult;)Ldev/fediim/anysdui/protocol/AgentFunctionResponse;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/AgentFunctionResponse;Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionResult;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/AgentFunctionResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFunctionCallId ()Ljava/lang/String;
+	public final fun getResult ()Ldev/fediim/anysdui/protocol/FunctionResult;
+	public fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/AnysduiPlatform : java/lang/Enum {
+	public static final field ANDROID Ldev/fediim/anysdui/protocol/AnysduiPlatform;
+	public static final field Companion Ldev/fediim/anysdui/protocol/AnysduiPlatform$Companion;
+	public static final field DESKTOP Ldev/fediim/anysdui/protocol/AnysduiPlatform;
+	public static final field IOS Ldev/fediim/anysdui/protocol/AnysduiPlatform;
+	public static final field KEY Ljava/lang/String;
+	public static final field WEB Ldev/fediim/anysdui/protocol/AnysduiPlatform;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWireValue ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/protocol/AnysduiPlatform;
+	public static fun values ()[Ldev/fediim/anysdui/protocol/AnysduiPlatform;
+}
+
+public final class dev/fediim/anysdui/protocol/AnysduiPlatform$Companion {
+	public final fun fromJson (Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/protocol/AnysduiPlatform;
+}
+
+public abstract interface class dev/fediim/anysdui/protocol/BrushRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/BrushRef$Companion;
+	public abstract fun getColors ()Ljava/util/List;
+	public abstract fun getStops ()Ljava/util/List;
+	public abstract fun getType ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/BrushRef$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/BrushRef$LinearGradient : dev/fediim/anysdui/protocol/BrushRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/BrushRef$LinearGradient$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun component4 ()Ljava/lang/Double;
+	public final fun component5 ()Ljava/lang/Double;
+	public final fun component6 ()Ljava/lang/Double;
+	public final fun component7 ()Ljava/lang/Double;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/BrushRef$LinearGradient;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/BrushRef$LinearGradient;Ljava/util/List;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/BrushRef$LinearGradient;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAngleDegrees ()Ljava/lang/Double;
+	public fun getColors ()Ljava/util/List;
+	public final fun getEndX ()Ljava/lang/Double;
+	public final fun getEndY ()Ljava/lang/Double;
+	public final fun getStartX ()Ljava/lang/Double;
+	public final fun getStartY ()Ljava/lang/Double;
+	public fun getStops ()Ljava/util/List;
+	public fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/BrushRef$LinearGradient$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/BrushRef$LinearGradient$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/BrushRef$LinearGradient;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/BrushRef$LinearGradient;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/BrushRef$LinearGradient$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/BrushRef$RadialGradient : dev/fediim/anysdui/protocol/BrushRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/BrushRef$RadialGradient$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun component4 ()Ljava/lang/Double;
+	public final fun component5 ()Ljava/lang/Double;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/BrushRef$RadialGradient;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/BrushRef$RadialGradient;Ljava/util/List;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/BrushRef$RadialGradient;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCenterX ()Ljava/lang/Double;
+	public final fun getCenterY ()Ljava/lang/Double;
+	public fun getColors ()Ljava/util/List;
+	public final fun getRadius ()Ljava/lang/Double;
+	public fun getStops ()Ljava/util/List;
+	public fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/BrushRef$RadialGradient$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/BrushRef$RadialGradient$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/BrushRef$RadialGradient;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/BrushRef$RadialGradient;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/BrushRef$RadialGradient$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/BrushRef$Solid : dev/fediim/anysdui/protocol/BrushRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/BrushRef$Solid$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> (Ldev/fediim/anysdui/protocol/ColorRef;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/protocol/ColorRef;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/protocol/ColorRef;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ldev/fediim/anysdui/protocol/ColorRef;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/BrushRef$Solid;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/BrushRef$Solid;Ldev/fediim/anysdui/protocol/ColorRef;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/BrushRef$Solid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor ()Ldev/fediim/anysdui/protocol/ColorRef;
+	public fun getColors ()Ljava/util/List;
+	public fun getStops ()Ljava/util/List;
+	public fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/BrushRef$Solid$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/BrushRef$Solid$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/BrushRef$Solid;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/BrushRef$Solid;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/BrushRef$Solid$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/BrushRef$SweepGradient : dev/fediim/anysdui/protocol/BrushRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/BrushRef$SweepGradient$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun component4 ()Ljava/lang/Double;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/BrushRef$SweepGradient;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/BrushRef$SweepGradient;Ljava/util/List;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/BrushRef$SweepGradient;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCenterX ()Ljava/lang/Double;
+	public final fun getCenterY ()Ljava/lang/Double;
+	public fun getColors ()Ljava/util/List;
+	public fun getStops ()Ljava/util/List;
+	public fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/BrushRef$SweepGradient$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/BrushRef$SweepGradient$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/BrushRef$SweepGradient;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/BrushRef$SweepGradient;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/BrushRef$SweepGradient$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/BrushRefSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/BrushRefSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/BrushRef;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/BrushRef;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class dev/fediim/anysdui/protocol/CallAgentFunction : dev/fediim/anysdui/protocol/A2uiMessage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionInvocation;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/fediim/anysdui/protocol/FunctionInvocation;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionInvocation;)Ldev/fediim/anysdui/protocol/CallAgentFunction;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/CallAgentFunction;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionInvocation;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/CallAgentFunction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCallFunction ()Ldev/fediim/anysdui/protocol/FunctionInvocation;
+	public final fun getFunctionCallId ()Ljava/lang/String;
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/CallRendererFunction : dev/fediim/anysdui/protocol/A2uiMessage {
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionInvocation;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionInvocation;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/protocol/FunctionInvocation;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionInvocation;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/CallRendererFunction;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/CallRendererFunction;Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionInvocation;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/CallRendererFunction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCallFunction ()Ldev/fediim/anysdui/protocol/FunctionInvocation;
+	public final fun getFunctionCallId ()Ljava/lang/String;
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/ColorRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/ColorRef$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;)Ldev/fediim/anysdui/protocol/ColorRef;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/ColorRef;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/ColorRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlpha ()Ljava/lang/Double;
+	public final fun getType ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/ColorRef$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/ColorRef$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/ColorRef;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/ColorRef;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ColorRef$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class dev/fediim/anysdui/protocol/ComponentAction {
+	public static final field Companion Ldev/fediim/anysdui/protocol/ComponentAction$Companion;
+}
+
+public final class dev/fediim/anysdui/protocol/ComponentAction$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ComponentAction$Event : dev/fediim/anysdui/protocol/ComponentAction {
+	public static final field Companion Ldev/fediim/anysdui/protocol/ComponentAction$Event$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;Lkotlinx/serialization/json/JsonElement;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;Lkotlinx/serialization/json/JsonElement;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/protocol/ComponentAction$Event;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/ComponentAction$Event;Ljava/lang/String;Ljava/util/Map;Lkotlinx/serialization/json/JsonElement;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/ComponentAction$Event;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContext ()Ljava/util/Map;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getUserMessage ()Lkotlinx/serialization/json/JsonElement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/ComponentAction$Event$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/ComponentAction$Event$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/ComponentAction$Event;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/ComponentAction$Event;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ComponentAction$Event$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ComponentAction$LocalFunction : dev/fediim/anysdui/protocol/ComponentAction {
+	public static final field Companion Ldev/fediim/anysdui/protocol/ComponentAction$LocalFunction$Companion;
+	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/protocol/ComponentAction$LocalFunction;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/ComponentAction$LocalFunction;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/ComponentAction$LocalFunction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgs ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getCall ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/ComponentAction$LocalFunction$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/ComponentAction$LocalFunction$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/ComponentAction$LocalFunction;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/ComponentAction$LocalFunction;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ComponentAction$LocalFunction$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/CreateSurface : dev/fediim/anysdui/protocol/A2uiMessage {
+	public static final field ANYSDUI_THEME Ljava/lang/String;
+	public static final field ANYSDUI_XR_PANEL Ljava/lang/String;
+	public static final field Companion Ldev/fediim/anysdui/protocol/CreateSurface$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/protocol/A2uiMetadata;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/protocol/A2uiMetadata;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component6 ()Ldev/fediim/anysdui/protocol/A2uiMetadata;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/protocol/A2uiMetadata;)Ldev/fediim/anysdui/protocol/CreateSurface;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/CreateSurface;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/protocol/A2uiMetadata;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/CreateSurface;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCatalogId ()Ljava/lang/String;
+	public final fun getComponents ()Ljava/util/List;
+	public final fun getDataModel ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getMetadata ()Ldev/fediim/anysdui/protocol/A2uiMetadata;
+	public final fun getSendDataModel ()Z
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/CreateSurface$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/CreateSurface$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/CreateSurface;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/CreateSurface;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/CreateSurface$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/DeleteSurface : dev/fediim/anysdui/protocol/A2uiMessage {
+	public static final field Companion Ldev/fediim/anysdui/protocol/DeleteSurface$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/protocol/DeleteSurface;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/DeleteSurface;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/DeleteSurface;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/DeleteSurface$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/DeleteSurface$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/DeleteSurface;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/DeleteSurface;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/DeleteSurface$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class dev/fediim/anysdui/protocol/DimenRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/DimenRef$Companion;
+}
+
+public final class dev/fediim/anysdui/protocol/DimenRef$Companion {
+	public final fun dp (Ljava/lang/Number;)Ldev/fediim/anysdui/protocol/DimenRef;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public final fun token (Ljava/lang/String;)Ldev/fediim/anysdui/protocol/DimenRef;
+}
+
+public final class dev/fediim/anysdui/protocol/DimenRef$Literal : dev/fediim/anysdui/protocol/DimenRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/DimenRef$Literal$Companion;
+	public fun <init> (D)V
+	public final fun component1 ()D
+	public final fun copy (D)Ldev/fediim/anysdui/protocol/DimenRef$Literal;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/DimenRef$Literal;DILjava/lang/Object;)Ldev/fediim/anysdui/protocol/DimenRef$Literal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/DimenRef$Literal$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/DimenRef$Literal$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/DimenRef$Literal;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/DimenRef$Literal;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/DimenRef$Literal$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/DimenRef$Token : dev/fediim/anysdui/protocol/DimenRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/DimenRef$Token$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/DimenRef$Token;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/DimenRef$Token;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/DimenRef$Token;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/DimenRef$Token$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/DimenRef$Token$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/DimenRef$Token;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/DimenRef$Token;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/DimenRef$Token$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/DimenRefSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/DimenRefSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/DimenRef;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/DimenRef;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public abstract interface class dev/fediim/anysdui/protocol/ElevationRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/ElevationRef$Companion;
+}
+
+public final class dev/fediim/anysdui/protocol/ElevationRef$Companion {
+	public final fun dp (Ljava/lang/Number;)Ldev/fediim/anysdui/protocol/ElevationRef;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public final fun token (Ljava/lang/String;)Ldev/fediim/anysdui/protocol/ElevationRef;
+}
+
+public final class dev/fediim/anysdui/protocol/ElevationRef$Literal : dev/fediim/anysdui/protocol/ElevationRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/ElevationRef$Literal$Companion;
+	public fun <init> (D)V
+	public final fun component1 ()D
+	public final fun copy (D)Ldev/fediim/anysdui/protocol/ElevationRef$Literal;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/ElevationRef$Literal;DILjava/lang/Object;)Ldev/fediim/anysdui/protocol/ElevationRef$Literal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/ElevationRef$Literal$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/ElevationRef$Literal$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/ElevationRef$Literal;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/ElevationRef$Literal;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ElevationRef$Literal$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ElevationRef$Token : dev/fediim/anysdui/protocol/ElevationRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/ElevationRef$Token$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/ElevationRef$Token;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/ElevationRef$Token;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/ElevationRef$Token;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/ElevationRef$Token$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/ElevationRef$Token$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/ElevationRef$Token;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/ElevationRef$Token;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ElevationRef$Token$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ElevationRefSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/ElevationRefSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/ElevationRef;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/ElevationRef;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class dev/fediim/anysdui/protocol/FunctionInvocation {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/protocol/FunctionInvocation;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/FunctionInvocation;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/FunctionInvocation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgs ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getCall ()Ljava/lang/String;
+	public final fun getCatalogId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/fediim/anysdui/protocol/FunctionResult {
+}
+
+public final class dev/fediim/anysdui/protocol/FunctionResult$Failure : dev/fediim/anysdui/protocol/FunctionResult {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/FunctionResult$Failure;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/FunctionResult$Failure;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/FunctionResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/FunctionResult$Value : dev/fediim/anysdui/protocol/FunctionResult {
+	public fun <init> (Lkotlinx/serialization/json/JsonElement;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun copy (Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/protocol/FunctionResult$Value;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/FunctionResult$Value;Lkotlinx/serialization/json/JsonElement;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/FunctionResult$Value;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Lkotlinx/serialization/json/JsonElement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/IconRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/IconRef$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/IconRef;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/IconRef;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/IconRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/IconRef$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/IconRef$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/IconRef;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/IconRef;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/IconRef$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/RendererFunctionResponse : dev/fediim/anysdui/protocol/A2uiMessage {
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionResult;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/protocol/FunctionResult;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionResult;)Ldev/fediim/anysdui/protocol/RendererFunctionResponse;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/RendererFunctionResponse;Ljava/lang/String;Ldev/fediim/anysdui/protocol/FunctionResult;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/RendererFunctionResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFunctionCallId ()Ljava/lang/String;
+	public final fun getResult ()Ldev/fediim/anysdui/protocol/FunctionResult;
+	public fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/ReservedKeyFault : java/lang/Enum {
+	public static final field BOTH_RESERVED_KEYS Ldev/fediim/anysdui/protocol/ReservedKeyFault;
+	public static final field CALL_WITH_OTHER_KEYS Ldev/fediim/anysdui/protocol/ReservedKeyFault;
+	public static final field PATH_WITH_OTHER_KEYS Ldev/fediim/anysdui/protocol/ReservedKeyFault;
+	public static final field UNKNOWN_KEY Ldev/fediim/anysdui/protocol/ReservedKeyFault;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/protocol/ReservedKeyFault;
+	public static fun values ()[Ldev/fediim/anysdui/protocol/ReservedKeyFault;
+}
+
+public final class dev/fediim/anysdui/protocol/ReservedKeysKt {
+	public static final fun isUnknownReservedKey (Ljava/lang/String;)Z
+	public static final fun reservedKeyFault (Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/protocol/ReservedKeyFault;
+	public static final fun unescapeReservedKeys (Lkotlinx/serialization/json/JsonObject;)Lkotlinx/serialization/json/JsonObject;
+}
+
+public final class dev/fediim/anysdui/protocol/SduiState : java/lang/Enum {
+	public static final field CHECKED Ldev/fediim/anysdui/protocol/SduiState;
+	public static final field Companion Ldev/fediim/anysdui/protocol/SduiState$Companion;
+	public static final field DISABLED Ldev/fediim/anysdui/protocol/SduiState;
+	public static final field DRAGGED Ldev/fediim/anysdui/protocol/SduiState;
+	public static final field ERROR Ldev/fediim/anysdui/protocol/SduiState;
+	public static final field EXPANDED Ldev/fediim/anysdui/protocol/SduiState;
+	public static final field FOCUSED Ldev/fediim/anysdui/protocol/SduiState;
+	public static final field HOVERED Ldev/fediim/anysdui/protocol/SduiState;
+	public static final field LOADING Ldev/fediim/anysdui/protocol/SduiState;
+	public static final field PRESSED Ldev/fediim/anysdui/protocol/SduiState;
+	public static final field READ_ONLY Ldev/fediim/anysdui/protocol/SduiState;
+	public static final field SELECTED Ldev/fediim/anysdui/protocol/SduiState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWireName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/protocol/SduiState;
+	public static fun values ()[Ldev/fediim/anysdui/protocol/SduiState;
+}
+
+public final class dev/fediim/anysdui/protocol/SduiState$Companion {
+	public final fun fromWireName (Ljava/lang/String;)Ldev/fediim/anysdui/protocol/SduiState;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class dev/fediim/anysdui/protocol/ShapeRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/ShapeRef$Companion;
+	public abstract fun getType ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/protocol/ShapeRef$Circle : dev/fediim/anysdui/protocol/ShapeRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/ShapeRef$Circle$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/protocol/ShapeRef$Circle;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/ShapeRef$Circle;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/ShapeRef$Circle;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/ShapeRef$Circle$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/ShapeRef$Circle$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/ShapeRef$Circle;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/ShapeRef$Circle;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ShapeRef$Circle$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ShapeRef$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ShapeRef$Rectangle : dev/fediim/anysdui/protocol/ShapeRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/ShapeRef$Rectangle$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/protocol/ShapeRef$Rectangle;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/ShapeRef$Rectangle;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/ShapeRef$Rectangle;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/ShapeRef$Rectangle$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/ShapeRef$Rectangle$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/ShapeRef$Rectangle;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/ShapeRef$Rectangle;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ShapeRef$Rectangle$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ShapeRef$RoundedCorner : dev/fediim/anysdui/protocol/ShapeRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/ShapeRef$RoundedCorner$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Double;
+	public final fun component2 ()Ljava/lang/Double;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun component4 ()Ljava/lang/Double;
+	public final fun component5 ()Ljava/lang/Double;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/ShapeRef$RoundedCorner;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/ShapeRef$RoundedCorner;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/ShapeRef$RoundedCorner;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAll ()Ljava/lang/Double;
+	public final fun getBottomEnd ()Ljava/lang/Double;
+	public final fun getBottomStart ()Ljava/lang/Double;
+	public final fun getTopEnd ()Ljava/lang/Double;
+	public final fun getTopStart ()Ljava/lang/Double;
+	public fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/ShapeRef$RoundedCorner$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/ShapeRef$RoundedCorner$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/ShapeRef$RoundedCorner;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/ShapeRef$RoundedCorner;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ShapeRef$RoundedCorner$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ShapeRef$Token : dev/fediim/anysdui/protocol/ShapeRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/ShapeRef$Token$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/ShapeRef$Token;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/ShapeRef$Token;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/ShapeRef$Token;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getType ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/ShapeRef$Token$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/ShapeRef$Token$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/ShapeRef$Token;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/ShapeRef$Token;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ShapeRef$Token$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/ShapeRefSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/ShapeRefSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/ShapeRef;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/ShapeRef;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class dev/fediim/anysdui/protocol/TextStyleOverride {
+	public static final field Companion Ldev/fediim/anysdui/protocol/TextStyleOverride$Companion;
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/protocol/TypographyRef;Ldev/fediim/anysdui/protocol/ColorRef;Ljava/lang/Double;Ljava/lang/Integer;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/protocol/TypographyRef;Ldev/fediim/anysdui/protocol/ColorRef;Ljava/lang/Double;Ljava/lang/Integer;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/protocol/TypographyRef;
+	public final fun component10 ()Ljava/lang/Integer;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/protocol/ColorRef;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun component5 ()Ljava/lang/Double;
+	public final fun component6 ()Ljava/lang/Double;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ldev/fediim/anysdui/protocol/TypographyRef;Ldev/fediim/anysdui/protocol/ColorRef;Ljava/lang/Double;Ljava/lang/Integer;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/TextStyleOverride;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/TextStyleOverride;Ldev/fediim/anysdui/protocol/TypographyRef;Ldev/fediim/anysdui/protocol/ColorRef;Ljava/lang/Double;Ljava/lang/Integer;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/TextStyleOverride;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBase ()Ldev/fediim/anysdui/protocol/TypographyRef;
+	public final fun getColor ()Ldev/fediim/anysdui/protocol/ColorRef;
+	public final fun getFontFamily ()Ljava/lang/String;
+	public final fun getFontSize ()Ljava/lang/Double;
+	public final fun getFontWeight ()Ljava/lang/Integer;
+	public final fun getLetterSpacing ()Ljava/lang/Double;
+	public final fun getLineHeight ()Ljava/lang/Double;
+	public final fun getMaxLines ()Ljava/lang/Integer;
+	public final fun getOverflow ()Ljava/lang/String;
+	public final fun getTextAlign ()Ljava/lang/String;
+	public final fun getTextDecoration ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/TextStyleOverride$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/TextStyleOverride$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/TextStyleOverride;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/TextStyleOverride;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/TextStyleOverride$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/TypographyRef {
+	public static final field Companion Ldev/fediim/anysdui/protocol/TypographyRef$Companion;
+	public static final field TYPE Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/protocol/TypographyRef;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/TypographyRef;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/TypographyRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/TypographyRef$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/TypographyRef$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/TypographyRef;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/TypographyRef;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/TypographyRef$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/UpdateComponents : dev/fediim/anysdui/protocol/A2uiMessage {
+	public static final field Companion Ldev/fediim/anysdui/protocol/UpdateComponents$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Ldev/fediim/anysdui/protocol/UpdateComponents;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/UpdateComponents;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/UpdateComponents;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getComponents ()Ljava/util/List;
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/UpdateComponents$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/UpdateComponents$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/UpdateComponents;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/UpdateComponents;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/UpdateComponents$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/UpdateDataModel : dev/fediim/anysdui/protocol/A2uiMessage {
+	public static final field Companion Ldev/fediim/anysdui/protocol/UpdateDataModel$Companion;
+	public static final field ROOT_PATH Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/protocol/UpdateDataModel;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/protocol/UpdateDataModel;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;ILjava/lang/Object;)Ldev/fediim/anysdui/protocol/UpdateDataModel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public final fun getValue ()Lkotlinx/serialization/json/JsonElement;
+	public fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/fediim/anysdui/protocol/UpdateDataModel$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/fediim/anysdui/protocol/UpdateDataModel$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/fediim/anysdui/protocol/UpdateDataModel;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/fediim/anysdui/protocol/UpdateDataModel;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/fediim/anysdui/protocol/UpdateDataModel$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+

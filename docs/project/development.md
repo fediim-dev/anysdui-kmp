@@ -1,10 +1,10 @@
 # Development & Architecture
 
-Working on the open-source AnySDUI SDK itself: the 25-module repository layout, test and verification targets, CI and governance gates, and documentation site. To consume published releases in your own app, see [Installation](../get-started/install.md).
+Working on the open-source AnySDUI SDK itself: the 24-module repository layout, test and verification targets, CI and governance gates, and documentation site. To consume published releases in your own app, see [Installation](../get-started/install.md).
 
 ## Repository Layout
 
-The open-source SDK (`fediim-dev/anysdui-kmp`) contains **25 modules** (21 published, 4 unpublished) organized into core protocol/runtime, KSP compiler, Compose catalogs, agent tooling, and standalone samples:
+The open-source SDK (`fediim-dev/anysdui-kmp`) contains **24 modules** (21 published, 3 unpublished) organized into core protocol/runtime, KSP compiler, Compose catalogs, and agent tooling (the samples live in [anysdui-samples](https://github.com/fediim-dev/anysdui-samples)):
 
 ### Core, Compiler & Transports
 
@@ -37,13 +37,10 @@ The open-source SDK (`fediim-dev/anysdui-kmp`) contains **25 modules** (21 publi
 
 *   [`/anysdui-theme-import`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-theme-import): CLI & library converting W3C DTCG and AGenUI design tokens into `ThemeSpec`.
 *   [`/anysdui-agent-a2a`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-agent-a2a): A2A capability & response-part adapter bridging `anysdui-agent` and `anysdui-a2a`.
-*   [`/sample-designsystem`](https://github.com/fediim-dev/anysdui-kmp/tree/main/sample-designsystem): Reference annotated KMP design-system showcase catalog.
 *   [`/dokka-ai-doc-markers`](https://github.com/fediim-dev/anysdui-kmp/tree/main/dokka-ai-doc-markers): Build-only Dokka plugin that hides the ai-doc tag markers in the API reference.
 
-### Contracts & Samples
+### Contracts
 
-*   [`/samples/brand-chatbot`](https://github.com/fediim-dev/anysdui-kmp/tree/main/samples/brand-chatbot): End-to-end sample wrapping a binary design system, hosting an `anysdui-agent` server, and rendering A2UI surfaces in Compose.
-*   [`/samples/adk-a2ui-agent`](https://github.com/fediim-dev/anysdui-kmp/tree/main/samples/adk-a2ui-agent): Scripted Google ADK agent serving A2UI v1.0 parts over A2A 0.3 (`a2ui-agent-sdk` 0.10.0).
 *   [`/contract`](https://github.com/fediim-dev/anysdui-kmp/tree/main/contract): Upstream A2UI specs (`contract/a2ui/`), generated catalog JSONs (`contract/catalogs/`), agent skills (`contract/skills/`), A2A fixtures (`contract/fixtures/a2a/`), and smoke builds (`contract/publishing-smoke/`, `contract/android-smoke/`).
 
 > **AnySDUI Studio & Companion Apps:** The visual Studio editor, collaborative room backend (`anysdui-server`), client apps, and Figma plugin live in the commercial Studio distribution rather than the public open-source SDK repository. Try the **Live Hosted BYOK Studio Demo** at **[studio.anysdui.dev](https://studio.anysdui.dev)** or see [Self-Hosted Studio Pro](https://anysdui.dev/pricing.html).
@@ -57,7 +54,6 @@ The open-source SDK (`fediim-dev/anysdui-kmp`) contains **25 modules** (21 publi
 | `make test-ci` | Core library unit tests, KSP processor tests, protocol/validation suites, and catalog checks (no emulator required) | ~2-4 min |
 | `make docs-check` | `mkdocs build --strict`, Mermaid diagram syntax validation and absolute repo link resolution | ~10 sec |
 | `make verify` | Full SDK verification (`test-ci`, code formatting, docs check, contract verification) | ~5 min |
-| `./gradlew -p samples/brand-chatbot :chat-agent:test` | Chatbot sample agent, catalog parity, Compose render, and tutorial snippet tests | ~30 sec |
 
 ---
 

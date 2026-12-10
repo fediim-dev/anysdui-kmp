@@ -49,16 +49,15 @@ import kotlinx.serialization.json.*
  * with a file that has no `ThemeSpec`, that check finds nothing. [Invariant] The token sets
  * ([colorTokens], [typographyTokens], [iconTokens]) come from the first hit of: the catalog's own
  * `$defs.<ColorRef|TypographyRef|IconRef>` enum; the built-in set, only for a `urn:anysdui:` id
- * whose slug is exactly `sample-designsystem`, `compose-material3`, `compose-material` or
- * `compose-foundation` (any other id, one containing `material` or `foundation` included, gets
- * none); the same `$defs` enum of the extension file; else empty. An ill-shaped catalog
- * `$defs.<Ref>`, or one whose enum has a non-string item, gives an empty set. [Invariant] A
- * property value that reaches a leaf `$defs` definition is checked against it, within one allowance
- * per validated message (a `validateTree`, or a lone `validateComponent`): 2^16 schema units plus 8
- * per JSON node and 1 per 64 characters of key of each such value, and 2^25 regex steps for
- * `pattern`; number reads, name lookups and text compares are charged by length; a value whose
- * charge does not fit fails closed with one `invalid_value` error. [Recipe] Parse validator from
- * JSON string
+ * whose slug is exactly `compose-material3`, `compose-material` or `compose-foundation` (any other
+ * id, one containing `material` or `foundation` included, gets none); the same `$defs` enum of the
+ * extension file; else empty. An ill-shaped catalog `$defs.<Ref>`, or one whose enum has a
+ * non-string item, gives an empty set. [Invariant] A property value that reaches a leaf `$defs`
+ * definition is checked against it, within one allowance per validated message (a `validateTree`,
+ * or a lone `validateComponent`): 2^16 schema units plus 8 per JSON node and 1 per 64 characters of
+ * key of each such value, and 2^25 regex steps for `pattern`; number reads, name lookups and text
+ * compares are charged by length; a value whose charge does not fit fails closed with one
+ * `invalid_value` error. [Recipe] Parse validator from JSON string
  *
  * ```
  * val validator = CatalogValidator.fromJsonString(catalogJson, extensionTypesJson)

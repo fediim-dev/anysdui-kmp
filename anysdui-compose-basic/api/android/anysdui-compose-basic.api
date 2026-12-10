@@ -1,0 +1,220 @@
+public abstract interface class dev/fediim/anysdui/compose/basic/AudioPlayerRenderer {
+	public abstract fun AudioPlayer (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class dev/fediim/anysdui/compose/basic/BasicCatalog {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/compose/basic/BasicCatalog;
+}
+
+public final class dev/fediim/anysdui/compose/basic/ButtonVariant : java/lang/Enum {
+	public static final field Borderless Ldev/fediim/anysdui/compose/basic/ButtonVariant;
+	public static final field Default Ldev/fediim/anysdui/compose/basic/ButtonVariant;
+	public static final field Primary Ldev/fediim/anysdui/compose/basic/ButtonVariant;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/ButtonVariant;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/ButtonVariant;
+}
+
+public final class dev/fediim/anysdui/compose/basic/ChoiceDisplayStyle : java/lang/Enum {
+	public static final field Checkbox Ldev/fediim/anysdui/compose/basic/ChoiceDisplayStyle;
+	public static final field Chips Ldev/fediim/anysdui/compose/basic/ChoiceDisplayStyle;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/ChoiceDisplayStyle;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/ChoiceDisplayStyle;
+}
+
+public final class dev/fediim/anysdui/compose/basic/ChoiceVariant : java/lang/Enum {
+	public static final field MultipleSelection Ldev/fediim/anysdui/compose/basic/ChoiceVariant;
+	public static final field MutuallyExclusive Ldev/fediim/anysdui/compose/basic/ChoiceVariant;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/ChoiceVariant;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/ChoiceVariant;
+}
+
+public final class dev/fediim/anysdui/compose/basic/ChoicesKt {
+	public static final fun ChoicePicker (Lkotlinx/serialization/json/JsonArray;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ldev/fediim/anysdui/compose/basic/ChoiceVariant;Ldev/fediim/anysdui/compose/basic/ChoiceDisplayStyle;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/fediim/anysdui/compose/basic/ColumnAlign : java/lang/Enum {
+	public static final field Center Ldev/fediim/anysdui/compose/basic/ColumnAlign;
+	public static final field End Ldev/fediim/anysdui/compose/basic/ColumnAlign;
+	public static final field Start Ldev/fediim/anysdui/compose/basic/ColumnAlign;
+	public static final field Stretch Ldev/fediim/anysdui/compose/basic/ColumnAlign;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/ColumnAlign;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/ColumnAlign;
+}
+
+public final class dev/fediim/anysdui/compose/basic/ColumnJustify : java/lang/Enum {
+	public static final field Center Ldev/fediim/anysdui/compose/basic/ColumnJustify;
+	public static final field End Ldev/fediim/anysdui/compose/basic/ColumnJustify;
+	public static final field SpaceAround Ldev/fediim/anysdui/compose/basic/ColumnJustify;
+	public static final field SpaceBetween Ldev/fediim/anysdui/compose/basic/ColumnJustify;
+	public static final field SpaceEvenly Ldev/fediim/anysdui/compose/basic/ColumnJustify;
+	public static final field Start Ldev/fediim/anysdui/compose/basic/ColumnJustify;
+	public static final field Stretch Ldev/fediim/anysdui/compose/basic/ColumnJustify;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/ColumnJustify;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/ColumnJustify;
+}
+
+public final class dev/fediim/anysdui/compose/basic/CrossAlign : java/lang/Enum {
+	public static final field Center Ldev/fediim/anysdui/compose/basic/CrossAlign;
+	public static final field End Ldev/fediim/anysdui/compose/basic/CrossAlign;
+	public static final field Start Ldev/fediim/anysdui/compose/basic/CrossAlign;
+	public static final field Stretch Ldev/fediim/anysdui/compose/basic/CrossAlign;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/CrossAlign;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/CrossAlign;
+}
+
+public final class dev/fediim/anysdui/compose/basic/DateTimeKt {
+	public static final fun DateTimeInput (Lkotlinx/serialization/json/JsonElement;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/fediim/anysdui/compose/basic/DisplayKt {
+	public static final fun Icon (Lkotlinx/serialization/json/JsonElement;Landroidx/compose/runtime/Composer;I)V
+	public static final fun Image (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/compose/basic/ImageFit;Ldev/fediim/anysdui/compose/basic/ImageVariant;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Text (Ljava/lang/String;Ldev/fediim/anysdui/compose/basic/TextVariant;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/fediim/anysdui/compose/basic/DividerAxis : java/lang/Enum {
+	public static final field Horizontal Ldev/fediim/anysdui/compose/basic/DividerAxis;
+	public static final field Vertical Ldev/fediim/anysdui/compose/basic/DividerAxis;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/DividerAxis;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/DividerAxis;
+}
+
+public final class dev/fediim/anysdui/compose/basic/ImageFit : java/lang/Enum {
+	public static final field Contain Ldev/fediim/anysdui/compose/basic/ImageFit;
+	public static final field Cover Ldev/fediim/anysdui/compose/basic/ImageFit;
+	public static final field Fill Ldev/fediim/anysdui/compose/basic/ImageFit;
+	public static final field None Ldev/fediim/anysdui/compose/basic/ImageFit;
+	public static final field ScaleDown Ldev/fediim/anysdui/compose/basic/ImageFit;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/ImageFit;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/ImageFit;
+}
+
+public final class dev/fediim/anysdui/compose/basic/ImageLoadingKt {
+	public static final fun getLocalImageSourcePolicy ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class dev/fediim/anysdui/compose/basic/ImageSourcePolicy {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/Set;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/Set;ZLjava/lang/String;)Ldev/fediim/anysdui/compose/basic/ImageSourcePolicy;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/compose/basic/ImageSourcePolicy;Ljava/util/Set;ZLjava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/compose/basic/ImageSourcePolicy;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowInsecureLoopback ()Z
+	public final fun getAllowedOrigins ()Ljava/util/Set;
+	public final fun getBaseOrigin ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/compose/basic/ImageVariant : java/lang/Enum {
+	public static final field Avatar Ldev/fediim/anysdui/compose/basic/ImageVariant;
+	public static final field Header Ldev/fediim/anysdui/compose/basic/ImageVariant;
+	public static final field Icon Ldev/fediim/anysdui/compose/basic/ImageVariant;
+	public static final field LargeFeature Ldev/fediim/anysdui/compose/basic/ImageVariant;
+	public static final field MediumFeature Ldev/fediim/anysdui/compose/basic/ImageVariant;
+	public static final field SmallFeature Ldev/fediim/anysdui/compose/basic/ImageVariant;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/ImageVariant;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/ImageVariant;
+}
+
+public final class dev/fediim/anysdui/compose/basic/InputsKt {
+	public static final fun Button (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Ldev/fediim/anysdui/compose/basic/ButtonVariant;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CheckBox (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Landroidx/compose/runtime/Composer;I)V
+	public static final fun Slider (Lkotlinx/serialization/json/JsonElement;FLjava/lang/String;FLjava/lang/Integer;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TextField (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ldev/fediim/anysdui/compose/basic/TextFieldVariant;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/fediim/anysdui/compose/basic/LayoutKt {
+	public static final fun Card (Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public static final fun Column (Lkotlin/jvm/functions/Function2;Ldev/fediim/anysdui/compose/basic/ColumnJustify;Ldev/fediim/anysdui/compose/basic/ColumnAlign;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Divider (Ldev/fediim/anysdui/compose/basic/DividerAxis;Landroidx/compose/runtime/Composer;II)V
+	public static final fun List (Lkotlin/jvm/functions/Function2;Ldev/fediim/anysdui/compose/basic/ListDirection;Ldev/fediim/anysdui/compose/basic/CrossAlign;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Modal (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public static final fun Row (Lkotlin/jvm/functions/Function2;Ldev/fediim/anysdui/compose/basic/RowJustify;Ldev/fediim/anysdui/compose/basic/CrossAlign;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Tabs (Lkotlinx/serialization/json/JsonArray;Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class dev/fediim/anysdui/compose/basic/ListDirection : java/lang/Enum {
+	public static final field Horizontal Ldev/fediim/anysdui/compose/basic/ListDirection;
+	public static final field Vertical Ldev/fediim/anysdui/compose/basic/ListDirection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/ListDirection;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/ListDirection;
+}
+
+public final class dev/fediim/anysdui/compose/basic/MarkdownKt {
+	public static final fun rememberMarkdown (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/text/AnnotatedString;
+}
+
+public final class dev/fediim/anysdui/compose/basic/MediaHooksKt {
+	public static final fun getLocalAudioPlayerRenderer ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalMediaSourcePolicy ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalVideoRenderer ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class dev/fediim/anysdui/compose/basic/MediaKt {
+	public static final fun AudioPlayer (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Video (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/fediim/anysdui/compose/basic/RowJustify : java/lang/Enum {
+	public static final field Center Ldev/fediim/anysdui/compose/basic/RowJustify;
+	public static final field End Ldev/fediim/anysdui/compose/basic/RowJustify;
+	public static final field SpaceAround Ldev/fediim/anysdui/compose/basic/RowJustify;
+	public static final field SpaceBetween Ldev/fediim/anysdui/compose/basic/RowJustify;
+	public static final field SpaceEvenly Ldev/fediim/anysdui/compose/basic/RowJustify;
+	public static final field Start Ldev/fediim/anysdui/compose/basic/RowJustify;
+	public static final field Stretch Ldev/fediim/anysdui/compose/basic/RowJustify;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/RowJustify;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/RowJustify;
+}
+
+public final class dev/fediim/anysdui/compose/basic/TextFieldVariant : java/lang/Enum {
+	public static final field LongText Ldev/fediim/anysdui/compose/basic/TextFieldVariant;
+	public static final field Number Ldev/fediim/anysdui/compose/basic/TextFieldVariant;
+	public static final field Obscured Ldev/fediim/anysdui/compose/basic/TextFieldVariant;
+	public static final field ShortText Ldev/fediim/anysdui/compose/basic/TextFieldVariant;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/TextFieldVariant;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/TextFieldVariant;
+}
+
+public final class dev/fediim/anysdui/compose/basic/TextVariant : java/lang/Enum {
+	public static final field Body Ldev/fediim/anysdui/compose/basic/TextVariant;
+	public static final field Caption Ldev/fediim/anysdui/compose/basic/TextVariant;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/basic/TextVariant;
+	public static fun values ()[Ldev/fediim/anysdui/compose/basic/TextVariant;
+}
+
+public abstract interface class dev/fediim/anysdui/compose/basic/VideoRenderer {
+	public abstract fun Video (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class dev/fediim/anysdui/compose/basic/anysdui/generated/ComposeBasicRenderer : dev/fediim/anysdui/runtime/CatalogRenderer {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/fediim/anysdui/compose/basic/anysdui/generated/ComposeBasicRenderer;
+	public fun Render (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;Landroidx/compose/runtime/Composer;I)V
+	public fun canRender (Ljava/lang/String;)Z
+	public fun getCatalogId ()Ljava/lang/String;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+	public fun getSupportedComponentNames ()Ljava/util/Set;
+	public fun isReady (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;)Z
+}
+

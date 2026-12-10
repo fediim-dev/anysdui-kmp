@@ -8,14 +8,6 @@ public final class dev/fediim/anysdui/compose/foundation/A2uiBasicComponentsKt {
 	public static final fun Video (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
-public final class dev/fediim/anysdui/compose/foundation/ComposableSingletons$A2uiBasicComponentsKt {
-	public static final field INSTANCE Ldev/fediim/anysdui/compose/foundation/ComposableSingletons$A2uiBasicComponentsKt;
-	public fun <init> ()V
-	public final fun getLambda$-1382688912$anysdui_kmp_anysdui_compose_foundation ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-39933146$anysdui_kmp_anysdui_compose_foundation ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1349155575$anysdui_kmp_anysdui_compose_foundation ()Lkotlin/jvm/functions/Function2;
-}
-
 public final class dev/fediim/anysdui/compose/foundation/DsTheme {
 	public static final field $stable I
 	public static final field INSTANCE Ldev/fediim/anysdui/compose/foundation/DsTheme;

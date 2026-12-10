@@ -27,6 +27,7 @@ enum dev.fediim.anysdui.runtime.MotionPolicy — How a host treats a theme's mot
 enum dev.fediim.anysdui.runtime.OpenMode — How an overlay reads its `open` property; see [openModeOf]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/CatalogHelpers.kt:13-17)
 class dev.fediim.anysdui.runtime.RenderScope — Provides access to UI state, dynamic property resolution, child rendering, and standard UI error fallback handlers. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/RenderScope.kt:297)
 interface dev.fediim.anysdui.runtime.ResourceResolver — Service Provider Interface (SPI) for resolving theme-token references to concrete platform assets. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ResourceResolver.kt:18-115)
+fun dev.fediim.anysdui.runtime.SduiPreviewSurface — Renders the surface that the raw A2UI JSON [jsonMessages] build, for a Compose preview or a screenshot test. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/PreviewSurface.kt:33-41)
 fun dev.fediim.anysdui.runtime.SduiSurface — Displays an active SDUI surface managed by [SurfaceHost] with multiple catalog renderers. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SduiSurface.kt:125-133)
 fun dev.fediim.anysdui.runtime.SduiSurface — Displays an active SDUI surface managed by [SurfaceHost] with catalog registrations. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SduiSurface.kt:145-153)
 fun dev.fediim.anysdui.runtime.SduiSurface — Host composable displaying the SDUI screen layout from a specific [SurfaceState]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SduiSurface.kt:188)
@@ -52,7 +53,7 @@ fun dev.fediim.anysdui.runtime.bindValue — Binds an input's raw property [elem
 fun dev.fediim.anysdui.runtime.bindValue — [bindValue] for the property [prop] of [node]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/TwoWayBinding.kt:144)
 fun dev.fediim.anysdui.runtime.checkComponentTheme — Checks a theme an agent sent inside a component (`ThemeScope.theme`) as the `createSurface` theme is checked: nesting, then size against the host's `maxThemeChars`, then that it is an object, then [checkThemeSpec], then [decodeThemeSpec]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ThemeScope.kt:141-159)
 interface dev.fediim.anysdui.runtime.codefirst.CatalogComponent — A component of a [CodeFirstCatalog]: the schema its document entry carries and the code that draws it, held together so they cannot drift. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CatalogComponent.kt:21-30)
-class dev.fediim.anysdui.runtime.codefirst.CodeFirstCatalog — A component catalog declared in code (C5's manual path; KSP is preferred): one value that is the renderer and, through [document], the `catalog.json` the validator and an agent read. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CodeFirstCatalog.kt:30-86)
+class dev.fediim.anysdui.runtime.codefirst.CodeFirstCatalog — A component catalog declared in code (C5's manual path; KSP is preferred): one value that is the renderer and, through [document], the `catalog.json` the validator and an agent read. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CodeFirstCatalog.kt:34)
 class dev.fediim.anysdui.runtime.codefirst.CodeFirstComponent — A component declared in code: [properties] build [schema], [content] draws it from the same [ComponentProperty] names. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CatalogComponent.kt:45-49)
 class dev.fediim.anysdui.runtime.codefirst.ComponentProperty — One declared property of a [CodeFirstComponent]: its name, whether the document lists it in `required`, and the JSON Schema the document carries for it. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/ComponentProperty.kt:18)
 fun dev.fediim.anysdui.runtime.codefirst.componentsRenderedBy — Each component of this loaded catalog as a [CatalogComponent] whose schema is the entry as loaded and whose drawing and readiness are [renderer]'s, so a base catalog can be merged into a [CodeFirstCatalog]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CatalogComponent.kt:102-119)
@@ -554,6 +555,25 @@ interface ResourceResolver {
 }
 
 /**
+ * Display-only: it has no transport and the surface cannot call an agent.
+ * 
+ *  The messages are applied in order to a [ValidationMode.STRICT] host, so each passes the same
+ *  ingress rules as [SurfaceHost.apply]; there is no mode parameter. [Invariant] A surface that is
+ *  not fully applied never renders: the first refusal is thrown, so no half-applied surface shows
+ *  silently.
+ * 
+ *  The host is rebuilt when [registrations] or [jsonMessages] change by equality, and its scope is
+ *  cancelled when they change or the composition is left. [Anti-Pattern] A new [registrations] list
+ *  on every recomposition rebuilds the host each time; hold it in a stable value.
+ * 
+ *  @throws IllegalArgumentException if a message does not decode (the text names its index), if none
+ *    of the messages is a `createSurface` message, if [registrations] is empty, or if the STRICT
+ *    host refuses a message (the text names the first error's code and message and the number of
+ *    errors).
+ */
+fun SduiPreviewSurface(registrations: List<CatalogRegistration<CatalogRenderer>>, jsonMessages: List<String>): Unit
+
+/**
  * Collapses single-element [renderers] directly or aggregates them via [CompositeCatalogRenderer].
  * 
  *  @throws IllegalArgumentException if [renderers] is empty or its ordered catalog ids differ from
@@ -959,7 +979,9 @@ interface CatalogComponent {
 /**
  * reflection. [Invariant] The document is the `catalog.json` shape only: no extension profile, no
  *  theme. Unlike a KSP catalog it is not a `ResourceResolver`. [Invariant] A node whose component is
- *  not declared draws as unknown and counts as ready.
+ *  not declared draws as unknown and counts as ready. [Invariant] A non-empty [title] or
+ *  [description] is the document's top-level `title` or `description`; a null or empty one adds no
+ *  key and changes nothing else.
  * 
  *  @param functions function schemas carried into the document as given.
  *  @throws IllegalArgumentException when two [components] share a name (the message names it), or
@@ -974,7 +996,7 @@ class CodeFirstCatalog : CatalogRenderer {
     fun registration(): CatalogRegistration<CatalogRenderer>
     override fun isReady(node: ComponentNode, scope: RenderScope): Boolean
     override fun Render(node: ComponentNode, scope: RenderScope): Unit
-    constructor(catalogId: String, components: List<CatalogComponent>, functions: Map<String, JsonObject>, instructions: String?)
+    constructor(catalogId: String, components: List<CatalogComponent>, functions: Map<String, JsonObject>, instructions: String?, title: String?, description: String?)
 }
 
 /**

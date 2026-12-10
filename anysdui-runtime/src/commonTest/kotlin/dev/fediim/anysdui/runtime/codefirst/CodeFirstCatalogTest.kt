@@ -192,4 +192,67 @@ class CodeFirstCatalogTest {
         assertEquals(null, w["\$ref"])
         assertEquals(obj("""{"${'$'}ref":"#/${'$'}defs/N"}"""), properties["n"])
     }
+
+    @Test
+    fun titleAndDescriptionAreWrittenIntoTheDocument() {
+        val components = listOf(component("Badge"))
+        val both = CodeFirstCatalog("urn:t", components, title = "T", description = "D").document
+        assertEquals(JsonPrimitive("T"), both["title"])
+        assertEquals(JsonPrimitive("D"), both["description"])
+        assertEquals(
+            listOf("catalogId", "title", "description"),
+            both.keys.toList().let { it.subList(it.indexOf("catalogId"), it.size).take(3) },
+        )
+        val titleOnly = CodeFirstCatalog("urn:t", components, title = "T").document
+        assertEquals(JsonPrimitive("T"), titleOnly["title"])
+        assertTrue("description" !in titleOnly)
+        val empty = CodeFirstCatalog("urn:t", components, title = "", description = "").document
+        assertTrue("title" !in empty && "description" !in empty)
+    }
+
+    @Test
+    fun documentIsUnchangedWithoutTitleAndDescription() {
+        val badge = component("Badge", ComponentProperty.string("label", "l", true))
+        val before =
+            RcCatalog(
+                    catalogId = "urn:t",
+                    protocolVersion = "1.0",
+                    components = mapOf(badge.name to badge.schema),
+                    functions = emptyMap(),
+                    theme = JsonObject(emptyMap()),
+                    definitions = JsonObject(emptyMap()),
+                    instructions = "i",
+                    declaredProtocolVersion = "1.0",
+                )
+                .toSchema()
+        val plain = CodeFirstCatalog("urn:t", listOf(badge), instructions = "i").document
+        assertEquals(before.toString(), plain.toString())
+        fun titled() = CodeFirstCatalog("urn:t", listOf(badge), emptyMap(), "i", "T", "D")
+        assertEquals(titled().document.toString(), titled().document.toString())
+        assertEquals(before, JsonObject(titled().document - "title" - "description"))
+    }
+
+    @Test
+    fun titledCatalogStillValidatesInStrictMode() {
+        val registration =
+            CodeFirstCatalog(
+                    "urn:t",
+                    listOf(component("Badge", ComponentProperty.string("label", "l", true))),
+                    title = "T",
+                    description = "D",
+                )
+                .registration()
+        val bad = buildJsonObject {
+            put("id", "root")
+            put("component", "Badge")
+        }
+        val good = buildJsonObject {
+            put("id", "root")
+            put("component", "Badge")
+            put("label", "x")
+        }
+        val errors = validate(registration, bad).errors
+        assertTrue(errors.any { "label" in it.toString() }, errors.toString())
+        assertEquals(emptyList(), validate(registration, good).errors)
+    }
 }

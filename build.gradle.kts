@@ -63,6 +63,16 @@ val abiValidatedModules =
     )
 
 subprojects {
+    // The catalog modules add KSP's metadata output to commonMain, which every per-target KSP task
+    // (kspKotlinJvm, kspAndroidMain, ...) reads; Gradle 9.9 fails a build on that undeclared input.
+    plugins.withId("com.google.devtools.ksp") {
+        // By name only: resolving a task collection would create every task, and under Kotlin 2.5
+        // creating an iOS KSP task fails on an Intel Mac host.
+        val metadataKsp = "kspCommonMainKotlinMetadata"
+        tasks
+            .named { it.startsWith("ksp") && it != metadataKsp }
+            .configureEach { if (metadataKsp in project.tasks.names) dependsOn(metadataKsp) }
+    }
     if (name in abiValidatedModules) {
         pluginManager.apply("org.jetbrains.dokka")
         extensions.configure<DokkaExtension> {

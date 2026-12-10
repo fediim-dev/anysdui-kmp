@@ -18,28 +18,28 @@ Interactive and data model state tokens are defined by the closed `SduiState` en
   "version": "1.0",
   "createSurface": {
     "surfaceId": "surf_counter",
-    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+    "catalogId": "urn:anysdui:compose-material3:1.13.0",
     "metadata": { "extensions": { "anysdui_theme": { "mode": "dark" } } },
     "components": [
       {
         "id": "root_card",
-        "component": "DsCard",
+        "component": "M3Card",
         "content": ["counter_text", "increment_btn"]
       },
       {
         "id": "counter_text",
-        "component": "DsText",
+        "component": "M3Text",
         "text": { "@path": "/state/count" }
       },
       {
         "id": "increment_btn",
-        "component": "DsButton",
+        "component": "M3Button",
         "onClick": { "event": { "name": "increment" } },
         "content": ["btn_label"]
       },
       {
         "id": "btn_label",
-        "component": "DsText",
+        "component": "M3Text",
         "text": "Increment Count"
       }
     ],
@@ -294,7 +294,7 @@ Asks the renderer to run one of its registered functions (e.g. `setThemeMode`) f
     "functionCallId": "fc_1",
     "callFunction": {
       "@call": "setThemeMode",
-      "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+      "catalogId": "urn:anysdui:compose-material3:1.13.0",
       "args": { "mode": "dark" }
     }
   }

@@ -2,36 +2,45 @@
   "version": "1.0",
   "createSurface": {
     "surfaceId": "gallery_form",
-    "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+    "catalogId": "urn:anysdui:compose-material3:1.13.0",
     "sendDataModel": false,
     "components": [
       {
         "id": "root",
-        "component": "DsCard",
+        "component": "M3Card",
         "content": [
           "col"
         ]
       },
       {
         "id": "col",
-        "component": "DsColumn",
+        "component": "M3Column",
         "content": [
+          "label_email",
           "field",
           "btn",
           "status"
-        ]
+        ],
+        "spacing": 8
+      },
+      {
+        "id": "label_email",
+        "component": "M3Text",
+        "text": "Email"
       },
       {
         "id": "field",
-        "component": "DsTextField",
-        "label": "Email",
+        "component": "M3TextField",
         "value": {
           "@path": "/form/email"
+        },
+        "@accessibility": {
+          "label": "Email"
         }
       },
       {
         "id": "btn",
-        "component": "DsButton",
+        "component": "M3Button",
         "onClick": {
           "event": {
             "name": "submitForm",
@@ -48,12 +57,12 @@
       },
       {
         "id": "btn_text",
-        "component": "DsText",
+        "component": "M3Text",
         "text": "Submit"
       },
       {
         "id": "status",
-        "component": "DsText",
+        "component": "M3Text",
         "text": {
           "@path": "/form/status"
         }

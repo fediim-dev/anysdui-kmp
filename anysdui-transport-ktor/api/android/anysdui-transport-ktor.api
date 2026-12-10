@@ -1,0 +1,59 @@
+public abstract class dev/fediim/anysdui/transport/ktor/WebSocketConnectionState {
+}
+
+public final class dev/fediim/anysdui/transport/ktor/WebSocketConnectionState$Connected : dev/fediim/anysdui/transport/ktor/WebSocketConnectionState {
+	public static final field INSTANCE Ldev/fediim/anysdui/transport/ktor/WebSocketConnectionState$Connected;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/transport/ktor/WebSocketConnectionState$Connecting : dev/fediim/anysdui/transport/ktor/WebSocketConnectionState {
+	public static final field INSTANCE Ldev/fediim/anysdui/transport/ktor/WebSocketConnectionState$Connecting;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/transport/ktor/WebSocketConnectionState$Disconnected : dev/fediim/anysdui/transport/ktor/WebSocketConnectionState {
+	public static final field INSTANCE Ldev/fediim/anysdui/transport/ktor/WebSocketConnectionState$Disconnected;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/transport/ktor/WebSocketConnectionState$Failed : dev/fediim/anysdui/transport/ktor/WebSocketConnectionState {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/transport/ktor/WebSocketConnectionState$Failed;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/transport/ktor/WebSocketConnectionState$Failed;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/transport/ktor/WebSocketConnectionState$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/transport/ktor/WebSocketTransport : dev/fediim/anysdui/runtime/SduiTransport, java/lang/AutoCloseable {
+	public static final field Companion Ldev/fediim/anysdui/transport/ktor/WebSocketTransport$Companion;
+	public static final field DEFAULT_MAX_CONSECUTIVE_DECODE_FAILURES I
+	public static final field DEFAULT_MAX_FRAME_SIZE_BYTES J
+	public static final field DEFAULT_MAX_PAYLOAD_SIZE_BYTES I
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/util/List;Ljava/util/List;IJIZLjava/util/Map;Ldev/fediim/anysdui/protocol/AnysduiPlatform;Lio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/util/List;Ljava/util/List;IJIZLjava/util/Map;Ldev/fediim/anysdui/protocol/AnysduiPlatform;Lio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public final fun getAssetFormats ()Ljava/util/List;
+	public final fun getClient ()Lio/ktor/client/HttpClient;
+	public final fun getConnectionState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getHeaders ()Ljava/util/Map;
+	public fun getIncoming ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getMaxConsecutiveDecodeFailures ()I
+	public final fun getMaxFrameSizeBytes ()J
+	public final fun getMaxPayloadSizeBytes ()I
+	public final fun getSentMessages ()Ljava/util/List;
+	public final fun isSecure ()Z
+	public fun send (Ldev/fediim/anysdui/protocol/A2uiMessage;)V
+}
+
+public final class dev/fediim/anysdui/transport/ktor/WebSocketTransport$Companion {
+}
+

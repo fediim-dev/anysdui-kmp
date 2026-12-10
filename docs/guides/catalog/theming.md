@@ -33,7 +33,7 @@ description: Let the host app set a runtime theme and decide which parts an agen
     ```
 
 2. In layouts, refer to tokens instead of literal colours: `{"type":"color","value":"primary"}`. A colour prop or `ColorRef` takes the theme's colour in the surface's mode, then the catalog's own value; a `#hex` is drawn unchanged (path 1 in [Theme colours on components](theming.md#runtime-theming)).
-3. For the colours a component uses when it has no colour prop, build the host's `MaterialTheme` or `DsTheme` from the theme's colour tokens by role name, as the Playground preview does in `PlaygroundPreviewTheme.kt` (path 2). The runtime does not do this for you.
+3. For the colours a component uses when it has no colour prop, build the host's `MaterialTheme` from the theme's colour tokens by role name, as the Studio's Playground preview does (path 2). The runtime does not do this for you.
 4. On the server, attach a theme to `createSurface` with `SduiMessageBuilder.theme(…)`.
 5. Change it later from the agent with the `setTheme` or `setThemeMode` renderer functions, or from the app with `SurfaceState.updateTheme` and `updateMode`.
 
@@ -90,7 +90,7 @@ val host = SurfaceHost(
 **Theme colours on components.** A `ThemeSpec` colour reaches a component by two paths.
 
 1. A colour prop or `ColorRef` token (`containerColor`, a `background` op) takes the `ThemeSpec` colour of that name in the surface's mode, then the catalog's `@SduiTheme` value. A `#hex` is drawn unchanged. The theme is read first, so a theme `primary` replaces the catalog's `primary` on every component that names it.
-2. A component's default colours (a `Button` with no `containerColor`) come from the host's `MaterialTheme` or `DsTheme`. The runtime does not derive these from the `ThemeSpec`. The Playground preview maps each colour token onto the colour of the same name in the M3 `ColorScheme`, the M2 `Colors` and the sample `DsColors`; a host that wants the same builds its own `MaterialTheme` from the theme.
+2. A component's default colours (a `Button` with no `containerColor`) come from the host's `MaterialTheme`. The runtime does not derive these from the `ThemeSpec`. The Playground preview maps each colour token onto the colour of the same name in the M3 `ColorScheme` and the M2 `Colors`; a host that wants the same builds its own `MaterialTheme` from the theme.
 
 **States from checks.** A component whose `Checkable.checks` fail enters the `error` state, so the theme's `states.error` styling applies until the input is valid again ([`Checkable.checks`](../../reference/protocol/actions-and-checks.md#checkablechecks-validation-error-state)).
 
@@ -98,7 +98,7 @@ On the server, `SduiMessageBuilder.theme(…)` attaches a validated theme to `cr
 
 #### Guidance for agents: theme tokens
 
-The Material 3, Material and sample catalogs quote this text in their `instructions` (`catalog-instructions.md` in each module), each with a token it declares. Only the sample catalog quotes the `variant` sentence, because only it has a component with a `variant` property:
+The Material 3 and Material catalogs quote this text in their `instructions` (`catalog-instructions.md` in each module), each with a token it declares:
 
-> Style with theme tokens, never literal colors: write `{"type":"color","value":"primary"}`, not `"#6750A4"`. Leave light and dark to the host, or call `setThemeMode`. Pick a component's preset look with its `variant` property. Send a theme only in `createSurface` or with `setTheme`, never inside a component; animate only through the theme's motion section ([Theme motion](../../reference/protocol/motion.md#theme-motion-themespecmotion-rfc-0006-md-1-md-2)).
+> Style with theme tokens, never literal colors: write `{"type":"color","value":"primary"}`, not `"#6750A4"`. Leave light and dark to the host, or call `setThemeMode`. Send a theme only in `createSurface` or with `setTheme`, never inside a component; animate only through the theme's motion section ([Theme motion](../../reference/protocol/motion.md#theme-motion-themespecmotion-rfc-0006-md-1-md-2)).
 

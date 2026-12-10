@@ -1,6 +1,6 @@
 # Samples & Wire Scenarios
 
-Explore runnable open-source sample projects built on the `1.0.0-alpha04` SDK, alongside the A2UI v1.0 wire protocol scenario mechanics.
+Explore runnable open-source sample projects built on the `1.0.0-alpha05` SDK, alongside the A2UI v1.0 wire protocol scenario mechanics.
 
 <figure>
 <video src="../../assets/media/counter-web.webm" poster="../../assets/media/counter-web.poster.png" autoplay muted loop playsinline aria-label="AnySDUI Studio showing a profile card with an Increment button and a count that rises to 3">The clip is not available in this build.</video>
@@ -30,11 +30,13 @@ Explore runnable open-source sample projects built on the `1.0.0-alpha04` SDK, a
 
 ## Standalone Sample Projects
 
+The samples live in [anysdui-samples](https://github.com/fediim-dev/anysdui-samples). Run the commands below from its root; until AnySDUI is on Maven Central, run `make publish-local` in this repository first.
+
 | Sample | What it shows | How to run |
 |---|---|---|
-| **[Compose Multiplatform Quickstart](https://github.com/fediim-dev/anysdui-kmp/tree/main/samples/compose-quickstart)** | Standalone Compose Multiplatform sample rendering multi-catalog SDUI (`material3`, `basic`, `charts`, `markdown`), offline A2UI v1.0 fixtures, strict ingress validation, and dynamic DTCG brand theme swapping across Desktop and Web Wasm. | Run `./gradlew -p samples/compose-quickstart run` (Desktop) or `./gradlew -p samples/compose-quickstart wasmJsBrowserDevelopmentRun` (Web Wasm) |
-| **[Brand Design-System Chatbot](https://github.com/fediim-dev/anysdui-kmp/tree/main/samples/brand-chatbot)** | Wrapping a binary Android/KMP design system, hosting `anysdui-agent` on Ktor WebSockets (`/chat`), and rendering `SduiSurface` responses inside a Compose chat app. | Follow the [Design-System Chatbot Tutorial](../tutorials/design-system-chatbot.md) or run `./gradlew -p samples/brand-chatbot :chat-agent:test -PanysduiUseMaven=true` |
-| **[Python ADK + A2UI v1.0 Agent](https://github.com/fediim-dev/anysdui-kmp/tree/main/samples/adk-a2ui-agent)** | Scripted Google ADK agent serving A2UI v1.0 payloads over A2A 0.3 (`a2ui-agent-sdk` 0.10.0) without requiring live model keys. | Run `uv` inside `samples/adk-a2ui-agent` (see the sample's README) |
+| **[Compose Multiplatform Quickstart](https://github.com/fediim-dev/anysdui-samples/tree/main/compose-quickstart)** | Standalone Compose Multiplatform sample rendering multi-catalog SDUI (`material3`, `basic`, `charts`, `markdown`), offline A2UI v1.0 fixtures, strict ingress validation, and dynamic DTCG brand theme swapping across Desktop and Web Wasm. | Run `./gradlew -p compose-quickstart run` (Desktop) or `./gradlew -p compose-quickstart wasmJsBrowserDevelopmentRun` (Web Wasm) |
+| **[Brand Design-System Chatbot](https://github.com/fediim-dev/anysdui-samples/tree/main/brand-chatbot)** | Wrapping a binary Android/KMP design system, hosting `anysdui-agent` on Ktor WebSockets (`/chat`), and rendering `SduiSurface` responses inside a Compose chat app. | Follow the [Design-System Chatbot Tutorial](../tutorials/design-system-chatbot.md) or run `./gradlew -p brand-chatbot :chat-agent:test` |
+| **[Python ADK + A2UI v1.0 Agent](https://github.com/fediim-dev/anysdui-samples/tree/main/adk-a2ui-agent)** | Scripted Google ADK agent serving A2UI v1.0 payloads over A2A 0.3 (`a2ui-agent-sdk` 0.10.0) without requiring live model keys. | Run `uv` inside `adk-a2ui-agent` (see the sample's README) |
 
 To try interactive AI screen generation and preview rooms without building a sample locally, open the **[Live Hosted BYOK Studio Demo](https://studio.anysdui.dev)**.
 
@@ -57,7 +59,7 @@ On connection, the agent sends `CreateSurface` followed by `UpdateComponents` de
 ```kotlin
 createSurface(
     surfaceId = "main_surface",
-    catalogId = "urn:anysdui:compose-material3:1.12.0-alpha03"
+    catalogId = "urn:anysdui:compose-material3:1.13.0"
 )
 
 updateComponents(surfaceId = "main_surface") {

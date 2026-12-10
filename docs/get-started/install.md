@@ -1,17 +1,17 @@
 # Installation & Setup Guide
 
-The AnySDUI open-source SDK (`1.0.0-alpha04`) is published to **Maven Central** under `dev.fediim` (`Apache-2.0`). Zero GitHub PATs or private registry tokens are required to consume any published release.
+The AnySDUI open-source SDK (`1.0.0-alpha05`) is published to **Maven Central** under `dev.fediim` (`Apache-2.0`). Zero GitHub PATs or private registry tokens are required to consume any published release.
 
 ## Prerequisites
 
 *   **JDK 21**: Required for KSP compilation, Gradle builds, and Kotlin Multiplatform tooling.
 *   **Kotlin Multiplatform / Compose Multiplatform**: Supported across **6 targets** (`Android`, `JVM`, `iosArm64`, `iosSimulatorArm64`, `JS`, `WasmJs`).
-*   **Android SDK** *(optional)*: Needed when targeting Android or building Android samples such as `samples/brand-chatbot` (`ANDROID_HOME` configured).
-*   **macOS & Xcode** *(optional)*: Needed when compiling Apple targets (`iosArm64`, `iosSimulatorArm64`).
+*   **Android SDK** *(optional)*: Needed when targeting Android or building Android samples such as `brand-chatbot` in [anysdui-samples](https://github.com/fediim-dev/anysdui-samples) (`ANDROID_HOME` configured).
+*   **macOS on Apple silicon & Xcode** *(optional)*: Needed when compiling Apple targets (`iosArm64`, `iosSimulatorArm64`); Kotlin 2.5 has no Kotlin/Native host on Intel Macs.
 
-## Using the Libraries (`1.0.0-alpha04`)
+## Using the Libraries (`1.0.0-alpha05`)
 
-Add `mavenCentral()` to your consumer build and align library versions using `dev.fediim:anysdui-bom:1.0.0-alpha04`:
+Add `mavenCentral()` to your consumer build and align library versions using `dev.fediim:anysdui-bom:1.0.0-alpha05`:
 
 ```kotlin
 // settings.gradle.kts
@@ -25,7 +25,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 // build.gradle.kts (KMP shared module)
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha04")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
 
 kotlin {
     sourceSets {
@@ -58,7 +58,7 @@ For agent backends or JVM services that construct prompts and validate model res
 
 | Artifact | Category | Purpose |
 |---|---|---|
-| `dev.fediim:anysdui-bom` | BOM | Aligns all 20 published libraries at `1.0.0-alpha04` |
+| `dev.fediim:anysdui-bom` | BOM | Aligns all 20 published libraries at `1.0.0-alpha05` |
 | `dev.fediim:anysdui-annotations` | Core | `@SduiComponent`, `@SduiCatalog`, `@SduiTheme`, `@SduiExample`, `@SduiUsage` |
 | `dev.fediim:anysdui-processor` | Codegen | KSP processor generating `<Slug>Renderer`, `catalog.json`, `anysdui_types.<slug>.json`, `catalog.bundle.json` |
 | `dev.fediim:anysdui-protocol` | Core | A2UI v1.0 wire models, JSON serializer (`A2uiJson`), `DataModel`, JSON Pointer |
@@ -80,20 +80,19 @@ For agent backends or JVM services that construct prompts and validate model res
 | `dev.fediim:anysdui-compose-3d` | Catalog | Interactive glTF / GLB 3D model viewer catalog |
 | `dev.fediim:anysdui-compose-xr` | Catalog | Android XR spatial panels & orbiters (2D fallback on non-XR targets) |
 
-### Companion Public SDK Modules (4 Unpublished Source Modules)
+### Companion Public SDK Modules (3 Unpublished Source Modules)
 
-In addition to the 21 Maven artifacts, the open-source repository includes **4 companion modules** that are not published to Maven Central. Build them from source or wire them with a Gradle composite build (`includeBuild`). That makes **25 modules in total**:
+In addition to the 21 Maven artifacts, the open-source repository includes **3 companion modules** that are not published to Maven Central. Build them from source or wire them with a Gradle composite build (`includeBuild`). That makes **24 modules in total**:
 
 | Module | Status | Purpose |
 |---|---|---|
 | `anysdui-theme-import` | Unpublished JVM tool | Converts W3C DTCG and AGenUI token files into AnySDUI `ThemeSpec` |
 | `anysdui-agent-a2a` | Unpublished, experimental (publishing open under RFC-0008 AD-11) | A2A capability negotiation and response-part converter for `anysdui-agent` |
-| `sample-designsystem` | Unpublished sample | Annotated KMP showcase design-system catalog |
 | `dokka-ai-doc-markers` | Unpublished build-only Dokka plugin | Hides ai-doc KDoc markers in the API reference |
 
 ## Building the Open-Source SDK
 
-To build and verify the 25 open-source SDK modules from a checkout of this repository:
+To build and verify the 24 open-source SDK modules from a checkout of this repository:
 
 ```bash
 # Run CI unit tests & protocol/catalog checks across SDK modules
@@ -106,14 +105,10 @@ make verify
 ./gradlew publishToMavenLocal
 ```
 
-To build or test the standalone design-system chatbot sample:
+The samples live in [anysdui-samples](https://github.com/fediim-dev/anysdui-samples) and resolve these artifacts from `mavenLocal()` until AnySDUI is on Maven Central. To build or test the design-system chatbot sample, from a clone of anysdui-samples:
 
 ```bash
-# Using published 1.0.0-alpha04 Maven artifacts
-./gradlew -p samples/brand-chatbot :chat-agent:test -PanysduiUseMaven=true
-
-# Using the local working tree via composite build
-./gradlew -p samples/brand-chatbot :chat-agent:test
+./gradlew -p brand-chatbot :chat-agent:test
 ```
 
 ## Running the Backend Server

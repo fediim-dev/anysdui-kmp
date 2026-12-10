@@ -120,6 +120,23 @@ class CodeFirstMergeTest {
     }
 
     @Test
+    fun theGuidePreviewDrawsItsGreeting() {
+        val scene =
+            ImageComposeScene(400, 400, Density(1f), Dispatchers.Unconfined) { GreetingPreview() }
+        try {
+            scene.render(0)
+            scene.render(16_000_000)
+            val texts =
+                scene.semanticsOwners
+                    .flatMap { it.getAllSemanticsNodes(mergingEnabled = false) }
+                    .flatMap { it.texts() }
+            assertTrue("Hello" in texts, texts.toString())
+        } finally {
+            scene.close()
+        }
+    }
+
+    @Test
     fun aCodeFirstTextClashesWithTheBasicText() {
         val basic = RcCatalog.fromJson(basicDocument, protocolVersion = "1.0")
         val message =

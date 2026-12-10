@@ -9,13 +9,13 @@ class CatalogValidatorTest {
     private val sampleCatalogJson =
         """
         {
-          "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+          "catalogId": "urn:anysdui:compose-material3:1.13.0",
           "${'$'}defs": {
             "ComponentCommon": {
               "properties": {
                 "id": { "type": "string" },
                 "component": { "type": "string" },
-                "modifier": { "${'$'}ref": "anysdui_types.sample-designsystem.json#/${'$'}defs/ModifierOps" }
+                "modifier": { "${'$'}ref": "anysdui_types.compose-material3.json#/${'$'}defs/ModifierOps" }
               },
               "required": ["id", "component"],
               "type": "object"
@@ -274,7 +274,7 @@ class CatalogValidatorTest {
               "version": "1.0",
               "createSurface": {
                 "surfaceId": "surf_profile",
-                "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+                "catalogId": "urn:anysdui:compose-material3:1.13.0",
                 "sendDataModel": false,
                 "components": [
                   {
@@ -1517,7 +1517,7 @@ class CatalogValidatorTest {
                                 add(
                                     buildJsonObject {
                                         put("type", "color")
-                                        put("value", "accent")
+                                        put("value", "secondary")
                                     }
                                 )
                             },
@@ -1546,7 +1546,7 @@ class CatalogValidatorTest {
                                 add(
                                     buildJsonObject {
                                         put("type", "color")
-                                        put("value", "accent")
+                                        put("value", "secondary")
                                     }
                                 )
                             },
@@ -1575,7 +1575,7 @@ class CatalogValidatorTest {
                                 add(
                                     buildJsonObject {
                                         put("type", "color")
-                                        put("value", "accent")
+                                        put("value", "secondary")
                                     }
                                 )
                             },
@@ -1634,7 +1634,7 @@ class CatalogValidatorTest {
                             add(
                                 buildJsonObject {
                                     put("type", "color")
-                                    put("value", "accent")
+                                    put("value", "secondary")
                                 }
                             )
                         },
@@ -1667,7 +1667,7 @@ class CatalogValidatorTest {
                             add(
                                 buildJsonObject {
                                     put("type", "color")
-                                    put("value", "accent")
+                                    put("value", "secondary")
                                 }
                             )
                         },
@@ -1702,7 +1702,7 @@ class CatalogValidatorTest {
                             "base",
                             buildJsonObject {
                                 put("type", "typography")
-                                put("value", "title")
+                                put("value", "titleLarge")
                             },
                         )
                         put(
@@ -1781,7 +1781,7 @@ class CatalogValidatorTest {
         val catalogWithRefs =
             """
             {
-              "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+              "catalogId": "urn:anysdui:compose-material3:1.13.0",
               "${'$'}defs": {
                 "ComponentCommon": {
                   "properties": {
@@ -1798,9 +1798,9 @@ class CatalogValidatorTest {
                     { "${'$'}ref": "#/${'$'}defs/ComponentCommon" },
                     {
                       "properties": {
-                        "padding": { "${'$'}ref": "anysdui_types.sample-designsystem.json#/${'$'}defs/DimenRef" },
-                        "shape": { "${'$'}ref": "anysdui_types.sample-designsystem.json#/${'$'}defs/ShapeRef" },
-                        "style": { "${'$'}ref": "anysdui_types.sample-designsystem.json#/${'$'}defs/TextStyleOverride" }
+                        "padding": { "${'$'}ref": "anysdui_types.compose-material3.json#/${'$'}defs/DimenRef" },
+                        "shape": { "${'$'}ref": "anysdui_types.compose-material3.json#/${'$'}defs/ShapeRef" },
+                        "style": { "${'$'}ref": "anysdui_types.compose-material3.json#/${'$'}defs/TextStyleOverride" }
                       }
                     }
                   ]
@@ -2730,13 +2730,38 @@ class CatalogValidatorTest {
         )
     }
 
+    /** A one-component stand-in for `M3Card`: ComponentCommon plus a `content` child list. */
+    private val M3_CARD_CATALOG_JSON =
+        """
+        {
+          "catalogId": "urn:anysdui:compose-material3:1.13.0",
+          "components": {
+            "M3Card": {
+              "allOf": [
+                { "${'$'}ref": "https://a2ui.org/specification/v1_0/common_types.json#/${'$'}defs/ComponentCommon" },
+                {
+                  "properties": {
+                    "component": { "const": "M3Card" },
+                    "content": { "${'$'}ref": "https://a2ui.org/specification/v1_0/common_types.json#/${'$'}defs/ChildList" }
+                  },
+                  "required": ["component", "content"]
+                }
+              ],
+              "type": "object",
+              "unevaluatedProperties": false
+            }
+          }
+        }
+        """
+            .trimIndent()
+
     @Test
     fun testComponentCommonResolvesAccessibilityPropertyInStrictMode() {
-        val validator = CatalogValidator.fromJsonString(SAMPLE_DESIGNSYSTEM_CATALOG_JSON)
+        val validator = CatalogValidator.fromJsonString(M3_CARD_CATALOG_JSON)
 
         val cardWithA11y = buildJsonObject {
             put("id", "card_1")
-            put("component", "DsCard")
+            put("component", "M3Card")
             put("content", buildJsonArray { add(JsonPrimitive("child_1")) })
             put(
                 "accessibility",
@@ -2757,11 +2782,11 @@ class CatalogValidatorTest {
 
     @Test
     fun testComponentCommonRejectsUndeclaredSiblingProperty() {
-        val validator = CatalogValidator.fromJsonString(SAMPLE_DESIGNSYSTEM_CATALOG_JSON)
+        val validator = CatalogValidator.fromJsonString(M3_CARD_CATALOG_JSON)
 
         val cardWithInventedProp = buildJsonObject {
             put("id", "card_1")
-            put("component", "DsCard")
+            put("component", "M3Card")
             put("content", buildJsonArray { add(JsonPrimitive("child_1")) })
             put(
                 "accessibility",
@@ -2780,7 +2805,7 @@ class CatalogValidatorTest {
             )
         assertEquals(1, errors.size)
         assertEquals(
-            "Unknown property 'inventedProp' for component 'DsCard'",
+            "Unknown property 'inventedProp' for component 'M3Card'",
             errors.first().message,
         )
         assertEquals("/components/0/inventedProp", errors.first().path)
@@ -2788,11 +2813,11 @@ class CatalogValidatorTest {
 
     @Test
     fun testAccessibilityAttributesRejectsUndeclaredProperty() {
-        val validator = CatalogValidator.fromJsonString(SAMPLE_DESIGNSYSTEM_CATALOG_JSON)
+        val validator = CatalogValidator.fromJsonString(M3_CARD_CATALOG_JSON)
 
         val cardWithBadA11y = buildJsonObject {
             put("id", "card_1")
-            put("component", "DsCard")
+            put("component", "M3Card")
             put("content", buildJsonArray { add(JsonPrimitive("child_1")) })
             put(
                 "accessibility",
@@ -2817,11 +2842,11 @@ class CatalogValidatorTest {
 
     @Test
     fun testAccessibilityAttributesRejectsNonObject() {
-        val validator = CatalogValidator.fromJsonString(SAMPLE_DESIGNSYSTEM_CATALOG_JSON)
+        val validator = CatalogValidator.fromJsonString(M3_CARD_CATALOG_JSON)
 
         val cardWithPrimitiveA11y = buildJsonObject {
             put("id", "card_1")
-            put("component", "DsCard")
+            put("component", "M3Card")
             put("content", buildJsonArray { add(JsonPrimitive("child_1")) })
             put("accessibility", JsonPrimitive("not-an-object"))
         }
@@ -2839,10 +2864,10 @@ class CatalogValidatorTest {
 
     @Test
     fun aComponentCarryingBothAccessibilityFormsIsRejectedAtTheBareKey() {
-        val validator = CatalogValidator.fromJsonString(SAMPLE_DESIGNSYSTEM_CATALOG_JSON)
+        val validator = CatalogValidator.fromJsonString(M3_CARD_CATALOG_JSON)
         val card = buildJsonObject {
             put("id", "card_1")
-            put("component", "DsCard")
+            put("component", "M3Card")
             put("content", buildJsonArray { add(JsonPrimitive("child_1")) })
             put("accessibility", buildJsonObject { put("label", "Bare") })
             put("@accessibility", buildJsonObject { put("label", "At") })
@@ -2989,7 +3014,7 @@ class CatalogValidatorTest {
         val node = buildJsonObject {
             put("id", "card_1")
             put("component", component)
-            if (component == "DsCard")
+            if (component == "M3Card")
                 put("content", buildJsonArray { add(JsonPrimitive("child_1")) })
             put("accessibility", accessibility)
         }
@@ -3003,8 +3028,8 @@ class CatalogValidatorTest {
             assertEquals(
                 emptyList<Any>(),
                 accessibilityErrors(
-                    SAMPLE_DESIGNSYSTEM_CATALOG_JSON,
-                    "DsCard",
+                    M3_CARD_CATALOG_JSON,
+                    "M3Card",
                     buildJsonObject { put("live", value) },
                 ),
             )
@@ -3015,9 +3040,7 @@ class CatalogValidatorTest {
                 buildJsonObject { put("live", buildJsonObject { put("@path", "/live") }) },
             )
         for (accessibility in bad) {
-            val error =
-                accessibilityErrors(SAMPLE_DESIGNSYSTEM_CATALOG_JSON, "DsCard", accessibility)
-                    .single()
+            val error = accessibilityErrors(M3_CARD_CATALOG_JSON, "M3Card", accessibility).single()
             assertEquals("/components/0/@accessibility/live", error.path)
             assertEquals(dev.fediim.anysdui.protocol.A2uiError.INVALID_VALUE, error.detailCode)
         }
@@ -3028,23 +3051,23 @@ class CatalogValidatorTest {
         assertEquals(
             emptyList<Any>(),
             accessibilityErrors(
-                SAMPLE_DESIGNSYSTEM_CATALOG_JSON,
-                "DsCard",
+                M3_CARD_CATALOG_JSON,
+                "M3Card",
                 buildJsonObject { put("hidden", true) },
             ),
         )
         assertEquals(
             emptyList<Any>(),
             accessibilityErrors(
-                SAMPLE_DESIGNSYSTEM_CATALOG_JSON,
-                "DsCard",
+                M3_CARD_CATALOG_JSON,
+                "M3Card",
                 buildJsonObject { put("hidden", buildJsonObject { put("@path", "/h") }) },
             ),
         )
         val error =
             accessibilityErrors(
-                    SAMPLE_DESIGNSYSTEM_CATALOG_JSON,
-                    "DsCard",
+                    M3_CARD_CATALOG_JSON,
+                    "M3Card",
                     buildJsonObject { put("hidden", "yes") },
                 )
                 .single()

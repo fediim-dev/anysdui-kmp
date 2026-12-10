@@ -11,7 +11,7 @@ The server and the web Studio ship as container images on GHCR instead: see [Run
 
 ## Coordinates
 
-All artifacts share the group `dev.fediim` and the version in `VERSION_NAME` in the root `gradle.properties`; the release version for Maven Central is `1.0.0-alpha04`. An alpha (`1.0.0-alphaNN`) makes no binary-compatibility promise: public APIs may change between alphas.
+All artifacts share the group `dev.fediim` and the version in `VERSION_NAME` in the root `gradle.properties`; the release version for Maven Central is `1.0.0-alpha05`. An alpha (`1.0.0-alphaNN`) makes no binary-compatibility promise: public APIs may change between alphas.
 
 | Artifact | Purpose | Targets |
 |---|---|---|
@@ -37,20 +37,20 @@ All artifacts share the group `dev.fediim` and the version in `VERSION_NAME` in 
 | `anysdui-compose-xr` | `XrSpatialSurface` and `XrOrbiter`: Android XR spatial panels and orbiters, 2D fallbacks on every other target ([usage](../catalogs/xr.md#the-xr-catalog), RFC-0013) | same |
 | `anysdui-bom` | The bill of materials: a pom-packaged platform that constrains each library above to this version, so you write the version once. It has no code, sources jar or javadoc jar, and publishes a POM and Gradle module metadata | none |
 
-`sample-designsystem`, `anysdui-theme-import`, `anysdui-agent-a2a` are not published.
+`anysdui-theme-import`, `anysdui-agent-a2a` are not published.
 
 Things a consumer should know:
 
 - Each catalog exposes `anysdui-runtime` as an `api` dependency, because its generated `*Renderer` object implements `CatalogRenderer`. Depending on a catalog is enough to use its renderer. A module exposes as `api` every dependency whose types its public signatures name (Compose runtime, UI and foundation, Material3, coroutines, `anysdui-annotations` where the dump names them); the others stay `implementation`.
-- `anysdui-compose-material3` depends on `org.jetbrains.compose.material3:material3` **1.12.0-alpha03**. There is no stable Material3 at or above that line yet, so consumers inherit a pre-release dependency.
+- `anysdui-compose-material3` depends on `org.jetbrains.compose.material3:material3` **1.13.0**, a stable release.
 - `anysdui-compose-basic` depends on `org.jetbrains.compose.material:material-icons-extended` **1.7.3** for the catalog's 59 icon names, so the full Material icon set is on your classpath unless your build shrinks it. `Video` and `AudioPlayer` draw a labelled placeholder unless the app adds `anysdui-compose-media`.
 - `anysdui-compose-media` depends (`implementation`, Android only) on `androidx.media3:media3-exoplayer` and `media3-ui` **1.11.1**; no other module or platform carries Media3.
 - `anysdui-compose-basic` loads `Image.url` itself, so it depends on `io.ktor:ktor-client-core` and one Ktor engine per target (OkHttp on Android and Desktop, Darwin on iOS, Js on JS and WasmJs), and on `org.jetbrains.compose.components:components-resources` for decoding (`implementation`). `ktor-client-core` is `api`, because the `@AnysduiInternalApi` seam `LocalImageHttpClient` names `HttpClient`; no resources type is on its public API. `Image` fetches nothing until the app allows an origin, and Markdown images (opt-in) accept any public https URL on Android and Desktop, and only allowed origins on iOS and Web ([usage](../client/multiple-catalogs.md#loading-images)).
 - `anysdui-validation` exposes `anysdui-protocol` and kotlinx-serialization-json as `api` and depends on nothing else: a server or an agent that only validates takes it without Compose on its classpath. Its Kotlin packages are `dev.fediim.anysdui.validation`, `.validation.validation` and `.validation.catalog`, none shared with `anysdui-runtime`. `anysdui-runtime` exposes it as `api`, so a consumer of the runtime or of a catalog sees the same types as before and declares nothing new. Declarations marked `@AnysduiInternalApi` are shared between AnySDUI's modules and are not API.
 - `anysdui-transport-ktor` exposes `anysdui-runtime` and `io.ktor:ktor-client-core` as `api` (`WebSocketTransport`'s constructor takes an `HttpClient`) and ships one Ktor engine per target (OkHttp on Android and Desktop, Darwin on iOS, Js on JS and WasmJs). **`WebSocketTransport` used to be in `anysdui-runtime`: a consumer of a runtime snapshot that builds one adds `dev.fediim:anysdui-transport-ktor`; the Kotlin package is now `dev.fediim.anysdui.transport.ktor`, so change the import.**
-- `anysdui-compose-testing` exposes `anysdui-runtime`, kotlinx-serialization-json and `org.jetbrains.compose.ui:ui-test` as `api`, so `runComposeUiTest` comes with the kit. Declare it in test source sets only (`jvmTest`, or `commonTest` for a multiplatform test): the kit is a test tool and must not reach an app's main classpath. `ui-test` 1.12.0 publishes all six targets of the kit, and the module's JS and Wasm main compile in CI.
-- `anysdui-compose-charts` depends (`implementation`) on `com.patrykandpatrick.vico:compose` **3.3.1**, which no other module carries and which is built on Kotlin stdlib 2.4.10: Gradle raises `kotlin-stdlib` to 2.4.10 for every consumer of the module. Vico publishes all six targets, so the module draws on each of them and has no placeholder. No Vico type is on its public API; it exposes `anysdui-runtime` and kotlinx-serialization-json as `api`.
-- `anysdui-compose-xr` depends (`implementation`, Android only) on `androidx.xr.compose:compose` and `androidx.xr.scenecore:scenecore`; `androidx.xr.compose` is still a beta, so Android consumers inherit a pre-release dependency. No other platform carries `androidx.xr`, and no `androidx.xr` type is on its public API; it exposes `anysdui-runtime` and kotlinx-serialization-json as `api`.
+- `anysdui-compose-testing` exposes `anysdui-runtime`, kotlinx-serialization-json and `org.jetbrains.compose.ui:ui-test` as `api`, so `runComposeUiTest` comes with the kit. Declare it in test source sets only (`jvmTest`, or `commonTest` for a multiplatform test): the kit is a test tool and must not reach an app's main classpath. `ui-test` 1.13.0 publishes all six targets of the kit, and the module's JS and Wasm main compile in CI.
+- `anysdui-compose-charts` depends (`implementation`) on `com.patrykandpatrick.vico:compose` **3.4.0**, which no other module carries and which is built on Kotlin stdlib 2.4.21, below the 2.5.0 the modules themselves carry, so it raises no consumer's `kotlin-stdlib`. Vico publishes all six targets, so the module draws on each of them and has no placeholder. No Vico type is on its public API; it exposes `anysdui-runtime` and kotlinx-serialization-json as `api`.
+- `anysdui-compose-xr` depends (`implementation`, Android only) on `androidx.xr.compose:compose` and `androidx.xr.scenecore:scenecore`; `androidx.xr.compose` is still a release candidate (`1.0.0-rc01`), so Android consumers inherit a pre-release dependency. No other platform carries `androidx.xr`, and no `androidx.xr` type is on its public API; it exposes `anysdui-runtime` and kotlinx-serialization-json as `api`.
 - `anysdui-compose-cupertino` has no third-party UI dependency: it draws with Compose foundation, so it adds nothing to a consumer's classpath beyond the runtime, and it draws on all six targets with no placeholder. It exposes `anysdui-runtime`, kotlinx-serialization-json, Compose runtime and Compose UI as `api`.
 - `anysdui-compose-markdown` depends (`implementation`) on `anysdui-compose-basic`, so it brings Ktor, its engines, components-resources and material-icons-extended; it loads Markdown images through basic's image loader. It depends (`implementation`) on `org.jetbrains:markdown` **0.7.18**, which no other module carries; its published module metadata requires kotlin-stdlib 2.0.0 (`repo1.maven.org/maven2/org/jetbrains/markdown/0.7.18/markdown-0.7.18.module`, checked 2026-11-12). No parser type is on the public API, and the library publishes all six targets, so the module draws on all of them. It also depends (`implementation`) on `dev.snipme:highlights` **1.2.0**, with no highlights type on the public API; it publishes JVM (which Android uses), JS, wasmJs and iOS variants, so the module draws on all six targets, and its published `.module` requires kotlin-stdlib 2.2.0 (coroutines 1.9.0 and serialization 1.7.1, which Gradle resolves up to the repository's versions). It exposes `anysdui-runtime`, Compose runtime and Compose UI as `api`; kotlinx-serialization-json stays `implementation` because no public type names a JSON type.
 - `anysdui-compose-mcp` carries zero third-party runtime dependencies: it uses platform Android `WebView`, iOS `WKWebView`, and JS/WasmJs sandboxed DOM `iframe` views, and draws a labelled placeholder on Desktop (JVM). It exposes `anysdui-runtime`, kotlinx-serialization-json, and Compose runtime as `api`, while Compose UI and Foundation stay `implementation`.
@@ -77,7 +77,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 // build.gradle.kts (using the BOM to align versions)
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha04")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
 
 kotlin {
     sourceSets {
@@ -126,15 +126,15 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("dev.fediim:anysdui-compose-foundation:1.0.0-alpha04")
+            implementation("dev.fediim:anysdui-compose-foundation:1.0.0-alpha05")
             // Only needed when you annotate your own components:
-            implementation("dev.fediim:anysdui-annotations:1.0.0-alpha04")
+            implementation("dev.fediim:anysdui-annotations:1.0.0-alpha05")
         }
     }
 }
 
 dependencies {
-    add("kspCommonMainMetadata", "dev.fediim:anysdui-processor:1.0.0-alpha04")
+    add("kspCommonMainMetadata", "dev.fediim:anysdui-processor:1.0.0-alpha05")
 }
 ```
 
@@ -149,7 +149,7 @@ A complete, compiling example of this setup is [`contract/publishing-smoke/`](ht
 
 ```kotlin
 // build.gradle.kts, as in contract/publishing-smoke
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha04")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
 
 kotlin {
     sourceSets {
@@ -289,7 +289,7 @@ tools/verify-publication.sh --self-test-checks
 
 ### Verifying binary compatibility (ABI)
 
-All 20 published code modules enable KGP 2.4.0's built-in `abiValidation` centrally in `build.gradle.kts`, excluding declarations annotated with `@AnysduiInternalApi`. POM-only `anysdui-bom` has no Kotlin code and is excluded.
+All 20 published code modules enable KGP 2.5.0's built-in `abiValidation` centrally in `build.gradle.kts`, excluding declarations annotated with `@AnysduiInternalApi`. POM-only `anysdui-bom` has no Kotlin code and is excluded.
 
 To verify binary compatibility locally or regenerate reference dumps on macOS after an intentional public API change:
 
@@ -301,7 +301,7 @@ tools/verify-publication.sh --check-abi-dumps
 
 Or run both checks together via `make abi-check`. Any PR that modifies a committed `.api` or `.klib.api` dump must state the compatibility impact and the version bump required.
 
-- **Observed target coverage (KGP 2.4.0):** Each of the 19 KMP modules commits `api/jvm/<module>.api` (JVM) and `api/<module>.klib.api` (`// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]`). JVM-only `anysdui-processor` commits `api/anysdui-processor.api`. AGP 9.4.0's `androidMultiplatformLibrary` target produces no separate Android `.api` file under KGP 2.4.0.
+- **Observed target coverage (KGP 2.5.0, AGP 9.5.3):** Each of the 19 KMP modules commits `api/jvm/<module>.api` (JVM), `api/android/<module>.api` (the `androidMultiplatformLibrary` target, dumped separately since AGP 9.5) and `api/<module>.klib.api` (`// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]`). JVM-only `anysdui-processor` commits `api/anysdui-processor.api`. `tools/verify-publication.sh --check-abi-dumps` requires exactly this set.
 - **Linux CI vs. macOS release builds:** `keepLocallyUnsupportedTargets` defaults to `true` via `-PabiValidationKeepUnsupportedTargets` so Linux CI (`build.yml`) infers unsupported Apple klib targets from the committed dumps. On macOS, `.github/workflows/publish-release.yml` sets `-PabiValidationKeepUnsupportedTargets=false` so a release dispatched on a tag verifies native coverage strictly without inference:
 
 ```bash

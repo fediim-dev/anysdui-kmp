@@ -62,7 +62,7 @@ A help article for an expanded browser window: 24dp margins, a capped text colum
     "version": "1.0",
     "createSurface": {
       "surfaceId": "help_article",
-      "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+      "catalogId": "urn:anysdui:compose-material3:1.13.0"
     }
   },
   {

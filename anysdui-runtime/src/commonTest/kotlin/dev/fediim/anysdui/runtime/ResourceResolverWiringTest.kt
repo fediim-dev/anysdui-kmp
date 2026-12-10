@@ -23,7 +23,7 @@ import kotlinx.serialization.json.JsonObject
  * Covers how a surface acquires a [ResourceResolver] and how colliding tokens resolve (issue #221).
  *
  * The catalog-specific half — that a real generated renderer resolves its own tokens — lives in
- * `sample-designsystem`, which is the only module that can see a generated renderer.
+ * `compose-material3`, which is the only module that can see a generated renderer.
  */
 class ResourceResolverWiringTest {
 

@@ -145,8 +145,8 @@ object ExpressionFunctions {
                 },
             "formatNumber" to
                 ExpressionFunction { args, _ ->
-                    val value = number(args["value"]) ?: return@ExpressionFunction JsonNull
-                    val decimals = number(args["decimals"])?.toInt()
+                    val value = formatValue(args["value"]) ?: return@ExpressionFunction EMPTY
+                    val decimals = decimals(args["decimals"])
                     val grouping =
                         args["grouping"]?.let(ExpressionEvaluator::coerceDynamicBoolean) ?: true
                     LocaleFormatters.number(value, decimals, grouping, tag())?.let(::JsonPrimitive)
@@ -154,11 +154,11 @@ object ExpressionFunctions {
                 },
             "formatCurrency" to
                 ExpressionFunction { args, _ ->
-                    val value = number(args["value"]) ?: return@ExpressionFunction JsonNull
+                    val value = formatValue(args["value"]) ?: return@ExpressionFunction EMPTY
                     val currency =
                         (args["currency"] as? JsonPrimitive)?.content
                             ?: return@ExpressionFunction JsonNull
-                    val decimals = number(args["decimals"])?.toInt()
+                    val decimals = decimals(args["decimals"])
                     val grouping =
                         args["grouping"]?.let(ExpressionEvaluator::coerceDynamicBoolean) ?: true
                     LocaleFormatters.currency(value, currency, decimals, grouping, tag())
@@ -176,7 +176,7 @@ object ExpressionFunctions {
                 },
             "pluralize" to
                 ExpressionFunction { args, _ ->
-                    val value = number(args["value"]) ?: return@ExpressionFunction JsonNull
+                    val value = formatValue(args["value"])
                     // An explicit zero, one or two beats the locale's category, and an empty string
                     // is a choice, not an absence (D27).
                     fun chosen(key: String?): JsonElement? =
@@ -189,7 +189,7 @@ object ExpressionFunctions {
                             else -> null
                         }
                     chosen(explicit)
-                        ?: chosen(LocaleFormatters.pluralCategory(value, tag()))
+                        ?: chosen(value?.let { LocaleFormatters.pluralCategory(it, tag()) })
                         ?: chosen("other")
                         ?: JsonNull
                 },
@@ -201,6 +201,23 @@ object ExpressionFunctions {
             ?.takeIf { !it.isString }
             ?.decimalOrNull()
             ?.takeIf { it.isFinite() }
+
+    private val EMPTY = JsonPrimitive("")
+
+    /**
+     * The `value` of `formatNumber`, `formatCurrency` and `pluralize`: a JSON number or a string
+     * written as one (a TextField's number variant writes a string), read as `numeric` reads its
+     * value; null for anything else, so formatting gives `""` and `pluralize` picks `other`.
+     */
+    private fun formatValue(value: JsonElement?): Double? =
+        (value as? JsonPrimitive)?.let { checkBoundOrNull(it, whole = false) }
+
+    /** `decimals` stays a number: a string there is an error, not a numeric-string binding. */
+    private fun decimals(value: JsonElement?): Int? {
+        if ((value as? JsonPrimitive)?.isString == true)
+            throw expressionError("decimals must be a number")
+        return number(value)?.toInt()
+    }
 
     private fun expressionError(message: String) =
         EvaluationFailure(EvaluationFailureKind.EXPRESSION, message)

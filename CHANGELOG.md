@@ -4,6 +4,25 @@ All notable changes to the published `dev.fediim` artifacts are listed here, new
 
 ## [Unreleased]
 
+## [1.0.0-alpha05] - 2026-12-09
+
+### Breaking
+- `anysdui-validation` no longer has built-in token sets for `urn:anysdui:sample-designsystem:*` (#1961): such a catalog resolves tokens from its own `$defs` or its `anysdui_types.sample-designsystem.json` enums, else none. Migration: pass the extension file to `CatalogValidator.fromJsonString`.
+- `CodeFirstCatalog` takes two new last parameters, `title` and `description` (#1958). Migration: code compiled against 1.0.0-alpha04 or earlier must be recompiled; existing calls are source-compatible.
+- The Compose-derived catalog IDs move to `1.13.0` (#1988): `urn:anysdui:compose-foundation:1.12.0`, `urn:anysdui:compose-material:1.12.0` and `urn:anysdui:compose-material3:1.12.0-alpha03` become `urn:anysdui:compose-foundation:1.13.0`, `urn:anysdui:compose-material:1.13.0` and `urn:anysdui:compose-material3:1.13.0`. Migration: servers, agents and stored payloads send the new IDs.
+- The artifacts are built with Kotlin 2.5.0 and Compose Multiplatform 1.13.0, with Material3 1.13.0 (#1988). Migration: build the consuming project with Kotlin 2.5.0 or later and Compose Multiplatform 1.13.0 or later.
+
+### Changed
+- Expression templates follow upstream's UAX #31 rule for names (#1948): a function or argument name starts with `_` or an `XID_Start` character, so `${foo.bar()}`, `${foo-bar()}`, `${/foo()}` and `${add(1: 2)}` are refused.
+- `formatNumber`, `formatCurrency` and `pluralize` read a `value` that is a string written as a number, as a number-variant `TextField` writes it; a `value` that is no number now formats as `""` instead of no value, and `pluralize` picks `other`. A string `decimals` is an expression error (#1948).
+- A v1.0 catalog may declare the `@catalogId`, `@metadata`, `@accessibility` and `@checks` envelope keys as component properties; any other `@`-prefixed property name is refused (#1948).
+
+### Added
+- A `CodeFirstCatalog` may state a `title` and a `description`, written into its `catalog.json` document as the A2UI v1.0 catalog definition allows (#1958).
+
+### Fixed
+- A `PieChart` with a long legend in a box of limited height, such as 50 slices at 180 dp, drew nothing at all. When the legend would leave the circle less than 48 dp (or half the box, if that is less), the legend is now cut there; a chart free to grow keeps its whole legend as before (#2005).
+
 ## [1.0.0-alpha04] - 2026-11-29
 
 ### Breaking

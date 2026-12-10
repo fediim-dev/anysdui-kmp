@@ -1,7 +1,7 @@
 # AnySDUI for Kotlin Multiplatform
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
-[![Maven Central](https://img.shields.io/badge/maven%20central-1.0.0--alpha04-ff4f8b)](https://central.sonatype.com/namespace/dev.fediim)
+[![Maven Central](https://img.shields.io/badge/maven%20central-1.0.0--alpha05-ff4f8b)](https://central.sonatype.com/namespace/dev.fediim)
 [![KMP Targets](https://img.shields.io/badge/KMP-6%20targets%20(Android%20%7C%20JVM%20%7C%20iOS%20%7C%20JS%20%7C%20WasmJs)-7F52FF)](#supported-targets)
 [![Protocol](https://img.shields.io/badge/A2UI-v1.0%20%2B%20A2A-2ea44f)](docs/reference/a2ui-conformance.md)
 
@@ -9,13 +9,13 @@
 
 > **Live Hosted Studio Demo (BYOK):** Try generating screens and previewing live A2UI surfaces in the browser without installing anything at **[studio.anysdui.dev](https://studio.anysdui.dev)** (bring your own Gemini, Anthropic, or OpenAI key over TLS — keys are never stored server-side).
 
-> **Alpha release:** `1.0.0-alpha04` is an early pre-release published to **Maven Central**. [Public APIs may still evolve between alpha cuts](COMPATIBILITY.md).
+> **Alpha release:** `1.0.0-alpha05` is an early pre-release published to **Maven Central**. [Public APIs may still evolve between alpha cuts](COMPATIBILITY.md).
 
 ---
 
 ## 30-Second Quickstart (Zero Tokens / No PAT Required)
 
-All published `dev.fediim` libraries resolve directly from `mavenCentral()`. Use the BOM so every AnySDUI dependency aligns to `1.0.0-alpha04`:
+All published `dev.fediim` libraries resolve directly from `mavenCentral()`. Use the BOM so every AnySDUI dependency aligns to `1.0.0-alpha05`:
 
 ```kotlin
 // settings.gradle.kts
@@ -35,7 +35,7 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha04")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
 
 kotlin {
     sourceSets {
@@ -66,7 +66,7 @@ dependencies {
 
 ---
 
-## Published Artifacts (`1.0.0-alpha04`)
+## Published Artifacts (`1.0.0-alpha05`)
 
 All **21 Maven artifacts** (`20` libraries + `anysdui-bom`) are published to Maven Central under `dev.fediim` (`Apache-2.0`):
 
@@ -103,13 +103,12 @@ All **21 Maven artifacts** (`20` libraries + `anysdui-bom`) are published to Mav
 
 ### Companion Open-Source SDK Modules (Repository Source)
 
-The public SDK repository also exports **4 modules that are not published** to Maven Central. Build them from source or through a Gradle composite build (`includeBuild`). That makes **25 exported modules**: the 21 published artifacts above plus these 4.
+The public SDK repository also exports **3 modules that are not published** to Maven Central. Build them from source or through a Gradle composite build (`includeBuild`). That makes **24 exported modules**: the 21 published artifacts above plus these 3.
 
 | Module | Status | Purpose |
 |---|---|---|
 | `anysdui-agent-a2a` | Exported, unpublished (experimental, no ABI guarantee); publishing is open under RFC-0008 AD-11 | A2A capability and response-part adapter bridging `anysdui-agent` with `anysdui-a2a` |
 | `anysdui-theme-import` | Exported, unpublished JVM tool | CLI and library converting W3C DTCG and AGenUI design tokens into AnySDUI `ThemeSpec` |
-| `sample-designsystem` | Exported, unpublished sample | Annotated multiplatform showcase design system (`CatalogRegistration` + theming reference) |
 | `dokka-ai-doc-markers` | Exported, unpublished build-only Dokka plugin | Hides ai-doc KDoc markers in the generated API reference |
 
 ---
@@ -132,28 +131,28 @@ Core runtime, protocol, validation, agent SDK, and catalogs support **6 Kotlin M
 
 ## Standalone Sample: Brand Chatbot
 
-See AnySDUI wrap an unannotated design system, serve an agent with `anysdui-agent`, and render A2UI responses in a Compose chat app in [`samples/brand-chatbot`](samples/brand-chatbot/README.md) (walkthrough: [Design-System Chatbot Tutorial](docs/tutorials/design-system-chatbot.md)).
+See AnySDUI wrap an unannotated design system, serve an agent with `anysdui-agent`, and render A2UI responses in a Compose chat app in [`brand-chatbot`](https://github.com/fediim-dev/anysdui-samples/tree/main/brand-chatbot) of the anysdui-samples repository (walkthrough: [Design-System Chatbot Tutorial](docs/tutorials/design-system-chatbot.md)).
 
-Run against published `1.0.0-alpha04` artifacts from Maven Central (`ANDROID_HOME` configured for Android modules):
+Clone [anysdui-samples](https://github.com/fediim-dev/anysdui-samples) and run these from its root. Until AnySDUI is on Maven Central, run `make publish-local` in this repository first; the samples then resolve the artifacts from `mavenLocal()`. Configure `ANDROID_HOME` for the Android modules:
 
 ```bash
 # Verify agent unit tests & tutorial snippets
-./gradlew -p samples/brand-chatbot :chat-agent:test -PanysduiUseMaven=true
+./gradlew -p brand-chatbot :chat-agent:test
 
 # Start the local agent server (offline scripted model by default; optional ANTHROPIC_API_KEY)
-./gradlew -p samples/brand-chatbot :chat-agent:run -PanysduiUseMaven=true
+./gradlew -p brand-chatbot :chat-agent:run
 
 # Build the Android chat app
-./gradlew -p samples/brand-chatbot :chat-app:assembleDebug -PanysduiUseMaven=true
+./gradlew -p brand-chatbot :chat-app:assembleDebug
 ```
 
-Omit `-PanysduiUseMaven=true` when running inside a clone of this repository to resolve modules directly from the working tree via composite build. Explore all public samples in [`samples/README.md`](samples/README.md).
+All samples are listed in the [anysdui-samples README](https://github.com/fediim-dev/anysdui-samples).
 
 ---
 
 ## AnySDUI Studio Cloud, Self-Hosted Pro & Integration Sprints
 
-The open-source AnySDUI SDK (these 25 modules under Apache 2.0) gives you the full runtime, KSP compiler, A2UI/A2A protocols, Compose catalogs, and Kotlin Agent SDK. Teams that also want a visual AI screen builder, collaborative device rooms, share links, and Figma-to-device workflows can choose from:
+The open-source AnySDUI SDK (these 24 modules under Apache 2.0) gives you the full runtime, KSP compiler, A2UI/A2A protocols, Compose catalogs, and Kotlin Agent SDK. Teams that also want a visual AI screen builder, collaborative device rooms, share links, and Figma-to-device workflows can choose from:
 
 - **Hosted BYOK Studio Demo (Free):** [studio.anysdui.dev](https://studio.anysdui.dev) — instant browser workspace using your own model API key.
 - **AnySDUI Studio Cloud Pro:** Managed workspace, persistent screen library, team collaboration rooms, and hosted design-to-device sharing.

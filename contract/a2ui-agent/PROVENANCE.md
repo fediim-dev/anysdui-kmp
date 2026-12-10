@@ -138,3 +138,7 @@ migration (#1701), and the wire re-pin to `780bb6f080` (#1940) left it there bec
 gained an upstream `features` list (feature-coverage tags, read by no adapter and allowed everywhere), the skill cases
 use `expected_frontmatter`, an inline catalog reusing an active id is dropped, an inline catalog with an unresolvable
 local `$ref` is refused, and a call nested in a `callRendererFunction` runs under the agent caller boundary.
+
+The wire re-pin to `5086aa3822` (#1948) leaves the agent pin at
+`780bb6f080`: the agent paths that moved upstream (`conformance/agent/renderer_state.yaml`, the Express
+`prompt_generator.yaml` and `python/a2ui_agent`) belong to this table's own re-pin procedure, and no wire code reads them.

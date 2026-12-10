@@ -19,7 +19,6 @@ class VendoredCatalogValidationRuntimeTest {
     fun liveAndHiddenAccessibilityValidateAndReachSemanticsForEveryVendoredCatalog() {
         val catalogFiles =
             listOf(
-                "sample-designsystem-catalog.json",
                 "compose-foundation-catalog.json",
                 "compose-material-catalog.json",
                 "compose-material3-catalog.json",

@@ -13,7 +13,7 @@ compose-cupertino (`contract/catalogs/compose-cupertino-catalog.json`) has bars,
 
 - Set the surface `catalogId` to `urn:anysdui:compose-cupertino:1.0.0`, so Cupertino components need no envelope key.
 - Take containers, text and icons (`M3Column`, `M3Row`, `M3Card`, `M3Text`, `M3Icon`) from compose-material3 when the client supports it. Without it, compose-foundation supplies `Column`, `Row` and `BasicText` but no card or icon; with only compose-basic, follow the core table's compose-basic row.
-- Give every layout-catalog component `"@catalogId"` with that catalog's id (`urn:anysdui:compose-material3:1.12.0-alpha03`). The key covers that one component, not its children.
+- Give every layout-catalog component `"@catalogId"` with that catalog's id (`urn:anysdui:compose-material3:1.13.0`). The key covers that one component, not its children.
 - Use a Cupertino component wherever one exists, and the layout catalog only for what compose-cupertino lacks.
 
 ## Safe areas and margins
@@ -119,25 +119,25 @@ A top-level settings screen: Cupertino bars, rows and switches in compose-materi
         {"id": "nav_bar", "component": "CupertinoNavigationBar", "title": "Notifications", "largeTitle": true, "trailing": ["done"]},
         {"id": "done", "component": "CupertinoButton", "label": "Done", "filled": true, "onClick": {"event": {"name": "save_notifications"}}},
         {
-          "id": "page", "@catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03", "component": "M3Column",
+          "id": "page", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Column",
           "spacing": 24, "modifier": [{"type": "padding", "horizontal": 16, "vertical": 16}],
           "content": ["alerts_group", "sound_group", "turn_off_alert"]
         },
-        {"id": "alerts_group", "@catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03", "component": "M3Column", "spacing": 8, "content": ["alerts_title", "alerts_rows", "alerts_footer"]},
+        {"id": "alerts_group", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Column", "spacing": 8, "content": ["alerts_title", "alerts_rows", "alerts_footer"]},
         {
-          "id": "alerts_title", "@catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03", "component": "M3Text", "text": "Alerts",
+          "id": "alerts_title", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Text", "text": "Alerts",
           "style": {"type": "typography", "value": "titleSmall"}, "color": {"type": "color", "value": "onSurfaceVariant"}
         },
-        {"id": "alerts_rows", "@catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03", "component": "M3Column", "spacing": 0, "content": ["mentions", "messages"]},
+        {"id": "alerts_rows", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Column", "spacing": 0, "content": ["mentions", "messages"]},
         {"id": "mentions", "component": "CupertinoSwitch", "label": "Mentions", "value": {"@path": "/notifications/mentions"}, "modifier": [{"type": "sizeIn", "minHeight": 44}]},
         {"id": "messages", "component": "CupertinoSwitch", "label": "Direct Messages", "value": {"@path": "/notifications/directMessages"}, "modifier": [{"type": "sizeIn", "minHeight": 44}]},
         {
-          "id": "alerts_footer", "@catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03", "component": "M3Text", "text": "Badges still appear when alerts are off.",
+          "id": "alerts_footer", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Text", "text": "Badges still appear when alerts are off.",
           "style": {"type": "typography", "value": "bodySmall"}, "color": {"type": "color", "value": "onSurfaceVariant"}
         },
-        {"id": "sound_group", "@catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03", "component": "M3Column", "spacing": 8, "content": ["sound_title", "sound_row"]},
+        {"id": "sound_group", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Column", "spacing": 8, "content": ["sound_title", "sound_row"]},
         {
-          "id": "sound_title", "@catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03", "component": "M3Text", "text": "Sound",
+          "id": "sound_title", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Text", "text": "Sound",
           "style": {"type": "typography", "value": "titleSmall"}, "color": {"type": "color", "value": "onSurfaceVariant"}
         },
         {"id": "sound_row", "component": "CupertinoListRow", "title": "Alert Sound", "subtitle": "Chime", "trailing": "change_sound"},

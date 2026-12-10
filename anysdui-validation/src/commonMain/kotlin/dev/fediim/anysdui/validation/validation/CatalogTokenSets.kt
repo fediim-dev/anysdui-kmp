@@ -5,7 +5,8 @@ import kotlinx.serialization.json.*
 
 // Token vocabularies for CatalogValidator, first hit wins: tokens declared in the catalog's
 // `$defs`; the built-in set when the id is `urn:anysdui:<slug>:<version>` with the slug exactly
-// one of the four built-in slugs; the enum of the extension-types document
+// one of the three built-in slugs (`compose-material3`, `compose-material`,
+// `compose-foundation`); the enum of the extension-types document
 // (`anysdui_types.<slug>.json`) given at construction; none. A malformed declaration is an empty
 // vocabulary, never a fall-through and never a throw.
 
@@ -14,7 +15,6 @@ internal fun CatalogValidator.resolveColorTokens(): Set<String> {
         return it
     }
     return when (builtInSlug()) {
-        "sample-designsystem" -> SAMPLE_COLOR_TOKENS
         "compose-material3" -> MATERIAL3_COLOR_TOKENS
         "compose-material" -> MATERIAL_COLOR_TOKENS
         "compose-foundation" -> FOUNDATION_COLOR_TOKENS
@@ -27,7 +27,6 @@ internal fun CatalogValidator.resolveTypographyTokens(): Set<String> {
         return it
     }
     return when (builtInSlug()) {
-        "sample-designsystem" -> SAMPLE_TYPOGRAPHY_TOKENS
         "compose-material3" -> MATERIAL3_TYPOGRAPHY_TOKENS
         "compose-material" -> MATERIAL_TYPOGRAPHY_TOKENS
         "compose-foundation" -> FOUNDATION_TYPOGRAPHY_TOKENS
@@ -40,7 +39,6 @@ internal fun CatalogValidator.resolveIconTokens(): Set<String> {
         return it
     }
     return when (builtInSlug()) {
-        "sample-designsystem" -> SAMPLE_ICON_TOKENS
         "compose-material3",
         "compose-material" -> MATERIAL_ICON_TOKENS
         "compose-foundation" -> FOUNDATION_ICON_TOKENS
@@ -88,16 +86,6 @@ private fun stringItems(enum: JsonElement): Set<String> {
     return items.map { it!!.content }.toSet()
 }
 
-private val SAMPLE_COLOR_TOKENS =
-    setOf(
-        "accent",
-        "error",
-        "onAccent",
-        "onPrimary",
-        "onSurface",
-        "primary",
-        "surface",
-    )
 private val MATERIAL3_COLOR_TOKENS =
     setOf(
         "background",
@@ -178,7 +166,6 @@ private val FOUNDATION_COLOR_TOKENS =
         "white",
     )
 
-private val SAMPLE_TYPOGRAPHY_TOKENS = setOf("body", "button", "caption", "title")
 private val MATERIAL3_TYPOGRAPHY_TOKENS =
     setOf(
         "bodyLarge",
@@ -215,27 +202,6 @@ private val MATERIAL_TYPOGRAPHY_TOKENS =
     )
 private val FOUNDATION_TYPOGRAPHY_TOKENS = setOf("default")
 
-private val SAMPLE_ICON_TOKENS =
-    setOf(
-        "add",
-        "check",
-        "close",
-        "delete",
-        "edit",
-        "email",
-        "favorite",
-        "home",
-        "info",
-        "menu",
-        "notifications",
-        "refresh",
-        "search",
-        "settings",
-        "share",
-        "star",
-        "user",
-        "warning",
-    )
 private val MATERIAL_ICON_TOKENS =
     setOf(
         "add",

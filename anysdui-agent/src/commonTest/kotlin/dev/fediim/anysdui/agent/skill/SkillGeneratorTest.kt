@@ -186,8 +186,7 @@ class SkillGeneratorTest {
             mapOf(
                 "catalogs/basic/v1/catalog.json" to "basic",
                 "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json" to "basic",
-                "urn:anysdui:compose-material3:1.12.0-alpha03" to
-                    "urn-anysdui-compose-material3-1.12.0-alpha03",
+                "urn:anysdui:compose-material3:1.13.0" to "urn-anysdui-compose-material3-1.13.0",
                 "C:\\catalogs\\Shop\\v2\\catalog.json" to "shop",
                 "conformance/simplified" to "simplified",
                 "acme/video.json" to "video",

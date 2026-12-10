@@ -57,6 +57,5 @@ include(
     ":anysdui-theme-import",
     ":anysdui-transport-ktor",
     ":anysdui-validation",
-    ":sample-designsystem",
     ":dokka-ai-doc-markers",
 )

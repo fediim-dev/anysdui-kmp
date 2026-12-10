@@ -59,32 +59,6 @@ public final class dev/fediim/anysdui/compose/basic/ColumnJustify : java/lang/En
 	public static fun values ()[Ldev/fediim/anysdui/compose/basic/ColumnJustify;
 }
 
-public final class dev/fediim/anysdui/compose/basic/ComposableSingletons$ChoicesKt {
-	public static final field INSTANCE Ldev/fediim/anysdui/compose/basic/ComposableSingletons$ChoicesKt;
-	public fun <init> ()V
-	public final fun getLambda$-1826585694$anysdui_kmp_anysdui_compose_basic ()Lkotlin/jvm/functions/Function2;
-}
-
-public final class dev/fediim/anysdui/compose/basic/ComposableSingletons$DateTimeKt {
-	public static final field INSTANCE Ldev/fediim/anysdui/compose/basic/ComposableSingletons$DateTimeKt;
-	public fun <init> ()V
-	public final fun getLambda$-1729911007$anysdui_kmp_anysdui_compose_basic ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-1759831660$anysdui_kmp_anysdui_compose_basic ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$304933092$anysdui_kmp_anysdui_compose_basic ()Lkotlin/jvm/functions/Function3;
-}
-
-public final class dev/fediim/anysdui/compose/basic/ComposableSingletons$InputsKt {
-	public static final field INSTANCE Ldev/fediim/anysdui/compose/basic/ComposableSingletons$InputsKt;
-	public fun <init> ()V
-	public final fun getLambda$-299162657$anysdui_kmp_anysdui_compose_basic ()Lkotlin/jvm/functions/Function2;
-}
-
-public final class dev/fediim/anysdui/compose/basic/ComposableSingletons$LayoutKt {
-	public static final field INSTANCE Ldev/fediim/anysdui/compose/basic/ComposableSingletons$LayoutKt;
-	public fun <init> ()V
-	public final fun getLambda$-1751890909$anysdui_kmp_anysdui_compose_basic ()Lkotlin/jvm/functions/Function3;
-}
-
 public final class dev/fediim/anysdui/compose/basic/CrossAlign : java/lang/Enum {
 	public static final field Center Ldev/fediim/anysdui/compose/basic/CrossAlign;
 	public static final field End Ldev/fediim/anysdui/compose/basic/CrossAlign;

@@ -1097,7 +1097,7 @@ class SurfaceHostTest {
               "version": "1.0",
               "createSurface": {
                 "surfaceId": "surf_bg_token",
-                "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
+                "catalogId": "urn:anysdui:compose-material3:1.13.0",
                 "sendDataModel": false,
                 "components": [
                   {
