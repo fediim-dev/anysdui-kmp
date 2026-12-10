@@ -114,7 +114,12 @@ plugins {
 // build/generated/ksp/debug/resources/catalog.json.
 android {
     namespace = "com.acme.sdui"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version =
+            release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+    }
     defaultConfig { minSdk = libs.versions.android.minSdk.get().toInt() }
 }
 
@@ -165,7 +170,12 @@ kotlin {
 
     android {
         namespace = "com.acme.sdui.kmp"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version =
+                release(libs.versions.android.compileSdk.get().toInt()) {
+                    minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+                }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
     }
 

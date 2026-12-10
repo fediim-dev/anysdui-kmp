@@ -17,7 +17,12 @@ plugins {
 kotlin {
     android {
         namespace = "dev.fediim.anysdui.compose.xr"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version =
+                release(libs.versions.android.compileSdk.get().toInt()) {
+                    minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+                }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
         // lintAndroidMain exists only with com.android.lint applied (#570, #1022); errors fail it.
         lint { error += "NewApi" }
