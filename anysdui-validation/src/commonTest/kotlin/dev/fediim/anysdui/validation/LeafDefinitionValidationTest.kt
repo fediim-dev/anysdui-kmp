@@ -260,9 +260,12 @@ class LeafDefinitionValidationTest {
         return Measured(result.errors, allowance, elapsed, name)
     }
 
-    /** The slowest target's bound per 256 KB: 2 s on JS and Wasm (1 s on the JVM, L22). */
+    /**
+     * A wall-clock ceiling per 256 KB, double the slowest target's 2 s (L22): beside other test JVMs on
+     * CI the worst case took 2.4 s on the JVM (0.72 s alone). The allowances above are the real bound.
+     */
     private fun within(m: Measured, bytes: Long) {
-        val seconds = 2.0 * maxOf(1L, (bytes + 262_143) / 262_144)
+        val seconds = 4.0 * maxOf(1L, (bytes + 262_143) / 262_144)
         assertTrue(m.elapsed < seconds.seconds, "${m.name}: took ${m.elapsed}, bound ${seconds}s")
     }
 
