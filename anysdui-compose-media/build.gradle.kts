@@ -34,7 +34,12 @@ kotlin {
 
     android {
         namespace = "dev.fediim.anysdui.compose.media"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version =
+                release(libs.versions.android.compileSdk.get().toInt()) {
+                    minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+                }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         // #570, #1022: an error fails lintAndroidMain; warnings and hints print and do not.

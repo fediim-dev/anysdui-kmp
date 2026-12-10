@@ -1,6 +1,8 @@
 [versions]
 agp = "9.5.3"
 android-compileSdk = "37"
+# Compose 1.13 needs 37.1 or later (checkAarMetadata); a minor level needs the compileSdk { } block.
+android-compileSdkMinor = "2"
 android-minSdk = "28"
 android-targetSdk = "36"
 androidx-activity = "1.13.0"

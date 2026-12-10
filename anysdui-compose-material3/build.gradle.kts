@@ -33,7 +33,12 @@ kotlin {
 
     android {
         namespace = "dev.fediim.anysdui.compose.material3"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version =
+                release(libs.versions.android.compileSdk.get().toInt()) {
+                    minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+                }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         // #570, #1022: lintAndroidMain exists only with the com.android.lint plugin applied. Lint
