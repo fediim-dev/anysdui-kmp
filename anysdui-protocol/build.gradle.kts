@@ -78,14 +78,12 @@ kotlin {
 // was wired, which is why the Material catalogs drifted unnoticed through #205 and #210.
 val catalogModules =
     listOf(
-        "anysdui-compose-material",
         "anysdui-compose-material3",
         "anysdui-compose-foundation",
         "anysdui-compose-3d",
         "anysdui-compose-charts",
         "anysdui-compose-cupertino",
         "anysdui-compose-markdown",
-        "anysdui-compose-basic",
         "anysdui-compose-mcp",
         "anysdui-compose-xr",
     )

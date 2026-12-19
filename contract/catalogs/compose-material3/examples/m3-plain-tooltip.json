@@ -24,7 +24,7 @@
                 },
                 {
                     "id": "save",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Save"
                 }
             ]

@@ -6,7 +6,7 @@ An agent loads the core guide and at most one platform overlay. Each file stands
 
 | Guide | Skill name | Covers |
 |---|---|---|
-| [core](https://github.com/fediim-dev/anysdui-kmp/blob/main/contract/design-guides/core/SKILL.md) | `anysdui-design-core` | The 8dp spacing scale, padding and gaps on the parent, grouping, button emphasis, card, dialog and list spacing, colour and type roles, accessibility, and a table of how compose-material3, compose-foundation, compose-basic and compose-cupertino express each rule |
+| [core](https://github.com/fediim-dev/anysdui-kmp/blob/main/contract/design-guides/core/SKILL.md) | `anysdui-design-core` | The 8dp spacing scale, padding and gaps on the parent, grouping, button emphasis, card, dialog and list spacing, colour and type roles, accessibility, and a table of how compose-material3, compose-foundation, compose-foundation and compose-cupertino express each rule |
 | [android](https://github.com/fediim-dev/anysdui-kmp/blob/main/contract/design-guides/android/SKILL.md) | `anysdui-design-android` | Breakpoints and panes, window margins, navigation bar and rail, reachability, safety regions, Material 3 Expressive |
 | [ios](https://github.com/fediim-dev/anysdui-kmp/blob/main/contract/design-guides/ios/SKILL.md) | `anysdui-design-ios` | compose-cupertino components inside a layout catalog's containers, safe areas, 44pt targets, navigation and tab bars, grouped lists and switches, sheets, alerts, Dynamic Type, VoiceOver |
 | [desktop](https://github.com/fediim-dev/anysdui-kmp/blob/main/contract/design-guides/desktop/SKILL.md) | `anysdui-design-desktop` | Fixed and flexible panes, navigation rail, pointer targets, hover and focus, keyboard traversal, line length |

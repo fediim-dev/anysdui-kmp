@@ -4,7 +4,7 @@ Opt-in MCP app catalog.
 > Compiled automatically — do not edit. (SAKL-JSON schema v2 / AI-First Documentation spec v1.0)
 
 ## L1 — Symbol Index
-fun dev.fediim.anysdui.compose.mcp.McpApp — Renders a sandboxed Model Context Protocol application using double-iframe isolation. (anysdui-compose-mcp/src/commonMain/kotlin/dev/fediim/anysdui/compose/mcp/McpApp.kt:63-65)
+fun dev.fediim.anysdui.compose.mcp.McpApp — Renders a sandboxed Model Context Protocol application using double-iframe isolation. (anysdui-compose-mcp/src/commonMain/kotlin/dev/fediim/anysdui/compose/mcp/McpApp.kt:66-68)
 object dev.fediim.anysdui.compose.mcp.McpCatalog — Catalog identity of the A2UI v1.0 MCP catalog: the `McpApp` component and the `callMcpTool`, `transformData`, `updateDataModel`, `split` and `regexCapture` functions. (anysdui-compose-mcp/src/commonMain/kotlin/dev/fediim/anysdui/compose/mcp/McpCatalog.kt:15)
 fun dev.fediim.anysdui.compose.mcp.registerMcpDataFunctions — Registers the MCP catalog's `split`, `regexCapture` and `updateDataModel` on this registry, so a host runs them locally instead of sending the call to the agent; `transformData` and `callMcpTool` still route to the agent. (anysdui-compose-mcp/src/commonMain/kotlin/dev/fediim/anysdui/compose/mcp/McpDataFunctions.kt:38-51)
 

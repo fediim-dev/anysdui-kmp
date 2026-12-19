@@ -170,6 +170,16 @@ interface SduiValidator {
 }
 
 /**
+ * [SduiValidator] wrapping a live [current] delegate so outer wrappers such as [ModelSourceGuard]
+ * unwrap to the latest inner validator when validating trees.
+ */
+@AnysduiInternalApi
+interface DelegatingValidator : SduiValidator {
+    /** Active delegate at the time of access, or null when no inner validator is attached. */
+    val current: SduiValidator?
+}
+
+/**
  * [listed] followed by [more], listing at most the validators' bound of 256 errors and ending in
  * one error that counts everything not listed, including what [listed] had already counted (a last
  * error a catalog validator wrote). Under the bound, and when [listed] counted nothing, it is

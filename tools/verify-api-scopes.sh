@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # C7 (#1736): every package a module's committed ABI dumps name must come from a dependency the module's
 # published JVM POM lists at compile scope (directly, or through a compile-scope dev.fediim dependency).
-# Example: tools/verify-api-scopes.sh /tmp/m2 1.0.0-SNAPSHOT anysdui-runtime anysdui-compose-basic
+# Example: tools/verify-api-scopes.sh /tmp/m2 1.0.0-SNAPSHOT anysdui-runtime anysdui-compose-foundation
 #   verify-api-scopes.sh <repo> <version> <module>...   exit 1 with one FAIL line per defect
 #   verify-api-scopes.sh --self-test                    run the fixtures only (verify-publication.sh --self-test-checks)
 # <repo> is a maven.repo.local that verify-publication.sh published into; the dumps are read from the checkout

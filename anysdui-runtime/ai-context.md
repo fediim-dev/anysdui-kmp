@@ -19,10 +19,7 @@ object dev.fediim.anysdui.runtime.LocalRowScope — The enclosing Compose `RowSc
 object dev.fediim.anysdui.runtime.LocalThemeMode — CompositionLocal delivering the active surface [ThemeMode], defaulting to [ThemeMode.SYSTEM]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ThemeSpecResolve.kt:151-153)
 object dev.fediim.anysdui.runtime.LocalThemeSpec — CompositionLocal delivering the active surface [ThemeSpec], or null if unconfigured. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ThemeSpecResolve.kt:140)
 object dev.fediim.anysdui.runtime.LocalUrlHandOffTimeSource — The clock that measures how long the `openUrl` confirmation prompt has been shown; a test provides a `kotlin.time.TestTimeSource` around `SduiSurface` so it need not wait. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SduiSurface.kt:281-284)
-const dev.fediim.anysdui.runtime.MAX_DIAGNOSTIC_ERROR_CHARS — Most characters of an error's text that one diagnostics line repeats; the error itself is sent whole and kept with its message whole. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SurfaceHost.kt:1753)
-class dev.fediim.anysdui.runtime.ModelSourceGuard — Ingress guard applying a [ModelSourcePolicy] to model nodes, over any other validation. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ModelSourceGuard.kt:48-242)
-class dev.fediim.anysdui.runtime.ModelSourcePolicy — Origin, size and concurrency controls for agent-supplied 3D model sources. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ModelSourcePolicy.kt:40)
-interface dev.fediim.anysdui.runtime.ModelSourceVerdict — Outcome of checking one agent-supplied model URL against a [ModelSourcePolicy]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ModelSourcePolicy.kt:9-19)
+const dev.fediim.anysdui.runtime.MAX_DIAGNOSTIC_ERROR_CHARS — Most characters of an error's text that one diagnostics line repeats; the error itself is sent whole and kept with its message whole. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SurfaceHost.kt:1727)
 enum dev.fediim.anysdui.runtime.MotionPolicy — How a host treats a theme's motion (RFC-0006 MD-6), set on [SurfaceHost.motionPolicy]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/MotionPolicy.kt:16-25)
 enum dev.fediim.anysdui.runtime.OpenMode — How an overlay reads its `open` property; see [openModeOf]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/CatalogHelpers.kt:13-17)
 class dev.fediim.anysdui.runtime.RenderScope — Provides access to UI state, dynamic property resolution, child rendering, and standard UI error fallback handlers. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/RenderScope.kt:297)
@@ -37,7 +34,7 @@ fun dev.fediim.anysdui.runtime.SduiSurface — Host composable displaying an act
 fun dev.fediim.anysdui.runtime.SduiSurface — Displays an active SDUI surface using the [CatalogRenderer] registered on [host], updating when catalogs are added via [SurfaceHost.addCatalog]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SduiSurface.kt:80-90)
 interface dev.fediim.anysdui.runtime.SduiTransport — Transport SPI interface defining the network connection between client and server. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SduiTransport.kt:18-35)
 class dev.fediim.anysdui.runtime.SentMessageLog — The messages a transport has sent, in order; [add] and [toList] may be called from any thread. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SduiTransport.kt:46-67)
-class dev.fediim.anysdui.runtime.SurfaceHost — Manages the lifecycle of active SDUI surfaces for a client session. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SurfaceHost.kt:92)
+class dev.fediim.anysdui.runtime.SurfaceHost — Manages the lifecycle of active SDUI surfaces for a client session. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SurfaceHost.kt:66)
 class dev.fediim.anysdui.runtime.SurfaceHostLimits — Bounds on what an agent can build up on a [SurfaceHost] (RFC-0004 B.8). (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SurfaceHostLimits.kt:32-74)
 class dev.fediim.anysdui.runtime.SurfaceState — Manages the client-side state of an active SDUI surface: an observable component map, root node and one reactive [DataModel] tree, which recompose the UI as updates are applied. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SurfaceState.kt:51)
 class dev.fediim.anysdui.runtime.TemplateRows — The template list [rememberTemplateRows] resolved; draw it with [templateRows]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/LazyTemplateRows.kt:63)
@@ -52,11 +49,11 @@ fun dev.fediim.anysdui.runtime.attachHost — Sets the host of this surface from
 fun dev.fediim.anysdui.runtime.bindValue — Binds an input's raw property [element] two-way, as a [T] read and written through [codec]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/TwoWayBinding.kt:119-137)
 fun dev.fediim.anysdui.runtime.bindValue — [bindValue] for the property [prop] of [node]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/TwoWayBinding.kt:144)
 fun dev.fediim.anysdui.runtime.checkComponentTheme — Checks a theme an agent sent inside a component (`ThemeScope.theme`) as the `createSurface` theme is checked: nesting, then size against the host's `maxThemeChars`, then that it is an object, then [checkThemeSpec], then [decodeThemeSpec]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ThemeScope.kt:141-159)
-interface dev.fediim.anysdui.runtime.codefirst.CatalogComponent — A component of a [CodeFirstCatalog]: the schema its document entry carries and the code that draws it, held together so they cannot drift. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CatalogComponent.kt:21-30)
+interface dev.fediim.anysdui.runtime.codefirst.CatalogComponent — A component of a [CodeFirstCatalog]: the schema its document entry carries and the code that draws it, held together so they cannot drift. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CatalogComponent.kt:23-32)
 class dev.fediim.anysdui.runtime.codefirst.CodeFirstCatalog — A component catalog declared in code (C5's manual path; KSP is preferred): one value that is the renderer and, through [document], the `catalog.json` the validator and an agent read. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CodeFirstCatalog.kt:34)
-class dev.fediim.anysdui.runtime.codefirst.CodeFirstComponent — A component declared in code: [properties] build [schema], [content] draws it from the same [ComponentProperty] names. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CatalogComponent.kt:45-49)
+class dev.fediim.anysdui.runtime.codefirst.CodeFirstComponent — A component declared in code: [properties] build [schema], [content] draws it from the same [ComponentProperty] names (reversible · confirm at the tag gate). (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CatalogComponent.kt:52-56)
 class dev.fediim.anysdui.runtime.codefirst.ComponentProperty — One declared property of a [CodeFirstComponent]: its name, whether the document lists it in `required`, and the JSON Schema the document carries for it. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/ComponentProperty.kt:18)
-fun dev.fediim.anysdui.runtime.codefirst.componentsRenderedBy — Each component of this loaded catalog as a [CatalogComponent] whose schema is the entry as loaded and whose drawing and readiness are [renderer]'s, so a base catalog can be merged into a [CodeFirstCatalog]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CatalogComponent.kt:102-119)
+fun dev.fediim.anysdui.runtime.codefirst.componentsRenderedBy — Each component of this loaded catalog as a [CatalogComponent] whose schema is the entry as loaded and whose drawing and readiness are [renderer]'s, so a base catalog can be merged into a [CodeFirstCatalog]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/codefirst/CatalogComponent.kt:131-148)
 fun dev.fediim.anysdui.runtime.collectPlatformHoverAsState — Collects pointer hover state from [interactionSource] as a Compose [State], optimizing for platform capabilities. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/PlatformHover.kt:24)
 fun dev.fediim.anysdui.runtime.collectPlatformHoverAsState (anysdui-runtime/src/jvmMain/kotlin/dev/fediim/anysdui/runtime/PlatformHover.kt:14-18)
 object dev.fediim.anysdui.runtime.color — The literal as a Compose colour: [ColorSpec.Literal.argb] read as sRGB `0xAARRGGBB`. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ModifierOpsCompose.kt:20)
@@ -64,7 +61,7 @@ fun dev.fediim.anysdui.runtime.decodeFontWeight — Decodes font weight from an 
 fun dev.fediim.anysdui.runtime.decodeFontWeight — Decodes font weight at [prop] on [node]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/ModifierOpsCompose.kt:195-196)
 fun dev.fediim.anysdui.runtime.detectedAnysduiPlatform — The platform this build of the runtime renders on, sent as the `anysduiPlatform` hint by default. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/DetectedPlatform.kt:11)
 fun dev.fediim.anysdui.runtime.detectedAnysduiPlatform (anysdui-runtime/src/jvmMain/kotlin/dev/fediim/anysdui/runtime/DetectedPlatform.jvm.kt:5)
-fun dev.fediim.anysdui.runtime.diagnosticText — [text] for a diagnostics line: [echoedText] at [MAX_DIAGNOSTIC_ERROR_CHARS] characters, so an error whose message carries an agent's text cannot forge, hide or flood a log. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SurfaceHost.kt:1780)
+fun dev.fediim.anysdui.runtime.diagnosticText — [text] for a diagnostics line: [echoedText] at [MAX_DIAGNOSTIC_ERROR_CHARS] characters, so an error whose message carries an agent's text cannot forge, hide or flood a log. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/SurfaceHost.kt:1754)
 fun dev.fediim.anysdui.runtime.encodedBytes — The size of [element] as compact JSON in UTF-8 bytes, the unit of [SurfaceHostLimits.maxDataModelBytes], counted without building the text: exactly the length of `element.toString().encodeToByteArray()` (kotlinx-serialization-json 1.11.0), except a lone surrogate, which counts 3 bytes (U+FFFD) on… (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/DataModel.kt:869-904)
 fun dev.fediim.anysdui.runtime.getCurrentIsoTimestamp — Returns the current UTC system time formatted in ISO-8601 string representation. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/getCurrentIsoTimestamp.kt:10)
 fun dev.fediim.anysdui.runtime.getCurrentIsoTimestamp (anysdui-runtime/src/jvmMain/kotlin/dev/fediim/anysdui/runtime/getCurrentIsoTimestamp.kt:5-7)
@@ -87,9 +84,6 @@ fun dev.fediim.anysdui.runtime.resolveVerticalArrangement — The vertical arran
 fun dev.fediim.anysdui.runtime.resolvedColor — The colour parameter [prop] of [node] for all its active states, never animated. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/MotionAccessors.kt:76-77)
 fun dev.fediim.anysdui.runtime.resolvedDp — The [Dp] parameter [prop] of [node] for all its active states, never animated; see [resolvedColor]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/MotionAccessors.kt:84-85)
 fun dev.fediim.anysdui.runtime.resolvedFloat — The `Float` parameter [prop] of [node] for all its active states, never animated; see [resolvedColor]. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/MotionAccessors.kt:92-93)
-interface dev.fediim.anysdui.runtime.search.CatalogComponentSearch — Ranked retrieval of a catalog's components for a free-text request, to shortlist what a layout model is shown. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/search/CatalogComponentSearch.kt:17-24)
-class dev.fediim.anysdui.runtime.search.EmbeddingComponentSearch — Dot-product search over component vectors that were computed elsewhere, such as at build time. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/search/EmbeddingComponentSearch.kt:10-30)
-class dev.fediim.anysdui.runtime.search.LexicalComponentSearch — BM25 search over the text a catalog carries for each component. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/search/LexicalComponentSearch.kt:25-221)
 fun dev.fediim.anysdui.runtime.templateRows — Adds the rows of [rows] to a lazy list, keyed by item id else index. (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/LazyTemplateRows.kt:115-128)
 fun dev.fediim.anysdui.runtime.toAlignment (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/CatalogLayoutHelpers.kt:14-25)
 fun dev.fediim.anysdui.runtime.toHorizontalAlignment (anysdui-runtime/src/commonMain/kotlin/dev/fediim/anysdui/runtime/CatalogLayoutHelpers.kt:28-33)
@@ -129,6 +123,7 @@ import androidx.compose.ui.unit.Dp
 import dev.fediim.anysdui.annotations.SduiAlignment
 import dev.fediim.anysdui.annotations.SduiHorizontalAlignment
 import dev.fediim.anysdui.annotations.SduiHorizontalArrangement
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiTextAlign
 import dev.fediim.anysdui.annotations.SduiTextOverflow
 import dev.fediim.anysdui.annotations.SduiVerticalAlignment
@@ -139,6 +134,7 @@ import dev.fediim.anysdui.protocol.A2uiMetadata
 import dev.fediim.anysdui.protocol.Action
 import dev.fediim.anysdui.protocol.AnysduiPlatform
 import dev.fediim.anysdui.protocol.FunctionResult
+import dev.fediim.anysdui.runtime.ModelSourcePolicy
 import dev.fediim.anysdui.runtime.SduiState
 import dev.fediim.anysdui.validation.AgentThemeResult
 import dev.fediim.anysdui.validation.BorderSpec
@@ -164,7 +160,6 @@ import dev.fediim.anysdui.validation.ThemeSpec
 import dev.fediim.anysdui.validation.UrlHandOffResult
 import dev.fediim.anysdui.validation.ValidationConfig
 import dev.fediim.anysdui.validation.ValidationMode
-import dev.fediim.anysdui.validation.ValidationResult
 import dev.fediim.anysdui.validation.catalog.RcCatalog
 import kotlin.enums.EnumEntries
 import kotlin.time.TimeSource
@@ -337,83 +332,6 @@ val LocalThemeSpec: ProvidableCompositionLocal<ThemeSpec?>
 val LocalUrlHandOffTimeSource: ProvidableCompositionLocal<TimeSource>
 
 const val MAX_DIAGNOSTIC_ERROR_CHARS: Int
-
-/**
- * A null [delegate] is the case that matters for a host with no catalog validation today: the guard
- *  then admits every other component untouched, so wiring it adds model-source enforcement without
- *  turning on schema validation the host never had. On a STRICT host it does switch on one more
- *  rule, because `SurfaceHost` runs its graph checks whenever a validator is present: a component
- *  the message carries that the root does not reach is refused. The guard knows no child slots, so
- *  the self-reference, cycle and dangling checks find nothing.
- * 
- *  passes through as unchecked, covered instead by the render-time re-check in the component; set
- *  `rejectNonLiteralSource` to refuse it outright, which is what a server that cannot resolve the
- *  binding must do rather than relay it. [Invariant] Rejection is expressed as a validation error on
- *  the node, so STRICT refuses the tree and LENIENT substitutes the delegate's placeholder — as any
- *  schema failure does other than the droppable ones (an undeclared property, an offending modifier
- *  op, an unsafe-regex check), which drop the offending part and keep the node (unless the node has
- *  more errors than the delegate collects). [Invariant] `defaultCatalogId` is forwarded to the
- *  delegate unchanged; catalog resolution is the delegate's. [Invariant] The guard holds no function
- *  metadata of its own: for a catalog id in `declaredCatalogIds` that the delegate does not hold,
- *  `SurfaceHost` bounds agent calls by its function registry alone. [Invariant] With a null delegate
- *  the guard fronts no catalog of its own, so a host whose renderer advertises more than one catalog
- *  MUST pass `declaredCatalogIds`. `SduiSurface` compares the renderer's ids against the validator's
- *  through [CatalogRegistration.Companion.checkPrecedence] and throws at first composition on a
- *  mismatch — a crash no compile or unit gate can see. [Anti-Pattern] Do not wrap this in another
- *  validator that discards errors — the guard is the whole control on a host whose delegate is null.
- *  redirect limitation in [ModelSourcePolicy] applies here unchanged. [Invariant] `validateTree`
- *  stays within the bound the catalog validators keep: the delegate's errors followed by the guard's
- *  own list at most 256, and one last error at `/components` counts the rest, including what the
- *  delegate had already counted. [Recipe] see [ModelSourcePolicy]
- */
-// [Invariant] Only a *literal* `src` is checked. By default a `{@path}` or `formatString` binding
-class ModelSourceGuard : SduiValidator {
-    val supportedCatalogIds: List<String>
-    override fun canValidate(catalogId: String): Boolean
-    override fun validateComponent(componentJson: JsonObject, surfaceId: String, componentIndex: Int?, defaultCatalogId: String?): List<A2uiError.Validation>
-    override fun childReferences(componentJson: JsonObject, defaultCatalogId: String?): List<String>?
-    override fun childReferenceField(componentJson: JsonObject, childId: String, defaultCatalogId: String?): String?
-    override fun valueProperties(componentJson: JsonObject, defaultCatalogId: String?): Set<String>
-    override fun validateTree(components: List<JsonObject>, surfaceId: String, mode: ValidationMode, defaultCatalogId: String?): ValidationResult
-    constructor(delegate: SduiValidator?, policy: ModelSourcePolicy, rejectNonLiteralSource: Boolean, declaredCatalogIds: List<String>?)
-}
-
-/**
- * viewports. [Anti-Pattern] Never pass an unresolved `{@path}` binding to [validateModelSource];
- *  resolve first, or refuse non-literal bindings before they reach here. Local dev over cleartext
- *  passes `allowedSchemes = setOf("http", "https")`. [Recipe] Guarding a client surface
- * 
- *  ```
- *  val policy = ModelSourcePolicy(allowedOrigins = setOf("models.example.com"))
- *  SurfaceHost(
- *      transport = transport,
- *      validator = ModelSourceGuard(delegate = null, policy = policy),
- *      modelSourcePolicy = policy
- *  )
- *  ```
- */
-// [Invariant] An empty [allowedOrigins] denies every URL: an allowlist is opt-in, never implicit.
-// [Invariant] [sizeManifest] is fail-closed — [validateModelSize] refuses a URL it does not list.
-// [Invariant] Enforced hop-by-hop by client-side model loaders before asset bytes reach platform
-data class ModelSourcePolicy {
-    val allowedOrigins: Set<String>
-    val allowedSchemes: Set<String>
-    val sizeManifest: Map<String, Long>
-    val maxBytes: Long
-    val maxConcurrentModels: Int
-    val componentName: String
-    // [Invariant] Evaluates to true when [sizeManifest] is non-empty unless explicitly configured.
-    val requireSizeManifest: Boolean
-    fun validateModelSource(src: String): ModelSourceVerdict
-    fun validateModelSize(src: String, measuredBytes: Long?): ModelSourceVerdict
-    // [Invariant] Non-negative bytes exceeding [maxBytes] are rejected. [Anti-Pattern] Do not defer
-    fun validateByteCount(bytes: Long): ModelSourceVerdict
-    // [Invariant] Returns ids rather than a count, so a caller merging a delta into an existing
-    fun modelNodeIds(components: List<JsonObject>): Set<String>
-}
-
-sealed interface ModelSourceVerdict {
-}
 
 /**
  * [REDUCED]; nothing re-enables it, so the platform setting wins over every policy and no value
@@ -1001,12 +919,17 @@ class CodeFirstCatalog : CatalogRenderer {
 
 /**
  * `component` constant first, then [properties] in order) and `required` (`component` first, then
- *  the required properties in order). It injects no `weight`; declare one with
- *  [ComponentProperty.custom] when the component sits in a basic Row or Column.
+ *  the required properties in order), plus `metadata.extensions.anysdui_ontology` when [role] is
+ *  non-null and `allowedParents` / `allowedChildren` when provided. Derived traits (`has_children`,
+ *  `requires_parent`, `bounded_children`, `interactive`) are merged with [traits] and sorted. It
+ *  injects no `weight`; declare one with [ComponentProperty.custom] when the component sits in a
+ *  basic Row or Column.
  * 
  *  @param isReady asked before each [content] pass; false draws the surface's loading slot.
- *  @throws IllegalArgumentException when [name] is not an identifier, or two [properties] share a
- *    name (the message names it).
+ *  @throws IllegalArgumentException when [name] is not an identifier, two [properties] share a name,
+ *    [traits] or [valueType] is given without a [role], [allowedParents]/[allowedChildren] is empty
+ *    or contains a non-UAX-#31 identifier, or [valueType] is not one of `string`, `boolean`,
+ *    `number`, `stringList`.
  */
 // [Invariant] [schema] is the flat A2UI basic shape: `type`, `description`, `properties` (the
 class CodeFirstComponent : CatalogComponent {
@@ -1014,7 +937,7 @@ class CodeFirstComponent : CatalogComponent {
     val schema: JsonObject
     override fun isReady(node: ComponentNode, scope: RenderScope): Boolean
     override fun Render(node: ComponentNode, scope: RenderScope): Unit
-    constructor(name: String, description: String, properties: List<ComponentProperty>, isReady: Function2<ComponentNode, RenderScope, Boolean>, content: @Composable Function2<ComponentNode, RenderScope, Unit>)
+    constructor(name: String, description: String, properties: List<ComponentProperty>, isReady: Function2<ComponentNode, RenderScope, Boolean>, role: SduiSemanticRole?, traits: Set<String>, valueType: String?, allowedParents: List<String>?, allowedChildren: List<String>?, content: @Composable Function2<ComponentNode, RenderScope, Unit>)
 }
 
 /**
@@ -1029,6 +952,8 @@ class ComponentProperty {
     val description: String
     val required: Boolean
     val schema: JsonObject
+    fun withScope(scope: String): ComponentProperty
+    fun withRequiredScopes(scopes: String): ComponentProperty
 }
 
 /**
@@ -1224,51 +1149,6 @@ fun RenderScope.resolvedDp(node: ComponentNode, prop: String, default: Dp): Dp
 
 fun RenderScope.resolvedFloat(node: ComponentNode, prop: String, default: Float): Float
 
-// package dev.fediim.anysdui.runtime.search
-/**
- * Implementations hold their index in memory and do no I/O. [Recipe] Shortlist for an on-device
- *  model
- * 
- *  ```
- *  val catalog = RcCatalog.fromJson(Json.parseToJsonElement(bundledCatalogText).jsonObject)
- *  val search: CatalogComponentSearch = LexicalComponentSearch(listOf(catalog))
- *  val shortlist = search.search("login form with email and password", catalog.catalogId)
- *  // prompt = the component index + the full detail of `shortlist` only
- *  ```
- */
-interface CatalogComponentSearch {
-    fun search(query: String, catalogId: String, limit: Int): List<String>
-}
-
-/**
- * Immutable; [vectors] is catalog id → component name → vector and is not copied. It computes no
- *  embedding: the query vector must come from the model that produced the stored ones, normalised
- *  the same way.
- */
-class EmbeddingComponentSearch {
-    fun search(queryVector: FloatArray, catalogId: String, limit: Int): List<String>
-    constructor(vectors: Map<String, Map<String, FloatArray>>)
-}
-
-/**
- * Immutable and thread-safe; the index is built once, here. A component is found by its name (split
- *  on camel case, weighted 3), its `description` (2), and its property names and descriptions,
- *  `x-usage`, `x-invariants`, `x-antiPatterns` and the component named by `x-example` (1).
- *  Properties are read at the entry root and in `allOf` members; no `$ref` is followed. Words are
- *  compared lower-cased, without a final `s` and without common English words. A query is cut to
- *  [MAX_QUERY_CHARS] characters; a query word that names a UI archetype (`login`, `form`,
- *  `dashboard`, `media`, `navigation`, `settings`, `list`, `profile`, `checkout`, `search`) also
- *  searches for the kinds of component such a screen is made of. A component whose every name word
- *  is among the searched words ranks ahead of every other hit, so `text` finds `M3Text` however many
- *  other components mention text. Equal ranks keep catalog order. `IllegalArgumentException` at
- *  construction when two catalogs share a `catalogId`.
- */
-class LexicalComponentSearch : CatalogComponentSearch {
-    override fun search(query: String, catalogId: String, limit: Int): List<String>
-    constructor(catalogs: List<RcCatalog>)
-}
-
-// package dev.fediim.anysdui.runtime
 /**
  * leaves; a refused row draws the budget placeholder and the rows after it are still listed. At
  *  most [SurfaceHost.MAX_RENDERED_COMPONENTS] rows are listed.
@@ -1356,11 +1236,6 @@ of your own: the surface leaves the registry for other threads only when that sn
 applied, but its pending agent calls are failed now, so a call another thread starts in
 between finds the surface and stays pending until its timeout (never, with a timeout of 0).
 A host with [limits] judges them after the surface-id checks and before the rules below.
-- [Anti-Pattern]: Do not read a pass as proof the fetched bytes came from an allowlisted host; the
-redirect limitation in [ModelSourcePolicy] applies here unchanged. [Invariant] `validateTree`
-stays within the bound the catalog validators keep: the delegate's errors followed by the guard's
-own list at most 256, and one last error at `/components` counts the rest, including what the
-delegate had already counted. [Recipe] see [ModelSourcePolicy]
 - [Anti-Pattern]: Do not write to a [DataModel] from a snapshot write or apply observer that
 runs during another write to it: the lock is not reentrant. [Invariant] On a throttled host a
 global write publishes the agent's staged writes first, in the same lock section, so the

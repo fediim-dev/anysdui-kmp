@@ -20,12 +20,12 @@
                 },
                 {
                     "id": "ask",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Discard draft"
                 },
                 {
                     "id": "body",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "The draft is lost."
                 },
                 {
@@ -42,7 +42,7 @@
                 },
                 {
                     "id": "confirm_label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Discard"
                 }
             ]

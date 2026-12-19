@@ -4,8 +4,8 @@ KSP2 processor emitting catalog.json and renderer glue.
 > Compiled automatically — do not edit. (SAKL-JSON schema v2 / AI-First Documentation spec v1.0)
 
 ## L1 — Symbol Index
-class dev.fediim.anysdui.processor.AnySduiProcessor — Compiles `@SduiComponent` composables into A2UI catalog definitions and per-catalog extension type schemas. (anysdui-processor/src/main/kotlin/dev/fediim/anysdui/processor/AnySduiProcessor.kt:34-119)
-class dev.fediim.anysdui.processor.AnySduiProcessorProvider — KSP entry point registered through `META-INF/services`; apply it with `ksp(...)` rather than instantiating it. (anysdui-processor/src/main/kotlin/dev/fediim/anysdui/processor/AnySduiProcessor.kt:127-131)
+class dev.fediim.anysdui.processor.AnySduiProcessor — Compiles `@SduiComponent` composables into A2UI catalog definitions and per-catalog extension type schemas. (anysdui-processor/src/main/kotlin/dev/fediim/anysdui/processor/AnySduiProcessor.kt:37-137)
+class dev.fediim.anysdui.processor.AnySduiProcessorProvider — KSP entry point registered through `META-INF/services`; apply it with `ksp(...)` rather than instantiating it. (anysdui-processor/src/main/kotlin/dev/fediim/anysdui/processor/AnySduiProcessor.kt:146-150)
 
 ## L2 — Signatures & Contracts
 ```kotlin
@@ -31,7 +31,7 @@ class AnySduiProcessor : SymbolProcessor {
 }
 
 /**
- * Returns a new [AnySduiProcessor] per KSP run, which reads the `anysdui.*` KSP options (`catalogId`, `catalogSlug`, `libraryVersion`, `schemaStyle`, `componentWeight`, `instructions`, `functionSets`, `animatesInternally`, `animatedFloats`).
+ * Returns a new [AnySduiProcessor] per KSP run, which reads the `anysdui.*` KSP options (`catalogId`, `catalogSlug`, `libraryVersion`, `schemaStyle`, `componentWeight`, `componentModifier`, `instructions`, `functionSets`, `includeCatalogs`, `themeObjects`, `animatesInternally`, `animatedFloats`).
  */
 class AnySduiProcessorProvider : SymbolProcessorProvider {
     override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor

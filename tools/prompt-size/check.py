@@ -28,7 +28,7 @@ CATALOG_DIR = ROOT / "contract" / "catalogs"
 BUDGET_FILE = ROOT / "tools" / "prompt-size" / "budget.txt"
 SUM_LABEL = "sum of every catalog's prompt"
 ROLE = "You are an assistant that answers with A2UI user interfaces."
-JUDGED_SLUGS = ("compose-basic", "compose-material3")
+JUDGED_SLUGS = ("compose-foundation", "compose-material3")
 PROFILE_SUFFIX = ".generation-profile.json"
 
 Row = tuple[str, bool, bool, int, int]  # slug, profile, with examples, characters, estimated tokens

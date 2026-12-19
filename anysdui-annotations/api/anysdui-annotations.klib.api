@@ -13,6 +13,20 @@ open annotation class dev.fediim.anysdui.annotations/SduiAction : kotlin/Annotat
         final fun <get-name>(): kotlin/String // dev.fediim.anysdui.annotations/SduiAction.name.<get-name>|<get-name>(){}[0]
 }
 
+open annotation class dev.fediim.anysdui.annotations/SduiAllowedChildren : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiAllowedChildren|null[0]
+    constructor <init>(kotlin/Array<out kotlin/String>...) // dev.fediim.anysdui.annotations/SduiAllowedChildren.<init>|<init>(kotlin.Array<out|kotlin.String>...){}[0]
+
+    final val children // dev.fediim.anysdui.annotations/SduiAllowedChildren.children|{}children[0]
+        final fun <get-children>(): kotlin/Array<out kotlin/String> // dev.fediim.anysdui.annotations/SduiAllowedChildren.children.<get-children>|<get-children>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiAllowedParents : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiAllowedParents|null[0]
+    constructor <init>(kotlin/Array<out kotlin/String>...) // dev.fediim.anysdui.annotations/SduiAllowedParents.<init>|<init>(kotlin.Array<out|kotlin.String>...){}[0]
+
+    final val parents // dev.fediim.anysdui.annotations/SduiAllowedParents.parents|{}parents[0]
+        final fun <get-parents>(): kotlin/Array<out kotlin/String> // dev.fediim.anysdui.annotations/SduiAllowedParents.parents.<get-parents>|<get-parents>(){}[0]
+}
+
 open annotation class dev.fediim.anysdui.annotations/SduiCatalog : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiCatalog|null[0]
     constructor <init>(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ...) // dev.fediim.anysdui.annotations/SduiCatalog.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
 
@@ -73,6 +87,13 @@ open annotation class dev.fediim.anysdui.annotations/SduiReadyWhenResolved : kot
     constructor <init>() // dev.fediim.anysdui.annotations/SduiReadyWhenResolved.<init>|<init>(){}[0]
 }
 
+open annotation class dev.fediim.anysdui.annotations/SduiRequiresScope : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiRequiresScope|null[0]
+    constructor <init>(kotlin/Array<out kotlin/String>...) // dev.fediim.anysdui.annotations/SduiRequiresScope.<init>|<init>(kotlin.Array<out|kotlin.String>...){}[0]
+
+    final val scopes // dev.fediim.anysdui.annotations/SduiRequiresScope.scopes|{}scopes[0]
+        final fun <get-scopes>(): kotlin/Array<out kotlin/String> // dev.fediim.anysdui.annotations/SduiRequiresScope.scopes.<get-scopes>|<get-scopes>(){}[0]
+}
+
 open annotation class dev.fediim.anysdui.annotations/SduiRes : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiRes|null[0]
     constructor <init>(dev.fediim.anysdui.annotations/ResType) // dev.fediim.anysdui.annotations/SduiRes.<init>|<init>(dev.fediim.anysdui.annotations.ResType){}[0]
 
@@ -80,11 +101,27 @@ open annotation class dev.fediim.anysdui.annotations/SduiRes : kotlin/Annotation
         final fun <get-type>(): dev.fediim.anysdui.annotations/ResType // dev.fediim.anysdui.annotations/SduiRes.type.<get-type>|<get-type>(){}[0]
 }
 
+open annotation class dev.fediim.anysdui.annotations/SduiRole : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiRole|null[0]
+    constructor <init>(dev.fediim.anysdui.annotations/SduiSemanticRole, kotlin/Array<out kotlin/String>... = ...) // dev.fediim.anysdui.annotations/SduiRole.<init>|<init>(dev.fediim.anysdui.annotations.SduiSemanticRole;kotlin.Array<out|kotlin.String>...){}[0]
+
+    final val role // dev.fediim.anysdui.annotations/SduiRole.role|{}role[0]
+        final fun <get-role>(): dev.fediim.anysdui.annotations/SduiSemanticRole // dev.fediim.anysdui.annotations/SduiRole.role.<get-role>|<get-role>(){}[0]
+    final val traits // dev.fediim.anysdui.annotations/SduiRole.traits|{}traits[0]
+        final fun <get-traits>(): kotlin/Array<out kotlin/String> // dev.fediim.anysdui.annotations/SduiRole.traits.<get-traits>|<get-traits>(){}[0]
+}
+
 open annotation class dev.fediim.anysdui.annotations/SduiSchema : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiSchema|null[0]
     constructor <init>(kotlin/String) // dev.fediim.anysdui.annotations/SduiSchema.<init>|<init>(kotlin.String){}[0]
 
     final val json // dev.fediim.anysdui.annotations/SduiSchema.json|{}json[0]
         final fun <get-json>(): kotlin/String // dev.fediim.anysdui.annotations/SduiSchema.json.<get-json>|<get-json>(){}[0]
+}
+
+open annotation class dev.fediim.anysdui.annotations/SduiScope : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiScope|null[0]
+    constructor <init>(kotlin/String) // dev.fediim.anysdui.annotations/SduiScope.<init>|<init>(kotlin.String){}[0]
+
+    final val scope // dev.fediim.anysdui.annotations/SduiScope.scope|{}scope[0]
+        final fun <get-scope>(): kotlin/String // dev.fediim.anysdui.annotations/SduiScope.scope.<get-scope>|<get-scope>(){}[0]
 }
 
 open annotation class dev.fediim.anysdui.annotations/SduiTheme : kotlin/Annotation { // dev.fediim.anysdui.annotations/SduiTheme|null[0]
@@ -162,6 +199,25 @@ final enum class dev.fediim.anysdui.annotations/SduiHorizontalArrangement : kotl
 
     final fun valueOf(kotlin/String): dev.fediim.anysdui.annotations/SduiHorizontalArrangement // dev.fediim.anysdui.annotations/SduiHorizontalArrangement.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<dev.fediim.anysdui.annotations/SduiHorizontalArrangement> // dev.fediim.anysdui.annotations/SduiHorizontalArrangement.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.annotations/SduiSemanticRole : kotlin/Enum<dev.fediim.anysdui.annotations/SduiSemanticRole> { // dev.fediim.anysdui.annotations/SduiSemanticRole|null[0]
+    enum entry ACTION // dev.fediim.anysdui.annotations/SduiSemanticRole.ACTION|null[0]
+    enum entry CONTAINER // dev.fediim.anysdui.annotations/SduiSemanticRole.CONTAINER|null[0]
+    enum entry DISPLAY // dev.fediim.anysdui.annotations/SduiSemanticRole.DISPLAY|null[0]
+    enum entry EMBED // dev.fediim.anysdui.annotations/SduiSemanticRole.EMBED|null[0]
+    enum entry FEEDBACK // dev.fediim.anysdui.annotations/SduiSemanticRole.FEEDBACK|null[0]
+    enum entry INPUT // dev.fediim.anysdui.annotations/SduiSemanticRole.INPUT|null[0]
+    enum entry NAVIGATION // dev.fediim.anysdui.annotations/SduiSemanticRole.NAVIGATION|null[0]
+    enum entry OVERLAY // dev.fediim.anysdui.annotations/SduiSemanticRole.OVERLAY|null[0]
+
+    final val entries // dev.fediim.anysdui.annotations/SduiSemanticRole.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.annotations/SduiSemanticRole> // dev.fediim.anysdui.annotations/SduiSemanticRole.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val wireName // dev.fediim.anysdui.annotations/SduiSemanticRole.wireName|{}wireName[0]
+        final fun <get-wireName>(): kotlin/String // dev.fediim.anysdui.annotations/SduiSemanticRole.wireName.<get-wireName>|<get-wireName>(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.annotations/SduiSemanticRole // dev.fediim.anysdui.annotations/SduiSemanticRole.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.annotations/SduiSemanticRole> // dev.fediim.anysdui.annotations/SduiSemanticRole.values|values#static(){}[0]
 }
 
 final enum class dev.fediim.anysdui.annotations/SduiTextAlign : kotlin/Enum<dev.fediim.anysdui.annotations/SduiTextAlign> { // dev.fediim.anysdui.annotations/SduiTextAlign|null[0]

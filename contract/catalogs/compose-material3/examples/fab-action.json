@@ -13,8 +13,8 @@
             "components": [
                 {
                     "id": "root",
-                    "component": "M3Box",
-                    "contentAlignment": "bottomEnd",
+                    "component": "Box",
+                    "align": "bottomEnd",
                     "modifier": [
                         {
                             "type": "fillMaxSize"
@@ -24,31 +24,27 @@
                             "all": 16
                         }
                     ],
-                    "content": [
+                    "children": [
                         "task_column",
                         "add_fab"
                     ]
                 },
                 {
                     "id": "task_column",
-                    "component": "M3Column",
+                    "component": "Column",
                     "modifier": [
                         {
                             "type": "fillMaxSize"
                         }
                     ],
-                    "content": [
+                    "children": [
                         "task_title"
                     ]
                 },
                 {
                     "id": "task_title",
-                    "component": "M3Text",
-                    "text": "Tasks",
-                    "style": {
-                        "type": "typography",
-                        "value": "titleLarge"
-                    }
+                    "component": "Text",
+                    "text": "Tasks"
                 },
                 {
                     "id": "add_fab",
@@ -64,11 +60,8 @@
                 },
                 {
                     "id": "add_icon",
-                    "component": "M3Icon",
-                    "image": {
-                        "type": "icon",
-                        "value": "add"
-                    }
+                    "component": "Icon",
+                    "name": "add"
                 }
             ]
         }

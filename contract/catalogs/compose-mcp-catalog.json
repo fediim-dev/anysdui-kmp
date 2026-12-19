@@ -80,6 +80,25 @@
     "components": {
         "McpApp": {
             "description": "Renders a sandboxed Model Context Protocol application using double-iframe isolation. The application talks to the host over the MCP Apps JSON-RPC bridge; tool calls it is allowed to make are dispatched as A2UI actions.\n\nThe page runs in a sandbox that blocks every network request unless `csp` lists the origin, and a platform without a web view (Desktop JVM) draws a labelled placeholder instead. A property over its bound refuses the component: the app does not run with a policy different from the one sent.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "htmlContent",
+                            "title",
+                            "allowedTools",
+                            "allowedFunctions",
+                            "data",
+                            "csp",
+                            "permissions"
+                        ],
+                        "role": "embed",
+                        "traits": [
+                            "mcp_app"
+                        ]
+                    }
+                }
+            },
             "properties": {
                 "allowedFunctions": {
                     "additionalProperties": {

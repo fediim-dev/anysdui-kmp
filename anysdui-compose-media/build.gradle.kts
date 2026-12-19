@@ -59,7 +59,7 @@ kotlin {
         commonMain {
             dependencies {
                 // api: the public vals are typed VideoRenderer and AudioPlayerRenderer (C7).
-                api(project(":anysdui-compose-basic"))
+                api(project(":anysdui-compose-foundation"))
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)
                 implementation(libs.compose.ui)

@@ -27,9 +27,9 @@ import kotlinx.serialization.json.int
  * A timing case that turns red later, locally or in CI, is rerun alone on a quiet machine. It is
  * never listed and never retuned; if it is red again alone it is escalated as a finding. On CI
  * (`CI=true`) every `max_ratio` is doubled ([CI_RATIO_SLACK]): the shared runners are noisy enough
- * to put a linear case above 8 even alone; local runs keep the suite's ratios. A listed
- * case that passes later is rerun alone too; if it passes alone it is intermittent and escalated,
- * and it is never deleted or relisted to get back to green (contract/a2ui-agent/PROVENANCE.md).
+ * to put a linear case above 8 even alone; local runs keep the suite's ratios. A listed case that
+ * passes later is rerun alone too; if it passes alone it is intermittent and escalated, and it is
+ * never deleted or relisted to get back to green (contract/a2ui-agent/PROVENANCE.md).
  *
  * The case for protocol 0.9 reports the protocol cause and never a ratio.
  */

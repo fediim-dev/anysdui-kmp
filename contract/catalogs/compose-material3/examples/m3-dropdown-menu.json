@@ -21,7 +21,7 @@
                 },
                 {
                     "id": "more",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "More"
                 },
                 {

@@ -6,8 +6,6 @@ import dev.fediim.anysdui.validation.CatalogValidator
 import dev.fediim.anysdui.validation.CatalogValidator.PropertyDefinition
 import dev.fediim.anysdui.validation.FunctionScope
 import dev.fediim.anysdui.validation.LenientRecovery
-import dev.fediim.anysdui.validation.MAX_ECHOED_ID_LENGTH
-import dev.fediim.anysdui.validation.MAX_ECHOED_LIST_ITEMS
 import dev.fediim.anysdui.validation.ValidationMode
 import dev.fediim.anysdui.validation.ValidationResult
 import dev.fediim.anysdui.validation.canonicalComponents
@@ -493,19 +491,24 @@ internal fun CatalogValidator.validateTreeImpl(
     }
 
     val composition =
-        compositionErrors(components, surfaceId) { node ->
-            val resolution =
-                resolveCatalog(
-                    node["@catalogId"],
-                    defaultCatalogId,
-                    listOf(catalogId),
-                    surfaceId,
-                    "",
-                )
-            val name = (node["component"] as? JsonPrimitive)?.content
-            if (resolution is CatalogResolution.Resolved && name != null) this.components[name]
-            else null
-        }
+        compositionErrors(
+            components,
+            surfaceId,
+            definitionOf = { node ->
+                val resolution =
+                    resolveCatalog(
+                        node["@catalogId"],
+                        defaultCatalogId,
+                        listOf(catalogId),
+                        surfaceId,
+                        "",
+                    )
+                val name = (node["component"] as? JsonPrimitive)?.content
+                if (resolution is CatalogResolution.Resolved && name != null) this.components[name]
+                else null
+            },
+            defsOf = { defs },
+        )
     for ((childIndex, error) in composition.firstErrorByChild) {
         if (mode == ValidationMode.LENIENT) {
             validComponents[childIndex] =
@@ -541,7 +544,7 @@ internal fun CatalogValidator.validateTreeImpl(
 }
 
 /** Property refs whose values name other components, i.e. the edges of the component tree. */
-private val CHILD_REFERENCE_TYPES = setOf("ChildList", "Child", "ComponentId")
+internal val CHILD_REFERENCE_TYPES = setOf("ChildList", "Child", "ComponentId")
 
 /**
  * The component ids [node] names in the top-level child slots [definition] declares, each with its
@@ -749,163 +752,6 @@ internal fun CatalogValidator.valuePropertiesImpl(
         ?.filterValues { it.ref?.substringAfterLast("/") in SLOTS }
         ?.keys
         .orEmpty()
-}
-
-/** Distinct composition errors reported per message; later failures share one overflow error. */
-internal const val MAX_COMPOSITION_ERRORS = 100
-
-/**
- * What [compositionErrors] found. [errors] holds each built error once and the shared overflow
- * error once, in the order found; [firstErrorByChild] holds, for the index of each offending child,
- * the first error that child got (the shared overflow error for a child found after the cap), so a
- * caller recovers a child once however many parents refuse it.
- */
-internal class CompositionErrors(
-    val errors: List<A2uiError.Validation>,
-    val firstErrorByChild: Map<Int, A2uiError.Validation>,
-)
-
-/**
- * Checks the catalogs' `allowedParents`/`allowedChildren` over the edges inside one message, plus
- * the implicit `Surface` parent of the node with id `root`, and returns each failure as a
- * [CompositionErrors].
- *
- * [definitionOf] gives a node's definition in the catalog it resolves to, or null (then its rules
- * are unknown and not checked). Edges come from `ChildList` (ids or a template `componentId`),
- * `Child` and `ComponentId` properties; a child not in [components] is not checked. Messages follow
- * upstream's conformance regexes.
- *
- * [Invariant] Output is bounded by the message, never by its references squared: each (parent,
- * child, rule) failure is reported once, echoed ids and type names are cut to
- * [MAX_ECHOED_ID_LENGTH], an error repeats at most [MAX_ECHOED_LIST_ITEMS] of a catalog's allowed
- * names, and after [MAX_COMPOSITION_ERRORS] distinct errors every further offending child gets the
- * one shared overflow error, listed once. [Anti-Pattern] Do not recover or list per pair: a child
- * refused by a thousand parents is recovered once, from [CompositionErrors.firstErrorByChild], and
- * [CompositionErrors.errors] needs no `distinct()`, so no error is hashed.
- */
-internal fun compositionErrors(
-    components: List<JsonObject>,
-    surfaceId: String,
-    definitionOf: (JsonObject) -> CatalogValidator.ComponentDefinition?,
-): CompositionErrors {
-    val indexById =
-        components
-            .withIndex()
-            .mapNotNull { (index, node) ->
-                componentIdOf(node)?.let { it to index }
-            }
-            .toMap()
-    val errors = mutableListOf<A2uiError.Validation>()
-    val firstErrorByChild = mutableMapOf<Int, A2uiError.Validation>()
-    val reported = mutableSetOf<Triple<Int, Int, String>>()
-    var distinctErrors = 0
-    var overflowListed = false
-    val overflow by lazy {
-        A2uiError.Validation(
-            message = "Further composition errors omitted after the first $MAX_COMPOSITION_ERRORS.",
-            surfaceId = surfaceId,
-            path = "/components",
-        )
-    }
-
-    fun report(parentIndex: Int, childIndex: Int, code: String, build: () -> A2uiError.Validation) {
-        if (!reported.add(Triple(parentIndex, childIndex, code))) return
-        val error =
-            if (distinctErrors < MAX_COMPOSITION_ERRORS) {
-                distinctErrors++
-                build().also { errors += it }
-            } else {
-                if (!overflowListed) errors += overflow
-                overflowListed = true
-                overflow
-            }
-        // getOrPut, not putIfAbsent: the latter is not in the common stdlib.
-        firstErrorByChild.getOrPut(childIndex) { error }
-    }
-
-    fun checkParent(
-        parentIndex: Int,
-        childIndex: Int,
-        child: JsonObject,
-        childDef: CatalogValidator.ComponentDefinition,
-        parentLabel: String,
-        parentType: String,
-    ) {
-        val allowed = childDef.allowedParents ?: return
-        val allowedSet = childDef.allowedParentSet ?: return
-        if (parentType in allowedSet) return
-        report(parentIndex, childIndex, A2uiError.UNALLOWED_PARENT) {
-            val childId = echoedId(componentIdOf(child))
-            A2uiError.Validation(
-                message =
-                    "Component '$childId' (${echoedId(childDef.name)}) cannot be placed under parent $parentLabel (${echoedId(parentType)}). " +
-                        "Allowed parents: [${echoedList(allowed, quoted = true)}].",
-                surfaceId = surfaceId,
-                path = "/components/$childIndex",
-                code = A2uiError.UNALLOWED_PARENT,
-                detailCode = A2uiError.UNALLOWED_PARENT,
-            )
-        }
-    }
-
-    for ((parentIndex, parent) in components.withIndex()) {
-        val parentDef = definitionOf(parent) ?: continue
-        val parentId = componentIdOf(parent)
-        if (parentId == "root") {
-            checkParent(
-                -1,
-                parentIndex,
-                parent,
-                parentDef,
-                "'Surface'",
-                CatalogValidator.SURFACE_COMPONENT,
-            )
-        }
-        for ((slot, childId) in declaredChildReferences(parent, parentDef)) {
-            val childIndex = indexById[childId] ?: continue
-            val child = components[childIndex]
-            val childDef = definitionOf(child) ?: continue
-            val allowedChildren = parentDef.allowedChildren
-            val allowedChildSet = parentDef.allowedChildSet
-            if (
-                allowedChildren != null &&
-                    allowedChildSet != null &&
-                    childDef.name !in allowedChildSet
-            ) {
-                report(parentIndex, childIndex, A2uiError.UNALLOWED_CHILD) {
-                    // The path points at the offending child: its index in a list slot. Found
-                    // here, inside the lazy builder, so no error past the cap pays for the scan.
-                    val slotValue = parent[slot]
-                    val index =
-                        if (slotValue is JsonArray)
-                            slotValue.indexOfFirst {
-                                (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content ==
-                                    childId
-                            }
-                        else -1
-                    val childPosition = if (index >= 0) "/$index" else ""
-                    A2uiError.Validation(
-                        message =
-                            "Container '${echoedId(parentId)}' ${echoedId(parentDef.name)} cannot contain child " +
-                                "'${echoedId(childId)}' ${echoedId(childDef.name)}. Allowed children: ${echoedList(allowedChildren)}.",
-                        surfaceId = surfaceId,
-                        path = "/components/$parentIndex/$slot$childPosition",
-                        code = A2uiError.UNALLOWED_CHILD,
-                        detailCode = A2uiError.UNALLOWED_CHILD,
-                    )
-                }
-            }
-            checkParent(
-                parentIndex,
-                childIndex,
-                child,
-                childDef,
-                "'${echoedId(parentId)}'",
-                parentDef.name,
-            )
-        }
-    }
-    return CompositionErrors(errors, firstErrorByChild)
 }
 
 /**

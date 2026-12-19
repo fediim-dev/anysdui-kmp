@@ -2,8 +2,12 @@ package dev.fediim.anysdui.agent.skill
 
 import dev.fediim.anysdui.agent.AgentLimits
 import dev.fediim.anysdui.agent.catalog.A2uiCatalogException
+import dev.fediim.anysdui.agent.format.InferenceFormat
+import dev.fediim.anysdui.agent.format.InferenceFormatFactory
 import dev.fediim.anysdui.agent.format.directjson.DirectJsonPromptGenerator
 import dev.fediim.anysdui.agent.format.directjson.protocolReferencedDocuments
+import dev.fediim.anysdui.agent.format.structureir.StructureIrPromptGenerator
+import dev.fediim.anysdui.agent.format.tsx.TsxPromptGenerator
 import dev.fediim.anysdui.agent.sanitizeEchoed
 import dev.fediim.anysdui.agent.validation.A2uiValidationException
 import dev.fediim.anysdui.agent.validation.AgentMessageValidator
@@ -49,13 +53,31 @@ class SkillGenerator(
     private val monolithic: Boolean = false,
     limits: AgentLimits = AgentLimits(),
 ) {
+    /**
+     * Renders agent skills using [inferenceFormatFactory] (such as `StructureIrFormatFactory`) for
+     * core syntax and CLI verification guidance.
+     *
+     * reversible · confirm at the tag gate
+     */
+    constructor(
+        catalogs: List<RcCatalog>,
+        examples: List<List<A2uiMessage>> = emptyList(),
+        referencedDocuments: Map<String, JsonObject> = protocolReferencedDocuments,
+        monolithic: Boolean = false,
+        limits: AgentLimits = AgentLimits(),
+        inferenceFormatFactory: InferenceFormatFactory,
+    ) : this(catalogs, examples, referencedDocuments, monolithic, limits) {
+        this.customFormat = inferenceFormatFactory.createFormat(registered, turns, limits)
+    }
+
+    private val registered: List<RcCatalog> = catalogs.toList()
+    private val turns: List<List<A2uiMessage>> = examples.map { it.toList() }
     private val prompt: DirectJsonPromptGenerator
+    private var customFormat: InferenceFormat? = null
     private val directories: List<String>
     private val examplesOf: List<List<List<A2uiMessage>>>
 
     init {
-        val registered = catalogs.toList()
-        val turns = examples.map { it.toList() }
         // First: the validator runs the reference chain check before anything walks a catalog
         // (RFC-0008 §10.2 row 8).
         val validator = AgentMessageValidator(registered, limits)
@@ -83,14 +105,27 @@ class SkillGenerator(
 
     /** Relative path (`a2ui-core/SKILL.md`) to file content; equal for every call. */
     fun generate(): Map<String, String> {
-        if (monolithic) return mapOf(skill(MONOLITHIC, MONOLITHIC_DESCRIPTION, prompt.generate()))
+        val custom = customFormat
+        if (monolithic) {
+            val body =
+                if (custom != null) custom.promptGenerator.generate() + cliGuidanceFor(custom)
+                else prompt.generate()
+            return mapOf(skill(MONOLITHIC, MONOLITHIC_DESCRIPTION, body))
+        }
         val skills = LinkedHashMap<String, String>()
-        skills +=
-            skill(
-                "$PREFIX$CORE",
-                CORE_DESCRIPTION,
-                prompt.baseRules() + LINT_CHECKLIST + CORE_POINTER,
-            )
+        val coreBody =
+            if (custom != null) {
+                val rules =
+                    when (val gen = custom.promptGenerator) {
+                        is StructureIrPromptGenerator -> gen.baseRules()
+                        is TsxPromptGenerator -> gen.baseRules()
+                        else -> gen.generate()
+                    }
+                rules + cliGuidanceFor(custom) + CORE_POINTER
+            } else {
+                prompt.baseRules() + LINT_CHECKLIST + CORE_POINTER
+            }
+        skills += skill("$PREFIX$CORE", CORE_DESCRIPTION, coreBody)
         directories.forEachIndexed { index, directory ->
             val name = directory.removePrefix(PREFIX)
             skills +=
@@ -119,6 +154,17 @@ class SkillGenerator(
             "Generates interactive user interface components for user requests."
         const val CORE_POINTER =
             "\nThe components, properties and functions of a catalog are in its a2ui-<name> skill.\n"
+
+        private fun cliGuidanceFor(custom: InferenceFormat): String =
+            if (custom.promptGenerator is TsxPromptGenerator) TSX_COMPILE_CLI_GUIDANCE
+            else COMPILE_CLI_GUIDANCE
+
+        const val COMPILE_CLI_GUIDANCE =
+            "\nBefore you return a Structure IR payload, compile and validate it locally with:\n" +
+                "`./gradlew :anysdui-agent:compileA2ui --args=\"--format=ir <input.json> <catalog.bundle.json>\"`\n"
+        const val TSX_COMPILE_CLI_GUIDANCE =
+            "\nBefore you return a TSX payload, typecheck and compile it locally with:\n" +
+                "`./gradlew :anysdui-agent:compileA2ui --args=\"--format=tsx --typecheck <input.tsx> <catalog.bundle.json>\"`\n"
 
         fun directories(catalogIds: List<String>, limits: AgentLimits): List<String> {
             val taken = hashSetOf(CORE)

@@ -102,3 +102,52 @@ internal fun fillOwnEnvelopeKeys(
     readSchema(obj, 0)
     return own
 }
+
+/** The first primitive under a `$ref` key anywhere in [root] longer than [maxRefChars]. */
+internal fun longRefIn(root: JsonElement, maxRefChars: Int): String? {
+    val pending = ArrayDeque<JsonElement>()
+    pending.addLast(root)
+    while (pending.isNotEmpty()) {
+        when (val node = pending.removeLast()) {
+            is JsonObject ->
+                for ((key, child) in node) {
+                    if (key == "\$ref" && child is JsonPrimitive) {
+                        if (child.content.length > maxRefChars) return child.content
+                    } else pending.addLast(child)
+                }
+            is JsonArray -> node.forEach { pending.addLast(it) }
+            else -> Unit
+        }
+    }
+    return null
+}
+
+internal val COMPONENT_COMMON_SCHEMA: JsonObject by lazy {
+    buildJsonObject {
+        put("type", "object")
+        put(
+            "properties",
+            buildJsonObject {
+                put(
+                    "id",
+                    buildJsonObject {
+                        put(
+                            "\$ref",
+                            "https://a2ui.org/specification/v1_0/common_types.json#/\$defs/ComponentId",
+                        )
+                    },
+                )
+                put(
+                    "@accessibility",
+                    buildJsonObject {
+                        put(
+                            "\$ref",
+                            "https://a2ui.org/specification/v1_0/common_types.json#/\$defs/AccessibilityAttributes",
+                        )
+                    },
+                )
+            },
+        )
+        put("required", buildJsonArray { add("id") })
+    }
+}

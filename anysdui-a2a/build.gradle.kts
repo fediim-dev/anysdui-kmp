@@ -123,7 +123,7 @@ kotlin {
                 // `implementation`, so tests that read surfaces need it on their own classpath.
                 implementation(libs.compose.runtime)
                 // #436: the replay render test draws the basic catalog in a headless skiko scene.
-                implementation(project(":anysdui-compose-basic"))
+                implementation(project(":anysdui-compose-foundation"))
                 implementation(
                     "org.jetbrains.compose.desktop:desktop-jvm-$desktopTarget:" +
                         libs.versions.composeMultiplatform.get()
@@ -141,9 +141,11 @@ tasks.named<Test>("jvmTest") {
     systemProperty("java.awt.headless", "true")
     inputs
         .file(
-            rootProject.layout.projectDirectory.file("contract/catalogs/compose-basic-catalog.json")
+            rootProject.layout.projectDirectory.file(
+                "contract/catalogs/compose-foundation-catalog.json"
+            )
         )
-        .withPropertyName("composeBasicCatalog")
+        .withPropertyName("composeFoundationCatalog")
         .withPathSensitivity(PathSensitivity.RELATIVE)
     inputs
         .dir(rootProject.layout.projectDirectory.dir("contract/fixtures/a2a"))

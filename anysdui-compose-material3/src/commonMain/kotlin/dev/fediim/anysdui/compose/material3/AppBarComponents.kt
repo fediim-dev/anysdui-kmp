@@ -25,6 +25,8 @@ import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
 import dev.fediim.anysdui.annotations.SduiRes
+import dev.fediim.anysdui.annotations.SduiRole
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 
 /**
  * How a small top app bar reacts to the scroll of the [M3Scaffold] content.
@@ -108,7 +110,7 @@ private fun navigationIconSlot(navigationIcon: @Composable () -> Unit): @Composa
  * Material 3 top app bar: a small bar with a title, an optional navigation icon and actions.
  *
  * [Invariant] With an enclosing [M3ModalNavigationDrawer], a tap on a [navigationIcon] that has no
- * click of its own, such as an `M3Icon`, opens the drawer; an `M3IconButton` keeps its own click.
+ * click of its own, such as an `Icon`, opens the drawer; an `M3IconButton` keeps its own click.
  *
  * [Invariant] [scrollBehavior] needs an enclosing [M3Scaffold] to see the scroll of its content.
  *
@@ -126,11 +128,12 @@ private fun navigationIconSlot(navigationIcon: @Composable () -> Unit): @Composa
   {"version": "1.0", "createSurface": {"surfaceId": "mail"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "mail", "components": [
     {"id": "root", "component": "M3TopAppBar", "title": "heading"},
-    {"id": "heading", "component": "M3Text", "text": "Inbox"}
+    {"id": "heading", "component": "Text", "text": "Inbox"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
 @Composable
 fun M3TopAppBar(
     @SduiChild title: @Composable () -> Unit,
@@ -159,7 +162,7 @@ fun M3TopAppBar(
  * Material 3 center aligned top app bar: a small bar whose title is centred.
  *
  * [Invariant] With an enclosing [M3ModalNavigationDrawer], a tap on a [navigationIcon] that has no
- * click of its own, such as an `M3Icon`, opens the drawer; an `M3IconButton` keeps its own click.
+ * click of its own, such as an `Icon`, opens the drawer; an `M3IconButton` keeps its own click.
  *
  * [Invariant] [scrollBehavior] needs an enclosing [M3Scaffold] to see the scroll of its content.
  *
@@ -177,11 +180,12 @@ fun M3TopAppBar(
   {"version": "1.0", "createSurface": {"surfaceId": "mail"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "mail", "components": [
     {"id": "root", "component": "M3CenterAlignedTopAppBar", "title": "heading"},
-    {"id": "heading", "component": "M3Text", "text": "Inbox"}
+    {"id": "heading", "component": "Text", "text": "Inbox"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
 @Composable
 fun M3CenterAlignedTopAppBar(
     @SduiChild title: @Composable () -> Unit,
@@ -211,7 +215,7 @@ fun M3CenterAlignedTopAppBar(
  * on scroll.
  *
  * [Invariant] With an enclosing [M3ModalNavigationDrawer], a tap on a [navigationIcon] that has no
- * click of its own, such as an `M3Icon`, opens the drawer; an `M3IconButton` keeps its own click.
+ * click of its own, such as an `Icon`, opens the drawer; an `M3IconButton` keeps its own click.
  *
  * [Invariant] [scrollBehavior] needs an enclosing [M3Scaffold] to see the scroll of its content.
  *
@@ -229,11 +233,12 @@ fun M3CenterAlignedTopAppBar(
   {"version": "1.0", "createSurface": {"surfaceId": "mail"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "mail", "components": [
     {"id": "root", "component": "M3MediumTopAppBar", "title": "heading"},
-    {"id": "heading", "component": "M3Text", "text": "Inbox"}
+    {"id": "heading", "component": "Text", "text": "Inbox"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
 @Composable
 fun M3MediumTopAppBar(
     @SduiChild title: @Composable () -> Unit,
@@ -263,7 +268,7 @@ fun M3MediumTopAppBar(
  * scroll.
  *
  * [Invariant] With an enclosing [M3ModalNavigationDrawer], a tap on a [navigationIcon] that has no
- * click of its own, such as an `M3Icon`, opens the drawer; an `M3IconButton` keeps its own click.
+ * click of its own, such as an `Icon`, opens the drawer; an `M3IconButton` keeps its own click.
  *
  * [Invariant] [scrollBehavior] needs an enclosing [M3Scaffold] to see the scroll of its content.
  *
@@ -281,11 +286,12 @@ fun M3MediumTopAppBar(
   {"version": "1.0", "createSurface": {"surfaceId": "mail"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "mail", "components": [
     {"id": "root", "component": "M3LargeTopAppBar", "title": "heading"},
-    {"id": "heading", "component": "M3Text", "text": "Inbox"}
+    {"id": "heading", "component": "Text", "text": "Inbox"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
 @Composable
 fun M3LargeTopAppBar(
     @SduiChild title: @Composable () -> Unit,
@@ -329,11 +335,12 @@ fun M3LargeTopAppBar(
   {"version": "1.0", "createSurface": {"surfaceId": "mail"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "mail", "components": [
     {"id": "root", "component": "M3BottomAppBar", "actions": ["hint"]},
-    {"id": "hint", "component": "M3Text", "text": "3 unread"}
+    {"id": "hint", "component": "Text", "text": "3 unread"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
 @Composable
 fun M3BottomAppBar(
     @SduiChildren actions: @Composable RowScope.() -> Unit,

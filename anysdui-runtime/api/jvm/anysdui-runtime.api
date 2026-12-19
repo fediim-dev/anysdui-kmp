@@ -88,80 +88,6 @@ public final class dev/fediim/anysdui/runtime/GetCurrentIsoTimestampKt {
 	public static final fun getCurrentIsoTimestamp ()Ljava/lang/String;
 }
 
-public final class dev/fediim/anysdui/runtime/ModelSourceGuard : dev/fediim/anysdui/validation/SduiValidator {
-	public static final field $stable I
-	public fun <init> (Ldev/fediim/anysdui/validation/SduiValidator;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ZLjava/util/List;)V
-	public synthetic fun <init> (Ldev/fediim/anysdui/validation/SduiValidator;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public fun canValidate (Ljava/lang/String;)Z
-	public fun childReferenceField (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-	public fun childReferences (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/List;
-	public fun getSupportedCatalogIds ()Ljava/util/List;
-	public fun validateComponent (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Ljava/util/List;
-	public fun validateTree (Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/validation/ValidationMode;Ljava/lang/String;)Ldev/fediim/anysdui/validation/ValidationResult;
-	public fun valueProperties (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/Set;
-}
-
-public final class dev/fediim/anysdui/runtime/ModelSourcePolicy {
-	public static final field $stable I
-	public static final field Companion Ldev/fediim/anysdui/runtime/ModelSourcePolicy$Companion;
-	public static final field DEFAULT_COMPONENT_NAME Ljava/lang/String;
-	public static final field DEFAULT_MAX_BYTES J
-	public static final field DEFAULT_MAX_CONCURRENT_MODELS I
-	public fun <init> ()V
-	public fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;JILjava/lang/String;Ljava/lang/Boolean;)V
-	public synthetic fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;JILjava/lang/String;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Ljava/util/Set;
-	public final fun component2 ()Ljava/util/Set;
-	public final fun component3 ()Ljava/util/Map;
-	public final fun component4 ()J
-	public final fun component5 ()I
-	public final fun component6 ()Ljava/lang/String;
-	public final fun copy (Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;JILjava/lang/String;Ljava/lang/Boolean;)Ldev/fediim/anysdui/runtime/ModelSourcePolicy;
-	public static synthetic fun copy$default (Ldev/fediim/anysdui/runtime/ModelSourcePolicy;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;JILjava/lang/String;Ljava/lang/Boolean;ILjava/lang/Object;)Ldev/fediim/anysdui/runtime/ModelSourcePolicy;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAllowedOrigins ()Ljava/util/Set;
-	public final fun getAllowedSchemes ()Ljava/util/Set;
-	public final fun getComponentName ()Ljava/lang/String;
-	public final fun getMaxBytes ()J
-	public final fun getMaxConcurrentModels ()I
-	public final fun getRequireSizeManifest ()Z
-	public final fun getSizeManifest ()Ljava/util/Map;
-	public fun hashCode ()I
-	public final fun modelNodeIds (Ljava/util/List;)Ljava/util/Set;
-	public fun toString ()Ljava/lang/String;
-	public final fun validateByteCount (J)Ldev/fediim/anysdui/runtime/ModelSourceVerdict;
-	public final fun validateModelSize (Ljava/lang/String;Ljava/lang/Long;)Ldev/fediim/anysdui/runtime/ModelSourceVerdict;
-	public static synthetic fun validateModelSize$default (Ldev/fediim/anysdui/runtime/ModelSourcePolicy;Ljava/lang/String;Ljava/lang/Long;ILjava/lang/Object;)Ldev/fediim/anysdui/runtime/ModelSourceVerdict;
-	public final fun validateModelSource (Ljava/lang/String;)Ldev/fediim/anysdui/runtime/ModelSourceVerdict;
-}
-
-public final class dev/fediim/anysdui/runtime/ModelSourcePolicy$Companion {
-	public final fun getDEFAULT_ALLOWED_SCHEMES ()Ljava/util/Set;
-}
-
-public abstract interface class dev/fediim/anysdui/runtime/ModelSourceVerdict {
-}
-
-public final class dev/fediim/anysdui/runtime/ModelSourceVerdict$Allowed : dev/fediim/anysdui/runtime/ModelSourceVerdict {
-	public static final field $stable I
-	public static final field INSTANCE Ldev/fediim/anysdui/runtime/ModelSourceVerdict$Allowed;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class dev/fediim/anysdui/runtime/ModelSourceVerdict$Rejected : dev/fediim/anysdui/runtime/ModelSourceVerdict {
-	public static final field $stable I
-	public fun <init> (Ljava/lang/String;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/runtime/ModelSourceVerdict$Rejected;
-	public static synthetic fun copy$default (Ldev/fediim/anysdui/runtime/ModelSourceVerdict$Rejected;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/runtime/ModelSourceVerdict$Rejected;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getReason ()Ljava/lang/String;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
 public final class dev/fediim/anysdui/runtime/ModifierOpsComposeKt {
 	public static final fun decodeFontWeight (Ldev/fediim/anysdui/validation/ComponentNode;Ljava/lang/String;)Landroidx/compose/ui/text/font/FontWeight;
 	public static final fun decodeFontWeight (Lkotlinx/serialization/json/JsonElement;)Landroidx/compose/ui/text/font/FontWeight;
@@ -304,10 +230,10 @@ public final class dev/fediim/anysdui/runtime/SurfaceHost : dev/fediim/anysdui/v
 	public static final field SURFACE_NOT_FOUND Ljava/lang/String;
 	public static final field TIMEOUT Ljava/lang/String;
 	public fun <init> ()V
-	public fun <init> (Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/validation/SduiValidator;Ldev/fediim/anysdui/validation/ValidationMode;Ldev/fediim/anysdui/validation/FunctionRegistry;Lkotlinx/coroutines/CoroutineScope;Ljava/util/List;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ILdev/fediim/anysdui/validation/ThemeSpec;Ldev/fediim/anysdui/validation/ThemePolicy;Ljava/util/List;Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ldev/fediim/anysdui/runtime/MotionPolicy;Z)V
-	public synthetic fun <init> (Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/validation/SduiValidator;Ldev/fediim/anysdui/validation/ValidationMode;Ldev/fediim/anysdui/validation/FunctionRegistry;Lkotlinx/coroutines/CoroutineScope;Ljava/util/List;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ILdev/fediim/anysdui/validation/ThemeSpec;Ldev/fediim/anysdui/validation/ThemePolicy;Ljava/util/List;Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ldev/fediim/anysdui/runtime/MotionPolicy;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/validation/ValidationMode;Ldev/fediim/anysdui/validation/FunctionRegistry;Lkotlinx/coroutines/CoroutineScope;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ILdev/fediim/anysdui/validation/ThemeSpec;Ldev/fediim/anysdui/validation/ThemePolicy;Ljava/util/List;Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ldev/fediim/anysdui/runtime/MotionPolicy;Z)V
-	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/validation/ValidationMode;Ldev/fediim/anysdui/validation/FunctionRegistry;Lkotlinx/coroutines/CoroutineScope;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ILdev/fediim/anysdui/validation/ThemeSpec;Ldev/fediim/anysdui/validation/ThemePolicy;Ljava/util/List;Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ldev/fediim/anysdui/runtime/MotionPolicy;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/validation/SduiValidator;Ldev/fediim/anysdui/validation/ValidationMode;Ldev/fediim/anysdui/validation/FunctionRegistry;Lkotlinx/coroutines/CoroutineScope;Ljava/util/List;Ldev/fediim/anysdui/validation/ModelSourcePolicy;ILdev/fediim/anysdui/validation/ThemeSpec;Ldev/fediim/anysdui/validation/ThemePolicy;Ljava/util/List;Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ldev/fediim/anysdui/runtime/MotionPolicy;Z)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/validation/SduiValidator;Ldev/fediim/anysdui/validation/ValidationMode;Ldev/fediim/anysdui/validation/FunctionRegistry;Lkotlinx/coroutines/CoroutineScope;Ljava/util/List;Ldev/fediim/anysdui/validation/ModelSourcePolicy;ILdev/fediim/anysdui/validation/ThemeSpec;Ldev/fediim/anysdui/validation/ThemePolicy;Ljava/util/List;Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ldev/fediim/anysdui/runtime/MotionPolicy;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/validation/ValidationMode;Ldev/fediim/anysdui/validation/FunctionRegistry;Lkotlinx/coroutines/CoroutineScope;Ldev/fediim/anysdui/validation/ModelSourcePolicy;ILdev/fediim/anysdui/validation/ThemeSpec;Ldev/fediim/anysdui/validation/ThemePolicy;Ljava/util/List;Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ldev/fediim/anysdui/runtime/MotionPolicy;Z)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/runtime/SduiTransport;ZLdev/fediim/anysdui/validation/ValidationMode;Ldev/fediim/anysdui/validation/FunctionRegistry;Lkotlinx/coroutines/CoroutineScope;Ldev/fediim/anysdui/validation/ModelSourcePolicy;ILdev/fediim/anysdui/validation/ThemeSpec;Ldev/fediim/anysdui/validation/ThemePolicy;Ljava/util/List;Ldev/fediim/anysdui/runtime/SurfaceHostLimits;Ldev/fediim/anysdui/runtime/MotionPolicy;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun addCatalog (Ldev/fediim/anysdui/validation/CatalogRegistration;)Ldev/fediim/anysdui/protocol/A2uiError$Surface;
 	public final fun addCatalog (Ldev/fediim/anysdui/validation/CatalogValidator;)Ldev/fediim/anysdui/protocol/A2uiError$Surface;
 	public final fun apply (Ldev/fediim/anysdui/protocol/A2uiMessage;)V
@@ -328,7 +254,7 @@ public final class dev/fediim/anysdui/runtime/SurfaceHost : dev/fediim/anysdui/v
 	public final fun getLimits ()Ldev/fediim/anysdui/runtime/SurfaceHostLimits;
 	public fun getMaxThemeChars ()I
 	public fun getModel3dController (Ljava/lang/String;)Ldev/fediim/anysdui/validation/Model3dCameraController;
-	public final fun getModelSourcePolicy ()Ldev/fediim/anysdui/runtime/ModelSourcePolicy;
+	public final fun getModelSourcePolicy ()Ldev/fediim/anysdui/validation/ModelSourcePolicy;
 	public final fun getMotionPolicy ()Ldev/fediim/anysdui/runtime/MotionPolicy;
 	public final fun getRegisteredRenderer ()Ldev/fediim/anysdui/runtime/CatalogRenderer;
 	public final fun getRegistrations ()Ljava/util/List;
@@ -476,8 +402,8 @@ public final class dev/fediim/anysdui/runtime/codefirst/CodeFirstCatalog : dev/f
 
 public final class dev/fediim/anysdui/runtime/codefirst/CodeFirstComponent : dev/fediim/anysdui/runtime/codefirst/CatalogComponent {
 	public static final field $stable I
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function4;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function4;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function2;Ldev/fediim/anysdui/annotations/SduiSemanticRole;Ljava/util/Set;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/functions/Function4;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function2;Ldev/fediim/anysdui/annotations/SduiSemanticRole;Ljava/util/Set;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/functions/Function4;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun Render (Ldev/fediim/anysdui/validation/ComponentNode;Ldev/fediim/anysdui/runtime/RenderScope;Landroidx/compose/runtime/Composer;I)V
 	public fun getName ()Ljava/lang/String;
 	public fun getSchema ()Lkotlinx/serialization/json/JsonObject;
@@ -491,11 +417,15 @@ public final class dev/fediim/anysdui/runtime/codefirst/ComponentProperty {
 	public final fun getName ()Ljava/lang/String;
 	public final fun getRequired ()Z
 	public final fun getSchema ()Lkotlinx/serialization/json/JsonObject;
+	public final fun withRequiredScopes ([Ljava/lang/String;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public final fun withScope (Ljava/lang/String;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
 }
 
 public final class dev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion {
 	public final fun action (Ljava/lang/String;Ljava/lang/String;Z)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
 	public static synthetic fun action$default (Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public final fun child (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
+	public static synthetic fun child$default (Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
 	public final fun childList (Ljava/lang/String;Ljava/lang/String;Z)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
 	public static synthetic fun childList$default (Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
 	public final fun custom (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Z)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
@@ -506,33 +436,5 @@ public final class dev/fediim/anysdui/runtime/codefirst/ComponentProperty$Compan
 	public static synthetic fun enum$default (Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZILjava/lang/Object;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
 	public final fun string (Ljava/lang/String;Ljava/lang/String;Z)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
 	public static synthetic fun string$default (Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty$Companion;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/fediim/anysdui/runtime/codefirst/ComponentProperty;
-}
-
-public abstract interface class dev/fediim/anysdui/runtime/search/CatalogComponentSearch {
-	public abstract fun search (Ljava/lang/String;Ljava/lang/String;I)Ljava/util/List;
-	public static synthetic fun search$default (Ldev/fediim/anysdui/runtime/search/CatalogComponentSearch;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
-}
-
-public final class dev/fediim/anysdui/runtime/search/CatalogComponentSearch$DefaultImpls {
-	public static synthetic fun search$default (Ldev/fediim/anysdui/runtime/search/CatalogComponentSearch;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
-}
-
-public final class dev/fediim/anysdui/runtime/search/EmbeddingComponentSearch {
-	public static final field $stable I
-	public fun <init> (Ljava/util/Map;)V
-	public final fun search ([FLjava/lang/String;I)Ljava/util/List;
-	public static synthetic fun search$default (Ldev/fediim/anysdui/runtime/search/EmbeddingComponentSearch;[FLjava/lang/String;IILjava/lang/Object;)Ljava/util/List;
-}
-
-public final class dev/fediim/anysdui/runtime/search/LexicalComponentSearch : dev/fediim/anysdui/runtime/search/CatalogComponentSearch {
-	public static final field $stable I
-	public static final field Companion Ldev/fediim/anysdui/runtime/search/LexicalComponentSearch$Companion;
-	public static final field MAX_QUERY_CHARS I
-	public fun <init> (Ljava/util/List;)V
-	public fun search (Ljava/lang/String;Ljava/lang/String;I)Ljava/util/List;
-}
-
-public final class dev/fediim/anysdui/runtime/search/LexicalComponentSearch$Companion {
-	public final fun componentText (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Ljava/lang/String;
 }
 

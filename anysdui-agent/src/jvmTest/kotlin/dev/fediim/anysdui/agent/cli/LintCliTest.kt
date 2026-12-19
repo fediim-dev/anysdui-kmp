@@ -12,7 +12,10 @@ import kotlinx.serialization.json.JsonPrimitive
 
 class LintCliTest {
     private val bundle =
-        File(AgentConformanceSuite.repoRoot, "contract/catalogs/compose-basic-catalog.bundle.json")
+        File(
+                AgentConformanceSuite.repoRoot,
+                "contract/catalogs/compose-foundation-catalog.bundle.json",
+            )
             .path
 
     private fun file(text: String): String =

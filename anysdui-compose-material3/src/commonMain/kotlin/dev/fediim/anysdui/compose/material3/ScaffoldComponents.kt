@@ -25,6 +25,8 @@ import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
 import dev.fediim.anysdui.annotations.SduiRes
+import dev.fediim.anysdui.annotations.SduiRole
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 
 /**
  * Forwards the nested scroll of the [M3Scaffold] content to the top app bar that registered.
@@ -114,12 +116,13 @@ enum class M3FabPosition {
   {"version": "1.0", "updateComponents": {"surfaceId": "mail", "components": [
     {"id": "root", "component": "M3Scaffold", "topBar": "bar", "content": "body"},
     {"id": "bar", "component": "M3TopAppBar", "title": "heading"},
-    {"id": "heading", "component": "M3Text", "text": "Inbox"},
-    {"id": "body", "component": "M3Text", "text": "No mail"}
+    {"id": "heading", "component": "Text", "text": "Inbox"},
+    {"id": "body", "component": "Text", "text": "No mail"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.CONTAINER, "bounded_height")
 @Composable
 fun M3Scaffold(
     @SduiChild @SduiDefault("{}") topBar: @Composable () -> Unit = {},

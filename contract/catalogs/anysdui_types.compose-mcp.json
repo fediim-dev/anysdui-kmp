@@ -616,6 +616,10 @@
                         },
                         "required": [
                             "weight"
+                        ],
+                        "x-requiresScope": [
+                            "ColumnScope",
+                            "RowScope"
                         ]
                     },
                     {
@@ -635,6 +639,9 @@
                         },
                         "required": [
                             "alignment"
+                        ],
+                        "x-requiresScope": [
+                            "ColumnScope"
                         ]
                     },
                     {
@@ -654,6 +661,9 @@
                         },
                         "required": [
                             "alignment"
+                        ],
+                        "x-requiresScope": [
+                            "RowScope"
                         ]
                     },
                     {
@@ -679,6 +689,9 @@
                         },
                         "required": [
                             "alignment"
+                        ],
+                        "x-requiresScope": [
+                            "BoxScope"
                         ]
                     },
                     {

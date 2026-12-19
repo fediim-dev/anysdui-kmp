@@ -82,7 +82,7 @@ kotlin {
                 // engines (declared only in basic), components-resources and
                 // material-icons-extended into this module's graph; no basic type is public
                 // here.
-                implementation(project(":anysdui-compose-basic"))
+                implementation(project(":anysdui-compose-foundation"))
             }
         }
         jvmTest.dependencies {

@@ -47,12 +47,15 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import dev.fediim.anysdui.annotations.SduiAllowedParents
 import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiChildren
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import dev.fediim.anysdui.runtime.LocalRenderScope
 import dev.fediim.anysdui.runtime.TwoWayCodec
@@ -139,6 +142,7 @@ internal fun pullDownMenuPosition(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.OVERLAY)
 @Composable
 fun CupertinoPullDownMenu(
     @SduiSchema(
@@ -260,6 +264,8 @@ private fun MenuPanel(paneName: String, state: ModalOpen, content: @Composable (
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.OVERLAY)
+@SduiAllowedParents("CupertinoPullDownMenu")
 @Composable
 fun CupertinoPullDownMenuItem(
     label: String,

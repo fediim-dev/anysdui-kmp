@@ -302,22 +302,28 @@ class CompositeCatalogValidator(validators: List<CatalogValidator>) : SduiValida
 
         // Each node's rules come from the catalog it resolves to, so edges across catalogs are
         // checked too.
+        fun resolvedValidatorFor(node: JsonObject): CatalogValidator? {
+            val resolution =
+                resolveCatalog(
+                    node["@catalogId"],
+                    defaultCatalogId,
+                    byId.keys,
+                    surfaceId,
+                    "",
+                    otherVersions,
+                )
+            return (resolution as? CatalogResolution.Resolved)?.let { byId.getValue(it.catalogId) }
+        }
         val composition =
-            compositionErrors(components, surfaceId) { node ->
-                val resolution =
-                    resolveCatalog(
-                        node["@catalogId"],
-                        defaultCatalogId,
-                        byId.keys,
-                        surfaceId,
-                        "",
-                        otherVersions,
-                    )
-                val name = (node["component"] as? JsonPrimitive)?.content
-                if (resolution is CatalogResolution.Resolved && name != null)
-                    byId.getValue(resolution.catalogId).components[name]
-                else null
-            }
+            compositionErrors(
+                components,
+                surfaceId,
+                definitionOf = { node ->
+                    val name = (node["component"] as? JsonPrimitive)?.content
+                    if (name != null) resolvedValidatorFor(node)?.components?.get(name) else null
+                },
+                defsOf = { node -> resolvedValidatorFor(node)?.defs ?: JsonObject(emptyMap()) },
+            )
         for ((childIndex, error) in composition.firstErrorByChild) {
             if (mode == ValidationMode.LENIENT) {
                 validComponents[childIndex] =

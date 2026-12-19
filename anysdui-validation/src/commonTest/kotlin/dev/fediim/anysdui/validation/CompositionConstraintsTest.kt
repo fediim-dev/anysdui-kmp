@@ -1,16 +1,23 @@
 package dev.fediim.anysdui.validation
 
 import dev.fediim.anysdui.protocol.A2uiError
+import dev.fediim.anysdui.validation.catalog.ComponentOntology
+import dev.fediim.anysdui.validation.catalog.RcCatalog
+import dev.fediim.anysdui.validation.catalog.RcCatalogException
+import dev.fediim.anysdui.validation.catalog.RcCatalogMetadataException
 import dev.fediim.anysdui.validation.validation.MAX_COMPOSITION_ERRORS
 import dev.fediim.anysdui.validation.validation.compositionErrors
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 
@@ -377,5 +384,474 @@ class CompositionConstraintsTest {
             children.take(MAX_COMPOSITION_ERRORS).map { it.path },
         )
         assertTrue(errors.none { "-1" in it.path })
+    }
+
+    // ---- #2035 (RG-02): ComponentOntology, RcCatalog.ontologyOf, & nested containment ----
+
+    @Test
+    fun rcCatalogOntologyOfParsesKspAllOfAndCodeFirstFlatSchemas() {
+        val kspDoc =
+            Json.parseToJsonElement(
+                    """
+                {
+                  "catalogId": "urn:test:ksp:1.0.0",
+                  "protocolVersion": "1.0",
+                  "components": {
+                    "NavBar": {
+                      "allOf": [
+                        { "${'$'}ref": "common_types.json#/${'$'}defs/ComponentCommon" },
+                        {
+                          "properties": {
+                            "component": { "const": "NavBar" },
+                            "content": {
+                              "${'$'}ref": "$childList",
+                              "x-scope": "RowScope"
+                            },
+                            "weight": {
+                              "type": "number",
+                              "x-requiresScope": ["ColumnScope", "RowScope"]
+                            }
+                          }
+                        }
+                      ],
+                      "allowedChildren": ["NavBarItem"],
+                      "metadata": {
+                        "extensions": {
+                          "anysdui_ontology": {
+                            "role": "navigation",
+                            "traits": ["bounded_children", "has_children"],
+                            "valueType": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+                """
+                        .trimIndent()
+                )
+                .jsonObject
+        val kspCatalog = RcCatalog.fromJson(kspDoc)
+        assertEquals(
+            ComponentOntology(
+                role = "navigation",
+                traits = setOf("bounded_children", "has_children"),
+                valueType = "string",
+                allowedParents = null,
+                allowedChildren = setOf("NavBarItem"),
+                propertyScopes = mapOf("content" to "RowScope"),
+                propertyRequiredScopes = mapOf("weight" to setOf("ColumnScope", "RowScope")),
+            ),
+            kspCatalog.ontologyOf("NavBar"),
+        )
+        assertEquals(ComponentOntology.EMPTY, kspCatalog.ontologyOf("Unknown"))
+
+        val codeFirstDoc =
+            Json.parseToJsonElement(
+                    """
+                    {
+                      "catalogId": "urn:test:codefirst:1.0.0",
+                      "protocolVersion": "1.0",
+                      "components": {
+                        "NavBarItem": {
+                          "type": "object",
+                          "allowedParents": ["NavBar"],
+                          "metadata": {
+                            "extensions": {
+                              "anysdui_ontology": {
+                                "role": "navigation",
+                                "traits": ["interactive", "requires_parent"]
+                              }
+                            }
+                          },
+                          "properties": {
+                            "id": { "${'$'}ref": "common_types.json#/${'$'}defs/ComponentId" },
+                            "component": { "const": "NavBarItem" },
+                            "badge": {
+                              "${'$'}ref": "common_types.json#/${'$'}defs/Child",
+                              "x-scope": "BoxScope",
+                              "x-requiresScope": ["RowScope"]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    """
+                        .trimIndent()
+                )
+                .jsonObject
+        val codeFirstCatalog = RcCatalog.fromJson(codeFirstDoc)
+        assertEquals(
+            ComponentOntology(
+                role = "navigation",
+                traits = setOf("interactive", "requires_parent"),
+                valueType = null,
+                allowedParents = setOf("NavBar"),
+                allowedChildren = null,
+                propertyScopes = mapOf("badge" to "BoxScope"),
+                propertyRequiredScopes = mapOf("badge" to setOf("RowScope")),
+            ),
+            codeFirstCatalog.ontologyOf("NavBarItem"),
+        )
+    }
+
+    @Test
+    fun rcCatalogOntologyOfFallsBackToEmptyForLegacyAndThirdPartyExtensions() {
+        val doc =
+            Json.parseToJsonElement(
+                    """
+                    {
+                      "catalogId": "urn:test:legacy:1.0.0",
+                      "protocolVersion": "1.0",
+                      "components": {
+                        "LegacyText": {
+                          "type": "object",
+                          "metadata": {
+                            "extensions": {
+                              "vendor_extra": { "nested": [1, 2, 3], "role": 999 }
+                            }
+                          },
+                          "properties": { "text": { "type": "string" } }
+                        },
+                        "LegacySidebar": {
+                          "type": "object",
+                          "allowedParents": ["Column"]
+                        }
+                      }
+                    }
+                    """
+                        .trimIndent()
+                )
+                .jsonObject
+        val catalog = RcCatalog.fromJson(doc)
+        assertEquals(ComponentOntology.EMPTY, catalog.ontologyOf("LegacyText"))
+        assertEquals(
+            ComponentOntology(allowedParents = setOf("Column")),
+            catalog.ontologyOf("LegacySidebar"),
+        )
+    }
+
+    @Test
+    fun rcCatalogRefusesMalformedAnysduiOntologyAndContainmentFields() {
+        fun parse(componentsJson: String): RcCatalog =
+            RcCatalog.fromJson(
+                Json.parseToJsonElement(
+                        """
+                    {
+                      "catalogId": "urn:test:malformed:1.0.0",
+                      "protocolVersion": "1.0",
+                      "components": { $componentsJson }
+                    }
+                    """
+                    )
+                    .jsonObject
+            )
+
+        val badMetadataEntries =
+            listOf(
+                """"A": {"metadata": {"extensions": {"anysdui_ontology": []}}}""",
+                """"A": {"metadata": {"extensions": {"anysdui_ontology": {"traits": []}}}}""",
+                """"A": {"metadata": {"extensions": {"anysdui_ontology": {"role": 42, "traits": []}}}}""",
+                """"A": {"metadata": {"extensions": {"anysdui_ontology": {"role": "unknown_role", "traits": []}}}}""",
+                """"A": {"metadata": {"extensions": {"anysdui_ontology": {"role": "display", "traits": "bad"}}}}""",
+                """"A": {"metadata": {"extensions": {"anysdui_ontology": {"role": "display", "traits": [1]}}}}""",
+                """"A": {"metadata": {"extensions": {"anysdui_ontology": {"role": "display", "traits": [], "valueType": "object"}}}}""",
+            )
+        for (entry in badMetadataEntries) {
+            assertFailsWith<RcCatalogMetadataException>(entry) { parse(entry) }
+        }
+
+        val badCatalogEntries =
+            listOf(
+                """"A": {"allowedParents": "Column"}""",
+                """"A": {"allowedChildren": [123]}""",
+                """"A": {"properties": {"c": {"x-scope": 42}}}""",
+                """"A": {"properties": {"w": {"x-requiresScope": "RowScope"}}}""",
+                """"A": {"properties": {"w": {"x-requiresScope": [123]}}}""",
+            )
+        for (entry in badCatalogEntries) {
+            assertFailsWith<RcCatalogException>(entry) { parse(entry) }
+        }
+    }
+
+    @Test
+    fun strictRejectsSurfaceOnlyChildUnderNestedParent() {
+        val tabsCatalog =
+            CatalogValidator.fromJsonString(
+                """
+                {
+                  "catalogId": "tabs",
+                  "components": {
+                    "Tabs": {
+                      "type": "object",
+                      "properties": {
+                        "tabs": {
+                          "type": "array",
+                          "items": {
+                            "${'$'}ref": "#/${'$'}defs/TabItem"
+                          }
+                        }
+                      }
+                    },
+                    "Banner": { "allowedParents": ["Surface"] },
+                    "Text": { "type": "object" }
+                  },
+                  "${'$'}defs": {
+                    "TabItem": {
+                      "type": "object",
+                      "properties": {
+                        "title": { "type": "string" },
+                        "child": { "${'$'}ref": "https://a2ui.org/specification/v1_0/common_types.json#/${'$'}defs/Child" }
+                      }
+                    }
+                  }
+                }
+                """
+                    .trimIndent()
+            )
+        val tabsNode = buildJsonObject {
+            put("id", "root")
+            put("component", "Tabs")
+            put(
+                "tabs",
+                buildJsonArray {
+                    add(
+                        buildJsonObject {
+                            put("title", "Tab 1")
+                            put("child", "banner_1")
+                        }
+                    )
+                },
+            )
+        }
+        val result =
+            tabsCatalog.validateTree(
+                listOf(tabsNode, node("banner_1", "Banner")),
+                "s1",
+                ValidationMode.STRICT,
+                "tabs",
+            )
+        assertFalse(result.isValid)
+        assertEquals(emptyList(), result.validComponents)
+        val error = result.errors.single()
+        assertEquals(A2uiError.UNALLOWED_PARENT, error.code)
+        assertEquals("/components/1", error.path)
+        assertTrue("'Surface'" in error.message, error.message)
+    }
+
+    @Test
+    fun strictEnforcesNestedTabsAndDefsBackedSlotContainmentAcrossSingleAndComposite() {
+        val childRef = "https://a2ui.org/specification/v1_0/common_types.json#/\$defs/Child"
+        val hostCatalog =
+            CatalogValidator.fromJsonString(
+                """
+                {
+                  "catalogId": "host",
+                  "components": {
+                    "Tabs": {
+                      "type": "object",
+                      "allowedChildren": ["TabContent"],
+                      "properties": {
+                        "tabs": {
+                          "type": "array",
+                          "items": { "${'$'}ref": "#/${'$'}defs/TabItem" }
+                        }
+                      }
+                    },
+                    "TabContent": { "type": "object" },
+                    "TabOnlyItem": { "allowedParents": ["Tabs"] },
+                    "Video": { "type": "object" }
+                  },
+                  "${'$'}defs": {
+                    "TabItem": {
+                      "type": "object",
+                      "properties": {
+                        "title": { "type": "string" },
+                        "child": { "${'$'}ref": "$childRef" }
+                      }
+                    }
+                  }
+                }
+                """
+                    .trimIndent()
+            )
+        val otherCatalog =
+            CatalogValidator.fromJsonString(
+                """
+                {
+                  "catalogId": "other",
+                  "components": {
+                    "ForeignCard": { "allowedParents": ["Column"] },
+                    "TabOnlyForeign": { "allowedParents": ["Tabs"] }
+                  }
+                }
+                """
+                    .trimIndent()
+            )
+
+        fun tabsWithChild(childId: String, childCatalogId: String? = null): List<JsonObject> =
+            listOf(
+                buildJsonObject {
+                    put("id", "root")
+                    put("component", "Tabs")
+                    put(
+                        "tabs",
+                        buildJsonArray {
+                            add(
+                                buildJsonObject {
+                                    put("title", "First")
+                                    put("child", childId)
+                                }
+                            )
+                        },
+                    )
+                },
+                buildJsonObject {
+                    put("id", childId)
+                    put(
+                        "component",
+                        when (childId) {
+                            "v1" -> "Video"
+                            "fc" -> "ForeignCard"
+                            "tof" -> "TabOnlyForeign"
+                            else -> "TabContent"
+                        },
+                    )
+                    childCatalogId?.let { put("catalogId", it) }
+                },
+            )
+
+        // Single-catalog STRICT refusal of disallowed nested child with exact JSON Pointer.
+        val singleResult =
+            hostCatalog.validateTree(tabsWithChild("v1"), "s1", ValidationMode.STRICT, "host")
+        assertFalse(singleResult.isValid)
+        assertEquals(emptyList(), singleResult.validComponents)
+        val childError = singleResult.errors.single()
+        assertEquals(A2uiError.UNALLOWED_CHILD, childError.code)
+        assertEquals("/components/0/tabs/0/child", childError.path)
+
+        // Single-catalog valid nested child passes STRICT.
+        assertTrue(
+            hostCatalog
+                .validateTree(tabsWithChild("ok"), "s1", ValidationMode.STRICT, "host")
+                .isValid
+        )
+
+        // CompositeCatalogValidator enforces nested $defs-backed containment across catalogs.
+        val composite = CompositeCatalogValidator.of(hostCatalog, otherCatalog)
+        val compositeResult =
+            composite.validateTree(
+                tabsWithChild("fc", "other"),
+                "s1",
+                ValidationMode.STRICT,
+                "host",
+            )
+        assertFalse(compositeResult.isValid)
+        assertEquals(emptyList(), compositeResult.validComponents)
+        assertEquals(
+            setOf(A2uiError.UNALLOWED_CHILD, A2uiError.UNALLOWED_PARENT),
+            compositeResult.errors.map { it.code }.toSet(),
+        )
+        assertEquals(
+            "/components/0/tabs/0/child",
+            compositeResult.errors.first { it.code == A2uiError.UNALLOWED_CHILD }.path,
+        )
+        assertEquals(
+            "/components/1",
+            compositeResult.errors.first { it.code == A2uiError.UNALLOWED_PARENT }.path,
+        )
+    }
+
+    @Test
+    fun parsesAndValidatesComponentOntologyParamOrder() {
+        val valid =
+            RcCatalog.fromJson(
+                Json.parseToJsonElement(
+                        """
+                        {
+                          "protocolVersion": "1.0",
+                          "catalogId": "urn:test:param-order",
+                          "components": {
+                            "CustomButton": {
+                              "type": "object",
+                              "metadata": {
+                                "extensions": {
+                                  "anysdui_ontology": {
+                                    "role": "action",
+                                    "traits": ["interactive", "primary_action"],
+                                    "paramOrder": ["onClick", "text", "enabled"]
+                                  }
+                                }
+                              },
+                              "properties": {
+                                "component": { "const": "CustomButton" },
+                                "text": { "type": "string" },
+                                "enabled": { "type": "boolean" },
+                                "onClick": { "type": "object" }
+                              }
+                            }
+                          }
+                        }
+                        """
+                    )
+                    .jsonObject
+            )
+        assertEquals(
+            listOf("onClick", "text", "enabled"),
+            valid.ontologyOf("CustomButton").paramOrder,
+        )
+
+        assertFailsWith<RcCatalogMetadataException> {
+            RcCatalog.fromJson(
+                Json.parseToJsonElement(
+                        """
+                        {
+                          "protocolVersion": "1.0",
+                          "catalogId": "urn:test:bad-param-order",
+                          "components": {
+                            "Bad": {
+                              "type": "object",
+                              "metadata": {
+                                "extensions": {
+                                  "anysdui_ontology": {
+                                    "role": "action",
+                                    "paramOrder": "not-an-array"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                        """
+                    )
+                    .jsonObject
+            )
+        }
+        assertFailsWith<RcCatalogMetadataException> {
+            RcCatalog.fromJson(
+                Json.parseToJsonElement(
+                        """
+                        {
+                          "protocolVersion": "1.0",
+                          "catalogId": "urn:test:empty-param-order",
+                          "components": {
+                            "Bad": {
+                              "type": "object",
+                              "metadata": {
+                                "extensions": {
+                                  "anysdui_ontology": {
+                                    "role": "action",
+                                    "paramOrder": ["text", ""]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                        """
+                    )
+                    .jsonObject
+            )
+        }
     }
 }

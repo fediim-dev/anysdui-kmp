@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -42,24 +43,37 @@ import androidx.compose.ui.unit.dp
 import dev.fediim.anysdui.compose.cupertino.anysdui.generated.ComposeCupertinoRenderer
 import dev.fediim.anysdui.compose.testing.SduiTestController
 import dev.fediim.anysdui.compose.testing.SduiTestSurface
+import dev.fediim.anysdui.protocol.A2uiError
+import dev.fediim.anysdui.protocol.CreateSurface
+import dev.fediim.anysdui.protocol.UpdateComponents
+import dev.fediim.anysdui.runtime.CatalogRenderer
 import dev.fediim.anysdui.runtime.LocalColumnScope
 import dev.fediim.anysdui.runtime.LocalRenderScope
 import dev.fediim.anysdui.runtime.LocalRowScope
+import dev.fediim.anysdui.runtime.RenderScope
+import dev.fediim.anysdui.runtime.SduiSurface
+import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.validation.CatalogRegistration
 import dev.fediim.anysdui.validation.CatalogValidator
+import dev.fediim.anysdui.validation.ComponentNode
 import dev.fediim.anysdui.validation.MotionComponentSpec
 import dev.fediim.anysdui.validation.MotionDurationToken
 import dev.fediim.anysdui.validation.MotionEnterExit
 import dev.fediim.anysdui.validation.MotionPreset
 import dev.fediim.anysdui.validation.MotionTransition
+import dev.fediim.anysdui.validation.SduiValidator
 import dev.fediim.anysdui.validation.ThemeMode
 import dev.fediim.anysdui.validation.ThemeMotion
 import dev.fediim.anysdui.validation.ThemeSpec
+import dev.fediim.anysdui.validation.ValidationMode
+import dev.fediim.anysdui.validation.ValidationResult
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.cancel
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
@@ -523,22 +537,81 @@ class CupertinoTooltipInteractionTest {
         controller.close()
     }
 
+    private fun unvalidatingValidator(): SduiValidator =
+        object : SduiValidator {
+            override val supportedCatalogIds: List<String> =
+                listOf(ComposeCupertinoRenderer.catalogId)
+
+            override fun validateComponent(
+                componentJson: JsonObject,
+                surfaceId: String,
+                componentIndex: Int?,
+                defaultCatalogId: String?,
+            ): List<A2uiError.Validation> = emptyList()
+
+            override fun validateTree(
+                components: List<JsonObject>,
+                surfaceId: String,
+                mode: ValidationMode,
+                defaultCatalogId: String?,
+            ): ValidationResult =
+                ValidationResult(isValid = true, validComponents = components, errors = emptyList())
+        }
+
+    private fun catalogText(): String =
+        listOf(
+                File("../contract/catalogs/compose-cupertino-catalog.json"),
+                File("contract/catalogs/compose-cupertino-catalog.json"),
+            )
+            .first { it.exists() }
+            .readText()
+
     @Test
     fun aTooltipOutsideABoxDrawsAnErrorNamingTheBox() = runComposeUiTest {
-        val controller = controller()
+        val components =
+            listOf(json("""{"id":"root","component":"CupertinoTooltip","text":"Alone"}"""))
+        val validator = CatalogValidator.fromJsonString(catalogText())
+        val strict = validator.validateTree(components, "test", ValidationMode.STRICT)
+        assertFalse(strict.isValid)
+        assertEquals(emptyList(), strict.validComponents)
+        val parentError = strict.errors.single()
+        assertEquals(A2uiError.UNALLOWED_PARENT, parentError.code)
+        assertEquals("/components/0", parentError.path)
+
+        val host =
+            SurfaceHost(
+                validator = unvalidatingValidator(),
+                validationMode = ValidationMode.LENIENT,
+            )
         val errors = mutableListOf<String>()
-        show(
-            controller,
-            listOf("""{"id":"root","component":"CupertinoTooltip","text":"Alone"}"""),
-            errors,
+        host.apply(
+            CreateSurface(
+                "test",
+                ComposeCupertinoRenderer.catalogId,
+                components = components,
+            )
         )
+        setContent {
+            Box(Modifier.size(400.dp, 300.dp).testTag("host")) {
+                Box(Modifier.offset(0.dp, 100.dp)) {
+                    SduiSurface(
+                        host = host,
+                        surfaceId = "test",
+                        renderer = ComposeCupertinoRenderer,
+                        errorComponent = { _, error -> errors += error.message.orEmpty() },
+                    )
+                }
+            }
+        }
+        waitForIdle()
+        assertEquals(emptyList(), host.emittedErrors.toList())
         assertTrue(
             errors
                 .single()
                 .contains("CupertinoTooltip must be the tooltip of a CupertinoTooltipBox"),
             errors.toString(),
         )
-        controller.close()
+        host.coroutineScope.cancel()
     }
 
     // --- position (pure)
@@ -598,13 +671,16 @@ class CupertinoTooltipInteractionTest {
                             ),
                     ),
             )
-        val controller = controller()
+        val host =
+            SurfaceHost(
+                validator = unvalidatingValidator(),
+                validationMode = ValidationMode.LENIENT,
+            )
         fun list(vararg ids: String) =
             """{"id":"root","component":"CupertinoSidebar","value":"x","content":[${ids.joinToString(",") { "\"$it\"" }}]}"""
         val tipBox = box(plain).first().replace("\"id\":\"root\"", "\"id\":\"tb\"")
         val keep = """{"id":"keep","component":"CupertinoActivityIndicator"}"""
-        mainClock.autoAdvance = false
-        controller.createSurface(
+        val components =
             listOf(
                     list("tb", "keep"),
                     tipBox,
@@ -614,31 +690,64 @@ class CupertinoTooltipInteractionTest {
                     keep,
                 )
                 .map(::json)
+        val validator = CatalogValidator.fromJsonString(catalogText())
+        val strict = validator.validateTree(components, "test", ValidationMode.STRICT)
+        assertFalse(strict.isValid)
+        assertEquals(emptyList(), strict.validComponents)
+        assertEquals(2, strict.errors.size)
+        assertEquals(
+            listOf("/components/0/content/0", "/components/0/content/1"),
+            strict.errors.map {
+                assertEquals(A2uiError.UNALLOWED_CHILD, it.code)
+                it.path
+            },
         )
-        controller.stubById("root") { node ->
-            Column {
-                CompositionLocalProvider(
-                    LocalColumnScope provides this,
-                    LocalRowScope provides null,
-                ) {
-                    LocalRenderScope.current!!.RenderChildren(node, "content")
+
+        mainClock.autoAdvance = false
+        host.apply(
+            CreateSurface(
+                "test",
+                ComposeCupertinoRenderer.catalogId,
+                components = components,
+            )
+        )
+        val renderer =
+            object : CatalogRenderer by ComposeCupertinoRenderer {
+                override fun isReady(node: ComponentNode, scope: RenderScope): Boolean =
+                    node.id == "root" || ComposeCupertinoRenderer.isReady(node, scope)
+
+                @Composable
+                override fun Render(node: ComponentNode, scope: RenderScope) {
+                    if (node.id == "root") {
+                        Column {
+                            CompositionLocalProvider(
+                                LocalColumnScope provides this,
+                                LocalRowScope provides null,
+                            ) {
+                                LocalRenderScope.current!!.RenderChildren(node, "content")
+                            }
+                        }
+                    } else {
+                        ComposeCupertinoRenderer.Render(node, scope)
+                    }
                 }
             }
-        }
-        controller.host.getSurface(controller.surfaceId)!!.updateTheme(theme)
+        host.getSurface("test")!!.updateTheme(theme)
         setContent {
-            Box(Modifier.size(400.dp, 300.dp).testTag("host")) { SduiTestSurface(controller) }
+            Box(Modifier.size(400.dp, 300.dp).testTag("host")) {
+                SduiSurface(host = host, surfaceId = "test", renderer = renderer)
+            }
         }
         mainClock.advanceTimeBy(48)
         // The mouse rests over the box, so the copy that takes its place would be hovered too.
         onNodeWithTag("host").performMouseInput { moveTo(Offset(10f, 10f)) }
         repeat(2) { mainClock.advanceTimeByFrame() }
         onNodeWithText("Keeps files the same.").assertExists()
-        controller.updateComponents(listOf(json(list("keep"))))
+        host.apply(UpdateComponents("test", listOf(json(list("keep")))))
         mainClock.advanceTimeBy(16)
         mainClock.advanceTimeBy(100)
         onNodeWithText("Save", useUnmergedTree = true).assertExists()
         onNodeWithText("Keeps files the same.").assertDoesNotExist()
-        controller.close()
+        host.coroutineScope.cancel()
     }
 }

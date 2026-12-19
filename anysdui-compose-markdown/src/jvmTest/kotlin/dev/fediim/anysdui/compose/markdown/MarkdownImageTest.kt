@@ -24,7 +24,7 @@ import androidx.compose.ui.semantics.getAllSemanticsNodes
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import dev.fediim.anysdui.compose.basic.LocalImageHttpClient
+import dev.fediim.anysdui.compose.foundation.LocalImageHttpClient
 import dev.fediim.anysdui.compose.markdown.anysdui.generated.ComposeMarkdownRenderer
 import dev.fediim.anysdui.protocol.CreateSurface
 import dev.fediim.anysdui.runtime.SduiSurface

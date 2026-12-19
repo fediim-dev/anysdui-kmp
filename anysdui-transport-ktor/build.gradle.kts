@@ -67,15 +67,19 @@ kotlin {
             api(libs.ktor.client.core)
             implementation(libs.ktor.client.websockets)
         }
-        val jvmMain by getting {
-            dependencies {
-                implementation(libs.ktor.client.okhttp)
+        // JVM and Android share one copy of the pinned-key trust code (#2019).
+        val okHttpMain =
+            create("okHttpMain") {
+                dependsOn(commonMain.get())
+                dependencies {
+                    implementation(libs.ktor.client.okhttp)
+                }
             }
+        val jvmMain by getting {
+            dependsOn(okHttpMain)
         }
         val androidMain by getting {
-            dependencies {
-                implementation(libs.ktor.client.okhttp)
-            }
+            dependsOn(okHttpMain)
         }
         val jsMain by getting {
             dependencies {

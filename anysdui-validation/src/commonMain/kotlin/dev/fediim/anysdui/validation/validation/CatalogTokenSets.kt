@@ -5,19 +5,18 @@ import kotlinx.serialization.json.*
 
 // Token vocabularies for CatalogValidator, first hit wins: tokens declared in the catalog's
 // `$defs`; the built-in set when the id is `urn:anysdui:<slug>:<version>` with the slug exactly
-// one of the three built-in slugs (`compose-material3`, `compose-material`,
-// `compose-foundation`); the enum of the extension-types document
-// (`anysdui_types.<slug>.json`) given at construction; none. A malformed declaration is an empty
-// vocabulary, never a fall-through and never a throw.
+// one of the two built-in slugs (`compose-material3`, `compose-foundation`), or when the id is the
+// A2UI basic catalog's URL (merged into `compose-foundation` by #2014); the enum of the
+// extension-types document (`anysdui_types.<slug>.json`) given at construction; none. A malformed
+// declaration is an empty vocabulary, never a fall-through and never a throw.
 
 internal fun CatalogValidator.resolveColorTokens(): Set<String> {
     enumTokens(defs["ColorRef"])?.let {
         return it
     }
     return when (builtInSlug()) {
-        "compose-material3" -> MATERIAL3_COLOR_TOKENS
-        "compose-material" -> MATERIAL_COLOR_TOKENS
-        "compose-foundation" -> FOUNDATION_COLOR_TOKENS
+        "compose-material3",
+        "compose-foundation" -> MATERIAL3_COLOR_TOKENS
         else -> extensionEnumTokens("ColorRef")
     }
 }
@@ -27,9 +26,8 @@ internal fun CatalogValidator.resolveTypographyTokens(): Set<String> {
         return it
     }
     return when (builtInSlug()) {
-        "compose-material3" -> MATERIAL3_TYPOGRAPHY_TOKENS
-        "compose-material" -> MATERIAL_TYPOGRAPHY_TOKENS
-        "compose-foundation" -> FOUNDATION_TYPOGRAPHY_TOKENS
+        "compose-material3",
+        "compose-foundation" -> MATERIAL3_TYPOGRAPHY_TOKENS
         else -> extensionEnumTokens("TypographyRef")
     }
 }
@@ -40,14 +38,29 @@ internal fun CatalogValidator.resolveIconTokens(): Set<String> {
     }
     return when (builtInSlug()) {
         "compose-material3",
-        "compose-material" -> MATERIAL_ICON_TOKENS
-        "compose-foundation" -> FOUNDATION_ICON_TOKENS
+        "compose-foundation" -> MATERIAL_ICON_TOKENS
         else -> extensionEnumTokens("IconRef")
     }
 }
 
+/** The A2UI v1.0 basic catalog's id; `compose-foundation` renders it and keeps its token sets. */
+private const val A2UI_BASIC_CATALOG_ID =
+    "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+
+/**
+ * The built-in slug of the catalog, or null.
+ *
+ * [Invariant] The A2UI basic URL id maps to `compose-foundation` before any extension-types enum is
+ * read, so a third-party catalog that reuses that id with its own `anysdui_types` document gets the
+ * Material 3 sets; catalog `$defs` still win, and upstream's basic catalog declares no token
+ * properties.
+ */
 private fun CatalogValidator.builtInSlug(): String? =
-    if (catalogId.startsWith("urn:anysdui:")) catalogSlug else null
+    when {
+        catalogId == A2UI_BASIC_CATALOG_ID -> "compose-foundation"
+        catalogId.startsWith("urn:anysdui:") -> catalogSlug
+        else -> null
+    }
 
 private fun CatalogValidator.extensionEnumTokens(refName: String): Set<String> =
     enumTokens((sourceExtensionTypes?.get("\$defs") as? JsonObject)?.get(refName)) ?: emptySet()
@@ -137,34 +150,6 @@ private val MATERIAL3_COLOR_TOKENS =
         "tertiaryFixed",
         "tertiaryFixedDim",
     )
-private val MATERIAL_COLOR_TOKENS =
-    setOf(
-        "background",
-        "error",
-        "onBackground",
-        "onError",
-        "onPrimary",
-        "onSecondary",
-        "onSurface",
-        "primary",
-        "primaryVariant",
-        "secondary",
-        "secondaryVariant",
-        "surface",
-    )
-private val FOUNDATION_COLOR_TOKENS =
-    setOf(
-        "black",
-        "blue",
-        "darkGray",
-        "gray",
-        "green",
-        "lightGray",
-        "red",
-        "transparent",
-        "unspecified",
-        "white",
-    )
 
 private val MATERIAL3_TYPOGRAPHY_TOKENS =
     setOf(
@@ -184,23 +169,6 @@ private val MATERIAL3_TYPOGRAPHY_TOKENS =
         "titleMedium",
         "titleSmall",
     )
-private val MATERIAL_TYPOGRAPHY_TOKENS =
-    setOf(
-        "body1",
-        "body2",
-        "button",
-        "caption",
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "overline",
-        "subtitle1",
-        "subtitle2",
-    )
-private val FOUNDATION_TYPOGRAPHY_TOKENS = setOf("default")
 
 private val MATERIAL_ICON_TOKENS =
     setOf(
@@ -226,4 +194,3 @@ private val MATERIAL_ICON_TOKENS =
         "star",
         "warning",
     )
-private val FOUNDATION_ICON_TOKENS = setOf("dummy")

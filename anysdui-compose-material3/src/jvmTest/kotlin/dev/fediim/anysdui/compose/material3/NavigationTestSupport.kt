@@ -65,5 +65,4 @@ internal fun ComposeUiTest.show(
     waitForIdle()
 }
 
-internal fun text(id: String, value: String) =
-    """{"id":"$id","component":"M3Text","text":"$value"}"""
+internal fun text(id: String, value: String) = """{"id":"$id","component":"Text","text":"$value"}"""

@@ -25,7 +25,7 @@ import kotlin.test.assertNotEquals
 /** `LoadingPlaceholder` in the `loadingComponent` slot. */
 @OptIn(ExperimentalTestApi::class)
 class LoadingPlaceholderTest {
-    private val root = """{"id":"root","component":"M3Column","content":["a","b"]}"""
+    private val root = """{"id":"root","component":"Column","children":["a","b"]}"""
 
     private fun pixels(node: androidx.compose.ui.test.SemanticsNodeInteraction): List<Int> {
         val map = node.captureToImage().toPixelMap()
@@ -37,7 +37,7 @@ class LoadingPlaceholderTest {
         val controller = controller()
         show(
             controller,
-            listOf("""{"id":"root","component":"M3Column","content":["late"]}"""),
+            listOf("""{"id":"root","component":"Column","children":["late"]}"""),
             loadingComponent = { LoadingPlaceholder(it) },
         )
         onAllNodesWithContentDescription("Loading").assertCountEquals(1)
@@ -90,7 +90,7 @@ class LoadingPlaceholderTest {
                 "s",
                 ComposeMaterial3Renderer.catalogId,
                 components =
-                    listOf(json("""{"id":"root","component":"M3Column","content":["a"]}""")),
+                    listOf(json("""{"id":"root","component":"Column","children":["a"]}""")),
             )
         )
         setContent {

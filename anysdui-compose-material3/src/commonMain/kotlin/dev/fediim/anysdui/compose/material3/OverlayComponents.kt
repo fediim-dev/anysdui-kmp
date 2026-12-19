@@ -36,7 +36,9 @@ import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
 import dev.fediim.anysdui.annotations.SduiRes
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.runtime.LocalRenderScope
 import dev.fediim.anysdui.runtime.OpenMode
 import dev.fediim.anysdui.runtime.TwoWayCodec
@@ -243,14 +245,15 @@ private fun ClosesOverlay(close: () -> Unit, content: @Composable () -> Unit) {
   {"version": "1.0", "createSurface": {"surfaceId": "draft"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "draft", "components": [
     {"id": "root", "component": "M3AlertDialog", "trigger": "ask", "text": "body", "confirmButton": "confirm"},
-    {"id": "ask", "component": "M3Text", "text": "Discard draft"},
-    {"id": "body", "component": "M3Text", "text": "The draft is lost."},
+    {"id": "ask", "component": "Text", "text": "Discard draft"},
+    {"id": "body", "component": "Text", "text": "The draft is lost."},
     {"id": "confirm", "component": "M3TextButton", "onClick": {"event": {"name": "confirm_dialog"}}, "content": ["confirm_label"]},
-    {"id": "confirm_label", "component": "M3Text", "text": "Discard"}
+    {"id": "confirm_label", "component": "Text", "text": "Discard"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.OVERLAY, "dialog_overlay")
 @Composable
 fun M3AlertDialog(
     @SduiSchema(
@@ -321,13 +324,14 @@ fun M3AlertDialog(
   {"version": "1.0", "createSurface": {"surfaceId": "share"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "share", "components": [
     {"id": "root", "component": "M3ModalBottomSheet", "trigger": "ask", "content": ["body"]},
-    {"id": "ask", "component": "M3Text", "text": "Share"},
-    {"id": "body", "component": "M3Text", "text": "Share with a link"}
+    {"id": "ask", "component": "Text", "text": "Share"},
+    {"id": "body", "component": "Text", "text": "Share with a link"}
   ]}}
 ]""",
 )
 @OptIn(ExperimentalMaterial3Api::class)
 @SduiComponent
+@SduiRole(SduiSemanticRole.OVERLAY, "sheet_overlay")
 @Composable
 fun M3ModalBottomSheet(
     @SduiSchema(

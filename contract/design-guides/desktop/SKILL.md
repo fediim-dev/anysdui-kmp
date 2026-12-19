@@ -18,7 +18,7 @@ Desktop windows usually open at the medium or large breakpoint (600dp and up) an
 
 From [Expanded](https://m3.material.io/foundations/layout/breakpoints/expanded) and [Large and extra-large](https://m3.material.io/foundations/layout/breakpoints/large-extra-large):
 
-- Keep 24dp between the content and the window's start and end edges, and 24dp between panes. Carry the margin as horizontal padding on the root container and the spacer as the `spacing` of the `M3Row` that holds the panes.
+- Keep 24dp between the content and the window's start and end edges, and 24dp between panes. Carry the margin as horizontal padding on the root container and the spacer as a `Spacer` in the `Row` that holds the panes.
 - Prefer two panes from 840dp up. The common forms are list and detail, a feed, and a main pane with a supporting pane.
 - In a fixed-and-flexible layout, the fixed pane is 360dp wide up to 1199dp and 412dp wide from 1200dp; the flexible pane takes the rest. Set the fixed pane with `modifier` `{"type": "size", "width": 360}` (or 412) and the flexible pane with `{"type": "weight", "weight": 1}`.
 - In a split layout with two flexible panes, give both weight 1 so the spacer stays in the middle.
@@ -46,7 +46,7 @@ Make every pointer target at least 44×44dp ([Accessibility: structure](https://
 
 Desktop users rely on hover and focus states to see what they can act on ([Desktop: interaction](https://m3.material.io/foundations/desktop/interaction)).
 
-- Build every action from an interactive component (`M3Button`, `M3IconButton`, `M3ListItem` in a clickable container, `M3Tab` …). The renderer draws its hover, focus and pressed states; a payload cannot draw them.
+- Build every action from an interactive component (`Button`, `M3IconButton`, `M3ListItem` in a clickable container, `M3Tab` …). The renderer draws its hover, focus and pressed states; a payload cannot draw them.
 - If you must make a plain element tappable with the `clickable` modifier, give it a `role` (`button`, `tab`, `checkbox` …) and an `@accessibility.label`, so it is announced and reached like a control.
 - Never hide an action so that only hover reveals it. Hover does not exist for keyboard or touch users.
 
@@ -82,9 +82,9 @@ An inbox in an expanded window: a navigation rail, a 360dp fixed list pane and a
       "components": [
         {
           "id": "root",
-          "component": "M3Row",
+          "component": "Row",
           "modifier": [{"type": "fillMaxSize"}],
-          "content": ["nav_rail", "panes_row"]
+          "children": ["nav_rail", "panes_row"]
         },
         {
           "id": "nav_rail",
@@ -102,8 +102,8 @@ An inbox in an expanded window: a navigation rail, a 360dp fixed list pane and a
         },
         {
           "id": "rail_inbox_icon",
-          "component": "M3Icon",
-          "image": {"type": "icon", "value": "email"},
+          "component": "Icon",
+          "name": "email",
           "@accessibility": {"hidden": true}
         },
         {
@@ -116,32 +116,29 @@ An inbox in an expanded window: a navigation rail, a 360dp fixed list pane and a
         },
         {
           "id": "rail_settings_icon",
-          "component": "M3Icon",
-          "image": {"type": "icon", "value": "settings"},
+          "component": "Icon",
+          "name": "settings",
           "@accessibility": {"hidden": true}
         },
         {
           "id": "panes_row",
-          "component": "M3Row",
-          "spacing": 24,
+          "component": "Row",
           "modifier": [
             {"type": "weight", "weight": 1},
             {"type": "padding", "horizontal": 24, "vertical": 24}
           ],
-          "content": ["list_pane", "detail_pane"]
+          "children": ["list_pane", "detail_pane"]
         },
         {
           "id": "list_pane",
-          "component": "M3Column",
-          "spacing": 8,
+          "component": "Column",
           "modifier": [{"type": "size", "width": 360}],
-          "content": ["list_title", "message_one", "message_two"]
+          "children": ["list_title", "message_one", "message_two"]
         },
         {
           "id": "list_title",
-          "component": "M3Text",
-          "text": "Inbox",
-          "style": {"type": "typography", "value": "titleLarge"}
+          "component": "Text",
+          "text": "Inbox"
         },
         {
           "id": "message_one",
@@ -160,12 +157,12 @@ An inbox in an expanded window: a navigation rail, a 360dp fixed list pane and a
         },
         {
           "id": "message_one_from",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Ana"
         },
         {
           "id": "message_one_subject",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Quarterly report"
         },
         {
@@ -185,49 +182,45 @@ An inbox in an expanded window: a navigation rail, a 360dp fixed list pane and a
         },
         {
           "id": "message_two_from",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Ben"
         },
         {
           "id": "message_two_subject",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Lunch on Friday?"
         },
         {
           "id": "detail_pane",
-          "component": "M3Column",
-          "spacing": 16,
+          "component": "Column",
           "modifier": [{"type": "weight", "weight": 1}],
-          "content": ["detail_title", "detail_body", "detail_actions"]
+          "children": ["detail_title", "detail_body", "detail_actions"]
         },
         {
           "id": "detail_title",
-          "component": "M3Text",
-          "text": "Quarterly report",
-          "style": {"type": "typography", "value": "headlineSmall"}
+          "component": "Text",
+          "text": "Quarterly report"
         },
         {
           "id": "detail_body",
-          "component": "M3Text",
+          "component": "Text",
           "text": "The draft is ready for your review before Thursday.",
-          "style": {"type": "typography", "value": "bodyLarge"},
           "modifier": [{"type": "sizeIn", "maxWidth": 600}]
         },
         {
           "id": "detail_actions",
-          "component": "M3Row",
-          "spacing": 8,
-          "content": ["reply_button", "archive_button"]
+          "component": "Row",
+          "children": ["reply_button", "archive_button"]
         },
         {
           "id": "reply_button",
-          "component": "M3Button",
-          "onClick": {"event": {"name": "reply"}},
-          "content": ["reply_label"]
+          "component": "Button",
+          "action": {"event": {"name": "reply"}},
+          "child": "reply_label"
         },
         {
           "id": "reply_label",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Reply"
         },
         {
@@ -238,7 +231,7 @@ An inbox in an expanded window: a navigation rail, a 360dp fixed list pane and a
         },
         {
           "id": "archive_label",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Archive"
         }
       ]

@@ -118,7 +118,7 @@ kotlin {
                 // render the vendored basic catalog's components through the kit's ui-test.
                 // Both modules depend on this one's main code only, so there is no task cycle.
                 implementation(project(":anysdui-compose-testing"))
-                implementation(project(":anysdui-compose-basic"))
+                implementation(project(":anysdui-compose-foundation"))
             }
         }
     }

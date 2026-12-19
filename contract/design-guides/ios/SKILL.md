@@ -12,7 +12,7 @@ Load this after `anysdui-design-core`; it adds only what is specific to iPhone a
 compose-cupertino (`contract/catalogs/compose-cupertino-catalog.json`) has bars, sheets, alerts, buttons, list rows and controls, but no row, column, card, spacer, text or icon. An iOS screen takes those from a second, layout catalog:
 
 - Set the surface `catalogId` to `urn:anysdui:compose-cupertino:1.0.0`, so Cupertino components need no envelope key.
-- Take containers, text and icons (`M3Column`, `M3Row`, `M3Card`, `M3Text`, `M3Icon`) from compose-material3 when the client supports it. Without it, compose-foundation supplies `Column`, `Row` and `BasicText` but no card or icon; with only compose-basic, follow the core table's compose-basic row.
+- Take containers, text and icons (`Column`, `Row`, `Card`, `Text`, `Icon`) from compose-material3 when the client supports it. Without it, compose-foundation supplies them under the same names; with only compose-foundation, follow the core table's compose-foundation row.
 - Give every layout-catalog component `"@catalogId"` with that catalog's id (`urn:anysdui:compose-material3:1.13.0`). The key covers that one component, not its children.
 - Use a Cupertino component wherever one exists, and the layout catalog only for what compose-cupertino lacks.
 
@@ -29,14 +29,14 @@ The safe area is the part of the screen that hardware, such as the Dynamic Islan
 
 - Every tap target is at least 44×44pt, never under 28×28pt. A control drawn less than 44pt tall, such as `CupertinoSwitch`, gets `modifier` `{"type": "sizeIn", "minHeight": 44}`.
 - The HIG asks for about 12pt of clear space on each side of a control that draws a container (filled `CupertinoButton`, switch, segmented control) and about 24pt on each side of one drawn as plain text (`CupertinoButton` without `filled`). Our reading: two neighbours share the space between them, so the gap between them is the larger of their two values: 12 between two contained controls, 24 when either one is plain text.
-- Rows of one list touch (`spacing` 0): each spans the full width and is at least 44pt tall.
+- Rows of one list touch (no `Spacer` between them): each spans the full width and is at least 44pt tall.
 
 ## Layout and Dynamic Type
 
 From [Layout][layout] (Visual hierarchy, Adaptability), [Typography][type] (Ensuring legibility, Supporting Dynamic Type) and [Accessibility][a11y], Vision:
 
 - A payload cannot read the size class. Unless told the client is an iPad or a wide window, build for an iPhone in portrait: one column, a tab bar for top-level sections. Only the arrangement may change with size, never the functions.
-- People can scale text to 200% and more. Stack text that may grow in an `M3Column`, not side by side in an `M3Row`; set no `maxLines` on content text; keep `CupertinoListRow` titles and subtitles short, since the row cuts each to one line.
+- People can scale text to 200% and more. Stack text that may grow in a `Column`, not side by side in a `Row`; set no `maxLines` on content text; keep `CupertinoListRow` titles and subtitles short, since the row cuts each to one line.
 - Size text only through the layout catalog's type roles, never literal sizes, so scaling applies. Default body text is 17pt and 11pt the smallest legible size: keep body text on the body role, the smallest roles for captions.
 - Order by priority: what people need first goes first in the column, and first in a row (the start edge).
 
@@ -47,7 +47,7 @@ From [Toolbars][toolbars] (Titles, Navigation, iOS); on iOS the navigation bar i
 - `CupertinoNavigationBar.title` says what the screen holds, in fewer than 15 characters; the app's name is never a title. VoiceOver reads it as the screen's heading, so no two screens share one ([VoiceOver][voiceover], Navigation).
 - Set `largeTitle: true` on top-level screens, so the screen's name stays prominent and people know where they are; a screen pushed below one can use the standard title.
 - Put the screen's key action (Done, Save) in `trailing` as a `CupertinoButton` with `filled: true`. Keep only essential actions in the bar.
-- Back uses the standard symbol, never a text button saying "Back". compose-cupertino has no icon, so when the payload draws back itself, put an `M3IconButton` holding an `M3Icon` with icon `arrowBack` in `leading`, with `@accessibility.label` "Back".
+- Back uses the standard symbol, never a text button saying "Back". compose-cupertino has no icon, so when the payload draws back itself, put an `M3IconButton` holding an `Icon` with `name` `arrowBack` in `leading`, with `@accessibility.label` "Back".
 
 ## Tab bar and toolbar
 
@@ -63,7 +63,7 @@ From [Tab bars][tabbars], Best practices:
 
 From [Lists and tables][lists] (Style, iOS) and [Toggles][toggles], iOS:
 
-- Show settings and other scannable text as a grouped list: per group an `M3Column` with an optional section title (`M3Text`), the rows, and an optional footer `M3Text`. Groups are separated by the page container's `spacing`.
+- Show settings and other scannable text as a grouped list: per group a `Column` with an optional section title (`Text`), the rows, and an optional footer `Text`. Groups are separated by a `Spacer` in the page container.
 - A row showing a value is a `CupertinoListRow` with `title`, optional `subtitle` and `trailing`. The row is not tappable: for a row that opens a choice, put a `CupertinoButton` in `trailing` with an `@accessibility.label` that names the row ("Change alert sound").
 - Use a switch only as a list row. `CupertinoSwitch` draws its own `label`, so the switch is the row: place it in the group with the setting's name as `label`, never inside a `CupertinoListRow` that repeats the name. Explain the setting in the footer.
 - Outside a list the HIG wants a button that toggles, not a switch. compose-cupertino has no such button, so our substitute is a two-option `CupertinoSegmentedControl`; a choice among more options is a `CupertinoSegmentedControl` or a `CupertinoPullDownMenu`.
@@ -119,26 +119,24 @@ A top-level settings screen: Cupertino bars, rows and switches in compose-materi
         {"id": "nav_bar", "component": "CupertinoNavigationBar", "title": "Notifications", "largeTitle": true, "trailing": ["done"]},
         {"id": "done", "component": "CupertinoButton", "label": "Done", "filled": true, "onClick": {"event": {"name": "save_notifications"}}},
         {
-          "id": "page", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Column",
-          "spacing": 24, "modifier": [{"type": "padding", "horizontal": 16, "vertical": 16}],
-          "content": ["alerts_group", "sound_group", "turn_off_alert"]
+          "id": "page", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "Column",
+          "modifier": [{"type": "padding", "horizontal": 16, "vertical": 16}],
+          "children": ["alerts_group", "sound_group", "turn_off_alert"]
         },
-        {"id": "alerts_group", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Column", "spacing": 8, "content": ["alerts_title", "alerts_rows", "alerts_footer"]},
+        {"id": "alerts_group", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "Column", "children": ["alerts_title", "alerts_rows", "alerts_footer"]},
         {
-          "id": "alerts_title", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Text", "text": "Alerts",
-          "style": {"type": "typography", "value": "titleSmall"}, "color": {"type": "color", "value": "onSurfaceVariant"}
+          "id": "alerts_title", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "Text", "text": "Alerts"
         },
-        {"id": "alerts_rows", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Column", "spacing": 0, "content": ["mentions", "messages"]},
+        {"id": "alerts_rows", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "Column", "children": ["mentions", "messages"]},
         {"id": "mentions", "component": "CupertinoSwitch", "label": "Mentions", "value": {"@path": "/notifications/mentions"}, "modifier": [{"type": "sizeIn", "minHeight": 44}]},
         {"id": "messages", "component": "CupertinoSwitch", "label": "Direct Messages", "value": {"@path": "/notifications/directMessages"}, "modifier": [{"type": "sizeIn", "minHeight": 44}]},
         {
-          "id": "alerts_footer", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Text", "text": "Badges still appear when alerts are off.",
-          "style": {"type": "typography", "value": "bodySmall"}, "color": {"type": "color", "value": "onSurfaceVariant"}
+          "id": "alerts_footer", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "Text", "text": "Badges still appear when alerts are off.",
+          "variant": "caption"
         },
-        {"id": "sound_group", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Column", "spacing": 8, "content": ["sound_title", "sound_row"]},
+        {"id": "sound_group", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "Column", "children": ["sound_title", "sound_row"]},
         {
-          "id": "sound_title", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "M3Text", "text": "Sound",
-          "style": {"type": "typography", "value": "titleSmall"}, "color": {"type": "color", "value": "onSurfaceVariant"}
+          "id": "sound_title", "@catalogId": "urn:anysdui:compose-material3:1.13.0", "component": "Text", "text": "Sound"
         },
         {"id": "sound_row", "component": "CupertinoListRow", "title": "Alert Sound", "subtitle": "Chime", "trailing": "change_sound"},
         {"id": "change_sound", "component": "CupertinoButton", "label": "Change", "@accessibility": {"label": "Change alert sound"}, "onClick": {"event": {"name": "open_sound_picker"}}},

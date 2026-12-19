@@ -61,16 +61,13 @@
                   "components": [
                     {
                       "id": "card_1",
-                      "component": "M3Card",
-                      "content": [
-                        "column_1"
-                      ]
+                      "component": "Card",
+                      "child": "column_1"
                     },
                     {
                       "id": "column_1",
-                      "component": "M3Column",
-                      "spacing": 8,
-                      "content": [
+                      "component": "Column",
+                      "children": [
                         "text_name",
                         "text_email",
                         "text_counter",
@@ -79,21 +76,21 @@
                     },
                     {
                       "id": "text_name",
-                      "component": "M3Text",
+                      "component": "Text",
                       "text": {
                         "@path": "/user/name"
                       }
                     },
                     {
                       "id": "text_email",
-                      "component": "M3Text",
+                      "component": "Text",
                       "text": {
                         "@path": "/user/email"
                       }
                     },
                     {
                       "id": "text_counter",
-                      "component": "M3Text",
+                      "component": "Text",
                       "text": {
                         "@call": "formatString",
                         "args": {
@@ -104,17 +101,16 @@
                     },
                     {
                       "id": "row_1",
-                      "component": "M3Row",
-                      "spacing": 8,
-                      "content": [
+                      "component": "Row",
+                      "children": [
                         "btn_increment",
                         "btn_reset"
                       ]
                     },
                     {
                       "id": "btn_increment",
-                      "component": "M3Button",
-                      "onClick": {
+                      "component": "Button",
+                      "action": {
                         "event": {
                           "name": "increment",
                           "context": {
@@ -124,13 +120,11 @@
                           }
                         }
                       },
-                      "content": [
-                        "btn_increment_text"
-                      ]
+                      "child": "btn_increment_text"
                     },
                     {
                       "id": "btn_increment_text",
-                      "component": "M3Text",
+                      "component": "Text",
                       "text": "Increment"
                     },
                     {
@@ -147,7 +141,7 @@
                     },
                     {
                       "id": "btn_reset_text",
-                      "component": "M3Text",
+                      "component": "Text",
                       "text": "Reset"
                     }
                   ]

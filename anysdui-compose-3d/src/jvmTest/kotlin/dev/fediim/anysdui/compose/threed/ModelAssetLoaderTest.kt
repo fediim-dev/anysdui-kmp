@@ -1,6 +1,6 @@
 package dev.fediim.anysdui.compose.threed
 
-import dev.fediim.anysdui.runtime.ModelSourcePolicy
+import dev.fediim.anysdui.validation.ModelSourcePolicy
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.cio.*

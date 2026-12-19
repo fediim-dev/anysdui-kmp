@@ -8,7 +8,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
 import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.compose.foundation.fixture.FixtureInterceptor
-import dev.fediim.anysdui.compose.foundation.fixture.anysdui.generated.TestWrapperFixtureRenderer
+import dev.fediim.anysdui.compose.foundation.fixture.anysdui.generated.ComposeFoundationRenderer as TestWrapperFixtureRenderer
 import dev.fediim.anysdui.runtime.LocalRenderScope
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -106,7 +106,7 @@ class GeneratedSlotScopeTest {
     fun aGeneratedRendererWithNoLocalRenderScopeRendersThroughItsScope() = runComposeUiTest {
         val fx =
             ScopeFixture(
-                listOf(obj("""{"id":"root","component":"Box","content":["p"]}"""), probe("p"))
+                listOf(obj("""{"id":"root","component":"Box","children":["p"]}"""), probe("p"))
             )
         show(fx)
         val scope = fx.log.last("p").scope

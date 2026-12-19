@@ -1,11 +1,20 @@
 package dev.fediim.anysdui.agent.validation
 
 import dev.fediim.anysdui.agent.AgentLimits
+import dev.fediim.anysdui.agent.compile.StructureCompileOptions
+import dev.fediim.anysdui.agent.compile.StructureCompiler
+import dev.fediim.anysdui.agent.composite.BuiltInComposites
+import dev.fediim.anysdui.agent.composite.BuiltInCompositesDefs
+import dev.fediim.anysdui.agent.composite.CompositeExpander
+import dev.fediim.anysdui.agent.composite.CompositeExpansionResult
+import dev.fediim.anysdui.agent.format.callsyntax.CallSyntaxPromptGenerator
+import dev.fediim.anysdui.agent.format.semantic.SemanticSpecPromptGenerator
 import dev.fediim.anysdui.validation.CatalogValidator
 import dev.fediim.anysdui.validation.catalog.RcCatalog
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlin.time.measureTime
 import kotlinx.serialization.json.Json
@@ -13,13 +22,22 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 
 private fun prop(type: String) = """{"REF": "common_types.json#/DEFS/$type"}"""
 
-private fun def(name: String, vararg props: Pair<String, String>): String =
+private fun def(
+    name: String,
+    role: String,
+    traits: List<String> = emptyList(),
+    vararg props: Pair<String, String>,
+): String =
     """"$name": {"type": "object", "properties": {"component": {"const": "$name"}, ${
         props.joinToString(", ") { (key, value) -> "\"$key\": $value" }
-    }}, "required": ["component"]}"""
+    }}, "required": ["component"], "metadata": {"extensions": {"anysdui_ontology": {"role": "$role", "traits": [${
+        traits.joinToString(", ") { "\"$it\"" }
+    }]}}}}"""
 
 /** The slot, text, input and action components the semantic rules read, plus `padding`. */
 private val rcCatalog: RcCatalog =
@@ -28,19 +46,19 @@ private val rcCatalog: RcCatalog =
             """
         {"catalogId": "test/basic", "protocolVersion": "1.0", "components": {
           ${listOf(
-                def("TextField", "value" to prop("DynamicString")),
-                def("CheckBox", "value" to prop("DynamicBoolean")),
-                def("M3OutlinedTextField", "value" to prop("DynamicString")),
-                def("Button", "action" to "{}", "child" to prop("Child")),
-                def("Modal", "trigger" to prop("Child"), "content" to prop("Child")),
-                def("Text", "text" to prop("DynamicString")),
-                def("M3Text", "text" to prop("DynamicString")),
-                def("BasicText", "text" to prop("DynamicString")),
-                def("Card", "child" to prop("Child"), "padding" to "{}"),
-                def("DsCard", "content" to prop("ChildList"), "padding" to "{}"),
-                def("Column", "children" to prop("ChildList"), "padding" to "{}"),
-                def("DsColumn", "content" to prop("ChildList"), "padding" to "{}"),
-                def("Video", "url" to prop("DynamicString")),
+                def("TextField", "input", listOf("interactive", "two_way"), "value" to prop("DynamicString")),
+                def("CheckBox", "input", listOf("interactive", "two_way", "checkable"), "value" to prop("DynamicBoolean")),
+                def("M3OutlinedTextField", "input", listOf("interactive", "two_way"), "value" to prop("DynamicString")),
+                def("Button", "action", listOf("has_children", "interactive"), "action" to "{}", "child" to prop("Child")),
+                def("Modal", "overlay", listOf("has_children"), "trigger" to prop("Child"), "content" to prop("Child")),
+                def("Text", "display", emptyList(), "text" to prop("DynamicString")),
+                def("M3Text", "display", listOf("plain_text"), "text" to prop("DynamicString")),
+                def("BasicText", "display", listOf("plain_text"), "text" to prop("DynamicString")),
+                def("Card", "container", listOf("has_children", "card"), "child" to prop("Child"), "padding" to "{}"),
+                def("DsCard", "container", listOf("has_children", "card"), "content" to prop("ChildList"), "padding" to "{}"),
+                def("Column", "container", listOf("has_children"), "children" to prop("ChildList"), "padding" to "{}"),
+                def("DsColumn", "container", listOf("has_children"), "content" to prop("ChildList"), "padding" to "{}"),
+                def("Video", "embed", emptyList(), "url" to prop("DynamicString")),
             ).joinToString(",\n")}
         }}
         """
@@ -179,7 +197,7 @@ class SemanticLintRulesTest {
 
     // T4
     @Test
-    fun aPlaceholderHostInAUrlPropertyRefusesTheMessage() {
+    fun aPlaceholderHostInAUrlPropertyWarnsWithoutRefusing() {
         val urls =
             listOf(
                 "https://example.com/a.png",
@@ -191,17 +209,52 @@ class SemanticLintRulesTest {
                 "https:\\\\example.com\\a",
                 "http:example.com/a",
             )
+        val compiler = StructureCompiler(listOf(rcCatalog))
         for (url in urls) {
             val video = component("v", "Video", "url" to JsonPrimitive(url))
             val messages = listOf(tree(video))
             val finding = lintOf(video).single { it.code == SurfaceLinter.PLACEHOLDER_URL }
-            assertEquals(LintSeverity.ERROR, finding.severity, url)
+            assertEquals(LintSeverity.WARNING, finding.severity, url)
             assertEquals("/0/createSurface/components/1/url", finding.jsonPointer, url)
             val validator = validator(rcCatalog)
-            assertTrue(validator.validate(messages).isNotEmpty(), url)
-            val readable = validator.validateReadable(messages)
-            val entry = readable.single { it.path == "/components/1/url" }
-            assertTrue("real address" in entry.hint.orEmpty(), url)
+            assertEquals(emptyList(), validator.validate(messages), url)
+            val readableValidator = validator(rcCatalog)
+            assertEquals(emptyList(), readableValidator.validateReadable(messages), url)
+            val advisory = validator.advisories.single { it.code == SurfaceLinter.PLACEHOLDER_URL }
+            assertEquals(LintSeverity.WARNING, advisory.severity, url)
+            assertTrue("real address" in advisory.hint, url)
+            assertEquals(
+                LintSeverity.WARNING,
+                readableValidator.advisories
+                    .single { it.code == SurfaceLinter.PLACEHOLDER_URL }
+                    .severity,
+                url,
+            )
+            val ir = buildJsonObject {
+                put("surfaceId", "s1")
+                put("catalogId", rcCatalog.catalogId)
+                put(
+                    "root",
+                    buildJsonObject {
+                        put("id", "root")
+                        put("component", "Column")
+                        put(
+                            "children",
+                            JsonArray(
+                                listOf(
+                                    buildJsonObject {
+                                        put("id", "v")
+                                        put("component", "Video")
+                                        put("url", url)
+                                    }
+                                )
+                            ),
+                        )
+                    },
+                )
+            }
+            val compiled = compiler.compile(ir, StructureCompileOptions(surfaceId = "s1"))
+            assertTrue(compiled.messages.isNotEmpty(), url)
         }
         val open =
             component(
@@ -213,10 +266,60 @@ class SemanticLintRulesTest {
                     ),
             )
         val found = lintOf(open).single { it.code == SurfaceLinter.PLACEHOLDER_URL }
+        assertEquals(LintSeverity.WARNING, found.severity)
         assertEquals(
             "/0/createSurface/components/1/action/functionCall/args/url",
             found.jsonPointer,
         )
+    }
+
+    @Test
+    fun builtInCompositesHaveNoExampleComAndPromptGeneratorsIncludeUrlRule() {
+        val allDefs =
+            BuiltInCompositesDefs.basicDefinitions() + BuiltInCompositesDefs.material3Definitions()
+        for (def in allDefs) {
+            assertFalse("example.com" in def.toString(), "Built-in composite still has example.com")
+        }
+        for (catalogId in
+            listOf(BuiltInComposites.BASIC_CATALOG_ID, BuiltInComposites.MATERIAL3_CATALOG_ID)) {
+            val registry = BuiltInComposites.forCatalog(catalogId)
+            val expanded =
+                CompositeExpander(registry)
+                    .expand(
+                        listOf(
+                            buildJsonObject {
+                                put("id", "root")
+                                put("\$composite", "MediaPlayerCard")
+                            }
+                        )
+                    )
+            val result = assertIs<CompositeExpansionResult.Expanded>(expanded, catalogId)
+            assertTrue(result.emittedNodes > 0, "Expected MediaPlayerCard expansion for $catalogId")
+            val audioPlayer =
+                result.components.firstOrNull {
+                    (it["component"] as? JsonPrimitive)?.content == "AudioPlayer"
+                }
+            assertTrue(
+                audioPlayer != null,
+                "Expected expanded AudioPlayer in MediaPlayerCard for $catalogId: ${result.components}",
+            )
+            assertEquals(
+                JsonPrimitive("https://media.anysdui.dev/audio/episode-12.mp3"),
+                audioPlayer["url"],
+                catalogId,
+            )
+            val mediaFindings =
+                semanticLinter().lint(listOf(create("s1", *result.components.toTypedArray())))
+            assertTrue(
+                mediaFindings.of(SurfaceLinter.PLACEHOLDER_URL).isEmpty(),
+                "$catalogId: $mediaFindings",
+            )
+        }
+
+        val semanticRules = SemanticSpecPromptGenerator(listOf(rcCatalog)).baseRules()
+        assertTrue("example.com" in semanticRules && "localhost" in semanticRules, semanticRules)
+        val callRules = CallSyntaxPromptGenerator(listOf(rcCatalog)).baseRules()
+        assertTrue("example.com" in callRules && "localhost" in callRules, callRules)
     }
 
     @Test

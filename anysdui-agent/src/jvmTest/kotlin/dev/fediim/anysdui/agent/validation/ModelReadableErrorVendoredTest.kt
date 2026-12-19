@@ -39,7 +39,7 @@ class ModelReadableErrorVendoredTest {
 
     private fun column(vararg children: String) =
         node(
-            """{"id":"root","component":"M3Column","content":[${children.joinToString(",") { "\"$it\"" }}]}"""
+            """{"id":"root","component":"Column","children":[${children.joinToString(",") { "\"$it\"" }}]}"""
         )
 
     private fun errors(
@@ -65,24 +65,25 @@ class ModelReadableErrorVendoredTest {
 
     @Test
     fun `unknown component is reported with its name, path and the allowed names`() {
-        val error = single(listOf(column("b"), node("""{"id":"b","component":"Button"}""")))
+        val error = single(listOf(column("b"), node("""{"id":"b","component":"Banner"}""")))
 
         assertEquals(ModelErrorKind.UNKNOWN_COMPONENT, error.kind)
         assertEquals("/components/1/component", error.path)
-        assertEquals("Button", error.unknownName)
+        assertEquals("Banner", error.unknownName)
         assertEquals(material3Names, error.allowed, "only the catalog the node resolves to")
     }
 
     @Test
-    fun `unknown component on the foundation catalog, which has no Button`() {
-        val error = single(listOf(node("""{"id":"b","component":"Button"}""")), foundation)
+    fun `unknown component on the foundation catalog, which has no M3ElevatedButton`() {
+        val error =
+            single(listOf(node("""{"id":"b","component":"M3ElevatedButton"}""")), foundation)
         assertEquals(ModelErrorKind.UNKNOWN_COMPONENT, error.kind)
-        assertEquals("Button", error.unknownName)
+        assertEquals("M3ElevatedButton", error.unknownName)
     }
 
     @Test
     fun `a non-string component is an invalid value, a missing one is missing`() {
-        val invalid = single(listOf(node("""{"id":"x","component":{"name":"M3Text"}}""")))
+        val invalid = single(listOf(node("""{"id":"x","component":{"name":"Text"}}""")))
         assertEquals(ModelErrorKind.INVALID_VALUE, invalid.kind)
         assertEquals("/components/0/component", invalid.path)
         assertEquals(null, invalid.unknownName)
@@ -94,45 +95,39 @@ class ModelReadableErrorVendoredTest {
 
     @Test
     fun `a missing or non-scalar id is reported at the id path`() {
-        val missing = single(listOf(node("""{"component":"M3Text","text":"Hi"}""")))
+        val missing = single(listOf(node("""{"component":"Text","text":"Hi"}""")))
         assertEquals(ModelErrorKind.MISSING_REQUIRED, missing.kind)
         assertEquals("/components/0/id", missing.path)
 
-        val invalid = single(listOf(node("""{"id":{"a":1},"component":"M3Text","text":"Hi"}""")))
+        val invalid = single(listOf(node("""{"id":{"a":1},"component":"Text","text":"Hi"}""")))
         assertEquals(ModelErrorKind.INVALID_VALUE, invalid.kind)
         assertEquals("/components/0/id", invalid.path)
     }
 
     @Test
     fun `bad enum value lists the allowed values`() {
-        val text = node("""{"id":"b","component":"M3Text","text":"Hi","textAlign":"diagonal"}""")
+        val text = node("""{"id":"b","component":"Text","text":"Hi","variant":"diagonal"}""")
         val error = single(listOf(text))
 
         assertEquals(ModelErrorKind.INVALID_ENUM, error.kind)
-        assertEquals("/components/0/textAlign", error.path)
-        assertEquals(listOf("left", "right", "center", "justify", "start", "end"), error.allowed)
+        assertEquals("/components/0/variant", error.path)
+        assertEquals(listOf("caption", "body"), error.allowed)
     }
 
     @Test
     fun `unknown property names the property and lists the declared ones`() {
         val error =
-            single(listOf(node("""{"id":"t","component":"M3Text","text":"Hi","fontSize":12}""")))
+            single(listOf(node("""{"id":"t","component":"Text","text":"Hi","fontSize":12}""")))
 
         assertEquals(ModelErrorKind.UNKNOWN_PROPERTY, error.kind)
         assertEquals("/components/0/fontSize", error.path)
         assertEquals("fontSize", error.unknownName)
         assertEquals(
             listOf(
-                    "@accessibility",
-                    "color",
-                    "maxLines",
-                    "minLines",
                     "modifier",
-                    "overflow",
-                    "softWrap",
-                    "style",
                     "text",
-                    "textAlign",
+                    "variant",
+                    "weight",
                 )
                 .sorted(),
             error.allowed!!.sorted(),
@@ -141,7 +136,7 @@ class ModelReadableErrorVendoredTest {
 
     @Test
     fun `missing required property is reported at its path`() {
-        val error = single(listOf(node("""{"id":"t","component":"M3Text"}""")))
+        val error = single(listOf(node("""{"id":"t","component":"Text"}""")))
         assertEquals(ModelErrorKind.MISSING_REQUIRED, error.kind)
         assertEquals("/components/0/text", error.path)
     }
@@ -150,7 +145,7 @@ class ModelReadableErrorVendoredTest {
     fun `unknown colour token lists the catalog's colour tokens`() {
         val card =
             node(
-                """{"id":"c","component":"M3Card","content":[],"containerColor":{"type":"color","value":"blue"}}"""
+                """{"id":"c","component":"M3ElevatedCard","content":[],"containerColor":{"type":"color","value":"blue"}}"""
             )
         val error = single(listOf(card))
 
@@ -165,7 +160,7 @@ class ModelReadableErrorVendoredTest {
     @Test
     fun `a ref shape error keeps the path and the validator message`() {
         val error =
-            single(listOf(node("""{"id":"t","component":"M3Text","text":["not","a","string"]}""")))
+            single(listOf(node("""{"id":"t","component":"Text","text":["not","a","string"]}""")))
         assertEquals(ModelErrorKind.INVALID_VALUE, error.kind)
         assertEquals("/components/0/text", error.path)
         assertTrue(error.expected.startsWith("Expected DynamicString"), error.expected)
@@ -176,9 +171,7 @@ class ModelReadableErrorVendoredTest {
     fun `an unheld catalogId is an invalid value listing the held ids`() {
         val error =
             single(
-                listOf(
-                    node("""{"id":"t","component":"M3Text","catalogId":"urn:nope","text":"Hi"}""")
-                )
+                listOf(node("""{"id":"t","component":"Text","catalogId":"urn:nope","text":"Hi"}"""))
             )
         assertEquals(ModelErrorKind.INVALID_VALUE, error.kind)
         assertEquals("/components/0/@catalogId", error.path)
@@ -190,7 +183,7 @@ class ModelReadableErrorVendoredTest {
         // The validator now bounds what its messages repeat, so the classifier is fed a
         // message of the old size: it must still cap whatever text a validator hands it.
         val huge = "x".repeat(200_000) + "\u0007\n"
-        val tree = listOf(node("""{"id":"t","component":"M3Text","text":"Hi"}"""))
+        val tree = listOf(node("""{"id":"t","component":"Text","text":"Hi"}"""))
         val raw =
             listOf(
                 A2uiError.Validation(
@@ -218,8 +211,7 @@ class ModelReadableErrorVendoredTest {
         assertEquals(65, error.unknownName!!.length)
         assertFalse(error.unknownName!!.any { it.isISOControl() })
 
-        val slash =
-            single(listOf(node("""{"id":"t","component":"M3Text","text":"Hi","a/b~c":1}""")))
+        val slash = single(listOf(node("""{"id":"t","component":"Text","text":"Hi","a/b~c":1}""")))
         assertEquals("/components/0/a~1b~0c", slash.path)
         assertEquals("a/b~c", slash.unknownName)
     }
@@ -228,7 +220,7 @@ class ModelReadableErrorVendoredTest {
     fun `a nested key with slash and tilde is escaped segment by segment`() {
         val card =
             node(
-                """{"id":"c","component":"M3Card","content":[],"containerColor":{"type":"color","value":"primary","a/b~c":1}}"""
+                """{"id":"c","component":"M3ElevatedCard","content":[],"containerColor":{"type":"color","value":"primary","a/b~c":1}}"""
             )
         val error = single(listOf(card))
 
@@ -240,7 +232,7 @@ class ModelReadableErrorVendoredTest {
     fun `a nested fault inside an array keeps the index as its own segment`() {
         val text =
             node(
-                """{"id":"t","component":"M3Text","text":"Hi","modifier":[{"type":"fillMaxWidth"},{"type":"spin"}]}"""
+                """{"id":"t","component":"Text","text":"Hi","modifier":[{"type":"fillMaxWidth"},{"type":"spin"}]}"""
             )
         val errors = errors(listOf(text))
 
@@ -256,7 +248,7 @@ class ModelReadableErrorVendoredTest {
                 node(
                     buildJsonObject {
                         put("id", "t")
-                        put("component", "M3Text")
+                        put("component", "Text")
                         put("text", "Hi")
                         repeat(keys) { put("k$it", 1) }
                     }
@@ -302,16 +294,16 @@ class ModelReadableErrorVendoredTest {
     }
 
     @Test
-    fun `a Button is offered the design system's own button`() {
-        val node = node("""{"id":"b","component":"Button"}""")
-        assertEquals("Did you mean 'M3Button'?", single(listOf(node)).hint)
+    fun `a near miss of Button is offered the A2UI Button`() {
+        val node = node("""{"id":"b","component":"Buton"}""")
+        assertEquals("Did you mean 'Button'?", single(listOf(node)).hint)
     }
 
     @Test
     fun `text on a button points to a separate text component in its content`() {
-        val node = node("""{"id":"b","component":"M3Button","text":"Save"}""")
+        val node = node("""{"id":"b","component":"Button","text":"Save"}""")
         val error = errors(listOf(node)).single { it.kind == ModelErrorKind.UNKNOWN_PROPERTY }
         val hint = error.hint.orEmpty()
-        assertTrue("text component" in hint && "'content'" in hint, hint)
+        assertTrue("text component" in hint && "'child'" in hint, hint)
     }
 }

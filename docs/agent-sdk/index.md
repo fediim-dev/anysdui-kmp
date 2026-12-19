@@ -13,7 +13,7 @@ It is a Kotlin Multiplatform library (Android, JVM, JS, WasmJs, iOS). Reading a 
 ## Dependency
 
 ```
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha06")
 
 dependencies {
     implementation(anysduiBom)
@@ -21,7 +21,7 @@ dependencies {
 }
 ```
 
-Resolve `1.0.0-alpha05` directly from `mavenCentral()` with zero GitHub PATs required. *(Optional)* To test unreleased `-SNAPSHOT` CI builds from GitHub Packages (`read:packages` token) or local builds via `./gradlew publishToMavenLocal`, see [Publishing & Consuming the Libraries](../guides/release/publishing.md). Which module fits your stack, including agents written in other languages, is in [Integrating agents with your infrastructure](integration.md). The SDK exposes `anysdui-protocol` (the message types) and `anysdui-validation` (the catalog type and the validators; their Kotlin packages are `dev.fediim.anysdui.validation` and below). Neither Compose nor Ktor comes with the SDK. **Earlier releases of the SDK brought `anysdui-runtime`:** if your agent uses a runtime type it reached that way (`SurfaceHost`, `SduiTransport`), declare `dev.fediim:anysdui-runtime` yourself.
+Resolve `1.0.0-alpha06` directly from `mavenCentral()` with zero GitHub PATs required. *(Optional)* To test unreleased `-SNAPSHOT` CI builds from GitHub Packages (`read:packages` token) or local builds via `./gradlew publishToMavenLocal`, see [Publishing & Consuming the Libraries](../guides/release/publishing.md). Which module fits your stack, including agents written in other languages, is in [Integrating agents with your infrastructure](integration.md). The SDK exposes `anysdui-protocol` (the message types) and `anysdui-validation` (the catalog type and the validators; their Kotlin packages are `dev.fediim.anysdui.validation` and below). Neither Compose nor Ktor comes with the SDK. **Earlier releases of the SDK brought `anysdui-runtime`:** if your agent uses a runtime type it reached that way (`SurfaceHost`, `SduiTransport`), declare `dev.fediim:anysdui-runtime` yourself.
 
 ## Quick start: a whole response
 
@@ -92,7 +92,7 @@ A `TextPart` is prose for the user; it is model output and has not been checked,
 `parseResponse` throws instead of returning a partial result:
 
 - `A2uiParseException` when a block is not A2UI JSON, or a limit of `AgentLimits` is passed;
-- `A2uiValidationException` when a message would be refused by the renderer (an unknown component, a missing required property, a child that does not exist, a component not reachable from the root, an invalid theme), and for the mistakes `SurfaceLinter` finds: a `properties` object wrapping the component's properties, an `updateComponents` to a surface that has no `root`, `@index` outside a list template, a binding to a value of the wrong JSON type, and a placeholder host (`example.com`, `example.org`, `placeholder.com`, `localhost`) in a `url`, `imageUrl`, `src`, `iconUrl` or `modelUrl` (`LINT_*` codes, as `detailCode` in lower case).
+- `A2uiValidationException` when a message would be refused by the renderer (an unknown component, a missing required property, a child that does not exist, a component not reachable from the root, an invalid theme), and for the mistakes `SurfaceLinter` finds: a `properties` object wrapping the component's properties, an `updateComponents` to a surface that has no `root`, `@index` outside a list template, and a binding to a value of the wrong JSON type (`LINT_*` codes, as `detailCode` in lower case).
 
 After either, the processor remembers nothing of that response, so the next attempt is checked against the surfaces the renderer really has.
 
@@ -124,7 +124,7 @@ fun answerWithOneRepair(
 }
 ```
 
-Bound the number of repair turns yourself; the SDK does not loop.
+Bound the number of repair turns yourself with `parseResponse`, or use the opt-in bounded helper `session.parseResponseWithRepair(content, maxRepairRounds = 2) { attempt -> ... }` (`maxRepairRounds` in `0..A2uiRequestProcessor.MAX_REPAIR_ROUNDS`, `reversible · confirm at the tag gate`). On each `A2uiValidationException` (excluding `VALIDATOR_FAULT`) or `A2uiParseException`, it passes a sanitized `A2uiRepairAttempt` (`round`, `maxRepairRounds`, `failedResponse`, `readableErrors`, `promptText`, `failure`) to your `suspend` repair callback, sends `attempt.promptText` (rendered from `readable.toPromptText(limits)` or the sanitized parse error) in a user/tool turn, and rolls back session state atomically on every failed attempt and on exhaustion.
 
 ## Canonicalizing before validation
 
@@ -139,7 +139,7 @@ It works on the parsed JSON only: it never parses a string, and it reads a strin
 To lint a payload file against catalog bundles from the repository, run the command below. It exits 0 and prints the canonical payload, exits 1 and prints the findings, or exits 2 for a usage, I/O, parse or catalog error.
 
 ```shell
-./gradlew :anysdui-agent:lintA2ui --args="payload.json contract/catalogs/compose-basic-catalog.bundle.json"
+./gradlew :anysdui-agent:lintA2ui --args="payload.json contract/catalogs/compose-foundation-catalog.bundle.json"
 ```
 
 ## A streamed response
@@ -170,7 +170,7 @@ To read on past a block that is rejected, use `session.createContinuingStream()`
 ## Trust: what the SDK checks and what it leaves to you
 
 - **Use the processor, not a raw parser.** `A2uiRequestProcessor.parseResponse` and `A2uiResponseStream` return an A2UI part only after `AgentMessageValidator` accepted it with the renderer's strict checks. A `Parser` taken from an `InferenceFormat` validates nothing: its parts, including the unfinished ones `parseChunk` can return, are model output. Do not send them to a renderer.
-- **What is not checked.** The SDK cannot run every check a renderer runs. A missing `root` is checked only on an `updateComponents` to a surface that was created in the same call or is held; if you stream leaves first, send `root` in the first `<a2ui-json>` block, because the lint checks the block at its close (it is not a gate on messages already returned, and a block that is cut or unreadable at its close is never linted), and a `root` that arrives in a later block of the response does not count. `AgentMessageValidator.advisories` holds the WARNING findings of the last call (a data path no `dataModel`/`updateDataModel` of the same call writes, a data-model key nothing reads, an input with no data binding next to an event, a `Modal` trigger that sends an event, raw Markdown in a plain text component, padding on both a card and its only layout child, a `padding` op ahead of a shadow, clip, background or border op in a `modifier` array); they never refuse a message. It does not check which functions the renderer's registry lets an agent call, argument kinds, the size of the data model, or the transport's byte, frame and rate limits. It checks `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface` and `callRendererFunction`; another message kind passes. A `callRendererFunction` is refused when its surface was deleted earlier in the block or is created in it, when its catalog is not held or does not declare the function, when the function is `rendererOnly`, needs a user activation or gets an argument its closed schema does not declare, and when a binding or call nested in its arguments is malformed or is not one the agent may make: a nested call runs under the agent caller boundary, so a `rendererOnly` function or one that needs a user activation is refused and an `agentOnly` one is accepted. An update to a surface the processor does not hold is checked component by component, without the graph rules, which is why a processor is kept per session; there, a component with no `catalogId` is a catalog error (A2UI v1.0 has no sole-catalog fallback). The SDK is a first line: run the renderer with `ValidationMode.STRICT` as well (`SurfaceHost`'s default is `STRICT`).
+- **What is not checked.** The SDK cannot run every check a renderer runs. A missing `root` is checked only on an `updateComponents` to a surface that was created in the same call or is held; if you stream leaves first, send `root` in the first `<a2ui-json>` block, because the lint checks the block at its close (it is not a gate on messages already returned, and a block that is cut or unreadable at its close is never linted), and a `root` that arrives in a later block of the response does not count. `AgentMessageValidator.advisories` holds the WARNING findings of the last call (a data path no `dataModel`/`updateDataModel` of the same call writes, a data-model key nothing reads, an input with no data binding next to an event, a `Modal` trigger that sends an event, raw Markdown in a plain text component, a placeholder host (`example.com`, `example.org`, `placeholder.com`, `localhost`) in a `url`, `imageUrl`, `src`, `iconUrl` or `modelUrl`, padding on both a card and its only layout child, a `padding` op ahead of a shadow, clip, background or border op in a `modifier` array); they never refuse a message. It does not check which functions the renderer's registry lets an agent call, argument kinds, the size of the data model, or the transport's byte, frame and rate limits. It checks `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface` and `callRendererFunction`; another message kind passes. A `callRendererFunction` is refused when its surface was deleted earlier in the block or is created in it, when its catalog is not held or does not declare the function, when the function is `rendererOnly`, needs a user activation or gets an argument its closed schema does not declare, and when a binding or call nested in its arguments is malformed or is not one the agent may make: a nested call runs under the agent caller boundary, so a `rendererOnly` function or one that needs a user activation is refused and an `agentOnly` one is accepted. An update to a surface the processor does not hold is checked component by component, without the graph rules, which is why a processor is kept per session; there, a component with no `catalogId` is a catalog error (A2UI v1.0 has no sole-catalog fallback). The SDK is a first line: run the renderer with `ValidationMode.STRICT` as well (`SurfaceHost`'s default is `STRICT`).
 - **Inline catalogs are off by default.** A renderer may send a whole catalog with its request. With `A2uiGenerator(acceptsInlineCatalogs = true)` that catalog's `instructions` and descriptions go into your system prompt as they are, so whoever controls the renderer writes into the prompt. Turn it on only when you trust every renderer that can reach the agent. When it is off, inline catalogs are ignored (a malformed or oversized one, or one with a local `$ref` that resolves neither inside it nor to a protocol common type, is still refused), and a renderer that names none of your registered catalogs gets `A2uiCatalogException`. When it is on, an inline catalog whose id is already active (a registered catalog the renderer named, or an earlier inline catalog) is dropped, and one that takes the id of a registered catalog the renderer did not name is refused.
 - **Catalog text is prompt text.** The same holds for a catalog you register: its `instructions` and descriptions reach the model (and, through `SkillGenerator`, a coding agent) as written. Only `a2ui` tags are neutralised; invisible and bidirectional characters are kept (RFC-0008 Q7), so reading a catalog on screen does not show everything in it. Register catalogs from a source you trust.
 - **Examples are yours.** Example turns passed to `A2uiGenerator` are validated against the negotiated catalogs and then written into the prompt as they are.
@@ -279,9 +279,56 @@ fun skillFiles(catalog: RcCatalog): Map<String, String> =
     SkillGenerator(listOf(catalog)).generate()
 ```
 
+## Declarative Structure IR and `compileA2ui`
+
+`DirectJsonFormatFactory` remains `A2uiGenerator`'s default format. When you want the model to emit nested Structure IR (`<a2ui-ir>` blocks with inline children and `$bind`, `$event`, `$role`, `$composite` directives) instead of flat wire JSON, opt into `StructureIrFormatFactory` or invoke `StructureCompiler` directly (and from the CLI with `./gradlew :anysdui-agent:compileA2ui --args="--format=ir <input.json> <catalog.bundle.json>"`, or pass `StructureIrFormatFactory()` to `SkillGenerator`):
+
+```kotlin
+fun compileStructureIr(catalog: RcCatalog, irJson: JsonObject): StructureCompileResult =
+    // Lowers nested IR ($bind, $event, $role, $composite) into STRICT-validated A2UI wire messages.
+    StructureCompiler(listOf(catalog)).compile(irJson)
+
+fun structureIrGenerator(catalog: RcCatalog): A2uiGenerator =
+    // Opt-in Structure IR format; DirectJsonFormatFactory remains the default on A2uiGenerator.
+    A2uiGenerator(
+        catalogs = listOf(CatalogConfig(catalog)),
+        inferenceFormatFactory = StructureIrFormatFactory(),
+    )
+
+fun compileTsx(catalog: RcCatalog, tsx: String): StructureCompileResult =
+    // Lowers static JSX/TSX (<Surface>, $bind, $event, $role, $composite) into STRICT wire
+    // messages.
+    TsxToIrCompiler(listOf(catalog)).compile(tsx)
+
+fun tsxGenerator(catalog: RcCatalog): A2uiGenerator =
+    // Opt-in TSX format; DirectJsonFormatFactory remains the default on A2uiGenerator.
+    A2uiGenerator(
+        catalogs = listOf(CatalogConfig(catalog)),
+        inferenceFormatFactory = TsxFormatFactory(),
+    )
+```
+
+For TypeScript-assisted authoring, each KSP catalog also emits `<slug>.d.ts` beside its catalog bundle (`contract/catalogs/<slug>.d.ts`), and `compileA2ui` accepts static `.tsx` files directly via `--format=tsx` (with optional `--typecheck` running `tsc --noEmit`):
+
+```bash
+./gradlew :anysdui-agent:compileA2ui --args="--format=tsx --typecheck <input.tsx> <catalog.bundle.json>"
+```
+
+## Multi-format authoring & on-device models
+
+Beyond `DirectJsonFormatFactory`, `StructureIrFormatFactory`, and `TsxFormatFactory`, `anysdui-agent` ships three additional KMP-pure authoring formats and an on-device helper package (`dev.fediim.anysdui.agent.edge`):
+
+| Format / Package | Entry Points | Best For |
+|---|---|---|
+| Semantic Screen Ontology | `SemanticSpecFormatFactory`, `SemanticSpecSchema`, `SemanticSpecPromptGenerator`, `SemanticSpecParser` | High-reliability constrained JSON decoding on both cloud and small on-device models; statically synthesizes flat, `STRICT`-valid A2UI layouts. |
+| Compose-style Call Syntax | `CallSyntaxFormatFactory`, `CallSyntaxPromptGenerator`, `CallSyntaxParser` | Compact, KSP-driven Kotlin/Compose-like call notation using catalog `paramOrder` and semantic traits (`OntologyOverlay`). |
+| Express DSL | `ExpressFormatFactory` | Ultra-compact line-per-component DSL for low-latency text streaming. |
+| Streaming Partials & Recovery | `PartialJsonSnapshot`, `FormatBridge`, `SurfaceNormalizer`, `OntologyReasoner` | Progressive UI previews while tokens stream, plus deterministic ontology-driven recovery before any repair round. |
+| On-Device Edge AI (`dev.fediim.anysdui.agent.edge`) | `OnDevicePromptBuilder`, `OnDeviceConstrainedSchema`, `OnDeviceFormat`, `OnDevicePromptBudget`, `OnDevicePromptBundle`, `OnDeviceFlatPayloadAdapter` | Small local models (e.g., Gemma 4 on LiteRT-LM / Tensor NPU): BM25 catalog shortlisting, compact token budgets, flat constrained JSON schemas (`children` as `array<string>`, `child` as `string`), and flat-to-A2UI message adaptation without bundling model weights or runtime engines. |
+
 ## What is not here
 
-- The Express format, protocol versions before 1.0 and upstream's framework adapters (RFC-0008 §3).
+- Protocol versions before 1.0 and upstream's framework adapters (RFC-0008 §3).
 - Upstream agent conformance cases outside Direct JSON. The SDK runs the top-level `conformance/agent/*.yaml` suites and `direct_json/` at the agent pin; `streamed_answer.yaml` is vendored and listed, because the SDK has no `StreamedAnswer`, and the `direct_json/scaling.yaml` timing cases run in `jvmTest`; `skill.yaml` holds 16 Express cases, which are known failures under AGT-12, and 2 monolithic, 1 skill-set and 4 export cases that run and pass. `express/`, `builder/`, `macros/` and `legacy/` are not vendored: they are non-goals (RFC-0008 AD-12) and apply only if the RFC adopts them. The pin and file list are in [`contract/a2ui-agent/PROVENANCE.md`](https://github.com/fediim-dev/anysdui-kmp/blob/main/contract/a2ui-agent/PROVENANCE.md); every case that fails, with its reason and issue, is in [`known-failures/`](https://github.com/fediim-dev/anysdui-kmp/tree/main/contract/a2ui-agent/known-failures).
 - An A2A server: `anysdui-agent-a2a` converts capabilities and parts only (above).
 - Differences from upstream's blueprint that you may notice when comparing behaviour (the stream returns a message when it closes, the messages of one block that close in one call together, instead of a message per chunk, and heals nothing in the processor's streams; curly quotes are not read as JSON quotes; numbers are respelled as the protocol's encoder writes them) are listed in RFC-0008, "As built".

@@ -6,6 +6,96 @@
 // - Show declarations: true
 
 // Library unique name: <anysdui-kmp:anysdui-compose-testing>
+final enum class dev.fediim.anysdui.compose.testing/GeometryDefectKind : kotlin/Enum<dev.fediim.anysdui.compose.testing/GeometryDefectKind> { // dev.fediim.anysdui.compose.testing/GeometryDefectKind|null[0]
+    enum entry CLIPPED_NON_SCROLLABLE_OVERFLOW // dev.fediim.anysdui.compose.testing/GeometryDefectKind.CLIPPED_NON_SCROLLABLE_OVERFLOW|null[0]
+    enum entry SIBLING_OVERLAP // dev.fediim.anysdui.compose.testing/GeometryDefectKind.SIBLING_OVERLAP|null[0]
+    enum entry SMALL_TOUCH_TARGET // dev.fediim.anysdui.compose.testing/GeometryDefectKind.SMALL_TOUCH_TARGET|null[0]
+    enum entry ZERO_SIZE_VISIBLE_TEXT // dev.fediim.anysdui.compose.testing/GeometryDefectKind.ZERO_SIZE_VISIBLE_TEXT|null[0]
+
+    final val entries // dev.fediim.anysdui.compose.testing/GeometryDefectKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.compose.testing/GeometryDefectKind> // dev.fediim.anysdui.compose.testing/GeometryDefectKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.compose.testing/GeometryDefectKind // dev.fediim.anysdui.compose.testing/GeometryDefectKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.compose.testing/GeometryDefectKind> // dev.fediim.anysdui.compose.testing/GeometryDefectKind.values|values#static(){}[0]
+}
+
+final enum class dev.fediim.anysdui.compose.testing/GeometryDefectSeverity : kotlin/Enum<dev.fediim.anysdui.compose.testing/GeometryDefectSeverity> { // dev.fediim.anysdui.compose.testing/GeometryDefectSeverity|null[0]
+    enum entry HARD // dev.fediim.anysdui.compose.testing/GeometryDefectSeverity.HARD|null[0]
+    enum entry SOFT // dev.fediim.anysdui.compose.testing/GeometryDefectSeverity.SOFT|null[0]
+
+    final val entries // dev.fediim.anysdui.compose.testing/GeometryDefectSeverity.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.fediim.anysdui.compose.testing/GeometryDefectSeverity> // dev.fediim.anysdui.compose.testing/GeometryDefectSeverity.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.fediim.anysdui.compose.testing/GeometryDefectSeverity // dev.fediim.anysdui.compose.testing/GeometryDefectSeverity.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.fediim.anysdui.compose.testing/GeometryDefectSeverity> // dev.fediim.anysdui.compose.testing/GeometryDefectSeverity.values|values#static(){}[0]
+}
+
+final class dev.fediim.anysdui.compose.testing/GeometryBounds { // dev.fediim.anysdui.compose.testing/GeometryBounds|null[0]
+    constructor <init>(kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float) // dev.fediim.anysdui.compose.testing/GeometryBounds.<init>|<init>(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+
+    final val bottom // dev.fediim.anysdui.compose.testing/GeometryBounds.bottom|{}bottom[0]
+        final fun <get-bottom>(): kotlin/Float // dev.fediim.anysdui.compose.testing/GeometryBounds.bottom.<get-bottom>|<get-bottom>(){}[0]
+    final val left // dev.fediim.anysdui.compose.testing/GeometryBounds.left|{}left[0]
+        final fun <get-left>(): kotlin/Float // dev.fediim.anysdui.compose.testing/GeometryBounds.left.<get-left>|<get-left>(){}[0]
+    final val right // dev.fediim.anysdui.compose.testing/GeometryBounds.right|{}right[0]
+        final fun <get-right>(): kotlin/Float // dev.fediim.anysdui.compose.testing/GeometryBounds.right.<get-right>|<get-right>(){}[0]
+    final val top // dev.fediim.anysdui.compose.testing/GeometryBounds.top|{}top[0]
+        final fun <get-top>(): kotlin/Float // dev.fediim.anysdui.compose.testing/GeometryBounds.top.<get-top>|<get-top>(){}[0]
+
+    final fun component1(): kotlin/Float // dev.fediim.anysdui.compose.testing/GeometryBounds.component1|component1(){}[0]
+    final fun component2(): kotlin/Float // dev.fediim.anysdui.compose.testing/GeometryBounds.component2|component2(){}[0]
+    final fun component3(): kotlin/Float // dev.fediim.anysdui.compose.testing/GeometryBounds.component3|component3(){}[0]
+    final fun component4(): kotlin/Float // dev.fediim.anysdui.compose.testing/GeometryBounds.component4|component4(){}[0]
+    final fun copy(kotlin/Float = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin/Float = ...): dev.fediim.anysdui.compose.testing/GeometryBounds // dev.fediim.anysdui.compose.testing/GeometryBounds.copy|copy(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.compose.testing/GeometryBounds.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.compose.testing/GeometryBounds.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.compose.testing/GeometryBounds.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.compose.testing/GeometryFinding { // dev.fediim.anysdui.compose.testing/GeometryFinding|null[0]
+    constructor <init>(dev.fediim.anysdui.compose.testing/GeometryDefectKind, dev.fediim.anysdui.compose.testing/GeometryDefectSeverity, kotlin/Int, dev.fediim.anysdui.compose.testing/GeometryBounds, kotlin/String) // dev.fediim.anysdui.compose.testing/GeometryFinding.<init>|<init>(dev.fediim.anysdui.compose.testing.GeometryDefectKind;dev.fediim.anysdui.compose.testing.GeometryDefectSeverity;kotlin.Int;dev.fediim.anysdui.compose.testing.GeometryBounds;kotlin.String){}[0]
+
+    final val bounds // dev.fediim.anysdui.compose.testing/GeometryFinding.bounds|{}bounds[0]
+        final fun <get-bounds>(): dev.fediim.anysdui.compose.testing/GeometryBounds // dev.fediim.anysdui.compose.testing/GeometryFinding.bounds.<get-bounds>|<get-bounds>(){}[0]
+    final val detail // dev.fediim.anysdui.compose.testing/GeometryFinding.detail|{}detail[0]
+        final fun <get-detail>(): kotlin/String // dev.fediim.anysdui.compose.testing/GeometryFinding.detail.<get-detail>|<get-detail>(){}[0]
+    final val kind // dev.fediim.anysdui.compose.testing/GeometryFinding.kind|{}kind[0]
+        final fun <get-kind>(): dev.fediim.anysdui.compose.testing/GeometryDefectKind // dev.fediim.anysdui.compose.testing/GeometryFinding.kind.<get-kind>|<get-kind>(){}[0]
+    final val nodeId // dev.fediim.anysdui.compose.testing/GeometryFinding.nodeId|{}nodeId[0]
+        final fun <get-nodeId>(): kotlin/Int // dev.fediim.anysdui.compose.testing/GeometryFinding.nodeId.<get-nodeId>|<get-nodeId>(){}[0]
+    final val severity // dev.fediim.anysdui.compose.testing/GeometryFinding.severity|{}severity[0]
+        final fun <get-severity>(): dev.fediim.anysdui.compose.testing/GeometryDefectSeverity // dev.fediim.anysdui.compose.testing/GeometryFinding.severity.<get-severity>|<get-severity>(){}[0]
+
+    final fun component1(): dev.fediim.anysdui.compose.testing/GeometryDefectKind // dev.fediim.anysdui.compose.testing/GeometryFinding.component1|component1(){}[0]
+    final fun component2(): dev.fediim.anysdui.compose.testing/GeometryDefectSeverity // dev.fediim.anysdui.compose.testing/GeometryFinding.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // dev.fediim.anysdui.compose.testing/GeometryFinding.component3|component3(){}[0]
+    final fun component4(): dev.fediim.anysdui.compose.testing/GeometryBounds // dev.fediim.anysdui.compose.testing/GeometryFinding.component4|component4(){}[0]
+    final fun component5(): kotlin/String // dev.fediim.anysdui.compose.testing/GeometryFinding.component5|component5(){}[0]
+    final fun copy(dev.fediim.anysdui.compose.testing/GeometryDefectKind = ..., dev.fediim.anysdui.compose.testing/GeometryDefectSeverity = ..., kotlin/Int = ..., dev.fediim.anysdui.compose.testing/GeometryBounds = ..., kotlin/String = ...): dev.fediim.anysdui.compose.testing/GeometryFinding // dev.fediim.anysdui.compose.testing/GeometryFinding.copy|copy(dev.fediim.anysdui.compose.testing.GeometryDefectKind;dev.fediim.anysdui.compose.testing.GeometryDefectSeverity;kotlin.Int;dev.fediim.anysdui.compose.testing.GeometryBounds;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.compose.testing/GeometryFinding.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.compose.testing/GeometryFinding.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.compose.testing/GeometryFinding.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.compose.testing/GeometryViewport { // dev.fediim.anysdui.compose.testing/GeometryViewport|null[0]
+    constructor <init>(kotlin/Int, kotlin/Int, kotlin/Float = ...) // dev.fediim.anysdui.compose.testing/GeometryViewport.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Float){}[0]
+
+    final val density // dev.fediim.anysdui.compose.testing/GeometryViewport.density|{}density[0]
+        final fun <get-density>(): kotlin/Float // dev.fediim.anysdui.compose.testing/GeometryViewport.density.<get-density>|<get-density>(){}[0]
+    final val heightPx // dev.fediim.anysdui.compose.testing/GeometryViewport.heightPx|{}heightPx[0]
+        final fun <get-heightPx>(): kotlin/Int // dev.fediim.anysdui.compose.testing/GeometryViewport.heightPx.<get-heightPx>|<get-heightPx>(){}[0]
+    final val widthPx // dev.fediim.anysdui.compose.testing/GeometryViewport.widthPx|{}widthPx[0]
+        final fun <get-widthPx>(): kotlin/Int // dev.fediim.anysdui.compose.testing/GeometryViewport.widthPx.<get-widthPx>|<get-widthPx>(){}[0]
+
+    final fun component1(): kotlin/Int // dev.fediim.anysdui.compose.testing/GeometryViewport.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // dev.fediim.anysdui.compose.testing/GeometryViewport.component2|component2(){}[0]
+    final fun component3(): kotlin/Float // dev.fediim.anysdui.compose.testing/GeometryViewport.component3|component3(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Int = ..., kotlin/Float = ...): dev.fediim.anysdui.compose.testing/GeometryViewport // dev.fediim.anysdui.compose.testing/GeometryViewport.copy|copy(kotlin.Int;kotlin.Int;kotlin.Float){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.compose.testing/GeometryViewport.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.compose.testing/GeometryViewport.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.compose.testing/GeometryViewport.toString|toString(){}[0]
+}
+
 final class dev.fediim.anysdui.compose.testing/SduiTestController : kotlin/AutoCloseable { // dev.fediim.anysdui.compose.testing/SduiTestController|null[0]
     constructor <init>(kotlin.collections/List<dev.fediim.anysdui.validation/CatalogRegistration<dev.fediim.anysdui.runtime/CatalogRenderer>>, kotlin/String = ..., dev.fediim.anysdui.validation/FunctionRegistry<dev.fediim.anysdui.runtime/SurfaceHost> = ...) // dev.fediim.anysdui.compose.testing/SduiTestController.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.validation.CatalogRegistration<dev.fediim.anysdui.runtime.CatalogRenderer>>;kotlin.String;dev.fediim.anysdui.validation.FunctionRegistry<dev.fediim.anysdui.runtime.SurfaceHost>){}[0]
 
@@ -27,7 +117,20 @@ final class dev.fediim.anysdui.compose.testing/SduiTestController : kotlin/AutoC
     final fun value(kotlin/String): kotlinx.serialization.json/JsonElement? // dev.fediim.anysdui.compose.testing/SduiTestController.value|value(kotlin.String){}[0]
 }
 
+final object dev.fediim.anysdui.compose.testing/LayoutGeometryCheck { // dev.fediim.anysdui.compose.testing/LayoutGeometryCheck|null[0]
+    final fun inspectSemanticsNodes(kotlin.collections/List<androidx.compose.ui.semantics/SemanticsNode>, dev.fediim.anysdui.compose.testing/GeometryViewport, kotlin/Float = ..., kotlin/Float = ...): kotlin.collections/List<dev.fediim.anysdui.compose.testing/GeometryFinding> // dev.fediim.anysdui.compose.testing/LayoutGeometryCheck.inspectSemanticsNodes|inspectSemanticsNodes(kotlin.collections.List<androidx.compose.ui.semantics.SemanticsNode>;dev.fediim.anysdui.compose.testing.GeometryViewport;kotlin.Float;kotlin.Float){}[0]
+}
+
+final val dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_GeometryBounds$stableprop // dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_GeometryBounds$stableprop|#static{}dev_fediim_anysdui_compose_testing_GeometryBounds$stableprop[0]
+final val dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_GeometryFinding$stableprop // dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_GeometryFinding$stableprop|#static{}dev_fediim_anysdui_compose_testing_GeometryFinding$stableprop[0]
+final val dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_GeometryViewport$stableprop // dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_GeometryViewport$stableprop|#static{}dev_fediim_anysdui_compose_testing_GeometryViewport$stableprop[0]
+final val dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_LayoutGeometryCheck$stableprop // dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_LayoutGeometryCheck$stableprop|#static{}dev_fediim_anysdui_compose_testing_LayoutGeometryCheck$stableprop[0]
 final val dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_SduiTestController$stableprop // dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_SduiTestController$stableprop|#static{}dev_fediim_anysdui_compose_testing_SduiTestController$stableprop[0]
 
+final fun (androidx.compose.ui.test/ComposeUiTest).dev.fediim.anysdui.compose.testing/checkLayoutGeometry(dev.fediim.anysdui.compose.testing/GeometryViewport = ..., kotlin/Float = ...): kotlin.collections/List<dev.fediim.anysdui.compose.testing/GeometryFinding> // dev.fediim.anysdui.compose.testing/checkLayoutGeometry|checkLayoutGeometry@androidx.compose.ui.test.ComposeUiTest(dev.fediim.anysdui.compose.testing.GeometryViewport;kotlin.Float){}[0]
 final fun dev.fediim.anysdui.compose.testing/SduiTestSurface(dev.fediim.anysdui.compose.testing/SduiTestController, kotlin/Function2<kotlin/String, kotlin/Throwable, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.fediim.anysdui.compose.testing/SduiTestSurface|SduiTestSurface(dev.fediim.anysdui.compose.testing.SduiTestController;kotlin.Function2<kotlin.String,kotlin.Throwable,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_GeometryBounds$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_GeometryBounds$stableprop_getter|dev_fediim_anysdui_compose_testing_GeometryBounds$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_GeometryFinding$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_GeometryFinding$stableprop_getter|dev_fediim_anysdui_compose_testing_GeometryFinding$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_GeometryViewport$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_GeometryViewport$stableprop_getter|dev_fediim_anysdui_compose_testing_GeometryViewport$stableprop_getter(){}[0]
+final fun dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_LayoutGeometryCheck$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_LayoutGeometryCheck$stableprop_getter|dev_fediim_anysdui_compose_testing_LayoutGeometryCheck$stableprop_getter(){}[0]
 final fun dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_SduiTestController$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.compose.testing/dev_fediim_anysdui_compose_testing_SduiTestController$stableprop_getter|dev_fediim_anysdui_compose_testing_SduiTestController$stableprop_getter(){}[0]

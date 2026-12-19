@@ -983,6 +983,10 @@
                                 },
                                 "required": [
                                     "weight"
+                                ],
+                                "x-requiresScope": [
+                                    "ColumnScope",
+                                    "RowScope"
                                 ]
                             },
                             {
@@ -1002,6 +1006,9 @@
                                 },
                                 "required": [
                                     "alignment"
+                                ],
+                                "x-requiresScope": [
+                                    "ColumnScope"
                                 ]
                             },
                             {
@@ -1021,6 +1028,9 @@
                                 },
                                 "required": [
                                     "alignment"
+                                ],
+                                "x-requiresScope": [
+                                    "RowScope"
                                 ]
                             },
                             {
@@ -1046,6 +1056,9 @@
                                 },
                                 "required": [
                                     "alignment"
+                                ],
+                                "x-requiresScope": [
+                                    "BoxScope"
                                 ]
                             },
                             {
@@ -1931,6 +1944,17 @@
                 }
             ],
             "description": "An iOS-style spinning activity indicator.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "animating"
+                        ],
+                        "role": "display",
+                        "traits": []
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2010,6 +2034,28 @@
                 }
             ],
             "description": "An iOS-style alert with a title, a message and two buttons, opened by tapping its trigger.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "trigger",
+                            "title",
+                            "message",
+                            "confirmLabel",
+                            "cancelLabel",
+                            "destructive",
+                            "onConfirm",
+                            "onCancel"
+                        ],
+                        "role": "overlay",
+                        "traits": [
+                            "dialog_overlay",
+                            "has_children",
+                            "interactive"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2058,6 +2104,17 @@
                 }
             ],
             "description": "An iOS-style badge: a red dot, or a short text on a red capsule.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "text"
+                        ],
+                        "role": "display",
+                        "traits": []
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2100,6 +2157,20 @@
                 }
             ],
             "description": "A component with a badge on its top-end corner.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "badge",
+                            "content"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2155,6 +2226,23 @@
                 }
             ],
             "description": "An iOS-style text button.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "label",
+                            "onClick",
+                            "filled",
+                            "enabled"
+                        ],
+                        "role": "action",
+                        "traits": [
+                            "interactive",
+                            "primary_action"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2227,6 +2315,23 @@
                 }
             ],
             "description": "An iOS-style chip: a small capsule button with a label.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "label",
+                            "onClick",
+                            "style",
+                            "enabled"
+                        ],
+                        "role": "action",
+                        "traits": [
+                            "interactive",
+                            "secondary_action"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2292,6 +2397,24 @@
                 }
             ],
             "description": "An iOS-style round action button: a 56 dp circle in the tint colour with a label or an icon.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "label",
+                            "onClick",
+                            "enabled",
+                            "icon"
+                        ],
+                        "role": "action",
+                        "traits": [
+                            "has_children",
+                            "interactive",
+                            "primary_action"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2354,6 +2477,22 @@
                 }
             ],
             "description": "An iOS-style list row: an optional leading component, a one-line title with an optional one-line subtitle under it, and an optional trailing component, on a full-width line.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "title",
+                            "subtitle",
+                            "leading",
+                            "trailing"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2422,6 +2561,27 @@
                 }
             ],
             "description": "An iOS-style modal sidebar: a panel that slides over the content from the start edge, with a scrim between them.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "open",
+                            "gesturesEnabled",
+                            "onDismissRequest",
+                            "label",
+                            "closeLabel",
+                            "sidebar",
+                            "content"
+                        ],
+                        "role": "overlay",
+                        "traits": [
+                            "has_children",
+                            "interactive",
+                            "two_way"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2530,6 +2690,25 @@
                 }
             ],
             "description": "An iOS-style segmented control where any number of segments are selected.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "options",
+                            "value",
+                            "onClick",
+                            "enabled"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "choice_input",
+                            "interactive",
+                            "two_way"
+                        ],
+                        "valueType": "stringList"
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2646,6 +2825,22 @@
                 }
             ],
             "description": "An iOS-style navigation bar: a centred title between leading and trailing components, or a large start-aligned title under them.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "title",
+                            "leading",
+                            "trailing",
+                            "largeTitle"
+                        ],
+                        "role": "navigation",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2685,6 +2880,18 @@
                 }
             ],
             "description": "An iOS-style progress bar: a thin track with a tinted fill from the start edge.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "value"
+                        ],
+                        "role": "display",
+                        "traits": [],
+                        "valueType": "number"
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2743,6 +2950,25 @@
                 }
             ],
             "description": "An iOS-style pull-down menu: a panel of items that opens beside its trigger.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "open",
+                            "onDismissRequest",
+                            "label",
+                            "trigger",
+                            "content"
+                        ],
+                        "role": "overlay",
+                        "traits": [
+                            "has_children",
+                            "interactive",
+                            "two_way"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2809,7 +3035,29 @@
                     ]
                 }
             ],
+            "allowedParents": [
+                "CupertinoPullDownMenu"
+            ],
             "description": "One item of a CupertinoPullDownMenu: an optional icon before and after a one-line label.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "label",
+                            "onClick",
+                            "enabled",
+                            "leadingIcon",
+                            "trailingIcon"
+                        ],
+                        "role": "overlay",
+                        "traits": [
+                            "has_children",
+                            "interactive",
+                            "requires_parent"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2869,6 +3117,22 @@
                 }
             ],
             "description": "An iOS-style screen frame: an optional navigation bar on top, an optional toolbar below, and the page content between them.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "topBar",
+                            "bottomBar",
+                            "content"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "bounded_height",
+                            "has_children"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2939,6 +3203,24 @@
                 }
             ],
             "description": "An iOS-style segmented control: a row of mutually exclusive segments.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "options",
+                            "value",
+                            "enabled"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "choice_input",
+                            "interactive",
+                            "two_way"
+                        ],
+                        "valueType": "string"
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -3026,6 +3308,29 @@
                 }
             ],
             "description": "An iOS-style sheet: a panel that slides up over the content from the bottom edge, with a scrim between them.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "open",
+                            "onDismissRequest",
+                            "showDragHandle",
+                            "label",
+                            "closeLabel",
+                            "trigger",
+                            "content",
+                            "sheet"
+                        ],
+                        "role": "overlay",
+                        "traits": [
+                            "has_children",
+                            "interactive",
+                            "sheet_overlay",
+                            "two_way"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -3084,7 +3389,27 @@
                     ]
                 }
             ],
+            "allowedChildren": [
+                "CupertinoSidebarItem"
+            ],
             "description": "An iOS-style sidebar: a column of items down the start edge, one selected.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "value",
+                            "compact",
+                            "content"
+                        ],
+                        "role": "navigation",
+                        "traits": [
+                            "bounded_children",
+                            "has_children"
+                        ],
+                        "valueType": "string"
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -3148,7 +3473,29 @@
                     ]
                 }
             ],
+            "allowedParents": [
+                "CupertinoSidebar"
+            ],
             "description": "One item of a CupertinoSidebar: an optional icon and a one-line label.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "key",
+                            "label",
+                            "onClick",
+                            "enabled",
+                            "icon"
+                        ],
+                        "role": "navigation",
+                        "traits": [
+                            "has_children",
+                            "interactive",
+                            "requires_parent"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -3215,6 +3562,25 @@
                 }
             ],
             "description": "An iOS-style slider over a number range.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "value",
+                            "max",
+                            "min",
+                            "enabled"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "interactive",
+                            "slider_input",
+                            "two_way"
+                        ],
+                        "valueType": "number"
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -3267,6 +3633,24 @@
                 }
             ],
             "description": "An iOS-style on/off switch with a label.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "label",
+                            "value",
+                            "enabled"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "interactive",
+                            "toggle_input",
+                            "two_way"
+                        ],
+                        "valueType": "boolean"
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -3311,7 +3695,26 @@
                     ]
                 }
             ],
+            "allowedChildren": [
+                "CupertinoTabBarItem"
+            ],
             "description": "An iOS-style tab bar at the bottom of a screen: tab items in equal cells, one selected.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "value",
+                            "content"
+                        ],
+                        "role": "navigation",
+                        "traits": [
+                            "bounded_children",
+                            "has_children"
+                        ],
+                        "valueType": "string"
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -3375,7 +3778,29 @@
                     ]
                 }
             ],
+            "allowedParents": [
+                "CupertinoTabBar"
+            ],
             "description": "One tab of a CupertinoTabBar: an optional icon above a one-line label.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "key",
+                            "label",
+                            "onClick",
+                            "enabled",
+                            "icon"
+                        ],
+                        "role": "navigation",
+                        "traits": [
+                            "has_children",
+                            "interactive",
+                            "requires_parent"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -3435,6 +3860,21 @@
                 }
             ],
             "description": "An iOS-style toast: a short message strip with an optional action, drawn where it is placed.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "message",
+                            "actionLabel",
+                            "onAction"
+                        ],
+                        "role": "feedback",
+                        "traits": [
+                            "interactive"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -3518,6 +3958,26 @@
                 }
             ],
             "description": "An iOS-style toast host: shows the message written to its `message` path as a toast at the bottom of its box, and reports how it ended.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "message",
+                            "actionLabel",
+                            "duration",
+                            "onAction",
+                            "onDismiss",
+                            "content"
+                        ],
+                        "role": "feedback",
+                        "traits": [
+                            "has_children",
+                            "interactive",
+                            "two_way"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -3565,6 +4025,19 @@
                 }
             ],
             "description": "An iOS-style toolbar: a row of action components spread across the width, at the bottom of a screen.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "actions"
+                        ],
+                        "role": "navigation",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -3613,7 +4086,26 @@
                     ]
                 }
             ],
+            "allowedParents": [
+                "CupertinoTooltipBox"
+            ],
             "description": "An iOS-style tooltip panel: an optional heading, a text and an optional action below it.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "text",
+                            "title",
+                            "action"
+                        ],
+                        "role": "overlay",
+                        "traits": [
+                            "has_children",
+                            "requires_parent"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -3662,6 +4154,21 @@
                 }
             ],
             "description": "An iOS-style tooltip box: wraps content and shows tooltip beside it on a long press, on mouse hover or on keyboard focus.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "label",
+                            "tooltip",
+                            "content"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {

@@ -2,7 +2,7 @@ package dev.fediim.anysdui.runtime.conformance
 
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.runtime.CatalogRenderer
 import dev.fediim.anysdui.runtime.RenderScope
 import dev.fediim.anysdui.runtime.SurfaceHost
@@ -68,7 +68,7 @@ internal object RenderSurfaceFixtures {
 
     /** The basic renderer, and a harness renderer for each inline catalog. */
     fun renderers(raw: JsonObject): List<CatalogRenderer> =
-        listOf<CatalogRenderer>(ComposeBasicRenderer) +
+        listOf<CatalogRenderer>(ComposeFoundationRenderer) +
             (raw["catalogs"] as? JsonArray).orEmpty().map { entry ->
                 val doc = entry.jsonObject
                 HarnessRenderer(

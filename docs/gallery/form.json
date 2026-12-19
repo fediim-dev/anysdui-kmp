@@ -7,30 +7,22 @@
     "components": [
       {
         "id": "root",
-        "component": "M3Card",
-        "content": [
-          "col"
-        ]
+        "component": "Card",
+        "child": "col"
       },
       {
         "id": "col",
-        "component": "M3Column",
-        "content": [
-          "label_email",
+        "component": "Column",
+        "children": [
           "field",
           "btn",
           "status"
-        ],
-        "spacing": 8
-      },
-      {
-        "id": "label_email",
-        "component": "M3Text",
-        "text": "Email"
+        ]
       },
       {
         "id": "field",
-        "component": "M3TextField",
+        "component": "TextField",
+        "label": "Email",
         "value": {
           "@path": "/form/email"
         },
@@ -40,8 +32,8 @@
       },
       {
         "id": "btn",
-        "component": "M3Button",
-        "onClick": {
+        "component": "Button",
+        "action": {
           "event": {
             "name": "submitForm",
             "context": {
@@ -51,18 +43,16 @@
             }
           }
         },
-        "content": [
-          "btn_text"
-        ]
+        "child": "btn_text"
       },
       {
         "id": "btn_text",
-        "component": "M3Text",
+        "component": "Text",
         "text": "Submit"
       },
       {
         "id": "status",
-        "component": "M3Text",
+        "component": "Text",
         "text": {
           "@path": "/form/status"
         }

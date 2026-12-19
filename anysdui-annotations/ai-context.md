@@ -7,6 +7,8 @@ Annotations marking composables as SDUI components.
 enum dev.fediim.anysdui.annotations.ResType — Types of resources supported by the design system. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:151-166)
 class dev.fediim.anysdui.annotations.SduiAction — Overrides or specifies the action name associated with a callback parameter. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:200)
 enum dev.fediim.anysdui.annotations.SduiAlignment — Alignment options for SDUI layout containers (e.g. Box). (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:332-342)
+class dev.fediim.anysdui.annotations.SduiAllowedChildren — Restricts which child component types this `@SduiComponent` may contain, emitted as A2UI v1.0 `allowedChildren` (reversible · confirm at the tag gate). (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/OntologyAnnotations.kt:57)
+class dev.fediim.anysdui.annotations.SduiAllowedParents — Restricts which parent component types may contain this `@SduiComponent`, emitted as A2UI v1.0 `allowedParents` (reversible · confirm at the tag gate). (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/OntologyAnnotations.kt:47)
 class dev.fediim.anysdui.annotations.SduiCatalog — Declares catalog-level metadata and design guidance instructions for an SDUI component catalog. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:25)
 class dev.fediim.anysdui.annotations.SduiCheckable — Makes the component accept `checks`: its schema gains `common_types.json#/$defs/Checkable` in `allOf`. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:272)
 class dev.fediim.anysdui.annotations.SduiChild — Makes a composable slot hold exactly one child: the property is emitted as `common_types.json#/$defs/Child` (one component id) instead of `ChildList`. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:262)
@@ -19,8 +21,12 @@ enum dev.fediim.anysdui.annotations.SduiHorizontalArrangement — Horizontal arr
 class dev.fediim.anysdui.annotations.SduiIgnore — Excludes a parameter or a function from being processed as part of the SDUI contract. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:148)
 class dev.fediim.anysdui.annotations.SduiPreferred — Marks what an agent should prefer: on an `@SduiComponent` function a preferred component, on a parameter a property agents should set. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:131)
 class dev.fediim.anysdui.annotations.SduiReadyWhenResolved — Declares that the component is not ready to draw until this parameter's property has a value. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:235)
+class dev.fediim.anysdui.annotations.SduiRequiresScope — Declares the parent Compose receiver [scopes] required to use this parameter, emitted as a sorted distinct `"x-requiresScope"` string array (reversible · confirm at the tag gate). (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/OntologyAnnotations.kt:79)
 class dev.fediim.anysdui.annotations.SduiRes — Marks a parameter as a theme-token reference of a specific [ResType]. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:184)
+class dev.fediim.anysdui.annotations.SduiRole — Overrides the inferred semantic [role] and appends canonical [traits] for an `@SduiComponent` (reversible · confirm at the tag gate). (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/OntologyAnnotations.kt:33)
 class dev.fediim.anysdui.annotations.SduiSchema — Replaces the generated property schema with [json], emitted verbatim. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:291)
+class dev.fediim.anysdui.annotations.SduiScope — Declares or overrides the Compose receiver scope provided by a slot parameter, emitted as `"x-scope"` on the property schema (reversible · confirm at the tag gate). (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/OntologyAnnotations.kt:68)
+enum dev.fediim.anysdui.annotations.SduiSemanticRole — Canonical semantic role of an `@SduiComponent` emitted into `metadata.extensions.anysdui_ontology.role` (reversible · confirm at the tag gate). (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/OntologyAnnotations.kt:10-19)
 enum dev.fediim.anysdui.annotations.SduiTextAlign — Text alignment options. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:379-386)
 enum dev.fediim.anysdui.annotations.SduiTextOverflow — Text overflow options. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:389-393)
 class dev.fediim.anysdui.annotations.SduiTheme — Marks a class or object definition as a theme-tokens container for scanning. (anysdui-annotations/src/commonMain/kotlin/dev/fediim/anysdui/annotations/Annotations.kt:329)
@@ -59,6 +65,23 @@ enum SduiAlignment : Enum<SduiAlignment> {
 }
 
 /**
+ * Fails KSP compilation if [children] is empty or any entry is not a UAX #31 identifier.
+ */
+annotation class SduiAllowedChildren : Annotation {
+    val children: Array<out String>
+    constructor(children: String)
+}
+
+/**
+ * Fails KSP compilation if [parents] is empty or any entry is not a UAX #31 identifier. Use
+ *  `"Surface"` to allow placement as the top-level root component of a surface.
+ */
+annotation class SduiAllowedParents : Annotation {
+    val parents: Array<out String>
+    constructor(parents: String)
+}
+
+/**
  * Sourced by the processor to populate `catalogId`, `title`, `description`, and `instructions` in
  *  the generated `catalog.json`.
  * 
@@ -71,7 +94,7 @@ enum SduiAlignment : Enum<SduiAlignment> {
  *      catalogId = "urn:anysdui:compose-material3:1.13.0",
  *      title = "Compose Material 3",
  *      description = "Material 3 components",
- *      instructions = "Use M3Row and M3Column for container layouts."
+ *      instructions = "Use Row and Column for container layouts."
  *  )
  *  class Material3Catalog
  *  ```
@@ -245,6 +268,15 @@ annotation class SduiReadyWhenResolved : Annotation {
 }
 
 /**
+ * Fails KSP compilation when no non-blank scope name is given. Applies to `@SduiSchema` properties
+ *  as well as standard parameters.
+ */
+annotation class SduiRequiresScope : Annotation {
+    val scopes: Array<out String>
+    constructor(scopes: String)
+}
+
+/**
  * Example:
  *  ```kotlin
  *  @SduiComponent
@@ -259,6 +291,18 @@ annotation class SduiReadyWhenResolved : Annotation {
 annotation class SduiRes : Annotation {
     val type: ResType
     constructor(type: ResType)
+}
+
+/**
+ * Explicit [traits] are unioned with processor-derived traits (`has_children`, `two_way`,
+ *  `interactive`, `checkable`, `requires_parent`, `bounded_children`), sorted, and emitted into
+ *  `metadata.extensions.anysdui_ontology`.
+ */
+// [Invariant] Annotation-only schema metadata; never alters runtime rendering or code generation.
+annotation class SduiRole : Annotation {
+    val role: SduiSemanticRole
+    val traits: Array<out String>
+    constructor(role: SduiSemanticRole, traits: String)
 }
 
 /**
@@ -277,6 +321,24 @@ annotation class SduiRes : Annotation {
 annotation class SduiSchema : Annotation {
     val json: String
     constructor(json: String)
+}
+
+/**
+ * Fails KSP compilation when [scope] is blank. Takes precedence over any scope inferred from an
+ *  extension composable lambda receiver, and applies to `@SduiSchema` properties as well.
+ */
+annotation class SduiScope : Annotation {
+    val scope: String
+    constructor(scope: String)
+}
+
+/**
+ * [wireName] is the lowercase wire token written to `catalog.json` and `CodeFirstComponent`
+ *  schemas.
+ */
+enum SduiSemanticRole : Enum<SduiSemanticRole> {
+    val wireName: String
+    val entries: EnumEntries<SduiSemanticRole>
 }
 
 enum SduiTextAlign : Enum<SduiTextAlign> {

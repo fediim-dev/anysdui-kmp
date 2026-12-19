@@ -24,12 +24,12 @@
                 },
                 {
                     "id": "heading",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Inbox"
                 },
                 {
                     "id": "body",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "No mail"
                 }
             ]

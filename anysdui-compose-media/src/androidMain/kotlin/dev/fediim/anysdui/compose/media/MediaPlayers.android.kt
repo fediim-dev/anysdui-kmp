@@ -24,8 +24,8 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
-import dev.fediim.anysdui.compose.basic.AudioPlayerRenderer
-import dev.fediim.anysdui.compose.basic.VideoRenderer
+import dev.fediim.anysdui.compose.foundation.AudioPlayerRenderer
+import dev.fediim.anysdui.compose.foundation.VideoRenderer
 
 actual val PlatformVideoRenderer: VideoRenderer? = VideoRenderer { url, _, modifier, onError ->
     // Media3's PlayerView has no poster slot; the poster is not shown on Android (L8).

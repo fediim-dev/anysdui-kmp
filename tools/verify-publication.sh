@@ -43,12 +43,10 @@ EXPECTED_MODULES=(
   anysdui-agent
   anysdui-annotations
   anysdui-compose-3d
-  anysdui-compose-basic
   anysdui-compose-charts
   anysdui-compose-cupertino
   anysdui-compose-foundation
   anysdui-compose-markdown
-  anysdui-compose-material
   anysdui-compose-material3
   anysdui-compose-mcp
   anysdui-compose-media
@@ -583,7 +581,7 @@ self_test_checks() {
   local other_constraint='{"group":"dev.fediim","module":"anysdui-agent-a2a","version":{"requires":"1.2.3"}}'
   local third_constraint='{"group":"org.jetbrains.kotlin","module":"kotlin-stdlib","version":{"requires":"1.2.3"}}'
   bom_case full
-  expect pass "BOM check accepts exactly the 20 libraries at the version" bom_check full
+  expect pass "BOM check accepts exactly the 19 libraries at the version" bom_check full
   bom_case missing_xr "$(bom_entries "$bom_version" $(bom_without anysdui-compose-xr))"
   expect fail "BOM check rejects a POM without anysdui-compose-xr" bom_check missing_xr
   bom_case extra_fediim "$full_entries$other_entry"
@@ -660,7 +658,7 @@ self_test_checks() {
     done
   }
   abi_seed "$fixtures/abi_ok"
-  expect pass "ABI dump check accepts complete 20-module dump set" check_abi_dumps "$fixtures/abi_ok"
+  expect pass "ABI dump check accepts complete 19-module dump set" check_abi_dumps "$fixtures/abi_ok"
   abi_seed "$fixtures/abi_no_dir" && rm -rf "$fixtures/abi_no_dir/anysdui-a2a/api"
   expect fail "ABI dump check rejects a missing api/ directory" check_abi_dumps "$fixtures/abi_no_dir"
   abi_seed "$fixtures/abi_no_jvm" && rm -f "$fixtures/abi_no_jvm/anysdui-a2a/api/jvm/anysdui-a2a.api"
@@ -1119,13 +1117,13 @@ check_publications() {
   check_dependency_scope "$repo/dev/fediim/anysdui-compose-3d-jvm/$version/anysdui-compose-3d-jvm-$version.pom" ktor-client-core compile || exit 1
   echo "OK: anysdui-transport-ktor and anysdui-compose-3d list ktor-client-core at compile scope"
 
-  # LocalImageHttpClient (@AnysduiInternalApi) names HttpClient: C7's api rule for anysdui-compose-basic (#1642).
-  check_dependency_scope "$repo/dev/fediim/anysdui-compose-basic-jvm/$version/anysdui-compose-basic-jvm-$version.pom" ktor-client-core compile || exit 1
-  echo "OK: anysdui-compose-basic lists ktor-client-core at compile scope"
+  # LocalImageHttpClient (@AnysduiInternalApi) names HttpClient: C7's api rule for anysdui-compose-foundation (#1642).
+  check_dependency_scope "$repo/dev/fediim/anysdui-compose-foundation-jvm/$version/anysdui-compose-foundation-jvm-$version.pom" ktor-client-core compile || exit 1
+  echo "OK: anysdui-compose-foundation lists ktor-client-core at compile scope"
 
   # androidx.media3 is confined to anysdui-compose-media on Android (C7, #1446): the basic catalog and every
   # non-Android publication of the media module carry none, and the Android POM lists it at runtime scope.
-  for publication in anysdui-compose-basic "${KMP_SUFFIXES[@]/#/anysdui-compose-basic-}" \
+  for publication in anysdui-compose-foundation "${KMP_SUFFIXES[@]/#/anysdui-compose-foundation-}" \
     anysdui-compose-media "${KMP_SUFFIXES[@]/#/anysdui-compose-media-}"; do
     [[ "$publication" == anysdui-compose-media-android ]] && continue
     check_no_dependency_group "$repo/dev/fediim/$publication/$version/$publication-$version.pom" 'androidx[.]media3' || exit 1
@@ -1167,8 +1165,8 @@ check_publications() {
   echo "OK: only anysdui-compose-markdown lists org.jetbrains:markdown, at runtime scope"
 
   # The shared image loader loads Markdown images (#1642, Human gate 2): markdown depends on basic at runtime scope.
-  check_dependency_scope "$repo/dev/fediim/anysdui-compose-markdown-jvm/$version/anysdui-compose-markdown-jvm-$version.pom" anysdui-compose-basic runtime || exit 1
-  echo "OK: anysdui-compose-markdown lists anysdui-compose-basic at runtime scope"
+  check_dependency_scope "$repo/dev/fediim/anysdui-compose-markdown-jvm/$version/anysdui-compose-markdown-jvm-$version.pom" anysdui-compose-foundation runtime || exit 1
+  echo "OK: anysdui-compose-markdown lists anysdui-compose-foundation at runtime scope"
 }
 
 # A consumer that has not opted in cannot call a declaration AnySDUI's modules share (RFC-0009 §6): the smoke

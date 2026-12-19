@@ -1,0 +1,85 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "extras",
+            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "extras",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "Column",
+                    "children": [
+                        "tags",
+                        "gap",
+                        "steps"
+                    ]
+                },
+                {
+                    "id": "tags",
+                    "component": "FlowRow",
+                    "justify": "start",
+                    "align": "center",
+                    "horizontalSpacing": 8,
+                    "verticalSpacing": 8,
+                    "children": [
+                        "tag_a",
+                        "tag_b",
+                        "tag_c"
+                    ]
+                },
+                {
+                    "id": "tag_a",
+                    "component": "Text",
+                    "text": "Kotlin"
+                },
+                {
+                    "id": "tag_b",
+                    "component": "Text",
+                    "text": "Compose"
+                },
+                {
+                    "id": "tag_c",
+                    "component": "Text",
+                    "text": "A2UI"
+                },
+                {
+                    "id": "gap",
+                    "component": "Spacer",
+                    "height": 16
+                },
+                {
+                    "id": "steps",
+                    "component": "FlowColumn",
+                    "verticalSpacing": 4,
+                    "maxItemsInEachColumn": 2,
+                    "children": [
+                        "step_a",
+                        "step_b",
+                        "step_c"
+                    ]
+                },
+                {
+                    "id": "step_a",
+                    "component": "Text",
+                    "text": "Step one"
+                },
+                {
+                    "id": "step_b",
+                    "component": "Text",
+                    "text": "Step two"
+                },
+                {
+                    "id": "step_c",
+                    "component": "Text",
+                    "text": "Step three"
+                }
+            ]
+        }
+    }
+]

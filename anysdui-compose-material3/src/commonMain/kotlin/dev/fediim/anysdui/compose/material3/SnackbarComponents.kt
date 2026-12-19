@@ -20,7 +20,9 @@ import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
 import dev.fediim.anysdui.annotations.SduiRes
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import dev.fediim.anysdui.runtime.LocalRenderScope
 import dev.fediim.anysdui.runtime.TwoWayCodec
@@ -71,6 +73,7 @@ private fun M3SnackbarDuration.toCompose(): SnackbarDuration =
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.FEEDBACK)
 @Composable
 fun M3Snackbar(
     message: String,
@@ -137,6 +140,7 @@ fun M3Snackbar(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.FEEDBACK)
 @Composable
 fun M3SnackbarHost(
     @SduiSchema(

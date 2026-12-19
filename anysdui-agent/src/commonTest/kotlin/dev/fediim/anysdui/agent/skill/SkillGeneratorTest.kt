@@ -6,6 +6,7 @@ import dev.fediim.anysdui.agent.format.directjson.entry
 import dev.fediim.anysdui.agent.format.directjson.occurrences
 import dev.fediim.anysdui.agent.format.directjson.promptCatalog
 import dev.fediim.anysdui.agent.format.directjson.refTo
+import dev.fediim.anysdui.agent.format.tsx.TsxFormatFactory
 import dev.fediim.anysdui.agent.validation.A2uiValidationException
 import dev.fediim.anysdui.agent.validation.BASIC
 import dev.fediim.anysdui.agent.validation.CUSTOM
@@ -230,5 +231,40 @@ class SkillGeneratorTest {
         val skill = SkillGenerator(listOf(basicCatalog)).generate().getValue("a2ui-basic/SKILL.md")
         assertFalse("DynamicString (external type)" in skill)
         assertTrue("- \"DynamicString\": " in skill)
+    }
+
+    @Test
+    fun tsxFormatSkillTeachesTsxCompileCliWhileDefaultDirectJsonStaysByteIdentical() {
+        val defaultSkills = SkillGenerator(two).generate()
+        val repeatDefaultSkills = SkillGenerator(two).generate()
+        assertEquals(defaultSkills, repeatDefaultSkills)
+        val defaultCore = defaultSkills.getValue(CORE_KEY)
+        assertTrue(LINT_CHECKLIST in defaultCore)
+        assertFalse("--format=tsx" in defaultCore)
+
+        val tsxSkills =
+            SkillGenerator(
+                    catalogs = two,
+                    inferenceFormatFactory = TsxFormatFactory(),
+                )
+                .generate()
+        assertEquals(defaultSkills.keys, tsxSkills.keys)
+
+        val tsxCore = tsxSkills.getValue(CORE_KEY)
+        assertTrue("<a2ui-tsx>" in tsxCore, tsxCore)
+        assertTrue("--format=tsx" in tsxCore, tsxCore)
+        assertTrue("\$bind" in tsxCore, tsxCore)
+        assertTrue("\$event" in tsxCore, tsxCore)
+
+        val tsxMonolithic =
+            SkillGenerator(
+                    catalogs = two,
+                    monolithic = true,
+                    inferenceFormatFactory = TsxFormatFactory(),
+                )
+                .generate()
+                .getValue("a2ui/SKILL.md")
+        assertTrue("<a2ui-tsx>" in tsxMonolithic, tsxMonolithic)
+        assertTrue("--format=tsx" in tsxMonolithic, tsxMonolithic)
     }
 }

@@ -6,16 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.Snapshot
 import dev.fediim.anysdui.protocol.FunctionInvocation
 import dev.fediim.anysdui.protocol.FunctionResult
-import dev.fediim.anysdui.validation.CallableFrom
-import dev.fediim.anysdui.validation.CatalogResolution
-import dev.fediim.anysdui.validation.CatalogValidator
-import dev.fediim.anysdui.validation.ChecksEvaluator
-import dev.fediim.anysdui.validation.CompositeCatalogValidator
-import dev.fediim.anysdui.validation.ExpressionFunctions
-import dev.fediim.anysdui.validation.SduiDiagnostics
-import dev.fediim.anysdui.validation.SduiValidator
-import dev.fediim.anysdui.validation.echoedId
-import dev.fediim.anysdui.validation.resolveCatalog
+import dev.fediim.anysdui.validation.*
 import dev.fediim.anysdui.validation.validation.FunctionDefinition
 import kotlin.concurrent.atomics.AtomicInt
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
@@ -323,6 +314,7 @@ internal fun SurfaceHost.catalogFailure(surface: SurfaceState, callCatalogId: St
  * Whether this host holds function metadata for any catalog; nothing an agent sends changes the
  * result.
  */
+@OptIn(AnysduiInternalApi::class)
 internal fun SurfaceHost.holdsFunctionMetadata(): Boolean {
     fun any(validator: SduiValidator?): Boolean =
         when (validator) {

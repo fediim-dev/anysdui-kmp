@@ -124,10 +124,10 @@ internal fun probe(id: String, extra: String = ""): JsonObject =
     obj("""{"id":"$id","component":"Probe","@catalogId":"$PROBE_CATALOG"$extra}""")
 
 internal fun column(id: String, vararg children: String): JsonObject =
-    obj("""{"id":"$id","component":"Column","content":[${children.joinToString { "\"$it\"" }}]}""")
+    obj("""{"id":"$id","component":"Column","children":[${children.joinToString { "\"$it\"" }}]}""")
 
 internal fun themeScope(id: String, theme: String, child: String): JsonObject =
-    obj("""{"id":"$id","component":"ThemeScope","theme":$theme,"child":"$child"}""")
+    obj("""{"id":"$id","component":"ThemeScope","theme":$theme,"children":["$child"]}""")
 
 /** A theme whose `Probe` default text is [text]. */
 internal fun textTheme(text: String, extra: String = ""): String =
@@ -324,7 +324,8 @@ class ThemeScopeComponentTest {
                 column("root", "out", "ts"),
                 probe("out"),
                 JsonObject(
-                    obj("""{"id":"ts","component":"ThemeScope","child":"in"}""") + ("theme" to deep)
+                    obj("""{"id":"ts","component":"ThemeScope","children":["in"]}""") +
+                        ("theme" to deep)
                 ),
                 probe("in"),
             )
@@ -466,15 +467,15 @@ class ThemeScopeComponentTest {
     }
 
     private fun themeWithDecoyChild(extra: String = "") =
-        """{"components":{"ThemeScope":{"defaults":{"properties":{"child":"decoy"}}}}$extra}"""
+        """{"components":{"ThemeScope":{"defaults":{"properties":{"children":["decoy"]}}}}$extra}"""
 
     @Test
     fun aThemeScopesOwnThemeNeverReplacesItsChild() = runComposeUiTest {
         val nodes =
             listOf(
                 themeScope("root", themeWithDecoyChild(), "kid"),
-                obj("""{"id":"kid","component":"BasicText","text":"kid"}"""),
-                obj("""{"id":"decoy","component":"BasicText","text":"decoy"}"""),
+                obj("""{"id":"kid","component":"Text","text":"kid"}"""),
+                obj("""{"id":"decoy","component":"Text","text":"decoy"}"""),
             )
         val fx = ScopeFixture(nodes)
         show(fx)
@@ -487,13 +488,13 @@ class ThemeScopeComponentTest {
         val nodes =
             listOf(
                 obj("""{"id":"root","component":"ThemeScope","theme":${themeWithDecoyChild()}}"""),
-                obj("""{"id":"kid","component":"BasicText","text":"kid"}"""),
-                obj("""{"id":"decoy","component":"BasicText","text":"decoy"}"""),
+                obj("""{"id":"kid","component":"Text","text":"kid"}"""),
+                obj("""{"id":"decoy","component":"Text","text":"decoy"}"""),
             )
         val fx =
             ScopeFixture(
                 nodes,
-                """{"components":{"ThemeScope":{"defaults":{"properties":{"child":"kid"}}}}}""",
+                """{"components":{"ThemeScope":{"defaults":{"properties":{"children":["kid"]}}}}}""",
             )
         show(fx)
         onNodeWithText("kid").assertExists()
@@ -531,14 +532,14 @@ class ThemeScopeComponentTest {
     fun strictIngressRefusesASchemaInvalidTheme() = runComposeUiTest {
         val fx =
             ScopeFixture(
-                listOf(obj("""{"id":"root","component":"BasicText","text":"hello"}""")),
+                listOf(obj("""{"id":"root","component":"Text","text":"hello"}""")),
                 useHost = true,
                 validator = strictFoundationValidator(),
             )
         fx.update(
-            obj("""{"id":"root","component":"Column","content":["ts"]}"""),
+            obj("""{"id":"root","component":"Column","children":["ts"]}"""),
             themeScope("ts", """{"mode":"purple"}""", "root_text"),
-            obj("""{"id":"root_text","component":"BasicText","text":"kid"}"""),
+            obj("""{"id":"root_text","component":"Text","text":"kid"}"""),
         )
         val errors = fx.host!!.emittedErrors.filterIsInstance<A2uiError.Validation>()
         assertTrue(
@@ -578,7 +579,7 @@ class ThemeScopeComponentTest {
         val nodes =
             listOf(
                 themeScope("root", """{"colors":{"tone":"not-a-colour"}}""", "kid"),
-                obj("""{"id":"kid","component":"BasicText","text":"kid"}"""),
+                obj("""{"id":"kid","component":"Text","text":"kid"}"""),
             )
         val fx =
             ScopeFixture(
@@ -597,7 +598,7 @@ class ThemeScopeComponentTest {
         ScopeFixture(
             listOf(
                 obj(
-                    """{"id":"root","component":"Column","content":{"componentId":"ts","path":"/items"}}"""
+                    """{"id":"root","component":"Column","children":{"componentId":"ts","path":"/items"}}"""
                 ),
                 themeScope("ts", theme, "p"),
                 probe("p"),

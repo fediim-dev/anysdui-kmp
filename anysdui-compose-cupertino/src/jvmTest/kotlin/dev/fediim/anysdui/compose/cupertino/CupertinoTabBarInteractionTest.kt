@@ -42,8 +42,15 @@ import androidx.compose.ui.unit.dp
 import dev.fediim.anysdui.compose.cupertino.anysdui.generated.ComposeCupertinoRenderer
 import dev.fediim.anysdui.compose.testing.SduiTestController
 import dev.fediim.anysdui.compose.testing.SduiTestSurface
+import dev.fediim.anysdui.protocol.A2uiError
+import dev.fediim.anysdui.protocol.CreateSurface
+import dev.fediim.anysdui.runtime.SduiSurface
+import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.validation.CatalogRegistration
 import dev.fediim.anysdui.validation.CatalogValidator
+import dev.fediim.anysdui.validation.SduiValidator
+import dev.fediim.anysdui.validation.ValidationMode
+import dev.fediim.anysdui.validation.ValidationResult
 import java.io.File
 import kotlin.math.abs
 import kotlin.test.Test
@@ -51,6 +58,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
+import kotlinx.coroutines.cancel
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -241,21 +249,67 @@ class CupertinoTabBarInteractionTest {
         }
     }
 
+    private fun unvalidatingValidator(): SduiValidator =
+        object : SduiValidator {
+            override val supportedCatalogIds: List<String> =
+                listOf(ComposeCupertinoRenderer.catalogId)
+
+            override fun validateComponent(
+                componentJson: JsonObject,
+                surfaceId: String,
+                componentIndex: Int?,
+                defaultCatalogId: String?,
+            ): List<A2uiError.Validation> = emptyList()
+
+            override fun validateTree(
+                components: List<JsonObject>,
+                surfaceId: String,
+                mode: ValidationMode,
+                defaultCatalogId: String?,
+            ): ValidationResult =
+                ValidationResult(isValid = true, validComponents = components, errors = emptyList())
+        }
+
     @Test
     fun anItemOutsideATabBarShowsAnErrorBoxNamingTheBar() = runComposeUiTest {
-        val controller = controller()
+        val components = listOf(json(tab("root", "k", "L")))
+        val validator = CatalogValidator.fromJsonString(catalogText())
+        val strict = validator.validateTree(components, "test", ValidationMode.STRICT)
+        assertFalse(strict.isValid)
+        assertEquals(emptyList(), strict.validComponents)
+        val parentError = strict.errors.single()
+        assertEquals(A2uiError.UNALLOWED_PARENT, parentError.code)
+        assertEquals("/components/0", parentError.path)
+
+        val host =
+            SurfaceHost(
+                validator = unvalidatingValidator(),
+                validationMode = ValidationMode.LENIENT,
+            )
         val renderErrors = mutableListOf<String>()
-        controller.createSurface(listOf(json(tab("root", "k", "L"))), json(NAV_HOME))
+        host.apply(
+            CreateSurface(
+                "test",
+                ComposeCupertinoRenderer.catalogId,
+                components = components,
+                dataModel = json(NAV_HOME),
+            )
+        )
         setContent {
-            SduiTestSurface(controller) { _, error -> renderErrors += error.message.orEmpty() }
+            SduiSurface(
+                host = host,
+                surfaceId = "test",
+                renderer = ComposeCupertinoRenderer,
+                errorComponent = { _, error -> renderErrors += error.message.orEmpty() },
+            )
         }
         waitForIdle()
         assertEquals(
             listOf("CupertinoTabBarItem must be a child of a CupertinoTabBar"),
             renderErrors,
         )
-        assertEquals(emptyList(), controller.errors)
-        controller.close()
+        assertEquals(emptyList(), host.emittedErrors.toList())
+        host.coroutineScope.cancel()
     }
 
     // --- T6: semantics ---------------------------------------------------------------------------
@@ -662,22 +716,55 @@ class CupertinoTabBarInteractionTest {
 
     @Test
     fun aNonItemChildGetsItsOwnCell() = runComposeUiTest {
-        val controller = controller()
-        show(
-            controller,
+        val components =
             listOf(
-                tabs("""["t1","btn","t2"]"""),
-                tab("t1", "k1", "T1"),
-                tab("t2", "k2", "T2"),
-                """{"id":"btn","component":"CupertinoButton","label":"Btn","onClick":{"event":{"name":"b"}}}""",
-            ),
+                    tabs("""["t1","btn","t2"]"""),
+                    tab("t1", "k1", "T1"),
+                    tab("t2", "k2", "T2"),
+                    """{"id":"btn","component":"CupertinoButton","label":"Btn","onClick":{"event":{"name":"b"}}}""",
+                )
+                .map(::json)
+        val validator = CatalogValidator.fromJsonString(catalogText())
+        val strict = validator.validateTree(components, "test", ValidationMode.STRICT)
+        assertFalse(strict.isValid)
+        assertEquals(emptyList(), strict.validComponents)
+        val childError = strict.errors.single()
+        assertEquals(A2uiError.UNALLOWED_CHILD, childError.code)
+        assertEquals("/components/0/content/1", childError.path)
+
+        val host =
+            SurfaceHost(
+                validator = unvalidatingValidator(),
+                validationMode = ValidationMode.LENIENT,
+            )
+        val renderErrors = mutableListOf<String>()
+        host.apply(
+            CreateSurface(
+                "test",
+                ComposeCupertinoRenderer.catalogId,
+                components = components,
+                dataModel = json(NAV_HOME),
+            )
         )
+        setContent {
+            Box(Modifier.size(400.dp, 700.dp)) {
+                SduiSurface(
+                    host = host,
+                    surfaceId = "test",
+                    renderer = ComposeCupertinoRenderer,
+                    errorComponent = { _, error -> renderErrors += error.message.orEmpty() },
+                )
+            }
+        }
+        waitForIdle()
+        assertEquals(emptyList(), host.emittedErrors.toList())
+        assertEquals(emptyList(), renderErrors)
         val first = rect(onNodeWithText("T1"))
         val button = rect(onNodeWithText("Btn"))
         val last = rect(onNodeWithText("T2"))
         same(first.right, button.left, "button cell starts where the first ends")
         same(last.left, button.right, "button cell ends where the last starts")
-        controller.close()
+        host.coroutineScope.cancel()
     }
 
     @Test

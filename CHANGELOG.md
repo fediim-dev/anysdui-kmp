@@ -4,6 +4,60 @@ All notable changes to the published `dev.fediim` artifacts are listed here, new
 
 ## [Unreleased]
 
+## [1.0.0-alpha06] - 2026-12-17
+
+### Breaking
+- `anysdui-compose-material3` includes the A2UI basic catalog from `anysdui-compose-foundation` (all 18 components plus `Box`, `Spacer`, `FlowRow`, `FlowColumn`, `ThemeScope`, under their A2UI names) and drops its 12 duplicates (#2015). Migration, by component: `M3Column`/`M3Row` → `Column`/`Row` (`content` → `children`, arrangement → `justify`, alignment → `align`; `spacing` is gone and the default `align` is now stretch); `M3Box` → `Box` (`contentAlignment` → `align`, `content` → `children`; `propagateMinConstraints` is gone); `M3Text` → `Text` (`style` → `variant` `body` or `caption`; `color`, `textAlign`, `overflow`, `softWrap`, `maxLines`, `minLines` and heading sizes are gone); `M3Button` → `Button` (`content` → one `child`, `onClick` → `action`, `variant: "primary"`; `enabled`, `loading` and colours are gone: use `M3FilledTonalButton` or `M3ElevatedButton` where they matter); `M3Card` → `Card` (`content` → one `child`; use `M3ElevatedCard` for colours); `M3Divider` → `Divider`, `M3VerticalDivider` → `Divider` with `axis: "vertical"` (`color`, `thickness` gone); `M3Icon` → `Icon` (`image` → `name`; `tint` gone); `M3TextField` → `TextField` (`label` required; `enabled`, `readOnly` and colours gone: use `M3OutlinedTextField` where they matter); `M3Checkbox` → `CheckBox` (`label` required; `enabled` gone); `M3Slider` → `Slider` (`max` is now explicit, the old range was 0..1; `enabled` gone). `anysdui.animatesInternally` for the catalog drops `M3Checkbox` and `M3TextField`. ABI: the 12 public composables leave the dumps, a source and binary break of `1.0.0-alpha05`. A client that registers only `ComposeMaterial3Renderer` renders A2UI basic documents whose surface `catalogId` is the Material 3 id; a document on the basic catalog's own URL still needs `ComposeFoundationRenderer`.
+- `anysdui-compose-basic` is merged into `anysdui-compose-foundation` and deleted (#2014); `anysdui-compose-foundation` is now the A2UI v1.0 basic catalog and adds Ktor (`ktor-client-core`, `api`, and one engine per platform) to its POM, and so to `anysdui-compose-material3`'s. Migration: depend on `dev.fediim:anysdui-compose-foundation` instead of `dev.fediim:anysdui-compose-basic`, import `dev.fediim.anysdui.compose.foundation` instead of `dev.fediim.anysdui.compose.basic`, and register `ComposeFoundationRenderer` instead of `ComposeBasicRenderer`; the catalog files are `compose-foundation-catalog.json` and `anysdui_types.compose-foundation.json`.
+- Foundation's `BasicText`, `BasicTextField`, Compose-style `Row`, `Column` and `Image`, and its catalog id `urn:anysdui:compose-foundation` are removed (#2014); the catalog id is now `https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json`. Migration: send A2UI `Text`, `TextField`, `Row` and `Column` with `justify` and `align`, and `Image` with `url`, on that catalog id. `Box`, `Spacer`, `FlowRow`, `FlowColumn` and `ThemeScope` stay, and now take their children as `children` (`ThemeScope`: `children` instead of `child`), with `justify` and `align` in place of the arrangement and alignment properties, and `Box`'s `align` in place of `contentAlignment`; `Box`'s `propagateMinConstraints` is removed.
+- `dev.fediim:anysdui-compose-material` (the Material 2 catalog, `M2*` components) is removed (#2016); `v1.0.0-alpha05` is its last release. Migration: use `anysdui-compose-material3` (`M3*` components).
+- `FoundationColors`, `FoundationTypography` and `FoundationIcons` are removed from `anysdui-compose-foundation`, with their tokens (`black`, `white`, `red`, `green`, `blue`, `gray`, `lightGray`, `darkGray`, `transparent`, `unspecified`, `default`, `dummy`) (#2013). The `compose-foundation` catalog and the built-in token sets of `anysdui-validation` now use the Material 3 colour, typography and icon tokens. Migration: use a Material 3 role token (`primary`, `onSurface`, `surfaceVariant`, `titleMedium`, `star`) or a hex colour.
+- `Material3Colors`, `Material3Shapes`, `Material3Typography` and `Material3Icons` move from `dev.fediim.anysdui.compose.material3` to `dev.fediim.anysdui.compose.foundation` (#2013); `anysdui-compose-foundation` now exposes `compose.material3` as `api` and `anysdui-compose-material3` has `api(project(":anysdui-compose-foundation"))`. Migration: change the import; the token names are unchanged.
+
+#### Component Changes (`1.0.0-alpha05` → `1.0.0-alpha06`)
+
+> **Migration skill for coding agents:** Copy [`skills/migrating-anysdui-alpha05-to-alpha06/SKILL.md`](skills/migrating-anysdui-alpha05-to-alpha06/SKILL.md) into your consumer project's skills directory to automate upgrading dependencies, catalog IDs, component names, and theme token imports from `1.0.0-alpha05` to `1.0.0-alpha06`.
+
+| Old (`1.0.0-alpha05`) | New (`1.0.0-alpha06`) | Notes |
+|---|---|---|
+| `M3Column` | `Column` | `content` → `children`, arrangement → `justify`, alignment → `align`; `spacing` removed; default `align` is stretch |
+| `M3Row` | `Row` | Same as `Column` |
+| `M3Box` | `Box` | `content` → `children`, `contentAlignment` → `align`; `propagateMinConstraints` removed |
+| `M3Text` | `Text` | `style` → `variant` (`"body"` / `"caption"`); `color`, `textAlign`, `overflow`, `softWrap`, `maxLines`, `minLines`, heading sizes removed |
+| `M3Button` | `Button` | `content` → single `child`, `onClick` → `action`, `variant: "primary"` (use `M3FilledTonalButton` / `M3ElevatedButton` for `enabled`, `loading`, colors) |
+| `M3Card` | `Card` | `content` → single `child` (use `M3ElevatedCard` for custom colors) |
+| `M3Divider` | `Divider` | `color`, `thickness` removed |
+| `M3VerticalDivider` | `Divider` | Set `axis: "vertical"`; `color`, `thickness` removed |
+| `M3Icon` | `Icon` | `image` → `name`; `tint` removed |
+| `M3TextField` | `TextField` | `label` required (use `M3OutlinedTextField` for `enabled`, `readOnly`, colors) |
+| `M3Checkbox` | `CheckBox` | Capital `B`; `label` required; `enabled` removed |
+| `M3Slider` | `Slider` | `max` explicit (old range `0..1`); `enabled` removed |
+| `BasicText` | `Text` | Removed from `compose-foundation` |
+| `BasicTextField` | `TextField` | Removed from `compose-foundation`; `label` required |
+| `anysdui-compose-basic` (18 components) | `anysdui-compose-foundation` (same 18 names) | Catalog ID is `https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json`; also included in `compose-material3` |
+| `Box`, `FlowRow`, `FlowColumn`, `ThemeScope` | Same names (A2UI props) | `children` (incl. `ThemeScope`), `justify`, `align`; `Box.propagateMinConstraints` removed |
+| `M2Box` / `M2Column` / `M2Row` / `M2Text` | `Box` / `Column` / `Row` / `Text` | `anysdui-compose-material` removed |
+| `M2Button` / `M2OutlinedButton` / `M2TextButton` / `M2IconButton` / `M2FAB` | `Button` / `M3OutlinedButton` / `M3TextButton` / `M3IconButton` / `M3FloatingActionButton` | `anysdui-compose-material` removed |
+| `M2Card` / `M2Divider` / `M2Icon` / `M2Slider` | `Card` / `Divider` / `Icon` / `Slider` | `anysdui-compose-material` removed |
+| `M2TextField` / `M2OutlinedTextField` / `M2Checkbox` | `TextField` / `M3OutlinedTextField` / `CheckBox` | `anysdui-compose-material` removed |
+| `M2RadioButton` / `M2Switch` / `M2CircularProgressIndicator` / `M2LinearProgressIndicator` | `M3RadioButton` / `M3Switch` / `M3CircularProgressIndicator` / `M3LinearProgressIndicator` | `anysdui-compose-material` removed |
+
+### Added
+- **On-device model generation (`dev.fediim.anysdui.agent.edge`):** `OnDevicePromptBuilder`, `OnDeviceConstrainedSchema`, `OnDeviceFormat` (`SEMANTIC`, `CALL_SYNTAX`, `EXPRESS`, `DIRECT_JSON`), `OnDevicePromptBudget`, `OnDevicePromptBundle`, and `OnDeviceFlatPayloadAdapter` in `anysdui-agent` for running compact, constrained A2UI layout generation on small local models (such as Gemma 4 on LiteRT-LM / Tensor NPU) without bundling model weights or runtime dependencies (#2175).
+- **Multi-format Agent SDK (`anysdui-agent`):**
+  - Semantic Screen Ontology format & static layout synthesizer (`SemanticSpecFormatFactory`, `SemanticSpecFormat`, `SemanticSpecOptions`, `SemanticSpecSchema`, `SemanticSpecPromptGenerator`, `SemanticSpecParser`) (#2136).
+  - KSP-driven Compose-style call syntax format (`CallSyntaxFormatFactory`, `CallSyntaxPromptGenerator`, `CallSyntaxParser`) backed by KSP `paramOrder`, semantic traits, `OntologyOverlay`, and `Row` weight (#2132, #2134).
+  - KMP-pure A2UI `ExpressFormat`, `StructureIrFormat` / `StructureCompiler` / `compileA2ui` CLI, and KSP `.d.ts` emission with TSX format & compiler (`TsxFormatFactory`, `TsxToIrCompiler`) (#2065, #2067, #2107).
+  - Streaming partials & deterministic recovery: `PartialJsonSnapshot`, raw-text streaming, `FormatBridge`, ontology-driven `SurfaceNormalizer`, `OntologyReasoner`, `CompositeRegistry`, `SduiTreeBuilder`, `DecisionCatalogHelper`, and `StrictSchemaBuilder` (#2035, #2036, #2038, #2063, #2102, #2106, #2133).
+- `anysdui-transport-ktor` gains `pinnedHttpEngine(pin)` and `WebSocketTransport.pinned(…)` for connecting to a LAN server with a self-signed certificate, trusting only the P-256 key whose RFC 7638 thumbprint is the pin (#2019). iOS throws "pinned mode is not verified on this platform" until its tests have run on a macOS host, and JS and Wasm throw because a browser cannot pin.
+- KSP options `anysdui.componentModifier` (declares optional `modifier: ModifierOps` on every component under `a2ui-basic` schema style; enabled by `anysdui-compose-foundation`) and `anysdui.themeObjects` (names `@SduiTheme` objects from a classpath library) (#2013, #2014).
+
+### Fixed
+- `Avatar` and `Icon` images in `anysdui-compose-foundation` use a compact placeholder instead of expanding to full width (#2120).
+- `SurfaceNormalizer.normalizeIr` preserves IR `ChildList` templates intact (#2117).
+- Generated `.d.ts` files emit accurate `ModifierOps` and schema types (#2078).
+- `Slider` overhang and 3D geometry bounds handling in layout verification (#2100).
+
 ## [1.0.0-alpha05] - 2026-12-09
 
 ### Breaking

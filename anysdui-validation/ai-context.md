@@ -13,8 +13,8 @@ enum dev.fediim.anysdui.validation.CallableFrom — Execution origin permissions
 interface dev.fediim.anysdui.validation.CanonicalEnvelope — The result of [canonicalComponentEnvelope]. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ComponentEnvelope.kt:10-17)
 interface dev.fediim.anysdui.validation.CatalogIdentity — What a [CatalogRegistration] reads of a renderer: which catalogs it serves. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogRegistration.kt:7-17)
 class dev.fediim.anysdui.validation.CatalogRegistration — Binds a renderer [R] and a [CatalogValidator] for a single catalog so both sides hold the same catalogs. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogRegistration.kt:41-92)
-interface dev.fediim.anysdui.validation.CatalogResolution — Outcome of [resolveCatalog]: the catalog an item resolves to, or why it resolves to none. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CompositeCatalogValidator.kt:366-376)
-class dev.fediim.anysdui.validation.CatalogValidator — Validates component nodes and trees against a design system catalog schema. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogValidator.kt:66-772)
+interface dev.fediim.anysdui.validation.CatalogResolution — Outcome of [resolveCatalog]: the catalog an item resolves to, or why it resolves to none. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CompositeCatalogValidator.kt:372-382)
+class dev.fediim.anysdui.validation.CatalogValidator — Validates component nodes and trees against a design system catalog schema. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogValidator.kt:69-746)
 class dev.fediim.anysdui.validation.CheckResult — Result of one check rule: the Kotlin form of the A2UI v1.0 `ValidationResult`. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ChecksEvaluator.kt:21)
 interface dev.fediim.anysdui.validation.CheckScope — What [ChecksEvaluator] asks of the place a check is evaluated in: values, agent answers and the text bound. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CheckScope.kt:15-51)
 enum dev.fediim.anysdui.validation.CheckSeverity — Severity of a failing [CheckResult]; the wire value is the lower-case name. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ChecksEvaluator.kt:43-47)
@@ -25,7 +25,8 @@ object dev.fediim.anysdui.validation.ComponentIntegrity — Ingress integrity ru
 class dev.fediim.anysdui.validation.ComponentNode — Represents an SDUI component node within the UI tree. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ComponentNode.kt:13-20)
 class dev.fediim.anysdui.validation.ComponentOverrideSpec — Component-level styling overrides declared in a [ThemeSpec]. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ThemeSpec.kt:154)
 class dev.fediim.anysdui.validation.ComponentStyleSpec — Styling specification for a component, defining modifier operations and property overrides. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ThemeSpec.kt:141)
-class dev.fediim.anysdui.validation.CompositeCatalogValidator — Aggregates multiple [CatalogValidator] instances to validate mixed-catalog component trees at ingress. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CompositeCatalogValidator.kt:39-362)
+class dev.fediim.anysdui.validation.CompositeCatalogValidator — Aggregates multiple [CatalogValidator] instances to validate mixed-catalog component trees at ingress. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CompositeCatalogValidator.kt:39-368)
+interface dev.fediim.anysdui.validation.DelegatingValidator — [SduiValidator] wrapping a live [current] delegate so outer wrappers such as [ModelSourceGuard] unwrap to the latest inner validator when validating trees. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/SduiValidator.kt:177-180)
 interface dev.fediim.anysdui.validation.DimenSpec — Dimension specification in dp literal or design token string. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ModifierOps.kt:196-202)
 class dev.fediim.anysdui.validation.DimenToken — Design token representing a dimension or spacing distance in dp. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ThemeSpec.kt:98)
 class dev.fediim.anysdui.validation.EffectiveComponentNode — Resolved [ComponentNode] containing merged component defaults, variant styling, state layers, and node overrides. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ComponentNode.kt:29)
@@ -51,6 +52,9 @@ const dev.fediim.anysdui.validation.MAX_MESH_PATCHES — The most patches a `mes
 const dev.fediim.anysdui.validation.MAX_SHADER_SOURCE_LENGTH — Most UTF-16 characters of custom shader source a `shader` brush may carry. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ValidationLimits.kt:22)
 const dev.fediim.anysdui.validation.MAX_SHADER_UNIFORMS — Most uniforms (floats and colours together) a custom shader brush may carry. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ValidationLimits.kt:25)
 interface dev.fediim.anysdui.validation.Model3dCameraController — Imperative camera controller for a mounted 3D model viewport. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/Model3dCameraController.kt:12-30)
+class dev.fediim.anysdui.validation.ModelSourceGuard — Ingress guard applying a [ModelSourcePolicy] to model nodes, over any other validation. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ModelSourceGuard.kt:39-237)
+class dev.fediim.anysdui.validation.ModelSourcePolicy — Origin, size and concurrency controls for agent-supplied 3D model sources. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ModelSourcePolicy.kt:36)
+interface dev.fediim.anysdui.validation.ModelSourceVerdict — Outcome of checking one agent-supplied model URL against a [ModelSourcePolicy]. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ModelSourcePolicy.kt:7-17)
 interface dev.fediim.anysdui.validation.ModifierOp — One decoded entry of a `ModifierOps` array, mirroring the ops the renderer applies. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ModifierOps.kt:236-473)
 enum dev.fediim.anysdui.validation.ModifierOrder — How a theme orders the modifier layers of one component when it resolves a node's chain (RFC-0002 section 5.3): the theme's defaults, the active variant, the active states and the node's own ops. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ModifierOrder.kt:9-31)
 class dev.fediim.anysdui.validation.MotionComponentSpec — The motion of one component type: [transition] for a state change, [states] per state that overrides it, and [enter] and [exit] for children. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ThemeMotion.kt:145)
@@ -77,7 +81,7 @@ enum dev.fediim.anysdui.validation.SlideDirection — Where a `slide` preset mov
 class dev.fediim.anysdui.validation.StateLayers — Opacity multipliers for interactive state layers conforming to Material 3 baseline tokens. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ThemeSpec.kt:110)
 class dev.fediim.anysdui.validation.TemplatedExpression — Marks [function] as taking [templateArgs]: arguments whose sent value is a string literal are interpolated by [ExpressionEvaluator] at the raw call site before [function] runs. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ExpressionFunctions.kt:23-27)
 class dev.fediim.anysdui.validation.TextStyleSpec — Text style specification carrying an optional base typography token and font/styling overrides. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ModifierOps.kt:209)
-class dev.fediim.anysdui.validation.ThemeCheck — The verdict of [checkThemeSpec]: all [errors], the [theme] that may apply, and whether only its `motion` was refused. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogValidator.kt:845)
+class dev.fediim.anysdui.validation.ThemeCheck — The verdict of [checkThemeSpec]: all [errors], the [theme] that may apply, and whether only its `motion` was refused. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogValidator.kt:819)
 enum dev.fediim.anysdui.validation.ThemeMode — Display mode for runtime theme token resolution. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ThemeSpec.kt:14-29)
 class dev.fediim.anysdui.validation.ThemeMotion — Motion tokens and per-component transitions of a theme; `ThemeSpec.motion` (RFC-0006 MD-1). (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ThemeMotion.kt:23)
 enum dev.fediim.anysdui.validation.ThemePolicy — Precedence policy governing how agent-supplied themes interact with the host theme: the `createSurface` theme and the agent-callable `setTheme` and `setThemeMode`. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ThemeSpec.kt:36-54)
@@ -90,7 +94,7 @@ class dev.fediim.anysdui.validation.ValidationResult — Result of validating a 
 class dev.fediim.anysdui.validation.XrOffsetDp — 3D spatial translation offset in density-independent pixels relative to the subspace origin (RFC-0013 §3). (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/XrPanelSpec.kt:46)
 class dev.fediim.anysdui.validation.XrPanelSpec — Initial spatial panel configuration for an XR surface carried in `createSurface.metadata.extensions.anysdui_xr_panel` (RFC-0013 §3). (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/XrPanelSpec.kt:59)
 enum dev.fediim.anysdui.validation.XrPassthroughPolicy — Passthrough display policy for spatial rendering in full space (RFC-0013 §3). (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/XrPanelSpec.kt:34-38)
-fun dev.fediim.anysdui.validation.appendTreeErrors — [listed] followed by [more], listing at most the validators' bound of 256 errors and ending in one error that counts everything not listed, including what [listed] had already counted (a last error a catalog validator wrote). (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/SduiValidator.kt:182-192)
+fun dev.fediim.anysdui.validation.appendTreeErrors — [listed] followed by [more], listing at most the validators' bound of 256 errors and ending in one error that counts everything not listed, including what [listed] had already counted (a last error a catalog validator wrote). (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/SduiValidator.kt:192-202)
 fun dev.fediim.anysdui.validation.canonicalComponentEnvelope — Moves the legacy bare envelope keys (`catalogId`, `metadata`, `accessibility`, `checks`) of [component] to their `@` keys, so every later reader sees only the `@` form. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ComponentEnvelope.kt:39-62)
 fun dev.fediim.anysdui.validation.captureFirstMatch — The capture groups of the first match of a pattern in [value], in the A2UI regex dialect. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/RegexCapture.kt:34-75)
 const dev.fediim.anysdui.validation.catalog.BASIC_CATALOG_ID (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/TypedBasicCatalog.kt:7)
@@ -99,6 +103,7 @@ object dev.fediim.anysdui.validation.catalog.BASIC_FUNCTIONS — The 14 function
 class dev.fediim.anysdui.validation.catalog.CatalogMeta — The parts of a catalog document that are not component or function shapes: the keys are component and function names. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/CatalogSchemaModel.kt:126)
 enum dev.fediim.anysdui.validation.catalog.Closure — What closes an object schema against keys it does not declare. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/CatalogSchemaModel.kt:11-18)
 class dev.fediim.anysdui.validation.catalog.ComponentDecl — A component's own properties; the serializer adds [COMPONENT_COMMON] and the `component` constant. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/CatalogSchemaModel.kt:107)
+class dev.fediim.anysdui.validation.catalog.ComponentOntology — Semantic ontology, containment bounds, and parameter scope metadata parsed from a component's schema. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/ComponentOntology.kt:21)
 class dev.fediim.anysdui.validation.catalog.FunctionDecl — A catalog function, declared by its flat arguments. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/CatalogSchemaModel.kt:110)
 class dev.fediim.anysdui.validation.catalog.FunctionInfo — What a function entry carries besides its arguments; [atLeastOneOf] names arguments. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/CatalogSchemaModel.kt:114)
 class dev.fediim.anysdui.validation.catalog.Property — One named property; [required] ones are listed in declaration order. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/CatalogSchemaModel.kt:83)
@@ -109,10 +114,11 @@ interface dev.fediim.anysdui.validation.catalog.SchemaType — The JSON Schema s
 class dev.fediim.anysdui.validation.catalog.TypeDef — A shared definition, emitted under `$defs` only when something reachable refers to it. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/CatalogSchemaModel.kt:97)
 object dev.fediim.anysdui.validation.catalog.TypedBasicCatalog — The A2UI v1.0 basic catalog as typed declarations ([BASIC_COMPONENTS], [BASIC_FUNCTIONS]). (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/TypedBasicCatalog.kt:19-23)
 fun dev.fediim.anysdui.validation.catalog.catalogSchema — Serializes typed declarations to a catalog validation schema in the form upstream's `Catalog.validation_schema` emits. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/CatalogSchemaModel.kt:144-313)
+fun dev.fediim.anysdui.validation.catalog.collectModifierRequiredScopes — Collects modifier-op name to required composition scope sets from `$defs`, external [extensionTypes], and component `$defs` `ModifierOps` schemas. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/ComponentOntology.kt:253-297)
 fun dev.fediim.anysdui.validation.catalog.isUax31Identifier — Whether [name] is a UAX #31 identifier (`_` or `XID_Start`, then `XID_Continue*`) after one leading `@` is dropped, judged by code point: a surrogate pair is one character. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/Uax31Identifier.kt:17-30)
 object dev.fediim.anysdui.validation.catalog.publishedCommonTypes — The v1.0 `common_types.json` at the pin, as a document: [publishedCommonDefs] under `$defs` and nothing else. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/catalog/CommonTypesDefs.kt:27-29)
 fun dev.fediim.anysdui.validation.checkBoundOrNull — The bound [primitive] holds for a `length` or `numeric` check, read by one grammar on every target: a JSON number, or text that is written as one (an optional minus, digits with no leading zero, an optional fraction, an optional exponent with an optional sign). (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ValidationLimits.kt:121-126)
-fun dev.fediim.anysdui.validation.checkThemeSpec — Validates a theme as [validateThemeSpec] does, but in two scopes (RFC-0006 MD-7): the theme without `motion`, and `motion` alone. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogValidator.kt:862-877)
+fun dev.fediim.anysdui.validation.checkThemeSpec — Validates a theme as [validateThemeSpec] does, but in two scopes (RFC-0006 MD-7): the theme without `motion`, and `motion` alone. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogValidator.kt:836-851)
 fun dev.fediim.anysdui.validation.componentCatalogId — The catalog id [this] component names: its string `@catalogId`, else its string bare `catalogId`, else null. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ComponentEnvelope.kt:69-70)
 fun dev.fediim.anysdui.validation.componentIdOf — The id the runtime stores [component] under: the content of its `id` entry when that is any JSON primitive. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ComponentId.kt:18)
 fun dev.fediim.anysdui.validation.decimalOrNull — The number this primitive holds, by [decimalOrNull] on its text, whether the payload quoted it or not: a JSON string is a number only when its text is written as one, and so is an unquoted token, which kotlinx-serialization keeps as a literal even when it is no JSON number (`+8`, `010`, `8f`). (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ValidationLimits.kt:103)
@@ -148,15 +154,15 @@ fun dev.fediim.anysdui.validation.isComponentIdentifier — True when [id] is a 
 fun dev.fediim.anysdui.validation.isUsableWeight — Whether the renderer applies [weight]: finite and above zero. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ValidationLimits.kt:39-42)
 fun dev.fediim.anysdui.validation.isZeroWeight — Whether [weight] is zero once judged as a 32-bit float, as [isUsableWeight] judges it: `0`, `-0` and any value that narrows to a zero float (`1e-50`, `-1e-50`). (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ValidationLimits.kt:49)
 fun dev.fediim.anysdui.validation.parseHexArgbOrNull — The ARGB value of a `#RRGGBB` or `#AARRGGBB` literal, or null for anything else; never throws. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/HexColor.kt:14-20)
-fun dev.fediim.anysdui.validation.resolveCatalog — Resolves an item's catalog per RFC-0004 A.4: [explicit] (the item's `catalogId`) wins, else [surfaceDefault]; only ids in [held] resolve, and there is no fallback. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CompositeCatalogValidator.kt:391)
+fun dev.fediim.anysdui.validation.resolveCatalog — Resolves an item's catalog per RFC-0004 A.4: [explicit] (the item's `catalogId`) wins, else [surfaceDefault]; only ids in [held] resolve, and there is no fallback. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CompositeCatalogValidator.kt:397)
 fun dev.fediim.anysdui.validation.resolveStateLayerBackgroundOp — Resolves a `stateLayer` sugar declaration in a state styling block to a synthetic `ModifierOp.Background` JSON payload. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ThemeSpec.kt:168-199)
 fun dev.fediim.anysdui.validation.scaledAlpha — [argb] with its alpha multiplied by [factor], red, green and blue kept. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ModifierOps.kt:702-705)
 fun dev.fediim.anysdui.validation.strictGraphErrors — The graph errors a STRICT [SurfaceHost] holding [validator] emits for [candidate], the surface's components overlaid with the message's: a reference chain past [MAX_COMPONENT_NESTING_DEPTH], a self-reference, a cycle, a dangling child, and each of [messageIds] not reachable from [rootId]. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ComponentIntegrity.kt:388)
 fun dev.fediim.anysdui.validation.strictMessageErrors — The errors a STRICT [SurfaceHost] emits from [components] alone, before it looks at the surface: JSON nested past [MAX_COMPONENT_NESTING_DEPTH] levels counted from the message, an id carried twice, an id that fails [isComponentIdentifier]. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/ComponentIntegrity.kt:370)
 fun dev.fediim.anysdui.validation.toValidator — Derives the effective [SduiValidator] from this ordered registration list. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogRegistration.kt:100)
 fun dev.fediim.anysdui.validation.urlHandOffHost — The lower-case `host` or `host:port` of a URL `openUrl` may hand off, or null for any other text. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/UrlHandOffHost.kt:20-60)
-fun dev.fediim.anysdui.validation.validateThemeSpec — Validates a ThemeSpec JSON object against RFC-0002 §5.2, §5.3, and §6 security invariants. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogValidator.kt:831)
-fun dev.fediim.anysdui.validation.validateTreeWithRegexBudget — Validates [components] as [SduiValidator.validateTree] does, with the leaf `pattern` work of the message also drawn from [regexBudget], a host's bucket. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogValidator.kt:783)
+fun dev.fediim.anysdui.validation.validateThemeSpec — Validates a ThemeSpec JSON object against RFC-0002 §5.2, §5.3, and §6 security invariants. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogValidator.kt:805)
+fun dev.fediim.anysdui.validation.validateTreeWithRegexBudget — Validates [components] as [SduiValidator.validateTree] does, with the leaf `pattern` work of the message also drawn from [regexBudget], a host's bucket. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/CatalogValidator.kt:757)
 fun dev.fediim.anysdui.validation.validateXrPanelSpec — Validates an `anysdui_xr_panel` object from `createSurface.metadata.extensions`. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/XrPanelSpec.kt:85-252)
 class dev.fediim.anysdui.validation.validation.FunctionDefinition — A catalog `functions` entry: its declared [returnType], the JSON Schema of its `args`, and who may call it. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/validation/FunctionCallValidation.kt:37)
 const dev.fediim.anysdui.validation.validation.MAX_ERROR_PATH_CHARS — Most characters of an error path kept before the cut: the classifier's walk bound. (anysdui-validation/src/commonMain/kotlin/dev/fediim/anysdui/validation/validation/ErrorPaths.kt:10)
@@ -281,15 +287,15 @@ sealed interface CatalogResolution {
  *  with a file that has no `ThemeSpec`, that check finds nothing. [Invariant] The token sets
  *  ([colorTokens], [typographyTokens], [iconTokens]) come from the first hit of: the catalog's own
  *  `$defs.<ColorRef|TypographyRef|IconRef>` enum; the built-in set, only for a `urn:anysdui:` id
- *  whose slug is exactly `compose-material3`, `compose-material` or `compose-foundation` (any other
- *  id, one containing `material` or `foundation` included, gets none); the same `$defs` enum of the
- *  extension file; else empty. An ill-shaped catalog `$defs.<Ref>`, or one whose enum has a
- *  non-string item, gives an empty set. [Invariant] A property value that reaches a leaf `$defs`
- *  definition is checked against it, within one allowance per validated message (a `validateTree`,
- *  or a lone `validateComponent`): 2^16 schema units plus 8 per JSON node and 1 per 64 characters of
- *  key of each such value, and 2^25 regex steps for `pattern`; number reads, name lookups and text
- *  compares are charged by length; a value whose charge does not fit fails closed with one
- *  `invalid_value` error. [Recipe] Parse validator from JSON string
+ *  whose slug is exactly `compose-material3` or `compose-foundation`, or the A2UI basic URL id
+ *  (foundation's sets; any other id, one with `material` or `foundation` in it included, gets none);
+ *  the same `$defs` enum of the extension file; else empty. An ill-shaped catalog `$defs.<Ref>`, or
+ *  one whose enum has a non-string item, gives an empty set. [Invariant] A property value that
+ *  reaches a leaf `$defs` definition is checked against it, within one allowance per validated
+ *  message (a `validateTree`, or a lone `validateComponent`): 2^16 schema units plus 8 per JSON node
+ *  and 1 per 64 characters of key of each such value, and 2^25 regex steps for `pattern`; number
+ *  reads, name lookups and text compares are charged by length; a value whose charge does not fit
+ *  fails closed with one `invalid_value` error. [Recipe] Parse validator from JSON string
  * 
  *  ```
  *  val validator = CatalogValidator.fromJsonString(catalogJson, extensionTypesJson)
@@ -307,7 +313,9 @@ class CatalogValidator : SduiValidator {
     // [Invariant] Assigned once inside [fromJsonObject], before the instance escapes, so the
     var functionDefinitions: Map<String, FunctionDefinition>
     var protocolVersion: String?
+    var modifierRequiredScopes: Map<String, Set<String>>
     override fun canValidate(catalogId: String): Boolean
+    fun ontologyOf(componentName: String): ComponentOntology
     // [Invariant] Empty when no schema is held. Returns at most 100 errors plus one at [basePath]
     fun agentThemeSchemaErrors(theme: JsonObject, surfaceId: String, basePath: String): List<A2uiError.Validation>
     override fun validateComponent(componentJson: JsonObject, surfaceId: String, componentIndex: Int?, defaultCatalogId: String?): List<A2uiError.Validation>
@@ -527,6 +535,10 @@ class CompositeCatalogValidator : SduiValidator {
     override fun valueProperties(componentJson: JsonObject, defaultCatalogId: String?): Set<String>
     override fun validateTree(components: List<JsonObject>, surfaceId: String, mode: ValidationMode, defaultCatalogId: String?): ValidationResult
     constructor(validators: List<CatalogValidator>)
+}
+
+interface DelegatingValidator : SduiValidator {
+    val current: SduiValidator?
 }
 
 /**
@@ -779,6 +791,85 @@ interface Model3dCameraController {
     fun resetCamera(): Unit
     fun frameContent(): Unit
     fun setCamera(distance: Float?, azimuth: Float?, elevation: Float?): Unit
+}
+
+/**
+ * A null [delegate] is the case that matters for a host with no catalog validation today: the guard
+ *  then admits every other component untouched, so wiring it adds model-source enforcement without
+ *  turning on schema validation the host never had. On a STRICT host it does switch on one more
+ *  rule, because `SurfaceHost` runs its graph checks whenever a validator is present: a component
+ *  the message carries that the root does not reach is refused. The guard knows no child slots, so
+ *  the self-reference, cycle and dangling checks find nothing.
+ * 
+ *  passes through as unchecked, covered instead by the render-time re-check in the component; set
+ *  `rejectNonLiteralSource` to refuse it outright, which is what a server that cannot resolve the
+ *  binding must do rather than relay it. [Invariant] Rejection is expressed as a validation error on
+ *  the node, so STRICT refuses the tree and LENIENT substitutes the delegate's placeholder — as any
+ *  schema failure does other than the droppable ones (an undeclared property, an offending modifier
+ *  op, an unsafe-regex check), which drop the offending part and keep the node (unless the node has
+ *  more errors than the delegate collects). [Invariant] `defaultCatalogId` is forwarded to the
+ *  delegate unchanged; catalog resolution is the delegate's. [Invariant] The guard holds no function
+ *  metadata of its own: for a catalog id in `declaredCatalogIds` that the delegate does not hold,
+ *  `SurfaceHost` bounds agent calls by its function registry alone. [Invariant] With a null delegate
+ *  the guard fronts no catalog of its own, so a host whose renderer advertises more than one catalog
+ *  MUST pass `declaredCatalogIds`. `SduiSurface` compares the renderer's ids against the validator's
+ *  through [CatalogRegistration.Companion.checkPrecedence] and throws at first composition on a
+ *  mismatch — a crash no compile or unit gate can see. [Anti-Pattern] Do not wrap this in another
+ *  validator that discards errors — the guard is the whole control on a host whose delegate is null.
+ *  redirect limitation in [ModelSourcePolicy] applies here unchanged. [Invariant] `validateTree`
+ *  stays within the bound the catalog validators keep: the delegate's errors followed by the guard's
+ *  own list at most 256, and one last error at `/components` counts the rest, including what the
+ *  delegate had already counted. [Recipe] see [ModelSourcePolicy]
+ */
+// [Invariant] Only a *literal* `src` is checked. By default a `{@path}` or `formatString` binding
+class ModelSourceGuard : SduiValidator {
+    val delegate: SduiValidator?
+    val supportedCatalogIds: List<String>
+    val hasExplicitDeclaredCatalogIds: Boolean
+    fun withDelegate(newDelegate: SduiValidator?, addedCatalogId: String?): ModelSourceGuard
+    override fun canValidate(catalogId: String): Boolean
+    override fun validateComponent(componentJson: JsonObject, surfaceId: String, componentIndex: Int?, defaultCatalogId: String?): List<A2uiError.Validation>
+    override fun childReferences(componentJson: JsonObject, defaultCatalogId: String?): List<String>?
+    override fun childReferenceField(componentJson: JsonObject, childId: String, defaultCatalogId: String?): String?
+    override fun valueProperties(componentJson: JsonObject, defaultCatalogId: String?): Set<String>
+    override fun validateTree(components: List<JsonObject>, surfaceId: String, mode: ValidationMode, defaultCatalogId: String?): ValidationResult
+    fun validateTree(components: List<JsonObject>, surfaceId: String, mode: ValidationMode, defaultCatalogId: String?, regexBudget: RegexStepBudget?): ValidationResult
+    constructor(delegate: SduiValidator?, policy: ModelSourcePolicy, rejectNonLiteralSource: Boolean, declaredCatalogIds: List<String>?)
+}
+
+/**
+ * viewports. [Anti-Pattern] Never pass an unresolved `{@path}` binding to [validateModelSource];
+ *  resolve first, or refuse non-literal bindings before they reach here. Local dev over cleartext
+ *  passes `allowedSchemes = setOf("http", "https")`. [Recipe] Guarding a component tree against an
+ *  allowlist
+ * 
+ *  ```
+ *  val policy = ModelSourcePolicy(allowedOrigins = setOf("models.example.com"))
+ *  val guard = ModelSourceGuard(delegate = null, policy = policy)
+ *  val result = guard.validateTree(components, surfaceId, ValidationMode.STRICT)
+ *  ```
+ */
+// [Invariant] An empty [allowedOrigins] denies every URL: an allowlist is opt-in, never implicit.
+// [Invariant] [sizeManifest] is fail-closed — [validateModelSize] refuses a URL it does not list.
+// [Invariant] Enforced hop-by-hop by client-side model loaders before asset bytes reach platform
+data class ModelSourcePolicy {
+    val allowedOrigins: Set<String>
+    val allowedSchemes: Set<String>
+    val sizeManifest: Map<String, Long>
+    val maxBytes: Long
+    val maxConcurrentModels: Int
+    val componentName: String
+    // [Invariant] Evaluates to true when [sizeManifest] is non-empty unless explicitly configured.
+    val requireSizeManifest: Boolean
+    fun validateModelSource(src: String): ModelSourceVerdict
+    fun validateModelSize(src: String, measuredBytes: Long?): ModelSourceVerdict
+    // [Invariant] Non-negative bytes exceeding [maxBytes] are rejected. [Anti-Pattern] Do not defer
+    fun validateByteCount(bytes: Long): ModelSourceVerdict
+    // [Invariant] Returns ids rather than a count, so a caller merging a delta into an existing
+    fun modelNodeIds(components: List<JsonObject>): Set<String>
+}
+
+sealed interface ModelSourceVerdict {
 }
 
 /**
@@ -1277,6 +1368,25 @@ class ComponentDecl {
     constructor(name: String, properties: List<Property>)
 }
 
+/**
+ * Immutable; read via [RcCatalog.ontologyOf] from the catalog's single construction-time parse.
+ *  Absent or non-ontology third-party metadata yields [EMPTY]. [Invariant] [traits],
+ *  [allowedParents], [allowedChildren], [propertyScopes], and [propertyRequiredScopes] reflect the
+ *  catalog's declared `anysdui_ontology`, `allowedParents`, `allowedChildren`, `x-scope`, and
+ *  `x-requiresScope` entries.
+ * 
+ *  reversible · confirm at the tag gate
+ */
+data class ComponentOntology {
+    val role: String?
+    val traits: Set<String>
+    val valueType: String?
+    val allowedParents: Set<String>?
+    val allowedChildren: Set<String>?
+    val propertyScopes: Map<String, String>
+    val propertyRequiredScopes: Map<String, Set<String>>
+}
+
 class FunctionDecl {
     val name: String
     val args: List<Property>
@@ -1329,6 +1439,7 @@ class RcCatalog {
     val schemaId: String?
     val metadata: JsonObject?
     fun componentMetadata(name: String): JsonObject?
+    fun ontologyOf(componentName: String): ComponentOntology
     fun derive(catalogId: String, components: List<RcCatalog.Entry>?, functions: List<RcCatalog.Entry>?, instructions: String?): RcCatalog
     fun validationSchema(): JsonObject
     fun toSchema(): JsonObject
@@ -1380,6 +1491,11 @@ object TypedBasicCatalog {
  *  @throws NoSuchElementException when a function of [functions] has no entry in [meta].
  */
 fun catalogSchema(catalogId: String, components: List<ComponentDecl>, functions: List<FunctionDecl>, meta: CatalogMeta): JsonObject
+
+/**
+ * reversible · confirm at the tag gate
+ */
+fun collectModifierRequiredScopes(defs: JsonObject, extensionTypes: JsonObject?, components: Map<String, JsonObject>): Map<String, Set<String>>
 
 /**
  * not from the platform, and give CPython's `str.isidentifier()` verdict of that version.
@@ -1810,6 +1926,11 @@ prevent `$defs` collisions. [Recipe] Compose validators for SurfaceHost ingress
 val compositeValidator = CompositeCatalogValidator.of(foundationValidator, designsystemValidator)
 val host = SurfaceHost(validator = compositeValidator)
 ```
+- [Anti-Pattern]: Do not read a pass as proof the fetched bytes came from an allowlisted host; the
+redirect limitation in [ModelSourcePolicy] applies here unchanged. [Invariant] `validateTree`
+stays within the bound the catalog validators keep: the delegate's errors followed by the guard's
+own list at most 256, and one last error at `/components` counts the rest, including what the
+delegate had already counted. [Recipe] see [ModelSourcePolicy]
 - [Anti-Pattern]: Expecting an action fired from an effect or a load callback (such as
 `Model3D.onLoadError`) to run a function registered here: it is not a user activation.
 - [Anti-Pattern]: Narrowing it to strings here: a string-only check beside any-primitive storage is

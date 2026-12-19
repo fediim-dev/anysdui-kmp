@@ -4,7 +4,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import dev.fediim.anysdui.a2a.A2aAgentConnection
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.contract.A2uiSchemas
 import dev.fediim.anysdui.runtime.SduiPreviewSurface
 import dev.fediim.anysdui.runtime.SurfaceHost
@@ -47,7 +47,7 @@ fun mergedCatalog(basicDocument: JsonObject): CodeFirstCatalog {
     val basic = RcCatalog.fromJson(basicDocument, protocolVersion = "1.0")
     return CodeFirstCatalog(
         catalogId = "urn:example:basic-with-badge:1.0.0",
-        components = basic.componentsRenderedBy(ComposeBasicRenderer) + badge,
+        components = basic.componentsRenderedBy(ComposeFoundationRenderer) + badge,
         functions = basic.functions,
         title = "Basic with badge",
         description = "The basic catalog plus a Badge.",
@@ -73,13 +73,14 @@ fun connectionFor(
 
 // The basic catalog.json the app ships; the guide's preview block reads it by this name.
 val basicCatalogJson: String
-    get() = File(A2uiSchemas.repoRoot, "contract/catalogs/compose-basic-catalog.json").readText()
+    get() =
+        File(A2uiSchemas.repoRoot, "contract/catalogs/compose-foundation-catalog.json").readText()
 
 // A surface from raw A2UI JSON messages, for a @Preview or a screenshot test.
 private val previewRegistrations =
     listOf(
         CatalogRegistration(
-            ComposeBasicRenderer,
+            ComposeFoundationRenderer,
             CatalogValidator.fromJsonString(basicCatalogJson),
         )
     )

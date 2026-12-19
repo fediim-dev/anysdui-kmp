@@ -1,6 +1,7 @@
 package dev.fediim.anysdui.compose.threed
 
-import dev.fediim.anysdui.runtime.ModelSourcePolicy
+import dev.fediim.anysdui.validation.ModelSourcePolicy
+import dev.fediim.anysdui.validation.ModelSourceVerdict
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -86,15 +87,15 @@ class Model3DLoadStateTest {
 
         // 1. Untrusted origin direct check
         val initialVerdict = policy.validateModelSource("https://evil.com/model.glb")
-        assertTrue(initialVerdict is dev.fediim.anysdui.runtime.ModelSourceVerdict.Rejected)
+        assertTrue(initialVerdict is ModelSourceVerdict.Rejected)
         assertEquals("model origin 'evil.com' is not allowlisted", initialVerdict.reason)
 
         // 2. Allowlisted URL within byte ceiling
         val validVerdict = policy.validateModelSource("https://trusted.com/model.glb")
-        assertTrue(validVerdict is dev.fediim.anysdui.runtime.ModelSourceVerdict.Allowed)
+        assertTrue(validVerdict is ModelSourceVerdict.Allowed)
 
         // 3. Byte count check
         val overCapVerdict = policy.validateByteCount(2048)
-        assertTrue(overCapVerdict is dev.fediim.anysdui.runtime.ModelSourceVerdict.Rejected)
+        assertTrue(overCapVerdict is ModelSourceVerdict.Rejected)
     }
 }

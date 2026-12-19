@@ -187,7 +187,7 @@ class ThemeTokensTest {
             )
         val cardJson = buildJsonObject {
             put("id", "card_1")
-            put("component", "M3Card")
+            put("component", "M3ElevatedCard")
             put(
                 "containerColor",
                 buildJsonObject {
@@ -239,51 +239,6 @@ class ThemeTokensTest {
             darkColor,
             "Wire-decoded primaryContainer must adapt between light and dark themes",
         )
-    }
-
-    @Test
-    fun testWireM3TextWithTitleLargeDecodesAndRenders() {
-        val state =
-            SurfaceState(
-                surfaceId = "surf_text",
-                catalogId = ComposeMaterial3Renderer.catalogId,
-                allowFallbackToFirstComponentAsRoot = true,
-            )
-        val textJson = buildJsonObject {
-            put("id", "text_1")
-            put("component", "M3Text")
-            put("text", "Title Scale Text")
-            put(
-                "style",
-                buildJsonObject {
-                    put("type", "typography")
-                    put("value", "titleLarge")
-                },
-            )
-        }
-        state.apply(
-            CreateSurface(
-                "surf_text",
-                ComposeMaterial3Renderer.catalogId,
-                components = listOf(textJson),
-            )
-        )
-
-        val node = state.components["text_1"]
-        assertNotNull(node, "text_1 component node must be present in surface state")
-        val textValue = (node["text"] as? JsonPrimitive)?.content
-        assertEquals("Title Scale Text", textValue)
-        val styleProp = node["style"] as? JsonObject
-        assertNotNull(styleProp, "style property must be decoded as JsonObject")
-        val token = (styleProp["value"] as? JsonPrimitive)?.content
-        assertEquals("titleLarge", token)
-
-        composeOnce {
-            MaterialTheme {
-                val resolvedStyle = token?.let { resolveDsTypography(it) }
-                assertEquals(MaterialTheme.typography.titleLarge, resolvedStyle)
-            }
-        }
     }
 
     @Test
@@ -445,7 +400,7 @@ class ThemeTokensTest {
             )
         val cardJson = buildJsonObject {
             put("id", "card_disabled_1")
-            put("component", "M3Card")
+            put("component", "M3ElevatedCard")
             put("enabled", false)
             put(
                 "disabledContainerColor",

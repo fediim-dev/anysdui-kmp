@@ -286,4 +286,127 @@ class AgentMessageValidatorTest {
         // Judged alone, the closing group is not refused for what the earlier ones hold.
         assertEquals(null, session.checked(listOf(DeleteSurface("other"))))
     }
+
+    @Test
+    fun ontologyErrorsRefuseAndHeldChildAnchorsToIncomingParentMessage() {
+        val ontologyCatalog =
+            dev.fediim.anysdui.validation.catalog.RcCatalog.fromJson(
+                kotlinx.serialization.json.Json.parseToJsonElement(
+                    """
+                    {
+                      "catalogId": "test/ontology-agent",
+                      "protocolVersion": "1.0",
+                      "${'$'}defs": {
+                        "Child": {"type": "string"},
+                        "ChildList": {"type": "array", "items": {"type": "string"}},
+                        "DynamicString": {"oneOf": [{"type": "string"}, {"properties": {"@path": {"type": "string"}}, "required": ["@path"], "type": "object"}]},
+                        "DynamicBoolean": {"oneOf": [{"type": "boolean"}, {"properties": {"@path": {"type": "string"}}, "required": ["@path"], "type": "object"}]}
+                      },
+                      "components": {
+                        "Column": {
+                          "type": "object",
+                          "metadata": {"extensions": {"anysdui_ontology": {"role": "container", "traits": ["has_children"]}}},
+                          "properties": {"component": {"const": "Column"}, "children": {"${'$'}ref": "#/${'$'}defs/ChildList", "x-scope": "ColumnScope"}}
+                        },
+                        "Card": {
+                          "type": "object",
+                          "metadata": {"extensions": {"anysdui_ontology": {"role": "container", "traits": ["has_children", "card"]}}},
+                          "properties": {"component": {"const": "Card"}, "child": {"${'$'}ref": "#/${'$'}defs/Child"}}
+                        },
+                        "Button": {
+                          "type": "object",
+                          "metadata": {"extensions": {"anysdui_ontology": {"role": "action", "traits": ["has_children", "interactive"]}}},
+                          "properties": {"component": {"const": "Button"}, "child": {"${'$'}ref": "#/${'$'}defs/Child"}}
+                        },
+                        "Checkbox": {
+                          "type": "object",
+                          "metadata": {"extensions": {"anysdui_ontology": {"role": "input", "traits": ["interactive", "two_way"]}}},
+                          "properties": {"component": {"const": "Checkbox"}, "value": {"${'$'}ref": "#/${'$'}defs/DynamicBoolean"}}
+                        },
+                        "ScopedText": {
+                          "type": "object",
+                          "metadata": {"extensions": {"anysdui_ontology": {"role": "display", "traits": ["plain_text"]}}},
+                          "properties": {"component": {"const": "ScopedText"}, "text": {"${'$'}ref": "#/${'$'}defs/DynamicString"}, "weight": {"type": "number", "x-requiresScope": ["ColumnScope"]}}
+                        }
+                      }
+                    }
+                    """
+                ) as JsonObject
+            )
+        val session = validator(ontologyCatalog)
+
+        val nested =
+            session.validateReadable(
+                listOf(
+                    create(
+                        "s1",
+                        component(
+                            "root",
+                            "Column",
+                            "children" to
+                                kotlinx.serialization.json.JsonArray(listOf(JsonPrimitive("btn"))),
+                        ),
+                        component("btn", "Button", "child" to JsonPrimitive("chk")),
+                        component("chk", "Checkbox", "value" to JsonPrimitive(true)),
+                        catalogId = "test/ontology-agent",
+                    )
+                )
+            )
+        assertTrue(
+            nested.isNotEmpty() && nested.any { !it.hint.isNullOrBlank() },
+            "expected nested refusal: $nested",
+        )
+
+        val cycle =
+            session.validate(
+                listOf(
+                    create(
+                        "s2",
+                        component("root", "Card", "child" to JsonPrimitive("b")),
+                        component("b", "Card", "child" to JsonPrimitive("root")),
+                        catalogId = "test/ontology-agent",
+                    )
+                )
+            )
+        assertTrue(cycle.isNotEmpty(), "expected cycle refusal")
+
+        // Turn 1: held_text has weight inside ColumnScope -> valid.
+        assertAccepted(
+            session.validate(
+                listOf(
+                    create(
+                        "s3",
+                        component(
+                            "root",
+                            "Column",
+                            "children" to
+                                kotlinx.serialization.json.JsonArray(
+                                    listOf(JsonPrimitive("held_text"))
+                                ),
+                        ),
+                        component(
+                            "held_text",
+                            "ScopedText",
+                            "text" to JsonPrimitive("ok"),
+                            "weight" to JsonPrimitive(1),
+                        ),
+                        catalogId = "test/ontology-agent",
+                    )
+                )
+            )
+        )
+        // Turn 2: messages[0] is UpdateDataModel, messages[1] reparents held_text under Card ->
+        // must refuse!
+        val heldRefusal =
+            session.validate(
+                listOf(
+                    UpdateDataModel("s3", "/flag", JsonPrimitive(true)),
+                    update("s3", component("root", "Card", "child" to JsonPrimitive("held_text"))),
+                )
+            )
+        assertTrue(
+            heldRefusal.isNotEmpty(),
+            "expected held-child SCOPE_MISMATCH refusal across messages",
+        )
+    }
 }

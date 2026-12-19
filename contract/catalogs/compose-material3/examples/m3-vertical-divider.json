@@ -13,7 +13,40 @@
             "components": [
                 {
                     "id": "root",
-                    "component": "M3VerticalDivider"
+                    "component": "Column",
+                    "children": [
+                        "panes",
+                        "progress"
+                    ]
+                },
+                {
+                    "id": "panes",
+                    "component": "Row",
+                    "align": "center",
+                    "children": [
+                        "left",
+                        "rule",
+                        "right"
+                    ]
+                },
+                {
+                    "id": "progress",
+                    "component": "M3LinearProgressIndicator"
+                },
+                {
+                    "id": "left",
+                    "component": "Text",
+                    "text": "Inbox"
+                },
+                {
+                    "id": "rule",
+                    "component": "Divider",
+                    "axis": "vertical"
+                },
+                {
+                    "id": "right",
+                    "component": "Text",
+                    "text": "Sent"
                 }
             ]
         }

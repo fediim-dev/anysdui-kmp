@@ -37,7 +37,7 @@ fun mergedCatalog(basicDocument: JsonObject): CodeFirstCatalog {
     val basic = RcCatalog.fromJson(basicDocument, protocolVersion = "1.0")
     return CodeFirstCatalog(
         catalogId = "urn:example:basic-with-badge:1.0.0",
-        components = basic.componentsRenderedBy(ComposeBasicRenderer) + badge,
+        components = basic.componentsRenderedBy(ComposeFoundationRenderer) + badge,
         functions = basic.functions,
         title = "Basic with badge",
         description = "The basic catalog plus a Badge.",
@@ -90,7 +90,7 @@ The document keeps refs to `common_types.json`, which agents accept. `RcCatalog.
 private val previewRegistrations =
     listOf(
         CatalogRegistration(
-            ComposeBasicRenderer,
+            ComposeFoundationRenderer,
             CatalogValidator.fromJsonString(basicCatalogJson),
         )
     )

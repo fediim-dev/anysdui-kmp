@@ -18,7 +18,7 @@ from generate import ENVELOPE_KEY_PLACEHOLDER, inline_extension_defs, load_catal
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 CATALOG_DIR = REPO_ROOT / "contract" / "catalogs"
-BASIC_PROFILE = CATALOG_DIR / "compose-basic.generation-profile.json"
+BASIC_PROFILE = CATALOG_DIR / "compose-foundation.generation-profile.json"
 
 
 def _one_component_document(property_name: str) -> dict:
@@ -32,7 +32,7 @@ def _one_component_document(property_name: str) -> dict:
 class ProfilesLoadTest(unittest.TestCase):
     def test_every_profile_loads(self) -> None:
         paths = sorted(CATALOG_DIR.glob("*.generation-profile.json"))
-        self.assertEqual(len(paths), 10, f"expected ten generation profiles, found {paths}")
+        self.assertEqual(len(paths), 8, f"expected eight generation profiles, found {paths}")
         for path in paths:
             with self.subTest(profile=path.name):
                 load_profile(path, CATALOG_DIR)

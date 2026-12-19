@@ -13,7 +13,9 @@ import dev.fediim.anysdui.annotations.SduiChildren
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import kotlinx.serialization.json.JsonElement
 
@@ -46,12 +48,13 @@ import kotlinx.serialization.json.JsonElement
   {"version": "1.0", "createSurface": {"surfaceId": "doc"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "doc", "components": [
     {"id": "root", "component": "M3DropdownMenu", "trigger": "more", "content": ["share"]},
-    {"id": "more", "component": "M3Text", "text": "More"},
+    {"id": "more", "component": "Text", "text": "More"},
     {"id": "share", "component": "M3DropdownMenuItem", "text": "Share", "onClick": {"event": {"name": "share"}}}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.OVERLAY)
 @Composable
 fun M3DropdownMenu(
     @SduiSchema(
@@ -97,6 +100,7 @@ fun M3DropdownMenu(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.OVERLAY)
 @Composable
 fun M3DropdownMenuItem(
     text: String,

@@ -59,6 +59,9 @@ kotlin {
             kotlin.srcDir(layout.buildDirectory.dir("generated/ksp/metadata/commonMain/kotlin"))
             dependencies {
                 api(project(":anysdui-annotations"))
+                // The @SduiTheme token objects live here (#2013); named in ksp
+                // `anysdui.themeObjects`.
+                api(project(":anysdui-compose-foundation"))
                 // api, not implementation: the generated *Renderer object implements
                 // CatalogRenderer and
                 // exposes ComponentNode and RenderScope, so a consumer using it needs those types
@@ -88,6 +91,11 @@ kotlin {
     }
 }
 
+val foundationCatalog =
+    rootProject.layout.projectDirectory.file(
+        "anysdui-compose-foundation/build/generated/ksp/metadata/commonMain/resources/catalog.json"
+    )
+
 ksp {
     arg("anysdui.catalogId", "urn:anysdui:compose-material3")
     arg("anysdui.libraryVersion", libs.versions.material3.get())
@@ -95,7 +103,21 @@ ksp {
     // parameters are read with the non-animated accessors, so the two motions do not fight.
     arg(
         "anysdui.animatesInternally",
-        "M3Checkbox,M3RadioButton,M3TextField,M3OutlinedTextField,M3NavigationBarItem",
+        "M3RadioButton,M3OutlinedTextField,M3NavigationBarItem",
+    )
+    // The A2UI basic components and foundation's extras come from foundation's own KSP output
+    // (#2015); the path is absolute because the processor opens it with File(path).
+    arg(
+        "anysdui.includeCatalogs",
+        "dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer=" +
+            foundationCatalog.asFile.absolutePath,
+    )
+    // The Material 3 token objects live in compose-foundation (#2013); this catalog uses them.
+    arg(
+        "anysdui.themeObjects",
+        listOf("Colors", "Shapes", "Typography", "Icons").joinToString(",") {
+            "dev.fediim.anysdui.compose.foundation.Material3$it"
+        },
     )
     // The catalog `instructions` (RFC-0004 RD-29). The text is the option, so editing the file
     // reruns KSP.
@@ -111,6 +133,16 @@ ksp {
 dependencies {
     add("kspCommonMainMetadata", project(":anysdui-processor"))
 }
+
+tasks
+    .matching { it.name == "kspCommonMainKotlinMetadata" }
+    .configureEach {
+        dependsOn(":anysdui-compose-foundation:kspCommonMainKotlinMetadata")
+        inputs
+            .file(foundationCatalog)
+            .withPropertyName("foundationCatalog")
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+    }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
     if (name != "kspCommonMainKotlinMetadata") {
@@ -131,6 +163,16 @@ tasks.named<Test>("jvmTest") {
     inputs
         .dir(rootProject.layout.projectDirectory.dir("contract/catalogs"))
         .withPropertyName("vendoredCatalogs")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs
+        .dir(rootProject.layout.projectDirectory.dir("contract/a2ui"))
+        .withPropertyName("a2uiPin")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs
+        .file(
+            rootProject.layout.projectDirectory.file("contract/fixtures/basic-all-components.json")
+        )
+        .withPropertyName("basicAllComponents")
         .withPathSensitivity(PathSensitivity.RELATIVE)
 }
 

@@ -50,13 +50,14 @@ class KitMaterial3Test {
     @Test
     fun idStubWinsOverNameStubAndClickSendsTheAction() = runComposeUiTest {
         val controller = SduiTestController(listOf(registration()))
-        controller.stubByComponent("M3Text") { node -> BasicText("name:${node.id}") }
+        controller.stubByComponent("Text") { node -> BasicText("name:${node.id}") }
         controller.stubById("l2") { BasicText("by-id") }
         controller.createSurface(
             json(
-                """{"id":"root","component":"M3Button","onClick":{"event":{"name":"message_contact"}},"content":["l1","l2"]}""",
-                """{"id":"l1","component":"M3Text","text":"one"}""",
-                """{"id":"l2","component":"M3Text","text":"two"}""",
+                """{"id":"root","component":"Button","action":{"event":{"name":"message_contact"}},"child":"col"}""",
+                """{"id":"col","component":"Column","children":["l1","l2"]}""",
+                """{"id":"l1","component":"Text","text":"one"}""",
+                """{"id":"l2","component":"Text","text":"two"}""",
             )
         )
         setContent { SduiTestSurface(controller) }

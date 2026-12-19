@@ -7,40 +7,35 @@
     "components": [
       {
         "id": "root",
-        "component": "M3Card",
-        "content": [
-          "col"
-        ]
+        "component": "Card",
+        "child": "col"
       },
       {
         "id": "col",
-        "component": "M3Column",
-        "content": [
+        "component": "Column",
+        "children": [
           "title",
           "btn"
-        ],
-        "spacing": 8
+        ]
       },
       {
         "id": "title",
-        "component": "M3Text",
+        "component": "Text",
         "text": "Themed surface"
       },
       {
         "id": "btn",
-        "component": "M3Button",
-        "onClick": {
+        "component": "Button",
+        "action": {
           "event": {
             "name": "noop"
           }
         },
-        "content": [
-          "btn_text"
-        ]
+        "child": "btn_text"
       },
       {
         "id": "btn_text",
-        "component": "M3Text",
+        "component": "Text",
         "text": "Themed button"
       }
     ],

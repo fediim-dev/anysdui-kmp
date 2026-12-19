@@ -27,7 +27,7 @@ description: Combine components from several catalogs in one surface tree, inclu
 4. In the layout, give a component from a catalog other than the surface's default its own `@catalogId`:
 
     ```json
-    { "id": "label", "component": "BasicText", "@catalogId": "urn:anysdui:compose-foundation:1.13.0", "text": "Hello" }
+    { "id": "label", "component": "Text", "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "text": "Hello" }
     ```
 
 Details: [Composing Multiple Catalogs](multiple-catalogs.md#composing-multiple-catalogs); [Catalog resolution](../../reference/protocol/messages.md#catalog-resolution-mig-04).
@@ -114,8 +114,8 @@ SduiSurface(
 
 ```json
 [
-  { "id": "hero", "component": "M3Card", "content": ["label"] },
-  { "id": "label", "component": "BasicText", "@catalogId": "urn:anysdui:compose-foundation:1.13.0", "text": "Hello" }
+  { "id": "hero", "component": "M3ElevatedCard", "content": ["label"] },
+  { "id": "label", "component": "Text", "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "text": "Hello" }
 ]
 ```
 
@@ -127,11 +127,11 @@ To use components of two catalogs in one surface, name the catalog of each compo
 
 #### The A2UI basic catalog
 
-`anysdui-compose-basic` implements the 18 components of the A2UI v1.0 basic catalog. Its id is upstream's URL, `https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json`, so an agent written against the upstream catalog can target it unchanged. Use it when the agent is not yours; use a design-system catalog when you control both sides and want your own components.
+`anysdui-compose-foundation` implements the 18 components of the A2UI v1.0 basic catalog. Its id is upstream's URL, `https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json`, so an agent written against the upstream catalog can target it unchanged. Use it when the agent is not yours; use a design-system catalog when you control both sides and want your own components.
 
-Register `ComposeBasicRenderer` with a validator built from its `catalog.json` (vendored as `contract/catalogs/compose-basic-catalog.json`), like any other catalog. Ten of its names (`Column`, `Row`, `List`, `Tabs`, `Modal`, `ChoicePicker`, `DateTimeInput`, `Image`, `Video`, `AudioPlayer`) also exist in the foundation catalog with different properties. Resolution is by `@catalogId`, never by name, so both can be registered; a surface whose `createSurface.catalogId` is the basic id gets the basic ones.
+Register `ComposeFoundationRenderer` with a validator built from its `catalog.json` (vendored as `contract/catalogs/compose-foundation-catalog.json`), like any other catalog. It also holds five extras the upstream catalog does not declare (`Box`, `Spacer`, `FlowRow`, `FlowColumn`, `ThemeScope`). Resolution is by `@catalogId`, so another catalog may reuse any of its names without a clash.
 
-The companion app, the Playground and the server register it last, and the app advertises its id in `supportedCatalogIds`. The server's A2A agent card lists it too, because the server discovers catalogs from `contract/catalogs/*-catalog.json`. `contract/fixtures/basic-all-components.json` uses every component, binds each input to a `/form` path and carries one failing `required` check; the Client panel's **Fixtures** mode shows it as "A2UI Basic Catalog".
+The companion app, the Playground and the server register it, and the app advertises its id in `supportedCatalogIds`. The server's A2A agent card lists it too, because the server discovers catalogs from `contract/catalogs/*-catalog.json`. `contract/fixtures/basic-all-components.json` uses every component, binds each input to a `/form` path and carries one failing `required` check; the Client panel's **Fixtures** mode shows it as "A2UI Basic Catalog".
 
 ##### Layout: stretch and scrolling
 

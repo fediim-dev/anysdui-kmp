@@ -14,12 +14,21 @@ import androidx.compose.ui.unit.height
 import dev.fediim.anysdui.compose.material3.anysdui.generated.ComposeMaterial3Renderer
 import dev.fediim.anysdui.compose.testing.SduiTestController
 import dev.fediim.anysdui.compose.testing.SduiTestSurface
+import dev.fediim.anysdui.protocol.A2uiError
+import dev.fediim.anysdui.protocol.CreateSurface
+import dev.fediim.anysdui.runtime.SduiSurface
+import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.validation.CatalogRegistration
 import dev.fediim.anysdui.validation.CatalogValidator
+import dev.fediim.anysdui.validation.SduiValidator
+import dev.fediim.anysdui.validation.ValidationMode
+import dev.fediim.anysdui.validation.ValidationResult
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.cancel
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -71,7 +80,7 @@ class ContentComponentsTest {
         waitForIdle()
     }
 
-    private val label = """{"id":"l","component":"M3Text","text":"Label"}"""
+    private val label = """{"id":"l","component":"Text","text":"Label"}"""
 
     private val exampleNames =
         listOf(
@@ -235,7 +244,7 @@ class ContentComponentsTest {
                 controller,
                 listOf(
                     """{"id":"root","component":"M3Badge","content":"l"}""",
-                    """{"id":"l","component":"M3Text","text":"3"}""",
+                    """{"id":"l","component":"Text","text":"3"}""",
                 ),
             )
             // BadgeTokens.LargeSize is 16 dp
@@ -251,9 +260,9 @@ class ContentComponentsTest {
         listOf(
             """{"id":"root","component":"$row","value":$value,"content":["day","week"]}""",
             """{"id":"day","component":"M3SegmentedButton","key":"day","label":"day_l"}""",
-            """{"id":"day_l","component":"M3Text","text":"Day"}""",
+            """{"id":"day_l","component":"Text","text":"Day"}""",
             """{"id":"week","component":"M3SegmentedButton","key":"week","onClick":{"event":{"name":"week_picked"}},"label":"week_l"}""",
-            """{"id":"week_l","component":"M3Text","text":"Week"}""",
+            """{"id":"week_l","component":"Text","text":"Week"}""",
         )
 
     @Test
@@ -279,9 +288,9 @@ class ContentComponentsTest {
             listOf(
                 """{"id":"root","component":"M3MultiChoiceSegmentedButtonRow","value":{"@path":"/pizza/toppings"},"content":["cheese","ham"]}""",
                 """{"id":"cheese","component":"M3SegmentedButton","key":"cheese","label":"cheese_l"}""",
-                """{"id":"cheese_l","component":"M3Text","text":"Cheese"}""",
+                """{"id":"cheese_l","component":"Text","text":"Cheese"}""",
                 """{"id":"ham","component":"M3SegmentedButton","key":"ham","label":"ham_l"}""",
-                """{"id":"ham_l","component":"M3Text","text":"Ham"}""",
+                """{"id":"ham_l","component":"Text","text":"Ham"}""",
             ),
             mapOf("/pizza" to """{"toppings":["cheese"]}"""),
         )
@@ -307,39 +316,114 @@ class ContentComponentsTest {
         controller.close()
     }
 
+    private fun unvalidatingValidator(): SduiValidator =
+        object : SduiValidator {
+            override val supportedCatalogIds: List<String> =
+                listOf(ComposeMaterial3Renderer.catalogId)
+
+            override fun validateComponent(
+                componentJson: JsonObject,
+                surfaceId: String,
+                componentIndex: Int?,
+                defaultCatalogId: String?,
+            ): List<A2uiError.Validation> = emptyList()
+
+            override fun validateTree(
+                components: List<JsonObject>,
+                surfaceId: String,
+                mode: ValidationMode,
+                defaultCatalogId: String?,
+            ): ValidationResult =
+                ValidationResult(isValid = true, validComponents = components, errors = emptyList())
+        }
+
     @Test
     fun buttonOutsideARowShowsTheErrorNamingTheRows() = runComposeUiTest {
-        val controller = controller()
-        val renderErrors = mutableListOf<String>()
-        show(
-            controller,
+        val components =
             listOf(
-                """{"id":"root","component":"M3SegmentedButton","key":"day","label":"l"}""",
-                label,
-            ),
-            renderErrors = renderErrors,
+                json("""{"id":"root","component":"M3SegmentedButton","key":"day","label":"l"}"""),
+                json(label),
+            )
+        val validator =
+            CatalogValidator.fromJsonString(contract("compose-material3-catalog.json").readText())
+        val strict = validator.validateTree(components, "test", ValidationMode.STRICT)
+        assertFalse(strict.isValid)
+        assertEquals(emptyList(), strict.validComponents)
+        val parentError = strict.errors.single()
+        assertEquals(A2uiError.UNALLOWED_PARENT, parentError.code)
+        assertEquals("/components/0", parentError.path)
+
+        val host =
+            SurfaceHost(
+                validator = unvalidatingValidator(),
+                validationMode = ValidationMode.LENIENT,
+            )
+        val renderErrors = mutableListOf<String>()
+        host.apply(
+            CreateSurface("test", ComposeMaterial3Renderer.catalogId, components = components)
         )
+        setContent {
+            SduiSurface(
+                host = host,
+                surfaceId = "test",
+                renderer = ComposeMaterial3Renderer,
+                errorComponent = { _, error -> renderErrors += error.message.orEmpty() },
+            )
+        }
+        waitForIdle()
+        assertEquals(emptyList(), host.emittedErrors.toList())
         assertTrue(renderErrors.single().contains("M3SingleChoiceSegmentedButtonRow"))
         assertTrue(renderErrors.single().contains("M3MultiChoiceSegmentedButtonRow"))
-        controller.close()
+        host.coroutineScope.cancel()
     }
 
     @Test
     fun buttonNotListedByItsRowShowsTheError() = runComposeUiTest {
-        val controller = controller()
-        val renderErrors = mutableListOf<String>()
-        show(
-            controller,
+        val components =
             listOf(
-                """{"id":"root","component":"M3SingleChoiceSegmentedButtonRow","value":{"@path":"/view/mode"},"content":["wrap"]}""",
-                """{"id":"wrap","component":"M3Row","content":["day"]}""",
-                """{"id":"day","component":"M3SegmentedButton","key":"day","label":"l"}""",
-                label,
-            ),
-            mapOf("/view" to """{"mode":"day"}"""),
-            renderErrors = renderErrors,
+                json(
+                    """{"id":"root","component":"M3SingleChoiceSegmentedButtonRow","value":{"@path":"/view/mode"},"content":["wrap"]}"""
+                ),
+                json("""{"id":"wrap","component":"Row","children":["day"]}"""),
+                json("""{"id":"day","component":"M3SegmentedButton","key":"day","label":"l"}"""),
+                json(label),
+            )
+        val validator =
+            CatalogValidator.fromJsonString(contract("compose-material3-catalog.json").readText())
+        val strict = validator.validateTree(components, "test", ValidationMode.STRICT)
+        assertFalse(strict.isValid)
+        assertEquals(emptyList(), strict.validComponents)
+        assertEquals(2, strict.errors.size)
+        val childError = strict.errors.single { it.code == A2uiError.UNALLOWED_CHILD }
+        assertEquals("/components/0/content/0", childError.path)
+        val parentError = strict.errors.single { it.code == A2uiError.UNALLOWED_PARENT }
+        assertEquals("/components/2", parentError.path)
+
+        val host =
+            SurfaceHost(
+                validator = unvalidatingValidator(),
+                validationMode = ValidationMode.LENIENT,
+            )
+        val renderErrors = mutableListOf<String>()
+        host.apply(
+            CreateSurface(
+                "test",
+                ComposeMaterial3Renderer.catalogId,
+                components = components,
+                dataModel = json("""{"view":{"mode":"day"}}"""),
+            )
         )
+        setContent {
+            SduiSurface(
+                host = host,
+                surfaceId = "test",
+                renderer = ComposeMaterial3Renderer,
+                errorComponent = { _, error -> renderErrors += error.message.orEmpty() },
+            )
+        }
+        waitForIdle()
+        assertEquals(emptyList(), host.emittedErrors.toList())
         assertTrue(renderErrors.single().contains("M3SingleChoiceSegmentedButtonRow"))
-        controller.close()
+        host.coroutineScope.cancel()
     }
 }

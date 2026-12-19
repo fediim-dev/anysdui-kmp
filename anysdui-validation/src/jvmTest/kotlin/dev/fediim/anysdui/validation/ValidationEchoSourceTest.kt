@@ -259,6 +259,10 @@ class ValidationEchoSourceTest {
                 "the agent's unknown property name, kept whole and unbounded on purpose: LENIENT " +
                     "recovery decodes the path back to the key it drops (LenientRecovery.kt:83-87); " +
                     "the message is bounded",
+            "CompositionValidation.kt nestedChildEdges slot" to
+                "a property name of the host catalog's component definition",
+            "CompositionValidation.kt collectChildEdges key" to
+                "a property name of the host catalog's nested schema (properties[key] is non-null)",
         )
 
     private val pathCall = Regex("""\b(childPath|pointerSegment)\(""")

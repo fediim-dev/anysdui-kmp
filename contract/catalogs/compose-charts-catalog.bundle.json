@@ -928,6 +928,10 @@
                                 },
                                 "required": [
                                     "weight"
+                                ],
+                                "x-requiresScope": [
+                                    "ColumnScope",
+                                    "RowScope"
                                 ]
                             },
                             {
@@ -947,6 +951,9 @@
                                 },
                                 "required": [
                                     "alignment"
+                                ],
+                                "x-requiresScope": [
+                                    "ColumnScope"
                                 ]
                             },
                             {
@@ -966,6 +973,9 @@
                                 },
                                 "required": [
                                     "alignment"
+                                ],
+                                "x-requiresScope": [
+                                    "RowScope"
                                 ]
                             },
                             {
@@ -991,6 +1001,9 @@
                                 },
                                 "required": [
                                     "alignment"
+                                ],
+                                "x-requiresScope": [
+                                    "BoxScope"
                                 ]
                             },
                             {
@@ -1926,6 +1939,24 @@
                 }
             ],
             "description": "Draws one or more series of numbers as grouped vertical bars over shared category labels.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "series",
+                            "categories",
+                            "label",
+                            "stacked",
+                            "onBarSelected"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "bar_chart",
+                            "interactive"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2025,6 +2056,23 @@
                 }
             ],
             "description": "Plots one or more series of numbers as lines over shared x-axis labels.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "series",
+                            "xLabels",
+                            "label",
+                            "onPointSelected"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "interactive",
+                            "line_chart"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2127,6 +2175,23 @@
                 }
             ],
             "description": "Draws parts of a whole as slices of a circle, largest first.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "slices",
+                            "label",
+                            "donut",
+                            "onSliceSelected"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "interactive",
+                            "pie_chart"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {
@@ -2193,6 +2258,20 @@
                 }
             ],
             "description": "Draws a small line of values with no axes, for a trend next to a number or in a list row.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "values",
+                            "label"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "sparkline"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {

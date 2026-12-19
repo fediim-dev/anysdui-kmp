@@ -2,7 +2,7 @@ package dev.fediim.anysdui.runtime.conformance
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.runComposeUiTest
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.validation.FunctionRegistry
 import dev.fediim.anysdui.validation.ValidationMode
@@ -34,7 +34,7 @@ internal object RenderedAccessibility {
         val validator = MessageScenarioAdapter.hostValidator(raw, fallbackToBasic = true)
         val surface =
             RenderedSurface(
-                listOf(ComposeBasicRenderer),
+                listOf(ComposeFoundationRenderer),
                 validator,
                 ValidationMode.STRICT,
                 FunctionRegistry.default<SurfaceHost>(),

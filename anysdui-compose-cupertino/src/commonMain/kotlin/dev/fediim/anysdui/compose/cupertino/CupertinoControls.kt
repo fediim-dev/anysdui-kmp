@@ -58,6 +58,8 @@ import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import kotlin.math.PI
 import kotlin.math.cos
@@ -85,6 +87,7 @@ import kotlin.time.TimeSource
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.ACTION, "primary_action")
 @Composable
 fun CupertinoButton(
     label: String,
@@ -239,6 +242,7 @@ internal val LocalAlertTimeSource = staticCompositionLocalOf<TimeSource> { TimeS
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.OVERLAY, "dialog_overlay")
 @Composable
 fun CupertinoAlertDialog(
     @SduiChild trigger: @Composable () -> Unit,

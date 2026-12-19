@@ -27,7 +27,9 @@ import androidx.compose.ui.unit.dp
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.runtime.TwoWayCodec
 import dev.fediim.anysdui.runtime.isReducedMotionRequested
 import dev.fediim.anysdui.validation.AnysduiInternalApi
@@ -66,6 +68,7 @@ private const val PROGRESS_SEGMENT = 0.3f
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.DISPLAY)
 @Composable
 fun CupertinoProgressView(
     @SduiSchema(

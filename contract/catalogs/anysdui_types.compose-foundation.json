@@ -443,16 +443,58 @@
                     "oneOf": [
                         {
                             "enum": [
-                                "black",
-                                "blue",
-                                "darkGray",
-                                "gray",
-                                "green",
-                                "lightGray",
-                                "red",
-                                "transparent",
-                                "unspecified",
-                                "white"
+                                "background",
+                                "buttonDisabledContainer",
+                                "cardDisabledContainer",
+                                "disabledContent",
+                                "error",
+                                "errorContainer",
+                                "inverseOnSurface",
+                                "inversePrimary",
+                                "inverseSurface",
+                                "onBackground",
+                                "onError",
+                                "onErrorContainer",
+                                "onPrimary",
+                                "onPrimaryContainer",
+                                "onPrimaryFixed",
+                                "onPrimaryFixedVariant",
+                                "onSecondary",
+                                "onSecondaryContainer",
+                                "onSecondaryFixed",
+                                "onSecondaryFixedVariant",
+                                "onSurface",
+                                "onSurfaceVariant",
+                                "onTertiary",
+                                "onTertiaryContainer",
+                                "onTertiaryFixed",
+                                "onTertiaryFixedVariant",
+                                "outline",
+                                "outlineVariant",
+                                "primary",
+                                "primaryContainer",
+                                "primaryFixed",
+                                "primaryFixedDim",
+                                "scrim",
+                                "secondary",
+                                "secondaryContainer",
+                                "secondaryFixed",
+                                "secondaryFixedDim",
+                                "surface",
+                                "surfaceBright",
+                                "surfaceContainer",
+                                "surfaceContainerHigh",
+                                "surfaceContainerHighest",
+                                "surfaceContainerLow",
+                                "surfaceContainerLowest",
+                                "surfaceDim",
+                                "surfaceTint",
+                                "surfaceVariant",
+                                "tertiary",
+                                "tertiaryContainer",
+                                "tertiaryFixed",
+                                "tertiaryFixedDim",
+                                "textFieldDisabledContainer"
                             ]
                         },
                         {
@@ -528,7 +570,27 @@
                 },
                 "value": {
                     "enum": [
-                        "dummy"
+                        "add",
+                        "arrowBack",
+                        "arrowDropDown",
+                        "arrowForward",
+                        "check",
+                        "close",
+                        "delete",
+                        "edit",
+                        "email",
+                        "favorite",
+                        "home",
+                        "info",
+                        "menu",
+                        "notifications",
+                        "person",
+                        "refresh",
+                        "search",
+                        "settings",
+                        "share",
+                        "star",
+                        "warning"
                     ]
                 }
             },
@@ -629,6 +691,10 @@
                         },
                         "required": [
                             "weight"
+                        ],
+                        "x-requiresScope": [
+                            "ColumnScope",
+                            "RowScope"
                         ]
                     },
                     {
@@ -648,6 +714,9 @@
                         },
                         "required": [
                             "alignment"
+                        ],
+                        "x-requiresScope": [
+                            "ColumnScope"
                         ]
                     },
                     {
@@ -667,6 +736,9 @@
                         },
                         "required": [
                             "alignment"
+                        ],
+                        "x-requiresScope": [
+                            "RowScope"
                         ]
                     },
                     {
@@ -692,6 +764,9 @@
                         },
                         "required": [
                             "alignment"
+                        ],
+                        "x-requiresScope": [
+                            "BoxScope"
                         ]
                     },
                     {
@@ -1126,7 +1201,13 @@
                             "const": "shape"
                         },
                         "value": {
-                            "type": "string"
+                            "enum": [
+                                "extraLarge",
+                                "extraSmall",
+                                "large",
+                                "medium",
+                                "small"
+                            ]
                         }
                     },
                     "required": [
@@ -1617,7 +1698,21 @@
                 },
                 "value": {
                     "enum": [
-                        "default"
+                        "bodyLarge",
+                        "bodyMedium",
+                        "bodySmall",
+                        "displayLarge",
+                        "displayMedium",
+                        "displaySmall",
+                        "headlineLarge",
+                        "headlineMedium",
+                        "headlineSmall",
+                        "labelLarge",
+                        "labelMedium",
+                        "labelSmall",
+                        "titleLarge",
+                        "titleMedium",
+                        "titleSmall"
                     ]
                 }
             },

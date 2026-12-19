@@ -9,11 +9,23 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.v2.runComposeUiTest
+import dev.fediim.anysdui.compose.material3.anysdui.generated.ComposeMaterial3Renderer
 import dev.fediim.anysdui.compose.testing.SduiTestSurface
+import dev.fediim.anysdui.protocol.A2uiError
+import dev.fediim.anysdui.protocol.CreateSurface
+import dev.fediim.anysdui.runtime.SduiSurface
+import dev.fediim.anysdui.runtime.SurfaceHost
+import dev.fediim.anysdui.validation.CatalogValidator
+import dev.fediim.anysdui.validation.SduiValidator
+import dev.fediim.anysdui.validation.ValidationMode
+import dev.fediim.anysdui.validation.ValidationResult
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.cancel
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -82,7 +94,7 @@ class NavigationComponentsTest {
             listOf(
                 """{"id":"root","component":"M3TopAppBar","title":"t","navigationIcon":"n","actions":["a"]}""",
                 text("t", "Heading"),
-                """{"id":"n","component":"M3Icon","image":{"type":"icon","value":"menu"}}""",
+                """{"id":"n","component":"Icon","name":"menu"}""",
                 text("a", "Action"),
             ),
         )
@@ -123,7 +135,7 @@ class NavigationComponentsTest {
                 """{"id":"root","component":"M3Scaffold","topBar":"bar","content":"col"}""",
                 """{"id":"bar","component":"M3TopAppBar","title":"t","scrollBehavior":"enterAlways"}""",
                 text("t", "Heading"),
-                """{"id":"col","component":"M3Column","content":["body"]}""",
+                """{"id":"col","component":"Column","children":["body"]}""",
                 text("body", "Page"),
             ),
             renderErrors = renderErrors,
@@ -137,7 +149,7 @@ class NavigationComponentsTest {
 
     private fun unbounded(inner: String, vararg nodes: String) =
         listOf(
-            """{"id":"root","component":"M3Box","modifier":[{"type":"wrapContentHeight","unbounded":true}],"content":["inner"]}""",
+            """{"id":"root","component":"Box","modifier":[{"type":"wrapContentHeight","unbounded":true}],"children":["inner"]}""",
             inner,
             *nodes,
         )
@@ -320,45 +332,129 @@ class NavigationComponentsTest {
         }
     }
 
+    private fun unvalidatingValidator(catalogId: String): SduiValidator =
+        object : SduiValidator {
+            override val supportedCatalogIds: List<String> = listOf(catalogId)
+
+            override fun validateComponent(
+                componentJson: JsonObject,
+                surfaceId: String,
+                componentIndex: Int?,
+                defaultCatalogId: String?,
+            ): List<A2uiError.Validation> = emptyList()
+
+            override fun validateTree(
+                components: List<JsonObject>,
+                surfaceId: String,
+                mode: ValidationMode,
+                defaultCatalogId: String?,
+            ): ValidationResult =
+                ValidationResult(isValid = true, validComponents = components, errors = emptyList())
+        }
+
     @Test
     fun itemOutsideItsContainerShowsTheErrorNamingTheContainers() {
+        val validator =
+            CatalogValidator.fromJsonString(contract("compose-material3-catalog.json").readText())
         for (kind in kinds) {
-            runComposeUiTest {
-                val controller = controller()
-                val renderErrors = mutableListOf<String>()
-                show(
-                    controller,
-                    listOf(
-                        """{"id":"root","component":"${kind.item}","key":"a",${kind.itemProps.format("Alpha")}}""",
-                        text("ic", "x"),
+            val components =
+                listOf(
+                    json(
+                        """{"id":"root","component":"${kind.item}","key":"a",${kind.itemProps.format("Alpha")}}"""
                     ),
-                    renderErrors = renderErrors,
+                    json(text("ic", "x")),
                 )
+            val strict = validator.validateTree(components, "test", ValidationMode.STRICT)
+            assertFalse(strict.isValid, kind.item)
+            assertEquals(emptyList(), strict.validComponents, kind.item)
+            val parentError = strict.errors.single()
+            assertEquals(A2uiError.UNALLOWED_PARENT, parentError.code, kind.item)
+            assertEquals("/components/0", parentError.path, kind.item)
+
+            runComposeUiTest {
+                val host =
+                    SurfaceHost(
+                        validator = unvalidatingValidator(ComposeMaterial3Renderer.catalogId),
+                        validationMode = ValidationMode.LENIENT,
+                    )
+                val renderErrors = mutableListOf<String>()
+                host.apply(
+                    CreateSurface(
+                        "test",
+                        ComposeMaterial3Renderer.catalogId,
+                        components = components,
+                    )
+                )
+                setContent {
+                    SduiSurface(
+                        host = host,
+                        surfaceId = "test",
+                        renderer = ComposeMaterial3Renderer,
+                        errorComponent = { _, error -> renderErrors += error.message.orEmpty() },
+                    )
+                }
+                waitForIdle()
+                assertEquals(emptyList(), host.emittedErrors.toList(), kind.item)
                 val message = renderErrors.single()
                 kind.named.forEach { assertTrue(message.contains(it), "$message / $it") }
-                controller.close()
+                host.coroutineScope.cancel()
             }
         }
     }
 
     @Test
     fun itemInTheWrongContainerShowsTheErrorNamingItsContainers() {
+        val validator =
+            CatalogValidator.fromJsonString(contract("compose-material3-catalog.json").readText())
         for (kind in kinds) {
-            runComposeUiTest {
-                val controller = controller()
-                val renderErrors = mutableListOf<String>()
-                show(
-                    controller,
-                    listOf(
-                        """{"id":"root","component":"${kind.wrongContainer}","value":{"@path":"/nav/page"},"content":["a"]}""",
-                        """{"id":"a","component":"${kind.item}","key":"a",${kind.itemProps.format("Alpha")}}""",
-                        text("ic", "x"),
+            val components =
+                listOf(
+                    json(
+                        """{"id":"root","component":"${kind.wrongContainer}","value":{"@path":"/nav/page"},"content":["a"]}"""
                     ),
-                    renderErrors = renderErrors,
+                    json(
+                        """{"id":"a","component":"${kind.item}","key":"a",${kind.itemProps.format("Alpha")}}"""
+                    ),
+                    json(text("ic", "x")),
                 )
+            val label = "${kind.wrongContainer}->${kind.item}"
+            val strict = validator.validateTree(components, "test", ValidationMode.STRICT)
+            assertFalse(strict.isValid, label)
+            assertEquals(emptyList(), strict.validComponents, label)
+            val parentError = strict.errors.single { it.code == A2uiError.UNALLOWED_PARENT }
+            assertEquals("/components/1", parentError.path, label)
+            if (kind.wrongContainer in setOf("M3NavigationBar", "M3PrimaryTabRow")) {
+                val childError = strict.errors.single { it.code == A2uiError.UNALLOWED_CHILD }
+                assertEquals("/components/0/content/0", childError.path, label)
+            }
+
+            runComposeUiTest {
+                val host =
+                    SurfaceHost(
+                        validator = unvalidatingValidator(ComposeMaterial3Renderer.catalogId),
+                        validationMode = ValidationMode.LENIENT,
+                    )
+                val renderErrors = mutableListOf<String>()
+                host.apply(
+                    CreateSurface(
+                        "test",
+                        ComposeMaterial3Renderer.catalogId,
+                        components = components,
+                    )
+                )
+                setContent {
+                    SduiSurface(
+                        host = host,
+                        surfaceId = "test",
+                        renderer = ComposeMaterial3Renderer,
+                        errorComponent = { _, error -> renderErrors += error.message.orEmpty() },
+                    )
+                }
+                waitForIdle()
+                assertEquals(emptyList(), host.emittedErrors.toList(), label)
                 val message = renderErrors.single()
                 kind.named.forEach { assertTrue(message.contains(it), "$message / $it") }
-                controller.close()
+                host.coroutineScope.cancel()
             }
         }
     }

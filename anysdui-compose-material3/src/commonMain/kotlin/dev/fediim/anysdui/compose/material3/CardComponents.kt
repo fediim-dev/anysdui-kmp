@@ -1,7 +1,6 @@
 package dev.fediim.anysdui.compose.material3
 
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.material3.Card as ComposeCard
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard as ComposeElevatedCard
@@ -18,9 +17,11 @@ import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
 import dev.fediim.anysdui.annotations.SduiPreferred
 import dev.fediim.anysdui.annotations.SduiRes
+import dev.fediim.anysdui.annotations.SduiRole
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 
 /**
- * Resolves the colours for [M3Card].
+ * Resolves the colours for the filled card.
  *
  * [Invariant] Resolves the container *before* deriving the content colour. Deriving from an
  * unspecified container instead would call the top-level `contentColorFor`, whose fallback is
@@ -114,78 +115,9 @@ internal fun m3OutlinedCardColors(
 }
 
 /**
- * Filled Material 3 card.
- *
- * [Invariant] An unspecified `containerColor` or `contentColor` resolves to the Material 3 default
- * for this card variant; an unspecified `contentColor` paired with a specified `containerColor`
- * resolves to the content colour Material maps to that container. When [enabled] is false,
- * container and content colours switch to [disabledContainerColor] and [disabledContentColor]
- * fallbacks.
- *
- * @param modifier Layout and styling modifiers to apply to the card.
- * @param enabled Whether the card responds to user interaction and uses active colors.
- * @param containerColor Background color token of the card surface.
- * @param contentColor Color token for text and icon elements within the card.
- * @param disabledContainerColor Background color token of the card surface when disabled.
- * @param disabledContentColor Color token for text and icon elements within the card when disabled.
- * @param content Composable slot for the card content.
- */
-@SduiExample(
-    name = "contact-card",
-    json =
-        """[
-  {"version": "1.0", "createSurface": {"surfaceId": "contact"}},
-  {"version": "1.0", "updateComponents": {"surfaceId": "contact", "components": [
-    {"id": "root", "component": "M3Card", "modifier": [{"type": "padding", "all": 16}], "content": ["contact_column"]},
-    {"id": "contact_column", "component": "M3Column", "spacing": 8, "modifier": [{"type": "padding", "all": 16}], "content": ["contact_name", "contact_email", "message_button"]},
-    {"id": "contact_name", "component": "M3Text", "text": {"@path": "/contact/name"}, "style": {"type": "typography", "value": "titleLarge"}},
-    {"id": "contact_email", "component": "M3Text", "text": {"@path": "/contact/email"}, "style": {"type": "typography", "value": "bodyMedium"}, "color": {"type": "color", "value": "onSurfaceVariant"}},
-    {"id": "message_button", "component": "M3Button", "onClick": {"event": {"name": "message_contact"}}, "content": ["message_label"]},
-    {"id": "message_label", "component": "M3Text", "text": "Message"}
-  ]}},
-  {"version": "1.0", "updateDataModel": {"surfaceId": "contact", "path": "/contact", "value": {"name": "Ada Lovelace", "email": "ada@example.com"}}}
-]""",
-)
-@SduiPreferred
-@SduiComponent
-@Composable
-fun M3Card(
-    @SduiPreferred modifier: Modifier = Modifier,
-    @SduiPreferred @SduiDefault("true") enabled: Boolean = true,
-    @SduiPreferred
-    @SduiRes(ResType.COLOR)
-    @SduiDefault("androidx.compose.ui.graphics.Color.Unspecified")
-    containerColor: Color = Color.Unspecified,
-    @SduiPreferred
-    @SduiRes(ResType.COLOR)
-    @SduiDefault("androidx.compose.ui.graphics.Color.Unspecified")
-    contentColor: Color = Color.Unspecified,
-    @SduiRes(ResType.COLOR)
-    @SduiDefault("androidx.compose.ui.graphics.Color.Unspecified")
-    disabledContainerColor: Color = Color.Unspecified,
-    @SduiRes(ResType.COLOR)
-    @SduiDefault("androidx.compose.ui.graphics.Color.Unspecified")
-    disabledContentColor: Color = Color.Unspecified,
-    @SduiChildren content: @Composable ColumnScope.() -> Unit,
-) {
-    ComposeCard(
-        modifier = modifier,
-        colors =
-            m3CardColors(
-                containerColor,
-                contentColor,
-                disabledContainerColor,
-                disabledContentColor,
-                enabled,
-            ),
-        content = content,
-    )
-}
-
-/**
  * Elevated Material 3 card.
  *
- * [Invariant] Colour resolution matches [M3Card], against the elevated-card defaults.
+ * [Invariant] Colour resolution matches the filled card, against the elevated-card defaults.
  *
  * @param modifier Layout and styling modifiers to apply to the card.
  * @param enabled Whether the card responds to user interaction and uses active colors.
@@ -201,23 +133,24 @@ fun M3Card(
         """[
   {"version": "1.0", "createSurface": {"surfaceId": "stats_dashboard"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "stats_dashboard", "components": [
-    {"id": "root", "component": "M3Column", "spacing": 16, "modifier": [{"type": "padding", "all": 16}], "content": ["dashboard_title", "stats_row"]},
-    {"id": "dashboard_title", "component": "M3Text", "text": "Today", "style": {"type": "typography", "value": "headlineSmall"}},
-    {"id": "stats_row", "component": "M3Row", "spacing": 16, "content": ["users_card", "revenue_card"]},
+    {"id": "root", "component": "Column", "modifier": [{"type": "padding", "all": 16}], "children": ["dashboard_title", "stats_row"]},
+    {"id": "dashboard_title", "component": "Text", "text": "Today"},
+    {"id": "stats_row", "component": "Row", "children": ["users_card", "revenue_card"]},
     {"id": "users_card", "component": "M3ElevatedCard", "content": ["users_column"]},
-    {"id": "users_column", "component": "M3Column", "spacing": 4, "modifier": [{"type": "padding", "all": 16}], "content": ["users_label", "users_value"]},
-    {"id": "users_label", "component": "M3Text", "text": "Active users", "style": {"type": "typography", "value": "labelLarge"}, "color": {"type": "color", "value": "onSurfaceVariant"}},
-    {"id": "users_value", "component": "M3Text", "text": {"@path": "/stats/activeUsers"}, "style": {"type": "typography", "value": "headlineMedium"}, "color": {"type": "color", "value": "primary"}},
+    {"id": "users_column", "component": "Column", "modifier": [{"type": "padding", "all": 16}], "children": ["users_label", "users_value"]},
+    {"id": "users_label", "component": "Text", "text": "Active users", "variant": "caption"},
+    {"id": "users_value", "component": "Text", "text": {"@path": "/stats/activeUsers"}},
     {"id": "revenue_card", "component": "M3ElevatedCard", "content": ["revenue_column"]},
-    {"id": "revenue_column", "component": "M3Column", "spacing": 4, "modifier": [{"type": "padding", "all": 16}], "content": ["revenue_label", "revenue_value"]},
-    {"id": "revenue_label", "component": "M3Text", "text": "Revenue", "style": {"type": "typography", "value": "labelLarge"}, "color": {"type": "color", "value": "onSurfaceVariant"}},
-    {"id": "revenue_value", "component": "M3Text", "text": {"@path": "/stats/revenue"}, "style": {"type": "typography", "value": "headlineMedium"}, "color": {"type": "color", "value": "primary"}}
+    {"id": "revenue_column", "component": "Column", "modifier": [{"type": "padding", "all": 16}], "children": ["revenue_label", "revenue_value"]},
+    {"id": "revenue_label", "component": "Text", "text": "Revenue", "variant": "caption"},
+    {"id": "revenue_value", "component": "Text", "text": {"@path": "/stats/revenue"}}
   ]}},
   {"version": "1.0", "updateDataModel": {"surfaceId": "stats_dashboard", "path": "/stats", "value": {"activeUsers": "1,284", "revenue": "48,200 USD"}}}
 ]""",
 )
 @SduiPreferred
 @SduiComponent
+@SduiRole(SduiSemanticRole.CONTAINER, "card", "card_container", "elevated_card")
 @Composable
 fun M3ElevatedCard(
     @SduiPreferred modifier: Modifier = Modifier,
@@ -255,9 +188,9 @@ fun M3ElevatedCard(
 /**
  * Outlined Material 3 card.
  *
- * [Invariant] Colour resolution matches [M3Card], against the outlined-card defaults, except that
- * an explicit `contentColor` does not shift `disabledContentColor`: the outlined factory derives
- * that member from the container. The outline itself is not configurable from the catalog.
+ * [Invariant] Colour resolution matches the filled card, against the outlined-card defaults, except
+ * that an explicit `contentColor` does not shift `disabledContentColor`: the outlined factory
+ * derives that member from the container. The outline itself is not configurable from the catalog.
  *
  * @param modifier Layout and styling modifiers to apply to the card.
  * @param enabled Whether the card responds to user interaction and uses active colors.
@@ -274,20 +207,21 @@ fun M3ElevatedCard(
   {"version": "1.0", "createSurface": {"surfaceId": "upload"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "upload", "components": [
     {"id": "root", "component": "M3OutlinedCard", "modifier": [{"type": "padding", "all": 16}], "content": ["upload_column"]},
-    {"id": "upload_column", "component": "M3Column", "spacing": 8, "modifier": [{"type": "padding", "all": 16}], "content": ["upload_header", "upload_bar", "upload_status"]},
-    {"id": "upload_header", "component": "M3Row", "spacing": 12, "verticalAlignment": "centerVertically", "content": ["upload_spinner", "upload_name", "upload_cancel"]},
+    {"id": "upload_column", "component": "Column", "modifier": [{"type": "padding", "all": 16}], "children": ["upload_header", "upload_bar", "upload_status"]},
+    {"id": "upload_header", "component": "Row", "align": "center", "children": ["upload_spinner", "upload_name", "upload_cancel"]},
     {"id": "upload_spinner", "component": "M3CircularProgressIndicator"},
-    {"id": "upload_name", "component": "M3Text", "text": {"@path": "/upload/fileName"}, "style": {"type": "typography", "value": "titleMedium"}},
+    {"id": "upload_name", "component": "Text", "text": {"@path": "/upload/fileName"}},
     {"id": "upload_cancel", "component": "M3IconButton", "onClick": {"event": {"name": "cancel_upload", "context": {"uploadId": {"@path": "/upload/id"}}}}, "content": ["upload_cancel_icon"]},
-    {"id": "upload_cancel_icon", "component": "M3Icon", "image": {"type": "icon", "value": "close"}},
+    {"id": "upload_cancel_icon", "component": "Icon", "name": "close"},
     {"id": "upload_bar", "component": "M3LinearProgressIndicator", "modifier": [{"type": "fillMaxWidth"}]},
-    {"id": "upload_status", "component": "M3Text", "text": {"@path": "/upload/status"}, "style": {"type": "typography", "value": "bodySmall"}, "color": {"type": "color", "value": "onSurfaceVariant"}}
+    {"id": "upload_status", "component": "Text", "text": {"@path": "/upload/status"}, "variant": "caption"}
   ]}},
   {"version": "1.0", "updateDataModel": {"surfaceId": "upload", "path": "/upload", "value": {"id": "u_19", "fileName": "quarterly-report.pdf", "status": "Uploading to the team drive"}}}
 ]""",
 )
 @SduiPreferred
 @SduiComponent
+@SduiRole(SduiSemanticRole.CONTAINER, "card", "card_container")
 @Composable
 fun M3OutlinedCard(
     @SduiPreferred modifier: Modifier = Modifier,

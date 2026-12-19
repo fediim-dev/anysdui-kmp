@@ -30,8 +30,7 @@ body:
         - anysdui-a2a / anysdui-agent-a2a
         - anysdui-agent
         - anysdui-compose-foundation
-        - anysdui-compose-material / anysdui-compose-material3
-        - anysdui-compose-basic
+        - anysdui-compose-material3
         - anysdui-compose-charts
         - anysdui-compose-cupertino
         - anysdui-compose-markdown

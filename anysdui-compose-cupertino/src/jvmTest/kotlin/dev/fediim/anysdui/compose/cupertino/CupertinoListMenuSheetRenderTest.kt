@@ -38,13 +38,16 @@ import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.validation.CatalogRegistration
 import dev.fediim.anysdui.validation.CatalogValidator
 import dev.fediim.anysdui.validation.ColorToken
+import dev.fediim.anysdui.validation.SduiValidator
 import dev.fediim.anysdui.validation.ThemeMode
 import dev.fediim.anysdui.validation.ThemeSpec
 import dev.fediim.anysdui.validation.ValidationMode
+import dev.fediim.anysdui.validation.ValidationResult
 import java.io.File
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
@@ -70,19 +73,52 @@ class CupertinoListMenuSheetRenderTest {
             it.exists()
         }
 
-    private fun host(mode: ValidationMode, transport: SduiTransport? = null): SurfaceHost =
-        SurfaceHost(
-            listOf(
-                CatalogRegistration(
-                    ComposeCupertinoRenderer,
-                    CatalogValidator.fromJsonString(
-                        contract("compose-cupertino-catalog.json").readText()
-                    ),
-                )
-            ),
-            validationMode = mode,
-            transport = transport,
-        )
+    private fun unvalidatingValidator(): SduiValidator =
+        object : SduiValidator {
+            override val supportedCatalogIds: List<String> =
+                listOf(ComposeCupertinoRenderer.catalogId)
+
+            override fun validateComponent(
+                componentJson: JsonObject,
+                surfaceId: String,
+                componentIndex: Int?,
+                defaultCatalogId: String?,
+            ): List<A2uiError.Validation> = emptyList()
+
+            override fun validateTree(
+                components: List<JsonObject>,
+                surfaceId: String,
+                mode: ValidationMode,
+                defaultCatalogId: String?,
+            ): ValidationResult =
+                ValidationResult(isValid = true, validComponents = components, errors = emptyList())
+        }
+
+    private fun host(
+        mode: ValidationMode,
+        transport: SduiTransport? = null,
+        validate: Boolean = true,
+    ): SurfaceHost =
+        if (validate) {
+            SurfaceHost(
+                listOf(
+                    CatalogRegistration(
+                        ComposeCupertinoRenderer,
+                        CatalogValidator.fromJsonString(
+                            contract("compose-cupertino-catalog.json").readText()
+                        ),
+                    )
+                ),
+                validationMode = mode,
+                transport = transport,
+            )
+        } else {
+            SurfaceHost(
+                transport = transport,
+                validator = unvalidatingValidator(),
+                validationMode = mode,
+            )
+        }
 
     private fun json(text: String): JsonObject = Json.parseToJsonElement(text).jsonObject
 
@@ -100,10 +136,11 @@ class CupertinoListMenuSheetRenderTest {
         hosting: Hosting = Hosting.Plain,
         val boxW: Int = BOX_W,
         val boxH: Int = BOX_H,
+        validate: Boolean = true,
         setup: (SurfaceHost) -> Unit,
     ) {
         val transport = FixtureTransport(emptyList())
-        val host = host(validation, transport)
+        val host = host(validation, transport, validate = validate)
 
         /**
          * Whether the runtime told the agent about a node it replaced with a zero-size fallback.
@@ -339,6 +376,7 @@ class CupertinoListMenuSheetRenderTest {
         val anchored: Boolean = false,
         val blank: Boolean = false,
         val dimmed: Boolean = false,
+        val validate: Boolean = true,
     )
 
     private fun strict(
@@ -370,6 +408,7 @@ class CupertinoListMenuSheetRenderTest {
         hosting: Hosting = Hosting.Plain,
         items: Int = 0,
         dimmed: Boolean = false,
+        validate: Boolean = true,
     ) =
         Case(
             name,
@@ -382,6 +421,7 @@ class CupertinoListMenuSheetRenderTest {
             hosting,
             items = items,
             dimmed = dimmed,
+            validate = validate,
         )
 
     private val smallBox = 60 to 30
@@ -646,12 +686,14 @@ class CupertinoListMenuSheetRenderTest {
                 listOf(item().replace("\"it\"", "\"root\"")),
                 redBox = true,
                 message = itemOutside,
+                validate = false,
             ),
             lenient(
                 "item in a sheet",
                 sheet(""","open":true""", """["it"]""") + item(),
                 redBox = true,
                 message = itemOutside,
+                validate = false,
             ),
             lenient(
                 "tab bar item in a menu",
@@ -660,6 +702,7 @@ class CupertinoListMenuSheetRenderTest {
                 redBox = true,
                 message = "CupertinoTabBarItem must be a child of a CupertinoTabBar",
                 items = 1,
+                validate = false,
             ),
             // CupertinoSheet
             strict("sheet required closed", sheet().take(2), blank = true),
@@ -777,6 +820,50 @@ class CupertinoListMenuSheetRenderTest {
     }
 
     @Test
+    fun misplacedItemsAreRefusedByCatalogValidatorInStrictMode() {
+        val validator =
+            CatalogValidator.fromJsonString(contract("compose-cupertino-catalog.json").readText())
+
+        val outsideMenu =
+            validator.validateTree(
+                listOf(json(item().replace("\"it\"", "\"root\""))),
+                SURFACE,
+                ValidationMode.STRICT,
+            )
+        assertFalse(outsideMenu.isValid)
+        assertEquals(emptyList(), outsideMenu.validComponents)
+        val outsideMenuError = outsideMenu.errors.single()
+        assertEquals(A2uiError.UNALLOWED_PARENT, outsideMenuError.code)
+        assertEquals("/components/0", outsideMenuError.path)
+
+        val itemInSheet =
+            validator.validateTree(
+                (sheet(""","open":true""", """["it"]""").take(1) + item()).map(::json),
+                SURFACE,
+                ValidationMode.STRICT,
+            )
+        assertFalse(itemInSheet.isValid)
+        assertEquals(emptyList(), itemInSheet.validComponents)
+        val inSheetError = itemInSheet.errors.single()
+        assertEquals(A2uiError.UNALLOWED_PARENT, inSheetError.code)
+        assertEquals("/components/1", inSheetError.path)
+
+        val tabItemInMenu =
+            validator.validateTree(
+                (menu(openMenu).take(2) +
+                        """{"id":"it","component":"CupertinoTabBarItem","key":"k","label":"L"}""")
+                    .map(::json),
+                SURFACE,
+                ValidationMode.STRICT,
+            )
+        assertFalse(tabItemInMenu.isValid)
+        assertEquals(emptyList(), tabItemInMenu.validComponents)
+        val tabInMenuError = tabItemInMenu.errors.single()
+        assertEquals(A2uiError.UNALLOWED_PARENT, tabInMenuError.code)
+        assertEquals("/components/2", tabInMenuError.path)
+    }
+
+    @Test
     fun everyCaseDrawsInsideItsBoxInLightAndDarkAndNeverThrows() {
         for (case in cases()) {
             for (mode in listOf(ThemeMode.LIGHT, ThemeMode.DARK)) {
@@ -788,6 +875,7 @@ class CupertinoListMenuSheetRenderTest {
                         case.hosting,
                         case.box.first,
                         case.box.second,
+                        validate = case.validate,
                         case.setup,
                     )
                 rig.frame()

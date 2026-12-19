@@ -13,8 +13,8 @@ object dev.fediim.anysdui.compose.media.PlatformVideoRenderer (anysdui-compose-m
 ```kotlin
 package dev.fediim.anysdui.compose.media
 
-import dev.fediim.anysdui.compose.basic.AudioPlayerRenderer
-import dev.fediim.anysdui.compose.basic.VideoRenderer
+import dev.fediim.anysdui.compose.foundation.AudioPlayerRenderer
+import dev.fediim.anysdui.compose.foundation.VideoRenderer
 
 /**
  * Provide it with `LocalAudioPlayerRenderer provides PlatformAudioPlayerRenderer`; see [PlatformVideoRenderer]. The player shows play, pause and seek controls and, above them, the description as a title.

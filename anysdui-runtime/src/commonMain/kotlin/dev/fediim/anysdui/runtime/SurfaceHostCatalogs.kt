@@ -13,6 +13,8 @@ import dev.fediim.anysdui.validation.CanonicalEnvelope
 import dev.fediim.anysdui.validation.CatalogRegistration
 import dev.fediim.anysdui.validation.CatalogValidator
 import dev.fediim.anysdui.validation.CompositeCatalogValidator
+import dev.fediim.anysdui.validation.DelegatingValidator
+import dev.fediim.anysdui.validation.ModelSourceGuard
 import dev.fediim.anysdui.validation.RegexStepBudget
 import dev.fediim.anysdui.validation.RegisteredFunction
 import dev.fediim.anysdui.validation.SduiValidator
@@ -34,8 +36,8 @@ import kotlinx.serialization.json.JsonPrimitive
  * like [ModelSourceGuard] follow mid-session catalog additions.
  */
 internal class LiveCatalogValidator(private val currentProvider: () -> SduiValidator?) :
-    SduiValidator {
-    val current: SduiValidator?
+    DelegatingValidator {
+    override val current: SduiValidator?
         get() = currentProvider()
 
     override val supportedCatalogIds: List<String>

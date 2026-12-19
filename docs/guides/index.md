@@ -12,9 +12,9 @@ Build, extend and ship server-driven screens.
 
     Show a server-driven surface in a Compose app.
 
-- **[Catalogs](catalogs/basic.md)**
+- **[Catalogs](catalogs/foundation.md)**
 
-    Add the Foundation, Material, Material3, basic, charts, Cupertino, Markdown, 3D, XR and MCP catalogs and the media players.
+    Add the Foundation (A2UI basic), Material3, charts, Cupertino, Markdown, 3D, XR and MCP catalogs and the media players.
 
 
     Drive surfaces from a server, an A2A agent or the Kotlin agent SDK.
@@ -38,7 +38,7 @@ Each section takes one feature from nothing to a verified result in three number
 | 2 | [Catalog generation](catalog/generate-catalog.md) | A renderer and a `catalog.json` from annotated composables |
 | 3 | [Rendering a surface](client/render-a-surface.md) | A server-driven screen in a Compose Multiplatform app |
 | 4 | [Multiple catalogs on one surface](client/multiple-catalogs.md) | Components of several catalogs in one tree |
-| 5 | [The A2UI basic catalog](catalogs/basic.md) | The 18 upstream A2UI v1.0 components |
+| 5 | [The A2UI basic catalog](catalogs/foundation.md) | The 18 upstream A2UI v1.0 components and five layout extras |
 | 6 | [Runtime theming](catalog/theming.md) | A theme the host sets and an agent may change |
 | 7 | [Importing design tokens](catalog/design-tokens.md) | A `ThemeSpec` from DTCG or AGenUI tokens |
 | 8 | Server scenarios | A Ktor server that drives a surface |
@@ -57,11 +57,9 @@ Each section takes one feature from nothing to a verified result in three number
 | 21 | [The MCP catalog](catalogs/mcp.md) | The `McpApp` component and the `callMcpTool` function |
 | 22 | [Testing catalog components](catalog/testing.md) | Components of your catalog tested on a real surface with `anysdui-compose-testing` |
 | 23 | [A manual catalog](catalog/manual-catalog.md) | A catalog declared in code instead of with KSP |
-| 24 | [The Foundation catalog](catalogs/foundation.md) | Unstyled `Row`, `Column`, `BasicText`, `Tabs` and 13 more components |
-| 25 | [The Material catalog](catalogs/material.md) | 20 Material 2 components, such as `M2Button` and `M2TextField` |
-| 26 | [The Material3 catalog](catalogs/material3.md) | 60 Material 3 components, such as `M3Button` and `M3Scaffold` |
-| 27 | [The Markdown catalog](catalogs/markdown.md) | The `Markdown` component and the `Markdown` composable: headings, lists, quotes, code, tables and confirmed links |
-| 28 | The live gallery | The docs' seed surfaces, rendered live and reloaded on save in dev mode |
+| 24 | [The Material3 catalog](catalogs/material3.md) | 48 Material 3 components, such as `M3Scaffold` and `M3NavigationBar`, plus the A2UI basic components it includes |
+| 25 | [The Markdown catalog](catalogs/markdown.md) | The `Markdown` component and the `Markdown` composable: headings, lists, quotes, code, tables and confirmed links |
+| 26 | The live gallery | The docs' seed surfaces, rendered live and reloaded on save in dev mode |
 
 A Gradle test command passes when it prints `BUILD SUCCESSFUL`; a failing test names its class and the run prints `BUILD FAILED`. A part marked **Manual** has no automated end-to-end test: the unit tests listed before it cover the logic, and the manual steps cover the device, browser or model.
 

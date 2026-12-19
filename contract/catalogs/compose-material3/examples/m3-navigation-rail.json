@@ -29,11 +29,8 @@
                 },
                 {
                     "id": "i",
-                    "component": "M3Icon",
-                    "image": {
-                        "type": "icon",
-                        "value": "home"
-                    }
+                    "component": "Icon",
+                    "name": "home"
                 }
             ]
         }

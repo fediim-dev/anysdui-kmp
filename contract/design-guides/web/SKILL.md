@@ -28,7 +28,7 @@ From [Accessibility: flow](https://m3.material.io/foundations/designing/flow):
 
 - Every task must work from the keyboard: Tab and Shift+Tab between controls, arrow keys within a control, Enter to activate.
 - Declare navigation before content.
-- Build actions from interactive components (`M3Button`, `M3IconButton`, `M3Tab` …) so that the renderer gives them keyboard focus and a visible focus state. A plain element made tappable with the `clickable` modifier needs a `role` and an `@accessibility.label`.
+- Build actions from interactive components (`Button`, `M3IconButton`, `M3Tab` …) so that the renderer gives them keyboard focus and a visible focus state. A plain element made tappable with the `clickable` modifier needs a `role` and an `@accessibility.label`.
 - The payload has no property that sets initial focus or returns focus after a dialog closes; that is the renderer's job.
 
 ## Pointer and touch targets
@@ -72,35 +72,30 @@ A help article for an expanded browser window: 24dp margins, a capped text colum
       "components": [
         {
           "id": "root",
-          "component": "M3Column",
-          "spacing": 24,
+          "component": "Column",
           "modifier": [{"type": "padding", "horizontal": 24, "vertical": 24}],
-          "content": ["article_text", "options_row", "actions_row"]
+          "children": ["article_text", "options_row", "actions_row"]
         },
         {
           "id": "article_text",
-          "component": "M3Column",
-          "spacing": 8,
+          "component": "Column",
           "modifier": [{"type": "sizeIn", "maxWidth": 600}],
-          "content": ["article_title", "article_body"]
+          "children": ["article_title", "article_body"]
         },
         {
           "id": "article_title",
-          "component": "M3Text",
-          "text": "Move your data",
-          "style": {"type": "typography", "value": "headlineMedium"}
+          "component": "Text",
+          "text": "Move your data"
         },
         {
           "id": "article_body",
-          "component": "M3Text",
-          "text": "Export a copy of your projects, then import it into the new workspace.",
-          "style": {"type": "typography", "value": "bodyLarge"}
+          "component": "Text",
+          "text": "Export a copy of your projects, then import it into the new workspace."
         },
         {
           "id": "options_row",
-          "component": "M3Row",
-          "spacing": 8,
-          "content": ["export_card", "import_card"]
+          "component": "Row",
+          "children": ["export_card", "import_card"]
         },
         {
           "id": "export_card",
@@ -110,23 +105,19 @@ A help article for an expanded browser window: 24dp margins, a capped text colum
         },
         {
           "id": "export_column",
-          "component": "M3Column",
-          "spacing": 4,
+          "component": "Column",
           "modifier": [{"type": "padding", "all": 16}],
-          "content": ["export_title", "export_body"]
+          "children": ["export_title", "export_body"]
         },
         {
           "id": "export_title",
-          "component": "M3Text",
-          "text": "Export",
-          "style": {"type": "typography", "value": "titleMedium"}
+          "component": "Text",
+          "text": "Export"
         },
         {
           "id": "export_body",
-          "component": "M3Text",
-          "text": "Download every project as one file.",
-          "style": {"type": "typography", "value": "bodyMedium"},
-          "color": {"type": "color", "value": "onSurfaceVariant"}
+          "component": "Text",
+          "text": "Download every project as one file."
         },
         {
           "id": "import_card",
@@ -136,39 +127,34 @@ A help article for an expanded browser window: 24dp margins, a capped text colum
         },
         {
           "id": "import_column",
-          "component": "M3Column",
-          "spacing": 4,
+          "component": "Column",
           "modifier": [{"type": "padding", "all": 16}],
-          "content": ["import_title", "import_body"]
+          "children": ["import_title", "import_body"]
         },
         {
           "id": "import_title",
-          "component": "M3Text",
-          "text": "Import",
-          "style": {"type": "typography", "value": "titleMedium"}
+          "component": "Text",
+          "text": "Import"
         },
         {
           "id": "import_body",
-          "component": "M3Text",
-          "text": "Add the file to the new workspace.",
-          "style": {"type": "typography", "value": "bodyMedium"},
-          "color": {"type": "color", "value": "onSurfaceVariant"}
+          "component": "Text",
+          "text": "Add the file to the new workspace."
         },
         {
           "id": "actions_row",
-          "component": "M3Row",
-          "spacing": 8,
-          "content": ["start_button", "contact_button"]
+          "component": "Row",
+          "children": ["start_button", "contact_button"]
         },
         {
           "id": "start_button",
-          "component": "M3Button",
-          "onClick": {"event": {"name": "start_export"}},
-          "content": ["start_label"]
+          "component": "Button",
+          "action": {"event": {"name": "start_export"}},
+          "child": "start_label"
         },
         {
           "id": "start_label",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Start export"
         },
         {
@@ -179,7 +165,7 @@ A help article for an expanded browser window: 24dp margins, a capped text colum
         },
         {
           "id": "contact_label",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Contact support"
         }
       ]

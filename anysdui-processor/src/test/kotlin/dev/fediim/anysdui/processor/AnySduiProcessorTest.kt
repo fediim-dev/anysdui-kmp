@@ -232,6 +232,20 @@ class AnySduiProcessorTest {
                       ]
                     }
                   ],
+                  "metadata": {
+                    "extensions": {
+                      "anysdui_ontology": {
+                        "paramOrder": [
+                          "text",
+                          "enabled",
+                          "count",
+                          "variant"
+                        ],
+                        "role": "display",
+                        "traits": []
+                      }
+                    }
+                  },
                   "type": "object",
                   "unevaluatedProperties": false,
                   "x-stateSupport": [

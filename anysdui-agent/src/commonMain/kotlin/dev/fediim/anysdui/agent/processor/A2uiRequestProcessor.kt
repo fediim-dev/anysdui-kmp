@@ -8,6 +8,10 @@ import dev.fediim.anysdui.agent.format.directjson.DirectJsonFormatFactory
 import dev.fediim.anysdui.agent.format.directjson.DirectJsonParser
 import dev.fediim.anysdui.agent.format.directjson.JudgeKind
 import dev.fediim.anysdui.agent.format.directjson.MarkedPart
+import dev.fediim.anysdui.agent.format.structureir.StructureIrFormat
+import dev.fediim.anysdui.agent.format.structureir.StructureIrFormatFactory
+import dev.fediim.anysdui.agent.format.tsx.TsxFormat
+import dev.fediim.anysdui.agent.format.tsx.TsxFormatFactory
 import dev.fediim.anysdui.agent.parser.A2uiParseException
 import dev.fediim.anysdui.agent.parser.A2uiPart
 import dev.fediim.anysdui.agent.parser.ErrorPart
@@ -16,8 +20,13 @@ import dev.fediim.anysdui.agent.parser.ReadPart
 import dev.fediim.anysdui.agent.parser.ResponsePart
 import dev.fediim.anysdui.agent.parser.StreamPart
 import dev.fediim.anysdui.agent.parser.TextPart
+import dev.fediim.anysdui.agent.sanitizeForPrompt
 import dev.fediim.anysdui.agent.validation.A2uiValidationException
 import dev.fediim.anysdui.agent.validation.AgentMessageValidator
+import dev.fediim.anysdui.agent.validation.ModelReadableError
+import dev.fediim.anysdui.agent.validation.VALIDATOR_FAULT
+import dev.fediim.anysdui.agent.validation.toPromptText
+import dev.fediim.anysdui.protocol.A2uiError
 import dev.fediim.anysdui.protocol.A2uiMessage
 import dev.fediim.anysdui.protocol.UpdateComponents
 import dev.fediim.anysdui.validation.catalog.RcCatalog
@@ -46,7 +55,7 @@ class A2uiRequestProcessor(
     catalogs: List<RcCatalog>,
     examples: List<List<A2uiMessage>> = emptyList(),
     formatFactory: InferenceFormatFactory = DirectJsonFormatFactory(),
-    limits: AgentLimits = AgentLimits(),
+    private val limits: AgentLimits = AgentLimits(),
 ) {
     val activeCatalogs: List<RcCatalog> = catalogs.toList()
     val examples: List<List<A2uiMessage>> = examples.map { it.toList() }
@@ -68,6 +77,20 @@ class A2uiRequestProcessor(
             validator.discard()
             if (refusal != null) throw A2uiValidationException(refusal.errors, refusal.readable)
         }
+        val baseMessages =
+            (format as? StructureIrFormat)?.baseMessages
+                ?: (formatFactory as? StructureIrFormatFactory)?.baseMessages
+                ?: (format as? TsxFormat)?.baseMessages
+                ?: (formatFactory as? TsxFormatFactory)?.baseMessages
+                ?: emptyList()
+        if (baseMessages.isNotEmpty()) {
+            val refusal = validator.checked(baseMessages)
+            if (refusal != null) {
+                validator.discard()
+                throw A2uiValidationException(refusal.errors, refusal.readable)
+            }
+            validator.commit()
+        }
     }
 
     /**
@@ -88,6 +111,87 @@ class A2uiRequestProcessor(
                     validator.accept(part)
                 }
             }
+    }
+
+    /**
+     * Reads one whole response, retrying up to [maxRepairRounds] (`0..MAX_REPAIR_ROUNDS`) via
+     * [repair] when [parseResponse] throws [A2uiValidationException] (excluding `validator_fault`)
+     * or [A2uiParseException].
+     *
+     * [Invariant] Delegates every attempt to [parseResponse] (`validator.atomically`), so failed
+     * attempts and exhausted retries leave previously committed surfaces untouched and commit
+     * nothing of the failed turn. Never mutates or weakens `STRICT` validation.
+     *
+     * reversible · confirm at the tag gate
+     *
+     * @param content initial raw model response to validate.
+     * @param maxRepairRounds maximum repair rounds (`0..2`, default [MAX_REPAIR_ROUNDS]).
+     * @param repair caller-supplied callback receiving the sanitized [A2uiRepairAttempt] feedback
+     *   and returning the model's repaired response string.
+     * @throws IllegalArgumentException if [maxRepairRounds] is outside `0..MAX_REPAIR_ROUNDS`.
+     * @throws A2uiParseException when parsing still fails after [maxRepairRounds].
+     * @throws A2uiValidationException when validation still fails after [maxRepairRounds] or hits a
+     *   `validator_fault`.
+     */
+    suspend fun parseResponseWithRepair(
+        content: String,
+        maxRepairRounds: Int = MAX_REPAIR_ROUNDS,
+        repair: suspend (A2uiRepairAttempt) -> String,
+    ): List<ResponsePart> {
+        require(maxRepairRounds in 0..MAX_REPAIR_ROUNDS) {
+            "maxRepairRounds must be in 0..$MAX_REPAIR_ROUNDS, got $maxRepairRounds"
+        }
+        var current = content
+        var round = 0
+        while (true) {
+            try {
+                return parseResponse(current)
+            } catch (e: A2uiValidationException) {
+                val isValidatorFault =
+                    e.errors.any { (it as? A2uiError.Validation)?.detailCode == VALIDATOR_FAULT }
+                if (round >= maxRepairRounds || isValidatorFault) throw e
+                val promptText =
+                    if (e.readable.isNotEmpty()) {
+                        e.readable.toPromptText(limits)
+                    } else {
+                        sanitizeForPrompt(
+                            e.message ?: "Validation failed.",
+                            minOf(limits.maxPromptChars, limits.maxRepairHintChars),
+                        )
+                    }
+                round++
+                current =
+                    repair(
+                        A2uiRepairAttempt(
+                            round = round,
+                            maxRepairRounds = maxRepairRounds,
+                            failedResponse = current,
+                            readableErrors = e.readable,
+                            promptText = promptText,
+                            failure = e,
+                        )
+                    )
+            } catch (e: A2uiParseException) {
+                if (round >= maxRepairRounds) throw e
+                val promptText =
+                    sanitizeForPrompt(
+                        "The previous response could not be parsed: ${e.message ?: "invalid syntax"}. Return a complete, valid response.",
+                        minOf(limits.maxPromptChars, limits.maxRepairHintChars),
+                    )
+                round++
+                current =
+                    repair(
+                        A2uiRepairAttempt(
+                            round = round,
+                            maxRepairRounds = maxRepairRounds,
+                            failedResponse = current,
+                            readableErrors = emptyList(),
+                            promptText = promptText,
+                            failure = e,
+                        )
+                    )
+            }
+        }
     }
 
     /**
@@ -120,7 +224,30 @@ class A2uiRequestProcessor(
             )
         return A2uiContinuingResponseStream(parser, validator)
     }
+
+    companion object {
+        /** Upper bound on opt-in self-healing rounds accepted by [parseResponseWithRepair]. */
+        const val MAX_REPAIR_ROUNDS: Int = 2
+    }
 }
+
+/**
+ * Feedback from one refused attempt inside [A2uiRequestProcessor.parseResponseWithRepair].
+ *
+ * [Invariant] [promptText] is sanitized against control characters and `<a2ui` tags, but still
+ * quotes model-chosen values; send it to the model in a user or tool turn, never in the system
+ * prompt.
+ *
+ * reversible · confirm at the tag gate
+ */
+data class A2uiRepairAttempt(
+    val round: Int,
+    val maxRepairRounds: Int,
+    val failedResponse: String,
+    val readableErrors: List<ModelReadableError>,
+    val promptText: String,
+    val failure: IllegalArgumentException,
+)
 
 /**
  * One streamed response of an [A2uiRequestProcessor]: text as it arrives, and each A2UI message
