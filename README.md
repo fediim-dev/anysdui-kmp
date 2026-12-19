@@ -127,6 +127,19 @@ Core runtime, protocol, validation, agent SDK, and catalogs support **6 Kotlin M
 
 ---
 
+## Live Demos & Sample Videos (`1.0.0-alpha06`)
+
+Recorded live on Pixel 11 against AnySDUI `1.0.0-alpha06` (`ValidationMode.STRICT`). Click any preview to watch the MP4 recording in [`anysdui-samples`](https://github.com/fediim-dev/anysdui-samples):
+
+| Demo | Preview & Video | Highlights |
+|---|---|---|
+| **Thai Kitchen — Full Streaming** ([`thai-food-semantic`](https://github.com/fediim-dev/anysdui-samples/tree/main/thai-food-semantic)) | [<img src="https://raw.githubusercontent.com/fediim-dev/anysdui-samples/main/screenshots/thai-food-semantic-restaurants.png" width="160" alt="Thai Kitchen Full Streaming Walkthrough" />](https://github.com/fediim-dev/anysdui-samples/blob/main/screenshots/thai-food-semantic-streaming.mp4)<br>[▶ Watch full streaming demo (34s)](https://github.com/fediim-dev/anysdui-samples/blob/main/screenshots/thai-food-semantic-streaming.mp4) | `CallSyntaxFormatFactory` + pruned Material 3 + built-in `DesignGuides` + Gemini SSE (`CallSyntaxParser.parseChunk`) across London restaurants, step-by-step Pad Thai, and inline Media3 ExoPlayer video (`anysdui-compose-media`). |
+| **Thai Kitchen — Restaurants & Booking** ([`thai-food-semantic`](https://github.com/fediim-dev/anysdui-samples/tree/main/thai-food-semantic)) | [<img src="https://raw.githubusercontent.com/fediim-dev/anysdui-samples/main/screenshots/thai-food-semantic-restaurants.png" width="160" alt="Thai Kitchen Restaurants & Booking" />](https://github.com/fediim-dev/anysdui-samples/blob/main/screenshots/thai-food-semantic-restaurants.mp4)<br>[▶ Watch restaurants & booking (29s)](https://github.com/fediim-dev/anysdui-samples/blob/main/screenshots/thai-food-semantic-restaurants.mp4) | Editorial Material 3 restaurant showcase cards, neighborhood `M3FilterChip` filters, and tapping **Reserve** to stream an interactive table reservation form. |
+| **Thai Kitchen — Recipes & Portion Scaling** ([`thai-food-semantic`](https://github.com/fediim-dev/anysdui-samples/tree/main/thai-food-semantic)) | [<img src="https://raw.githubusercontent.com/fediim-dev/anysdui-samples/main/screenshots/thai-food-semantic-recipe.png" width="160" alt="Thai Kitchen Recipes & Live Portion Scaling" />](https://github.com/fediim-dev/anysdui-samples/blob/main/screenshots/thai-food-semantic-recipes.mp4)<br>[▶ Watch recipes & slider scaling (29s)](https://github.com/fediim-dev/anysdui-samples/blob/main/screenshots/thai-food-semantic-recipes.mp4) | Streaming Thai recipes into Step-by-Step Pad Thai with a live `Servings (1–8)` slider scaling ingredients at 60fps (`2` → `6` servings) and custom `StarRating` component. |
+| **Booking On-Device — Gemma 4 NPU** ([`booking-ondevice`](https://github.com/fediim-dev/anysdui-samples/tree/main/booking-ondevice)) | [<img src="https://raw.githubusercontent.com/fediim-dev/anysdui-samples/main/screenshots/booking-ondevice-list.png" width="160" alt="Booking On-Device Gemma 4 NPU Generation" />](https://github.com/fediim-dev/anysdui-samples/blob/main/screenshots/booking-ondevice-generation.mp4)<br>[▶ Watch on-device Gemma 4 demo (40s)](https://github.com/fediim-dev/anysdui-samples/blob/main/screenshots/booking-ondevice-generation.mp4) | 100% on-device generation on Pixel 11 (`gemma-4-E2B-it_Google_Tensor_G6.litertlm` via LiteRT-LM NPU) with stage-tight `ScreenSpec` JSON Schemas: search (`6.4 s`) → booking form (`8.0 s`) → confirmation (`5.4 s`). |
+
+---
+
 ## Standalone Sample: Brand Chatbot
 
 See AnySDUI wrap an unannotated design system, serve an agent with `anysdui-agent`, and render A2UI responses in a Compose chat app in [`brand-chatbot`](https://github.com/fediim-dev/anysdui-samples/tree/main/brand-chatbot) of the anysdui-samples repository (walkthrough: [Design-System Chatbot Tutorial](docs/tutorials/design-system-chatbot.md)).
