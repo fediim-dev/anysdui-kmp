@@ -27,6 +27,40 @@ private constructor(
         require(name != "component") { "Property name 'component' is reserved" }
     }
 
+    /**
+     * Returns a copy of this property declaring `"x-scope"` on its schema (reversible · confirm at
+     * the tag gate).
+     *
+     * @throws IllegalArgumentException when [scope] is blank.
+     */
+    public fun withScope(scope: String): ComponentProperty {
+        val trimmed = scope.trim()
+        require(trimmed.isNotEmpty()) { "Scope must not be blank" }
+        return ComponentProperty(
+            name,
+            description,
+            required,
+            JsonObject(schema + ("x-scope" to JsonPrimitive(trimmed))),
+        )
+    }
+
+    /**
+     * Returns a copy of this property declaring a sorted distinct `"x-requiresScope"` array on its
+     * schema (reversible · confirm at the tag gate).
+     *
+     * @throws IllegalArgumentException when [scopes] contains no non-blank scope name.
+     */
+    public fun withRequiredScopes(vararg scopes: String): ComponentProperty {
+        val normalized = scopes.map { it.trim() }.filter { it.isNotEmpty() }.distinct().sorted()
+        require(normalized.isNotEmpty()) { "At least one non-blank required scope is required" }
+        return ComponentProperty(
+            name,
+            description,
+            required,
+            JsonObject(schema + ("x-requiresScope" to JsonArray(normalized.map(::JsonPrimitive)))),
+        )
+    }
+
     public companion object {
         /**
          * A literal string. Read with `RenderScope.string`; read-only, use [dynamicString] for a
@@ -86,6 +120,22 @@ private constructor(
             required: Boolean = false,
         ): ComponentProperty =
             ComponentProperty(name, description, required, ref(description, "ChildList"))
+
+        /**
+         * A single child component id, optionally scoped to [scope] via `"x-scope"` (reversible ·
+         * confirm at the tag gate).
+         *
+         * @throws IllegalArgumentException when [scope] is non-null and blank.
+         */
+        public fun child(
+            name: String = "child",
+            description: String,
+            required: Boolean = false,
+            scope: String? = null,
+        ): ComponentProperty =
+            ComponentProperty(name, description, required, ref(description, "Child")).let { prop ->
+                if (scope != null) prop.withScope(scope) else prop
+            }
 
         /**
          * A property with the given [schema]; [description] replaces any `description` it has. Read

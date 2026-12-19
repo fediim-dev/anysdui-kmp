@@ -156,6 +156,9 @@ internal fun scanComponents(
                     "dev.fediim.anysdui.annotations.SduiPreferred"
             }
 
+        val ontologyAnnotations =
+            scanOntologyAnnotations(function, resolvedName, environment) ?: return@forEach
+
         // Map parameters
         val resolvedParams = mutableListOf<ResolvedParameter>()
         var isComponentSupported = true
@@ -186,6 +189,8 @@ internal fun scanComponents(
         }
 
         if (isComponentSupported) {
+            val ontology =
+                deriveOntology(function, resolvedParams, twoWay, checkable, ontologyAnnotations)
             validComponents.add(
                 ResolvedComponent(
                     name = resolvedName,
@@ -200,6 +205,9 @@ internal fun scanComponents(
                     checkable = checkable,
                     preferred = preferred,
                     twoWay = twoWay,
+                    ontology = ontology,
+                    allowedParents = ontologyAnnotations.allowedParents,
+                    allowedChildren = ontologyAnnotations.allowedChildren,
                 )
             )
             exportedCount++

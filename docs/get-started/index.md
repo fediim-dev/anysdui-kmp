@@ -1,6 +1,6 @@
 # Getting Started
 
-Get running with the AnySDUI `1.0.0-alpha05` open-source SDK from Maven Central or try the live browser Studio.
+Get running with the AnySDUI `1.0.0-alpha06` open-source SDK from Maven Central or try the live browser Studio.
 
 <div class="grid cards" markdown>
 
@@ -8,7 +8,7 @@ Get running with the AnySDUI `1.0.0-alpha05` open-source SDK from Maven Central 
 
     ---
 
-    Add `mavenCentral()` + `dev.fediim:anysdui-bom:1.0.0-alpha05`, browse all 21 published artifacts + 3 unpublished modules, and run SDK tests.
+    Add `mavenCentral()` + `dev.fediim:anysdui-bom:1.0.0-alpha06`, browse all 19 published artifacts + 3 unpublished modules, and run SDK tests.
 
 -   **[Quickstart](quickstart.md)**
 

@@ -1,6 +1,6 @@
 # Samples & Wire Scenarios
 
-Explore runnable open-source sample projects built on the `1.0.0-alpha05` SDK, alongside the A2UI v1.0 wire protocol scenario mechanics.
+Explore runnable open-source sample projects built on the `1.0.0-alpha06` SDK, alongside the A2UI v1.0 wire protocol scenario mechanics.
 
 <figure>
 <video src="../../assets/media/counter-web.webm" poster="../../assets/media/counter-web.poster.png" autoplay muted loop playsinline aria-label="AnySDUI Studio showing a profile card with an Increment button and a count that rises to 3">The clip is not available in this build.</video>
@@ -63,33 +63,31 @@ createSurface(
 )
 
 updateComponents(surfaceId = "main_surface") {
-    component("counter_card", "M3Card") {
-        prop("elevation", 4)
-        prop("cornerRadius", 16)
-        prop("content") { ref("card_column") }
+    component("counter_card", "Card") {
+        prop("child") { ref("card_column") }
     }
 
-    component("card_column", "M3Column") {
-        prop("padding", 24)
-        prop("spacing", 16)
-        prop("horizontalAlignment", "CenterHorizontally")
+    component("card_column", "Column") {
+        prop("align", "center")
         prop("children") { refs("counter_title", "counter_value", "increment_button") }
     }
 
-    component("counter_title", "M3Text") {
+    component("counter_title", "Text") {
         prop("text", "Interactive Counter")
-        prop("style", "headlineMedium")
     }
 
     // Dynamic binding to /count in DataModel
-    component("counter_value", "M3Text") {
+    component("counter_value", "Text") {
         prop("text") { path("/count") }
-        prop("style", "displayLarge")
     }
 
-    component("increment_button", "M3Button") {
+    component("increment_button", "Button") {
+        prop("child") { ref("increment_label") }
+        action("action", name = "increment")
+    }
+
+    component("increment_label", "Text") {
         prop("text", "Increment")
-        action("onClick", name = "increment")
     }
 }
 ```
@@ -149,21 +147,25 @@ Demonstrates **two-way input state binding** and agent-side validation answered 
 
 ```kotlin
 updateComponents(surfaceId = "main_surface") {
-    component("email_input", "M3TextField") {
+    component("email_input", "TextField") {
         prop("label", "Email Address")
         // Two-way binding: typing updates client DataModel at /form/email locally
         prop("value") { path("/form/email") }
     }
 
-    component("submit_btn", "M3Button") {
-        prop("text", "Register")
-        action("onClick", name = "submit_form") {
+    component("submit_btn", "Button") {
+        prop("child") { ref("submit_label") }
+        action("action", name = "submit_form") {
             // Evaluates /form/email at the moment of the click
             context("email") { path("/form/email") }
         }
     }
 
-    component("status_text", "M3Text") {
+    component("submit_label", "Text") {
+        prop("text", "Register")
+    }
+
+    component("status_text", "Text") {
         prop("text") { path("/form/status") }
     }
 }
@@ -174,16 +176,16 @@ updateComponents(surfaceId = "main_surface") {
 ```mermaid
 sequenceDiagram
     participant User
-    participant M3TextField as TextField (Client)
+    participant TextField as TextField (Client)
     participant DataModel as Client DataModel
     participant Agent as Agent / Backend
 
-    User->>M3TextField: Types "john@example.com"
-    M3TextField->>DataModel: Update "/form/email" locally
-    Note over M3TextField,DataModel: Instant recomposition, zero network latency
+    User->>TextField: Types "john@example.com"
+    TextField->>DataModel: Update "/form/email" locally
+    Note over TextField,DataModel: Instant recomposition, zero network latency
 
-    User->>M3TextField: Clicks "Register"
-    M3TextField->>DataModel: Resolve context.email from "/form/email"
+    User->>TextField: Clicks "Register"
+    TextField->>DataModel: Resolve context.email from "/form/email"
     DataModel->>Agent: Send Action(name="submit_form", context={"email": "john@example.com"})
     Agent-->>DataModel: UpdateDataModel(path="/form/status", value="Welcome!")
 ```

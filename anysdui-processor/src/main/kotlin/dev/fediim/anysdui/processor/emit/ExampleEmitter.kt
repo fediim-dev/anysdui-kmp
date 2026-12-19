@@ -77,7 +77,11 @@ internal fun resolveExamples(
                 example.json,
                 owner,
                 componentsByName,
+                model.includedCatalogs
+                    .flatMap { it.components.entries }
+                    .associate { it.key to it.value },
                 model.schemaStyle == SchemaStyle.A2UI_BASIC && model.componentWeight,
+                model.schemaStyle == SchemaStyle.A2UI_BASIC && model.componentModifier,
                 model.finalCatalogId,
                 violations,
             )
@@ -150,7 +154,9 @@ private fun checkMessages(
     json: String,
     owner: ResolvedComponent,
     componentsByName: Map<String, ResolvedComponent>,
+    includedSchemas: Map<String, JsonObject>,
     weightDeclared: Boolean,
+    modifierDeclared: Boolean,
     ownCatalogId: String,
     violations: MutableList<String>,
 ): CheckedExample? {
@@ -269,10 +275,23 @@ private fun checkMessages(
         }
         val componentName = (node["component"] as? JsonPrimitive)?.takeIf { it.isString }?.content
         val component = componentsByName[componentName]
+        val includedSchema = includedSchemas[componentName]
+        if (component == null && includedSchema != null) {
+            // An included component is checked by declared property keys only.
+            val declaredNames = declaredPropertyNames(includedSchema)
+            for (key in node.keys) {
+                if (key in COMMON_NODE_KEYS || key == "@catalogId" || key in declaredNames) continue
+                fail(
+                    "$pointer/${key.take(MAX_ECHO)}",
+                    "one of the declared properties ${declaredNames.sorted().joinToString()}",
+                )
+            }
+            continue
+        }
         if (component == null) {
             fail(
                 "$pointer/component",
-                "one of ${componentsByName.keys.sorted().joinToString()}",
+                "one of ${(componentsByName.keys + includedSchemas.keys).sorted().joinToString()}",
                 node["component"],
             )
             continue
@@ -291,6 +310,8 @@ private fun checkMessages(
                         fail("$pointer/weight", "a number", value)
                     continue
                 }
+                // The modifier list's value shape is not checked here (see the invariant above).
+                if (key == "modifier" && modifierDeclared) continue
                 fail(
                     "$pointer/${key.take(MAX_ECHO)}",
                     "one of the declared properties ${declared.keys.sorted().joinToString()}",

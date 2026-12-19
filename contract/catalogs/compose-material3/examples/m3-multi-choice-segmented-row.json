@@ -29,7 +29,7 @@
                 },
                 {
                     "id": "cheese_label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Cheese"
                 }
             ]

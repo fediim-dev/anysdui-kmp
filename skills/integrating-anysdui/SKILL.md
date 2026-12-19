@@ -15,7 +15,7 @@ Group `dev.fediim`, releases starting at `1.0.0-alpha03` on **Maven Central** (n
 
 | Source | Setup |
 |---|---|
-| Maven Central *(releases `1.0.0-alpha03+`)* | Token-free. In the consumer `settings.gradle.kts`: `google()` and `mavenCentral()`. Recommend aligning versions with `val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")`. |
+| Maven Central *(releases `1.0.0-alpha03+`)* | Token-free. In the consumer `settings.gradle.kts`: `google()` and `mavenCentral()`. Recommend aligning versions with `val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha06")`. |
 | mavenLocal | In `anysdui-kmp`: `./gradlew publishToMavenLocal` (on macOS, for the iOS targets). In the consumer `settings.gradle.kts`: `mavenLocal()` before `google()`. |
 
 ## 2. Wire the design-system module
@@ -180,7 +180,7 @@ SduiSurface(state = state, renderer = DesignsystemRenderer)
 
 A bare `SurfaceState` validates nothing, so route agent input through `SurfaceHost`, as below.
 
-To mix in a built-in catalog (`anysdui-compose-foundation`, `anysdui-compose-material`, `anysdui-compose-material3`, `anysdui-compose-basic`, `anysdui-compose-3d`, `anysdui-compose-charts`, `anysdui-compose-cupertino`, `anysdui-compose-markdown`, `anysdui-compose-mcp`, `anysdui-compose-xr`), register renderer and validator together. Each built-in renderer is generated the same way, for example `dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer`:
+To mix in a built-in catalog (`anysdui-compose-foundation`, `anysdui-compose-material3`, `anysdui-compose-3d`, `anysdui-compose-charts`, `anysdui-compose-cupertino`, `anysdui-compose-markdown`, `anysdui-compose-mcp`, `anysdui-compose-xr`), register renderer and validator together. Each built-in renderer is generated the same way, for example `dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer`:
 
 ```kotlin
 val host = remember(transport) {

@@ -1,5 +1,6 @@
 package dev.fediim.anysdui.runtime.codefirst
 
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.runtime.CatalogRenderer
 import dev.fediim.anysdui.runtime.RenderScope
 import dev.fediim.anysdui.validation.ComponentNode
@@ -8,11 +9,15 @@ import dev.fediim.anysdui.validation.catalog.RcCatalog
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 
 /** #1447: construction refusals and validation against the generated document. */
@@ -254,5 +259,252 @@ class CodeFirstCatalogTest {
         val errors = validate(registration, bad).errors
         assertTrue(errors.any { "label" in it.toString() }, errors.toString())
         assertEquals(emptyList(), validate(registration, good).errors)
+    }
+
+    @Test
+    fun componentOntologyAndContainmentAreEmittedAndValidated() {
+        val navItem =
+            CodeFirstComponent(
+                name = "NavItem",
+                description = "Navigation item.",
+                properties =
+                    listOf(
+                        ComponentProperty.dynamicString("value", "Selected key.", required = true),
+                        ComponentProperty.action("onClick", "Tap action.", required = true),
+                    ),
+                role = SduiSemanticRole.NAVIGATION,
+                traits = setOf("two_way"),
+                valueType = "string",
+                allowedParents = listOf("NavBar"),
+            ) { _, _ ->
+            }
+        val navBar =
+            CodeFirstComponent(
+                name = "NavBar",
+                description = "Navigation bar.",
+                properties =
+                    listOf(
+                        ComponentProperty.childList(description = "Items.", required = true)
+                            .withScope("RowScope")
+                    ),
+                role = SduiSemanticRole.NAVIGATION,
+                allowedParents = listOf("Surface"),
+                allowedChildren = listOf("NavItem"),
+            ) { _, _ ->
+            }
+        val weighted =
+            ComponentProperty.custom(
+                    "weight",
+                    "Flex weight.",
+                    JsonObject(mapOf("type" to JsonPrimitive("number"))),
+                )
+                .withRequiredScopes("RowScope", "ColumnScope", "RowScope")
+        val childSlot = ComponentProperty.child(description = "Single child.", scope = "BoxScope")
+
+        val catalog = CodeFirstCatalog("urn:test:ont", listOf(navBar, navItem))
+        val loaded = RcCatalog.fromJson(catalog.document, protocolVersion = "1.0")
+
+        val barOnt =
+            loaded
+                .componentMetadata("NavBar")!!
+                .getValue("extensions")
+                .jsonObject
+                .getValue("anysdui_ontology")
+                .jsonObject
+        assertEquals("navigation", barOnt.getValue("role").jsonPrimitive.content)
+        assertEquals(
+            listOf("bounded_children", "has_children", "requires_parent"),
+            barOnt.getValue("traits").jsonArray.map { it.jsonPrimitive.content },
+        )
+        assertNull(barOnt["valueType"])
+
+        val itemOnt =
+            loaded
+                .componentMetadata("NavItem")!!
+                .getValue("extensions")
+                .jsonObject
+                .getValue("anysdui_ontology")
+                .jsonObject
+        assertEquals("navigation", itemOnt.getValue("role").jsonPrimitive.content)
+        assertEquals(
+            listOf("interactive", "requires_parent", "two_way"),
+            itemOnt.getValue("traits").jsonArray.map { it.jsonPrimitive.content },
+        )
+        assertEquals("string", itemOnt.getValue("valueType").jsonPrimitive.content)
+
+        val barProps = loaded.components.getValue("NavBar").getValue("properties").jsonObject
+        assertEquals(
+            "RowScope",
+            barProps.getValue("children").jsonObject.getValue("x-scope").jsonPrimitive.content,
+        )
+        assertEquals(
+            listOf("ColumnScope", "RowScope"),
+            weighted.schema.getValue("x-requiresScope").jsonArray.map { it.jsonPrimitive.content },
+        )
+        assertEquals("BoxScope", childSlot.schema.getValue("x-scope").jsonPrimitive.content)
+        assertEquals(
+            "common_types.json#/\$defs/Child",
+            childSlot.schema.getValue("\$ref").jsonPrimitive.content,
+        )
+
+        val barEntry = loaded.components.getValue("NavBar")
+        assertEquals(
+            listOf("Surface"),
+            barEntry.getValue("allowedParents").jsonArray.map { it.jsonPrimitive.content },
+        )
+        assertEquals(
+            listOf("NavItem"),
+            barEntry.getValue("allowedChildren").jsonArray.map { it.jsonPrimitive.content },
+        )
+
+        val registration = catalog.registration()
+        val validTree =
+            listOf(
+                buildJsonObject {
+                    put("id", "root")
+                    put("component", "NavBar")
+                    put(
+                        "children",
+                        kotlinx.serialization.json.JsonArray(listOf(JsonPrimitive("i1"))),
+                    )
+                },
+                buildJsonObject {
+                    put("id", "i1")
+                    put("component", "NavItem")
+                    put("value", "home")
+                    put(
+                        "onClick",
+                        buildJsonObject { put("event", buildJsonObject { put("name", "go") }) },
+                    )
+                },
+            )
+        assertEquals(
+            emptyList(),
+            registration.validator
+                .validateTree(validTree, "s", ValidationMode.STRICT, "urn:test:ont")
+                .errors,
+        )
+        val misplacedItemAsRoot =
+            listOf(
+                buildJsonObject {
+                    put("id", "root")
+                    put("component", "NavItem")
+                    put("value", "home")
+                    put(
+                        "onClick",
+                        buildJsonObject { put("event", buildJsonObject { put("name", "go") }) },
+                    )
+                }
+            )
+        val rootErrors =
+            registration.validator
+                .validateTree(misplacedItemAsRoot, "s", ValidationMode.STRICT, "urn:test:ont")
+                .errors
+        assertTrue(
+            rootErrors.isNotEmpty(),
+            "NavItem with allowedParents=[NavBar] must be refused at root",
+        )
+    }
+
+    @Test
+    fun componentOntologyAndScopeGuardsRejectInvalidInputs() {
+        assertFailsWith<IllegalArgumentException> {
+            CodeFirstComponent(
+                name = "Bad",
+                description = "Missing role.",
+                properties = emptyList(),
+                traits = setOf("card"),
+            ) { _, _ ->
+            }
+        }
+        assertFailsWith<IllegalArgumentException> {
+            CodeFirstComponent(
+                name = "Bad",
+                description = "Missing role for valueType.",
+                properties = emptyList(),
+                valueType = "string",
+            ) { _, _ ->
+            }
+        }
+        assertFailsWith<IllegalArgumentException> {
+            CodeFirstComponent(
+                name = "Bad",
+                description = "Invalid valueType.",
+                properties = emptyList(),
+                role = SduiSemanticRole.INPUT,
+                valueType = "object",
+            ) { _, _ ->
+            }
+        }
+        assertFailsWith<IllegalArgumentException> {
+            CodeFirstComponent(
+                name = "Bad",
+                description = "Empty parents.",
+                properties = emptyList(),
+                allowedParents = emptyList(),
+            ) { _, _ ->
+            }
+        }
+        assertFailsWith<IllegalArgumentException> {
+            CodeFirstComponent(
+                name = "Bad",
+                description = "Invalid child id.",
+                properties = emptyList(),
+                allowedChildren = listOf("Bad-Child"),
+            ) { _, _ ->
+            }
+        }
+        assertFailsWith<IllegalArgumentException> {
+            ComponentProperty.childList(description = "c").withScope(" ")
+        }
+        assertFailsWith<IllegalArgumentException> {
+            ComponentProperty.string("s", "d").withRequiredScopes(" ")
+        }
+
+        // paramOrder is emitted in declared property order excluding modifier when role != null,
+        // and omitted when role == null.
+        val orderedDoc =
+            CodeFirstCatalog(
+                    "urn:t:order",
+                    listOf(
+                        CodeFirstComponent(
+                            name = "ActionCard",
+                            description = "Ordered card",
+                            properties =
+                                listOf(
+                                    ComponentProperty.string("modifier", "Mod"),
+                                    ComponentProperty.string("title", "Title", required = true),
+                                    ComponentProperty.action("onClick", "Click"),
+                                ),
+                            role = SduiSemanticRole.ACTION,
+                            content = { _, _ -> },
+                        ),
+                        component("PlainBadge", ComponentProperty.string("text", "Text")),
+                    ),
+                )
+                .document
+        val actionMeta =
+            orderedDoc
+                .getValue("components")
+                .jsonObject
+                .getValue("ActionCard")
+                .jsonObject
+                .getValue("metadata")
+                .jsonObject
+                .getValue("extensions")
+                .jsonObject
+                .getValue("anysdui_ontology")
+                .jsonObject
+        assertEquals(
+            listOf("title", "onClick"),
+            actionMeta.getValue("paramOrder").jsonArray.map { it.jsonPrimitive.content },
+        )
+        assertNull(
+            orderedDoc
+                .getValue("components")
+                .jsonObject
+                .getValue("PlainBadge")
+                .jsonObject["metadata"]
+        )
     }
 }

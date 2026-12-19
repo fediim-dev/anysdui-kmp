@@ -25,7 +25,7 @@
                 },
                 {
                     "id": "sync",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Sync"
                 }
             ]

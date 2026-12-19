@@ -50,7 +50,9 @@ import androidx.compose.ui.unit.sp
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.runtime.LocalRenderScope
 import dev.fediim.anysdui.runtime.TwoWayCodec
 import dev.fediim.anysdui.validation.SduiDiagnostics
@@ -80,6 +82,7 @@ import kotlinx.serialization.json.JsonElement
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.INPUT, "two_way", "toggle_input")
 @Composable
 fun CupertinoSwitch(
     label: String,
@@ -148,6 +151,7 @@ fun CupertinoSwitch(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.INPUT, "two_way", "choice_input")
 @Composable
 fun CupertinoSegmentedControl(
     @SduiSchema(
@@ -275,6 +279,7 @@ internal fun SegmentCapsule(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.INPUT, "two_way", "slider_input")
 @Composable
 fun CupertinoSlider(
     @SduiSchema(

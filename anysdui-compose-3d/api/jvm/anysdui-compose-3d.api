@@ -27,8 +27,8 @@ public class dev/fediim/anysdui/compose/threed/ModelAssetLoader : java/lang/Auto
 	public synthetic fun <init> (Lio/ktor/client/HttpClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun close ()V
 	public final fun getClient ()Lio/ktor/client/HttpClient;
-	public final fun loadModelAsset (Ljava/lang/String;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun loadModelAsset$default (Ldev/fediim/anysdui/compose/threed/ModelAssetLoader;Ljava/lang/String;Ldev/fediim/anysdui/runtime/ModelSourcePolicy;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun loadModelAsset (Ljava/lang/String;Ldev/fediim/anysdui/validation/ModelSourcePolicy;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun loadModelAsset$default (Ldev/fediim/anysdui/compose/threed/ModelAssetLoader;Ljava/lang/String;Ldev/fediim/anysdui/validation/ModelSourcePolicy;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
 public final class dev/fediim/anysdui/compose/threed/ModelAssetLoader$Companion {

@@ -23,23 +23,23 @@ Interactive and data model state tokens are defined by the closed `SduiState` en
     "components": [
       {
         "id": "root_card",
-        "component": "M3Card",
-        "content": ["counter_text", "increment_btn"]
+        "component": "Column",
+        "children": ["counter_text", "increment_btn"]
       },
       {
         "id": "counter_text",
-        "component": "M3Text",
+        "component": "Text",
         "text": { "@path": "/state/count" }
       },
       {
         "id": "increment_btn",
-        "component": "M3Button",
-        "onClick": { "event": { "name": "increment" } },
-        "content": ["btn_label"]
+        "component": "Button",
+        "action": { "event": { "name": "increment" } },
+        "child": "btn_label"
       },
       {
         "id": "btn_label",
-        "component": "M3Text",
+        "component": "Text",
         "text": "Increment Count"
       }
     ],

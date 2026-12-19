@@ -67,7 +67,7 @@ class OverlayComponentsTest {
             """{"id":"root","component":"M3ModalBottomSheet",${openProp(open)}"trigger":"$trigger",$dismissed,"content":["body"]}""",
             text("t", "Open it"),
             """{"id":"tb","component":"M3IconButton","onClick":{"event":{"name":"icon_clicked"}},"content":["ti"]}""",
-            """{"id":"ti","component":"M3Icon","image":{"type":"icon","value":"menu"}}""",
+            """{"id":"ti","component":"Icon","name":"menu"}""",
             text("body", "Sheet body"),
         )
 

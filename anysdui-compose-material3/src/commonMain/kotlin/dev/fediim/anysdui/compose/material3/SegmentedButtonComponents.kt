@@ -14,11 +14,15 @@ import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import dev.fediim.anysdui.annotations.SduiAllowedChildren
+import dev.fediim.anysdui.annotations.SduiAllowedParents
 import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiChildren
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import dev.fediim.anysdui.runtime.LocalComponentId
 import dev.fediim.anysdui.runtime.LocalRenderScope
@@ -94,13 +98,15 @@ internal fun rowChildIds(): List<String> {
   {"version": "1.0", "updateComponents": {"surfaceId": "range", "components": [
     {"id": "root", "component": "M3SingleChoiceSegmentedButtonRow", "value": {"@path": "/view/mode"}, "content": ["day", "week"]},
     {"id": "day", "component": "M3SegmentedButton", "key": "day", "label": "day_label"},
-    {"id": "day_label", "component": "M3Text", "text": "Day"},
+    {"id": "day_label", "component": "Text", "text": "Day"},
     {"id": "week", "component": "M3SegmentedButton", "key": "week", "label": "week_label"},
-    {"id": "week_label", "component": "M3Text", "text": "Week"}
+    {"id": "week_label", "component": "Text", "text": "Week"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.INPUT, "choice_input")
+@SduiAllowedChildren("M3SegmentedButton")
 @Composable
 fun M3SingleChoiceSegmentedButtonRow(
     value: String,
@@ -150,11 +156,13 @@ fun M3SingleChoiceSegmentedButtonRow(
   {"version": "1.0", "updateComponents": {"surfaceId": "toppings", "components": [
     {"id": "root", "component": "M3MultiChoiceSegmentedButtonRow", "value": {"@path": "/pizza/toppings"}, "content": ["cheese"]},
     {"id": "cheese", "component": "M3SegmentedButton", "key": "cheese", "label": "cheese_label"},
-    {"id": "cheese_label", "component": "M3Text", "text": "Cheese"}
+    {"id": "cheese_label", "component": "Text", "text": "Cheese"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.INPUT, "choice_input")
+@SduiAllowedChildren("M3SegmentedButton")
 @Composable
 fun M3MultiChoiceSegmentedButtonRow(
     value: List<String>,
@@ -205,11 +213,13 @@ fun M3MultiChoiceSegmentedButtonRow(
   {"version": "1.0", "updateComponents": {"surfaceId": "sort", "components": [
     {"id": "root", "component": "M3SingleChoiceSegmentedButtonRow", "value": {"@path": "/sort/by"}, "content": ["by_name"]},
     {"id": "by_name", "component": "M3SegmentedButton", "key": "name", "onClick": {"event": {"name": "sort_changed"}}, "label": "name_label"},
-    {"id": "name_label", "component": "M3Text", "text": "Name"}
+    {"id": "name_label", "component": "Text", "text": "Name"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.INPUT)
+@SduiAllowedParents("M3SingleChoiceSegmentedButtonRow", "M3MultiChoiceSegmentedButtonRow")
 @Composable
 fun M3SegmentedButton(
     key: String,

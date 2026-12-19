@@ -31,8 +31,7 @@ class CatalogTest {
         val cardsByCatalog =
             mapOf(
                 "compose-material3-catalog.json" to
-                    ("compose-material3" to listOf("M3Card", "M3ElevatedCard", "M3OutlinedCard")),
-                "compose-material-catalog.json" to ("compose-material" to listOf("M2Card")),
+                    ("compose-material3" to listOf("M3ElevatedCard", "M3OutlinedCard"))
             )
 
         for ((catalogFileName, entry) in cardsByCatalog) {
@@ -95,22 +94,10 @@ class CatalogTest {
     private val catalogs =
         listOf(
             CatalogEntry(
-                "anysdui-compose-material",
-                "compose-material",
-                "compose-material-catalog.json",
-                "anysdui_types.compose-material.json",
-            ),
-            CatalogEntry(
                 "anysdui-compose-material3",
                 "compose-material3",
                 "compose-material3-catalog.json",
                 "anysdui_types.compose-material3.json",
-            ),
-            CatalogEntry(
-                "anysdui-compose-foundation",
-                "compose-foundation",
-                "compose-foundation-catalog.json",
-                "anysdui_types.compose-foundation.json",
             ),
             CatalogEntry(
                 "anysdui-compose-3d",
@@ -137,10 +124,10 @@ class CatalogTest {
                 "anysdui_types.compose-markdown.json",
             ),
             CatalogEntry(
-                "anysdui-compose-basic",
-                "compose-basic",
-                "compose-basic-catalog.json",
-                "anysdui_types.compose-basic.json",
+                "anysdui-compose-foundation",
+                "compose-foundation",
+                "compose-foundation-catalog.json",
+                "anysdui_types.compose-foundation.json",
             ),
             CatalogEntry(
                 "anysdui-compose-mcp",
@@ -349,33 +336,60 @@ class CatalogTest {
                         "tertiaryFixedDim",
                         "textFieldDisabledContainer",
                     ),
-                "compose-material-catalog.json" to
-                    listOf(
-                        "background",
-                        "error",
-                        "onBackground",
-                        "onError",
-                        "onPrimary",
-                        "onSecondary",
-                        "onSurface",
-                        "primary",
-                        "primaryVariant",
-                        "secondary",
-                        "secondaryVariant",
-                        "surface",
-                    ),
                 "compose-foundation-catalog.json" to
                     listOf(
-                        "black",
-                        "blue",
-                        "darkGray",
-                        "gray",
-                        "green",
-                        "lightGray",
-                        "red",
-                        "transparent",
-                        "unspecified",
-                        "white",
+                        "background",
+                        "buttonDisabledContainer",
+                        "cardDisabledContainer",
+                        "disabledContent",
+                        "error",
+                        "errorContainer",
+                        "inverseOnSurface",
+                        "inversePrimary",
+                        "inverseSurface",
+                        "onBackground",
+                        "onError",
+                        "onErrorContainer",
+                        "onPrimary",
+                        "onPrimaryContainer",
+                        "onPrimaryFixed",
+                        "onPrimaryFixedVariant",
+                        "onSecondary",
+                        "onSecondaryContainer",
+                        "onSecondaryFixed",
+                        "onSecondaryFixedVariant",
+                        "onSurface",
+                        "onSurfaceVariant",
+                        "onTertiary",
+                        "onTertiaryContainer",
+                        "onTertiaryFixed",
+                        "onTertiaryFixedVariant",
+                        "outline",
+                        "outlineVariant",
+                        "primary",
+                        "primaryContainer",
+                        "primaryFixed",
+                        "primaryFixedDim",
+                        "scrim",
+                        "secondary",
+                        "secondaryContainer",
+                        "secondaryFixed",
+                        "secondaryFixedDim",
+                        "surface",
+                        "surfaceBright",
+                        "surfaceContainer",
+                        "surfaceContainerHigh",
+                        "surfaceContainerHighest",
+                        "surfaceContainerLow",
+                        "surfaceContainerLowest",
+                        "surfaceDim",
+                        "surfaceTint",
+                        "surfaceVariant",
+                        "tertiary",
+                        "tertiaryContainer",
+                        "tertiaryFixed",
+                        "tertiaryFixedDim",
+                        "textFieldDisabledContainer",
                     ),
                 "compose-3d-catalog.json" to emptyList(),
                 "compose-charts-catalog.json" to emptyList(),
@@ -831,8 +845,8 @@ class CatalogTest {
 
     @Test
     fun testInteractiveConsistencyPass() {
-        val foundationCatalog = repoFile("contract/catalogs/compose-foundation-catalog.json")!!
-        val materialCatalog = repoFile("contract/catalogs/compose-material-catalog.json")!!
+        // The A2UI basic components (compose-foundation) fix their property set: no `enabled`,
+        // `readOnly` or `loading`, so only the Material 3 catalog is checked here.
         val material3Catalog = repoFile("contract/catalogs/compose-material3-catalog.json")!!
 
         fun props(file: File, name: String): Map<String, kotlinx.serialization.json.JsonElement> {
@@ -859,18 +873,15 @@ class CatalogTest {
         // 1. Verify loading parameter and stateSupport on all button and action components
         val buttons =
             listOf(
-                materialCatalog to
-                    listOf("M2Button", "M2OutlinedButton", "M2TextButton", "M2IconButton", "M2FAB"),
                 material3Catalog to
                     listOf(
-                        "M3Button",
                         "M3ElevatedButton",
                         "M3FilledTonalButton",
                         "M3OutlinedButton",
                         "M3TextButton",
                         "M3IconButton",
                         "M3FAB",
-                    ),
+                    )
             )
         for ((cat, buttonNames) in buttons) {
             for (name in buttonNames) {
@@ -888,12 +899,7 @@ class CatalogTest {
         }
 
         // 2. Verify readOnly parameter and stateSupport on all text input components
-        val inputs =
-            listOf(
-                foundationCatalog to listOf("BasicTextField", "DateTimeInput"),
-                materialCatalog to listOf("M2TextField", "M2OutlinedTextField"),
-                material3Catalog to listOf("M3TextField", "M3OutlinedTextField"),
-            )
+        val inputs = listOf(material3Catalog to listOf("M3OutlinedTextField"))
         for ((cat, inputNames) in inputs) {
             for (name in inputNames) {
                 val p = props(cat, name)
@@ -912,45 +918,18 @@ class CatalogTest {
         // 3. Verify enabled parameter and disabled stateSupport on all interactive components
         val interactive =
             listOf(
-                foundationCatalog to
-                    listOf(
-                        "BasicTextField",
-                        "DateTimeInput",
-                        "ChoicePicker",
-                        "Tabs",
-                        "Modal",
-                        "AudioPlayer",
-                    ),
-                materialCatalog to
-                    listOf(
-                        "M2Button",
-                        "M2OutlinedButton",
-                        "M2TextButton",
-                        "M2IconButton",
-                        "M2FAB",
-                        "M2TextField",
-                        "M2OutlinedTextField",
-                        "M2Checkbox",
-                        "M2RadioButton",
-                        "M2Switch",
-                        "M2Slider",
-                    ),
                 material3Catalog to
                     listOf(
-                        "M3Button",
                         "M3ElevatedButton",
                         "M3FilledTonalButton",
                         "M3OutlinedButton",
                         "M3TextButton",
                         "M3IconButton",
                         "M3FAB",
-                        "M3TextField",
                         "M3OutlinedTextField",
-                        "M3Checkbox",
                         "M3RadioButton",
                         "M3Switch",
-                        "M3Slider",
-                    ),
+                    )
             )
         for ((cat, compNames) in interactive) {
             for (name in compNames) {
@@ -970,16 +949,11 @@ class CatalogTest {
         // 4. Verify non-interactive container components do NOT claim interactive action states
         val containers =
             listOf(
-                materialCatalog to listOf("M2Box", "M2Column", "M2Row"),
                 material3Catalog to
                     listOf(
-                        "M3Card",
                         "M3ElevatedCard",
                         "M3OutlinedCard",
-                        "M3Box",
-                        "M3Column",
-                        "M3Row",
-                    ),
+                    )
             )
         for ((cat, containerNames) in containers) {
             for (name in containerNames) {
@@ -1094,9 +1068,13 @@ class CatalogTest {
                 root["protocolVersion"]?.jsonPrimitive?.content,
                 "${file.name} protocolVersion",
             )
-            // Only the a2ui-basic style declares the `Weight` leaf definition (stable 1.0).
+            // Only the a2ui-basic style declares the `Weight` leaf definition (stable 1.0);
+            // Material 3 carries it with the foundation components it includes.
             val expectedDefs =
-                if (file.name == "compose-basic-catalog.json") {
+                if (
+                    file.name == "compose-foundation-catalog.json" ||
+                        file.name == "compose-material3-catalog.json"
+                ) {
                     setOf("anyComponent", "anyFunction", "Weight")
                 } else {
                     setOf("anyComponent", "anyFunction")
@@ -1106,6 +1084,60 @@ class CatalogTest {
                 root["\$defs"]?.jsonObject?.keys.orEmpty(),
                 "${file.name} \$defs keys",
             )
+        }
+    }
+
+    /**
+     * RG-02: every vendored catalog carries `metadata.extensions.anysdui_ontology` on each
+     * component and preserves recursively sorted JSON keys.
+     */
+    @Test
+    fun testEveryVendoredCatalogCarriesComponentOntologyAndSortedKeys() {
+        fun assertSortedKeys(node: JsonElement, path: String) {
+            when (node) {
+                is JsonObject -> {
+                    assertEquals(
+                        node.keys.sorted(),
+                        node.keys.toList(),
+                        "Keys at $path must be sorted",
+                    )
+                    for ((key, value) in node) {
+                        assertSortedKeys(value, "$path/$key")
+                    }
+                }
+                is JsonArray ->
+                    node.forEachIndexed { index, item -> assertSortedKeys(item, "$path[$index]") }
+                else -> Unit
+            }
+        }
+
+        for (file in vendoredCatalogFiles()) {
+            val root = json.parseToJsonElement(file.readText()).jsonObject
+            assertSortedKeys(root, file.name)
+            val components =
+                assertNotNull(root["components"]?.jsonObject, "${file.name} components")
+            assertTrue(components.isNotEmpty(), "${file.name} must declare components")
+            for ((name, schemaElement) in components) {
+                val ontology =
+                    schemaElement.jsonObject["metadata"]
+                        ?.jsonObject
+                        ?.get("extensions")
+                        ?.jsonObject
+                        ?.get("anysdui_ontology")
+                        ?.jsonObject
+                assertNotNull(
+                    ontology,
+                    "${file.name} component '$name' must carry metadata.extensions.anysdui_ontology",
+                )
+                assertNotNull(
+                    ontology["role"],
+                    "${file.name} component '$name' ontology must carry role",
+                )
+                assertNotNull(
+                    ontology["traits"],
+                    "${file.name} component '$name' ontology must carry traits",
+                )
+            }
         }
     }
 

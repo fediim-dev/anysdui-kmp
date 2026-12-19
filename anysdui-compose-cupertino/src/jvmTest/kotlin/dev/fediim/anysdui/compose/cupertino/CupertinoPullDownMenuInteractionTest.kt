@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,24 +51,36 @@ import androidx.compose.ui.unit.dp
 import dev.fediim.anysdui.compose.cupertino.anysdui.generated.ComposeCupertinoRenderer
 import dev.fediim.anysdui.compose.testing.SduiTestController
 import dev.fediim.anysdui.compose.testing.SduiTestSurface
+import dev.fediim.anysdui.protocol.A2uiError
+import dev.fediim.anysdui.protocol.CreateSurface
+import dev.fediim.anysdui.protocol.UpdateComponents
+import dev.fediim.anysdui.runtime.CatalogRenderer
 import dev.fediim.anysdui.runtime.LocalColumnScope
 import dev.fediim.anysdui.runtime.LocalRenderScope
 import dev.fediim.anysdui.runtime.LocalRowScope
+import dev.fediim.anysdui.runtime.RenderScope
+import dev.fediim.anysdui.runtime.SduiSurface
+import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.validation.CatalogRegistration
 import dev.fediim.anysdui.validation.CatalogValidator
+import dev.fediim.anysdui.validation.ComponentNode
 import dev.fediim.anysdui.validation.MotionComponentSpec
 import dev.fediim.anysdui.validation.MotionDurationToken
 import dev.fediim.anysdui.validation.MotionEnterExit
 import dev.fediim.anysdui.validation.MotionPreset
 import dev.fediim.anysdui.validation.MotionTransition
+import dev.fediim.anysdui.validation.SduiValidator
 import dev.fediim.anysdui.validation.ThemeMode
 import dev.fediim.anysdui.validation.ThemeMotion
 import dev.fediim.anysdui.validation.ThemeSpec
+import dev.fediim.anysdui.validation.ValidationMode
+import dev.fediim.anysdui.validation.ValidationResult
 import java.io.File
 import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import kotlinx.coroutines.cancel
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -497,6 +510,27 @@ class CupertinoPullDownMenuInteractionTest {
         controller.close()
     }
 
+    private fun unvalidatingValidator(): SduiValidator =
+        object : SduiValidator {
+            override val supportedCatalogIds: List<String> =
+                listOf(ComposeCupertinoRenderer.catalogId)
+
+            override fun validateComponent(
+                componentJson: JsonObject,
+                surfaceId: String,
+                componentIndex: Int?,
+                defaultCatalogId: String?,
+            ): List<A2uiError.Validation> = emptyList()
+
+            override fun validateTree(
+                components: List<JsonObject>,
+                surfaceId: String,
+                mode: ValidationMode,
+                defaultCatalogId: String?,
+            ): ValidationResult =
+                ValidationResult(isValid = true, validComponents = components, errors = emptyList())
+        }
+
     @Test
     fun anOpenMenuInALeavingChildIsClosedWhileTheChildLeaves() = runComposeUiTest {
         val fade =
@@ -517,43 +551,65 @@ class CupertinoPullDownMenuInteractionTest {
                             ),
                     ),
             )
-        val controller = controller()
-        controller.stubById("root") { node ->
-            Column {
-                CompositionLocalProvider(
-                    LocalColumnScope provides this,
-                    LocalRowScope provides null,
-                ) {
-                    LocalRenderScope.current!!.RenderChildren(node, "content")
+        val host =
+            SurfaceHost(
+                validator = unvalidatingValidator(),
+                validationMode = ValidationMode.LENIENT,
+            )
+        val renderer =
+            object : CatalogRenderer by ComposeCupertinoRenderer {
+                override fun isReady(node: ComponentNode, scope: RenderScope): Boolean =
+                    node.id == "root" || ComposeCupertinoRenderer.isReady(node, scope)
+
+                @Composable
+                override fun Render(node: ComponentNode, scope: RenderScope) {
+                    if (node.id == "root") {
+                        Column {
+                            CompositionLocalProvider(
+                                LocalColumnScope provides this,
+                                LocalRowScope provides null,
+                            ) {
+                                LocalRenderScope.current!!.RenderChildren(node, "content")
+                            }
+                        }
+                    } else {
+                        ComposeCupertinoRenderer.Render(node, scope)
+                    }
                 }
             }
-        }
         fun list(vararg ids: String) =
             """{"id":"root","component":"CupertinoSidebar","value":"x","content":[${ids.joinToString(",") { "\"$it\"" }}]}"""
         val menu = parts("true").first().replace("\"id\":\"root\"", "\"id\":\"menu\"")
         mainClock.autoAdvance = false
-        controller.createSurface(
-            (listOf(
-                    list("menu", "keep"),
-                    menu,
-                    moreButton,
-                    item("copy", "Copy"),
-                    item("delete", "Delete"),
-                    keep,
-                ))
-                .map(::json)
+        host.apply(
+            CreateSurface(
+                "test",
+                ComposeCupertinoRenderer.catalogId,
+                components =
+                    listOf(
+                            list("menu", "keep"),
+                            menu,
+                            moreButton,
+                            item("copy", "Copy"),
+                            item("delete", "Delete"),
+                            keep,
+                        )
+                        .map(::json),
+            )
         )
-        controller.host.getSurface(controller.surfaceId)!!.updateTheme(theme)
+        host.getSurface("test")!!.updateTheme(theme)
         setContent {
-            Box(Modifier.size(400.dp, 300.dp).testTag("host")) { SduiTestSurface(controller) }
+            Box(Modifier.size(400.dp, 300.dp).testTag("host")) {
+                SduiSurface(host = host, surfaceId = "test", renderer = renderer)
+            }
         }
         mainClock.advanceTimeBy(48)
         onNodeWithText("Copy").assertExists()
-        controller.updateComponents(listOf(json(list("keep"))))
+        host.apply(UpdateComponents("test", listOf(json(list("keep")))))
         mainClock.advanceTimeBy(16)
         mainClock.advanceTimeBy(100)
         onNodeWithText("Copy").assertDoesNotExist()
-        controller.close()
+        host.coroutineScope.cancel()
     }
 
     private val keep = """{"id":"keep","component":"CupertinoActivityIndicator"}"""

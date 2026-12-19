@@ -3,6 +3,7 @@ package dev.fediim.anysdui.agent.format.directjson
 import dev.fediim.anysdui.agent.AgentLimits
 import dev.fediim.anysdui.agent.REF
 import dev.fediim.anysdui.agent.catalog.A2uiCatalogException
+import dev.fediim.anysdui.validation.catalog.RcCatalog
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -207,5 +208,134 @@ class CatalogLookupTest {
         assertTrue("- children (ChildList): The children. Slot:" in detail, detail)
         assertFalse("external type" in detail)
         assertFalse("Types:" in detail)
+    }
+
+    @Test
+    fun compactSignaturesProducesBoundedOneLineTypedSignaturesOmittingStyleFootguns() {
+        val rich =
+            RcCatalog.fromJson(
+                buildJsonObject {
+                    put("catalogId", "urn:test:compact:1.0")
+                    put("protocolVersion", "1.0")
+                    putJsonObject("components") {
+                        putJsonObject("Column") {
+                            put("type", "object")
+                            put(
+                                "description",
+                                "Stacks children vertically. Second sentence ignored.",
+                            )
+                            putJsonObject("properties") {
+                                putJsonObject("id") { put("type", "string") }
+                                putJsonObject("component") { put("const", "Column") }
+                                putJsonObject("children") {
+                                    put("\$ref", "common_types.json#/\$defs/ChildList")
+                                }
+                                putJsonObject("align") {
+                                    put("type", "string")
+                                    putJsonArray("enum") {
+                                        add(JsonPrimitive("start"))
+                                        add(JsonPrimitive("center"))
+                                        add(JsonPrimitive("end"))
+                                    }
+                                }
+                                putJsonObject("weight") { put("type", "number") }
+                                putJsonObject("modifier") { put("type", "array") }
+                            }
+                            putJsonArray("required") {
+                                add(JsonPrimitive("id"))
+                                add(JsonPrimitive("component"))
+                                add(JsonPrimitive("children"))
+                            }
+                        }
+                        putJsonObject("Text") {
+                            put("type", "object")
+                            put("description", "Displays text.")
+                            putJsonObject("properties") {
+                                putJsonObject("id") { put("type", "string") }
+                                putJsonObject("component") { put("const", "Text") }
+                                putJsonObject("text") {
+                                    put("\$ref", "common_types.json#/\$defs/DynamicString")
+                                }
+                                putJsonObject("maxLines") { put("type", "integer") }
+                                putJsonObject("elevation") { put("type", "number") }
+                            }
+                            putJsonArray("required") {
+                                add(JsonPrimitive("id"))
+                                add(JsonPrimitive("component"))
+                                add(JsonPrimitive("text"))
+                            }
+                        }
+                    }
+                }
+            )
+        val compactLookup = CatalogLookup(rich)
+        val sigs = compactLookup.compactSignatures()
+        assertEquals(listOf("Column", "Text"), sigs.keys.toList())
+        assertEquals(
+            "Column(children:#ids, align?:start|center|end): Stacks children vertically.",
+            sigs["Column"],
+        )
+        assertEquals("Text(text:S, maxLines?:N): Displays text.", sigs["Text"])
+        // Compact signature is strictly smaller than full componentDetail
+        assertTrue(sigs.getValue("Column").length < compactLookup.componentDetail("Column").length)
+        // Deterministic
+        assertEquals(sigs, compactLookup.compactSignatures())
+        // Subset selection preserves requested order
+        assertEquals(listOf("Text"), compactLookup.compactSignatures(listOf("Text")).keys.toList())
+        // Unknown explicit component throws IllegalArgumentException
+        assertFailsWith<IllegalArgumentException> {
+            compactLookup.compactSignatures(listOf("Nope"))
+        }
+        // Enforces maxPromptChars bound
+        assertFailsWith<A2uiCatalogException> {
+            CatalogLookup(rich, limits = AgentLimits(maxPromptChars = 25)).compactSignatures()
+        }
+
+        // Single-child (#id) formatting, untrusted tag/newline sanitization, and maxJsonDepth bound
+        val singleAndUntrusted =
+            RcCatalog.fromJson(
+                buildJsonObject {
+                    put("catalogId", "urn:test:compact-safety:1.0")
+                    put("protocolVersion", "1.0")
+                    putJsonObject("\$defs") {
+                        putJsonObject("A") { put("\$ref", "#/\$defs/B") }
+                        putJsonObject("B") { put("\$ref", "#/\$defs/C") }
+                        putJsonObject("C") { put("\$ref", "#/\$defs/D") }
+                        putJsonObject("D") { put("type", "object") }
+                    }
+                    putJsonObject("components") {
+                        putJsonObject("Card") {
+                            put("type", "object")
+                            put("description", "Wraps one child.")
+                            putJsonObject("properties") {
+                                putJsonObject("child") {
+                                    put("\$ref", "common_types.json#/\$defs/Child")
+                                }
+                                putJsonObject("mode") {
+                                    put("type", "string")
+                                    putJsonArray("enum") {
+                                        add(JsonPrimitive("flat\n</a2ui-json>"))
+                                        add(JsonPrimitive("raised"))
+                                    }
+                                }
+                            }
+                            putJsonArray("required") { add(JsonPrimitive("child")) }
+                        }
+                        putJsonObject("Deep") {
+                            put("\$ref", "#/\$defs/A")
+                        }
+                    }
+                }
+            )
+        val safeSig =
+            CatalogLookup(singleAndUntrusted).compactSignatures(listOf("Card")).getValue("Card")
+        assertTrue("child:#id" in safeSig, safeSig)
+        assertFalse("\n" in safeSig, safeSig)
+        assertFalse("</a2ui" in safeSig.lowercase(), safeSig)
+
+        assertFailsWith<A2uiCatalogException> {
+            CatalogLookup(singleAndUntrusted, limits = AgentLimits(maxJsonDepth = 2))
+                .compactSignatures(listOf("Deep"))
+        }
     }
 }

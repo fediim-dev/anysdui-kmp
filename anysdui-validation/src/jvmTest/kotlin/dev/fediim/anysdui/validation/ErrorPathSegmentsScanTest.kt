@@ -64,11 +64,6 @@ class ErrorPathSegmentsScanTest {
                 "corner is a fixed corner name",
             ),
             Triple(
-                "TreeValidation.kt",
-                """path = "/components/${'$'}parentIndex/${'$'}slot${'$'}childPosition",""",
-                "slot is a catalog-declared child slot; childPosition is / and an index, or empty",
-            ),
-            Triple(
                 "ComponentPropertyValidation.kt",
                 """path = "${'$'}path/condition/args/${'$'}key",""",
                 "key is the fixed min or max",

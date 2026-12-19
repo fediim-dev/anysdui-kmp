@@ -15,7 +15,7 @@ package dev.fediim.anysdui.annotations
  *     catalogId = "urn:anysdui:compose-material3:1.13.0",
  *     title = "Compose Material 3",
  *     description = "Material 3 components",
- *     instructions = "Use M3Row and M3Column for container layouts."
+ *     instructions = "Use Row and Column for container layouts."
  * )
  * class Material3Catalog
  * ```

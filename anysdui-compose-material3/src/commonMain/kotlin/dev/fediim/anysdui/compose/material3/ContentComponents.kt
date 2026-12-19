@@ -4,24 +4,23 @@ import androidx.compose.material3.AssistChip as ComposeAssistChip
 import androidx.compose.material3.Badge as ComposeBadge
 import androidx.compose.material3.BadgeDefaults
 import androidx.compose.material3.BadgedBox as ComposeBadgedBox
-import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.FilterChip as ComposeFilterChip
 import androidx.compose.material3.InputChip as ComposeInputChip
 import androidx.compose.material3.ListItem as ComposeListItem
 import androidx.compose.material3.SuggestionChip as ComposeSuggestionChip
-import androidx.compose.material3.VerticalDivider as ComposeVerticalDivider
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
-import androidx.compose.ui.unit.dp
 import dev.fediim.anysdui.annotations.ResType
 import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
 import dev.fediim.anysdui.annotations.SduiRes
+import dev.fediim.anysdui.annotations.SduiRole
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import dev.fediim.anysdui.runtime.LocalComponentId
 import dev.fediim.anysdui.runtime.LocalRenderScope
@@ -88,7 +87,7 @@ internal fun m3BadgeColors(containerColor: Color, contentColor: Color): Pair<Col
   {"version": "1.0", "createSurface": {"surfaceId": "inbox"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "inbox", "components": [
     {"id": "root", "component": "M3ListItem", "headlineContent": "title"},
-    {"id": "title", "component": "M3Text", "text": "Weekly report"}
+    {"id": "title", "component": "Text", "text": "Weekly report"}
   ]}}
 ]""",
 )
@@ -131,7 +130,7 @@ fun M3ListItem(
   {"version": "1.0", "createSurface": {"surfaceId": "assist"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "assist", "components": [
     {"id": "root", "component": "M3AssistChip", "onClick": {"event": {"name": "add_to_calendar"}}, "label": "label"},
-    {"id": "label", "component": "M3Text", "text": "Add to calendar"}
+    {"id": "label", "component": "Text", "text": "Add to calendar"}
   ]}}
 ]""",
 )
@@ -180,11 +179,12 @@ fun M3AssistChip(
   {"version": "1.0", "createSurface": {"surfaceId": "filters"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "filters", "components": [
     {"id": "root", "component": "M3FilterChip", "value": {"@path": "/filters/unread"}, "label": "label"},
-    {"id": "label", "component": "M3Text", "text": "Unread"}
+    {"id": "label", "component": "Text", "text": "Unread"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.INPUT, "choice_input")
 @Composable
 fun M3FilterChip(
     value: Boolean,
@@ -233,11 +233,12 @@ fun M3FilterChip(
   {"version": "1.0", "createSurface": {"surfaceId": "recipients"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "recipients", "components": [
     {"id": "root", "component": "M3InputChip", "selected": true, "onClick": {"event": {"name": "remove_recipient", "context": {"id": "ada"}}}, "label": "label"},
-    {"id": "label", "component": "M3Text", "text": "Ada"}
+    {"id": "label", "component": "Text", "text": "Ada"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.INPUT, "choice_input")
 @Composable
 fun M3InputChip(
     @SduiDefault("false") selected: Boolean = false,
@@ -279,7 +280,7 @@ fun M3InputChip(
   {"version": "1.0", "createSurface": {"surfaceId": "replies"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "replies", "components": [
     {"id": "root", "component": "M3SuggestionChip", "onClick": {"event": {"name": "quick_reply"}}, "label": "label"},
-    {"id": "label", "component": "M3Text", "text": "Sounds good"}
+    {"id": "label", "component": "Text", "text": "Sounds good"}
   ]}}
 ]""",
 )
@@ -320,7 +321,7 @@ fun M3SuggestionChip(
   {"version": "1.0", "createSurface": {"surfaceId": "unread"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "unread", "components": [
     {"id": "root", "component": "M3Badge", "content": "count"},
-    {"id": "count", "component": "M3Text", "text": "3"}
+    {"id": "count", "component": "Text", "text": "3"}
   ]}}
 ]""",
 )
@@ -360,7 +361,7 @@ fun M3Badge(
   {"version": "1.0", "updateComponents": {"surfaceId": "inbox_icon", "components": [
     {"id": "root", "component": "M3BadgedBox", "badge": "dot", "content": "icon"},
     {"id": "dot", "component": "M3Badge"},
-    {"id": "icon", "component": "M3Text", "text": "Inbox"}
+    {"id": "icon", "component": "Text", "text": "Inbox"}
   ]}}
 ]""",
 )
@@ -372,37 +373,4 @@ fun M3BadgedBox(
     modifier: Modifier = Modifier,
 ) {
     ComposeBadgedBox(badge = { badge() }, modifier = modifier, content = { content() })
-}
-
-/**
- * Material 3 vertical divider line separating content side by side.
- *
- * @param thickness Line thickness in dp; the default is the Material divider thickness, 1.
- * @param color Color token to apply to the divider line.
- * @param modifier Layout and styling modifiers to apply to the divider.
- */
-@SduiExample(
-    name = "m3-vertical-divider",
-    json =
-        """[
-  {"version": "1.0", "createSurface": {"surfaceId": "split"}},
-  {"version": "1.0", "updateComponents": {"surfaceId": "split", "components": [
-    {"id": "root", "component": "M3VerticalDivider"}
-  ]}}
-]""",
-)
-@SduiComponent
-@Composable
-fun M3VerticalDivider(
-    @SduiDefault("1f") thickness: Float = 1f,
-    @SduiRes(ResType.COLOR)
-    @SduiDefault("androidx.compose.ui.graphics.Color.Unspecified")
-    color: Color = Color.Unspecified,
-    modifier: Modifier = Modifier,
-) {
-    ComposeVerticalDivider(
-        modifier = modifier,
-        thickness = thickness.dp,
-        color = color.takeOrElse { DividerDefaults.color },
-    )
 }

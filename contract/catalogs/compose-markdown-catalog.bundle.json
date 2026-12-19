@@ -902,6 +902,10 @@
                                 },
                                 "required": [
                                     "weight"
+                                ],
+                                "x-requiresScope": [
+                                    "ColumnScope",
+                                    "RowScope"
                                 ]
                             },
                             {
@@ -921,6 +925,9 @@
                                 },
                                 "required": [
                                     "alignment"
+                                ],
+                                "x-requiresScope": [
+                                    "ColumnScope"
                                 ]
                             },
                             {
@@ -940,6 +947,9 @@
                                 },
                                 "required": [
                                     "alignment"
+                                ],
+                                "x-requiresScope": [
+                                    "RowScope"
                                 ]
                             },
                             {
@@ -965,6 +975,9 @@
                                 },
                                 "required": [
                                     "alignment"
+                                ],
+                                "x-requiresScope": [
+                                    "BoxScope"
                                 ]
                             },
                             {
@@ -1855,6 +1868,20 @@
                 }
             ],
             "description": "Long-form Markdown text: headings, bullet, numbered and task lists, quotes, fenced code, tables, emphasis, strikethrough and links.\n\nA link opens only after the user confirms its host; only http and https links are tappable. Mermaid diagrams and math are shown as code, and raw HTML as written. Images are shown as their alt text unless loadImages is true and the host also allows it with LocalMarkdownImageLoading; then up to 20 images per text are loaded, each fetch visible to the image host. Any public https URL works on Android and Desktop; on iOS and Web only origins `LocalImageSourcePolicy` allows. Input over 64,000 characters, nested deeper than 32 levels, or with more than 2,000 blocks is shown as plain text.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "text",
+                            "loadImages"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "markdown"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {

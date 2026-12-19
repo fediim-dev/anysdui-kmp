@@ -241,8 +241,10 @@ public final class dev/fediim/anysdui/validation/CatalogValidator : dev/fediim/a
 	public final fun getComponents ()Ljava/util/Map;
 	public final fun getDefs ()Lkotlinx/serialization/json/JsonObject;
 	public final fun getIconTokens ()Ljava/util/Set;
+	public final fun getModifierRequiredScopes ()Ljava/util/Map;
 	public fun getSupportedCatalogIds ()Ljava/util/List;
 	public final fun getTypographyTokens ()Ljava/util/Set;
+	public final fun ontologyOf (Ljava/lang/String;)Ldev/fediim/anysdui/validation/catalog/ComponentOntology;
 	public final fun validateBrushRef (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
 	public static synthetic fun validateBrushRef$default (Ldev/fediim/anysdui/validation/CatalogValidator;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
 	public final fun validateColorRef (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
@@ -630,6 +632,76 @@ public abstract interface class dev/fediim/anysdui/validation/Model3dCameraContr
 	public abstract fun frameContent ()V
 	public abstract fun resetCamera ()V
 	public abstract fun setCamera (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;)V
+}
+
+public final class dev/fediim/anysdui/validation/ModelSourceGuard : dev/fediim/anysdui/validation/SduiValidator {
+	public fun <init> (Ldev/fediim/anysdui/validation/SduiValidator;Ldev/fediim/anysdui/validation/ModelSourcePolicy;ZLjava/util/List;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/validation/SduiValidator;Ldev/fediim/anysdui/validation/ModelSourcePolicy;ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun canValidate (Ljava/lang/String;)Z
+	public fun childReferenceField (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public fun childReferences (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/List;
+	public fun getSupportedCatalogIds ()Ljava/util/List;
+	public fun validateComponent (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Ljava/util/List;
+	public fun validateTree (Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/validation/ValidationMode;Ljava/lang/String;)Ldev/fediim/anysdui/validation/ValidationResult;
+	public fun valueProperties (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ljava/util/Set;
+}
+
+public final class dev/fediim/anysdui/validation/ModelSourcePolicy {
+	public static final field Companion Ldev/fediim/anysdui/validation/ModelSourcePolicy$Companion;
+	public static final field DEFAULT_COMPONENT_NAME Ljava/lang/String;
+	public static final field DEFAULT_MAX_BYTES J
+	public static final field DEFAULT_MAX_CONCURRENT_MODELS I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;JILjava/lang/String;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;JILjava/lang/String;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun component2 ()Ljava/util/Set;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()J
+	public final fun component5 ()I
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;JILjava/lang/String;Ljava/lang/Boolean;)Ldev/fediim/anysdui/validation/ModelSourcePolicy;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModelSourcePolicy;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;JILjava/lang/String;Ljava/lang/Boolean;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModelSourcePolicy;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowedOrigins ()Ljava/util/Set;
+	public final fun getAllowedSchemes ()Ljava/util/Set;
+	public final fun getComponentName ()Ljava/lang/String;
+	public final fun getMaxBytes ()J
+	public final fun getMaxConcurrentModels ()I
+	public final fun getRequireSizeManifest ()Z
+	public final fun getSizeManifest ()Ljava/util/Map;
+	public fun hashCode ()I
+	public final fun modelNodeIds (Ljava/util/List;)Ljava/util/Set;
+	public fun toString ()Ljava/lang/String;
+	public final fun validateByteCount (J)Ldev/fediim/anysdui/validation/ModelSourceVerdict;
+	public final fun validateModelSize (Ljava/lang/String;Ljava/lang/Long;)Ldev/fediim/anysdui/validation/ModelSourceVerdict;
+	public static synthetic fun validateModelSize$default (Ldev/fediim/anysdui/validation/ModelSourcePolicy;Ljava/lang/String;Ljava/lang/Long;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModelSourceVerdict;
+	public final fun validateModelSource (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ModelSourceVerdict;
+}
+
+public final class dev/fediim/anysdui/validation/ModelSourcePolicy$Companion {
+	public final fun getDEFAULT_ALLOWED_SCHEMES ()Ljava/util/Set;
+}
+
+public abstract interface class dev/fediim/anysdui/validation/ModelSourceVerdict {
+}
+
+public final class dev/fediim/anysdui/validation/ModelSourceVerdict$Allowed : dev/fediim/anysdui/validation/ModelSourceVerdict {
+	public static final field INSTANCE Ldev/fediim/anysdui/validation/ModelSourceVerdict$Allowed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/ModelSourceVerdict$Rejected : dev/fediim/anysdui/validation/ModelSourceVerdict {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/validation/ModelSourceVerdict$Rejected;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/ModelSourceVerdict$Rejected;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/ModelSourceVerdict$Rejected;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public abstract interface class dev/fediim/anysdui/validation/ModifierOp {
@@ -1711,6 +1783,43 @@ public final class dev/fediim/anysdui/validation/XrPassthroughPolicy : java/lang
 	public static fun values ()[Ldev/fediim/anysdui/validation/XrPassthroughPolicy;
 }
 
+public final class dev/fediim/anysdui/validation/catalog/ComponentOntology {
+	public static final field Companion Ldev/fediim/anysdui/validation/catalog/ComponentOntology$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Set;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun component5 ()Ljava/util/Set;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun component7 ()Ljava/util/Map;
+	public final fun component8 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Ljava/util/List;)Ldev/fediim/anysdui/validation/catalog/ComponentOntology;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/validation/catalog/ComponentOntology;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/validation/catalog/ComponentOntology;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowedChildren ()Ljava/util/Set;
+	public final fun getAllowedParents ()Ljava/util/Set;
+	public final fun getParamOrder ()Ljava/util/List;
+	public final fun getPropertyRequiredScopes ()Ljava/util/Map;
+	public final fun getPropertyScopes ()Ljava/util/Map;
+	public final fun getRole ()Ljava/lang/String;
+	public final fun getTraits ()Ljava/util/Set;
+	public final fun getValueType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/ComponentOntology$Companion {
+	public final fun getEMPTY ()Ldev/fediim/anysdui/validation/catalog/ComponentOntology;
+}
+
+public final class dev/fediim/anysdui/validation/catalog/ComponentOntologyKt {
+	public static final fun collectModifierRequiredScopes (Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;)Ljava/util/Map;
+	public static synthetic fun collectModifierRequiredScopes$default (Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;ILjava/lang/Object;)Ljava/util/Map;
+}
+
 public final class dev/fediim/anysdui/validation/catalog/RcCatalog {
 	public static final field Companion Ldev/fediim/anysdui/validation/catalog/RcCatalog$Companion;
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
@@ -1728,6 +1837,7 @@ public final class dev/fediim/anysdui/validation/catalog/RcCatalog {
 	public final fun getProtocolVersion ()Ljava/lang/String;
 	public final fun getSchemaId ()Ljava/lang/String;
 	public final fun getTheme ()Lkotlinx/serialization/json/JsonObject;
+	public final fun ontologyOf (Ljava/lang/String;)Ldev/fediim/anysdui/validation/catalog/ComponentOntology;
 	public final fun toSchema ()Lkotlinx/serialization/json/JsonObject;
 	public final fun validationSchema ()Lkotlinx/serialization/json/JsonObject;
 }

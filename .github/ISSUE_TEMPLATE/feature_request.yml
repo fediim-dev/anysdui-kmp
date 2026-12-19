@@ -17,7 +17,7 @@ body:
         - A2UI Wire Protocol / Validation / SafeRegex
         - KSP Code Generation (`@SduiCatalog` / `@SduiComponent`)
         - Transport / A2A / Agent SDK
-        - Compose Catalogs (Foundation, Material, Material3, Basic, Cupertino)
+        - Compose Catalogs (Foundation, Material3, Basic, Cupertino)
         - Specialized Catalogs (Charts, Markdown, Media, 3D, XR, MCP)
         - Testing / Tooling (`anysdui-compose-testing`, `anysdui-theme-import`)
         - Documentation / Samples

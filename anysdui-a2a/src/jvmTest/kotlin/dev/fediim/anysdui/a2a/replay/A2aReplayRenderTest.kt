@@ -15,7 +15,7 @@ import dev.fediim.anysdui.a2a.A2aVersion
 import dev.fediim.anysdui.a2a.FakeA2aAgent
 import dev.fediim.anysdui.a2a.adkSdk010Dir
 import dev.fediim.anysdui.a2a.connectTo
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.contract.A2uiSchemas
 import dev.fediim.anysdui.protocol.CreateSurface
 import dev.fediim.anysdui.runtime.CatalogRenderer
@@ -75,7 +75,7 @@ class A2aReplayRenderTest {
         host.apply(
             CreateSurface(
                 "broken",
-                ComposeBasicRenderer.catalogId,
+                ComposeFoundationRenderer.catalogId,
                 components =
                     listOf(
                         buildJsonObject {
@@ -85,7 +85,7 @@ class A2aReplayRenderTest {
                     ),
             )
         )
-        val drawn = draw(host, "broken", ComposeBasicRenderer)
+        val drawn = draw(host, "broken", ComposeFoundationRenderer)
         assertFalse(drawn.pixels.any { it == ERROR_BOX_RED }, "the unknown type draws no red box")
         assertTrue(
             drawn.diagnostics.any { "[UNKNOWN_COMPONENT_TYPE]" in it },
@@ -291,11 +291,11 @@ class A2aReplayRenderTest {
 
     private fun basicRegistration(): List<CatalogRegistration<CatalogRenderer>> {
         val catalog =
-            File(A2uiSchemas.fixturesDir.parentFile, "catalogs/compose-basic-catalog.json")
+            File(A2uiSchemas.fixturesDir.parentFile, "catalogs/compose-foundation-catalog.json")
         assertNotNull(catalog.takeIf { it.isFile }, "missing $catalog")
         return listOf(
             CatalogRegistration(
-                ComposeBasicRenderer,
+                ComposeFoundationRenderer,
                 CatalogValidator.fromJsonString(catalog.readText()),
             )
         )

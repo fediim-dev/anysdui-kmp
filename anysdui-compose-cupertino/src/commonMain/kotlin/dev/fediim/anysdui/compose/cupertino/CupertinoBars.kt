@@ -37,6 +37,8 @@ import dev.fediim.anysdui.annotations.SduiChildren
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.runtime.LocalComponentId
 import dev.fediim.anysdui.runtime.LocalRenderScope
 import dev.fediim.anysdui.validation.ComponentNode
@@ -138,6 +140,7 @@ internal fun RenderComponentError(message: String) {
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
 @Composable
 fun CupertinoNavigationBar(
     title: String,
@@ -257,6 +260,7 @@ fun CupertinoNavigationBar(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
 @Composable
 fun CupertinoToolbar(@SduiChildren actions: @Composable () -> Unit, modifier: Modifier = Modifier) {
     BottomBarFrame(modifier) {
@@ -303,6 +307,7 @@ fun CupertinoToolbar(@SduiChildren actions: @Composable () -> Unit, modifier: Mo
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.CONTAINER, "bounded_height")
 @Composable
 fun CupertinoScaffold(
     @SduiChild @SduiDefault("{}") topBar: @Composable () -> Unit = {},

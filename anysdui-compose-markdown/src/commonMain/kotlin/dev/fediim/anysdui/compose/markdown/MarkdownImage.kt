@@ -19,7 +19,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.fediim.anysdui.compose.basic.rememberMarkdownImage
+import dev.fediim.anysdui.compose.foundation.rememberMarkdownImage
 import dev.fediim.anysdui.validation.AnysduiInternalApi
 
 /** Whether the Markdown below it draws its image spans; set by `Markdown(loadImages = ...)`. */

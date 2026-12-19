@@ -52,6 +52,9 @@ class RcCatalog(
     val schemaId: String? = null,
     val metadata: JsonObject? = null,
 ) {
+    private val componentOntologies: Map<String, ComponentOntology> =
+        parseComponentOntologies(components, definitions)
+
     /** One component or function of a [derive]d catalog. */
     sealed interface Entry {
         val name: String
@@ -66,6 +69,18 @@ class RcCatalog(
     /** The loaded component [name]'s `metadata` object, or null when it has none. */
     fun componentMetadata(name: String): JsonObject? =
         components[name]?.get("metadata") as? JsonObject
+
+    /**
+     * Parsed [ComponentOntology] for [componentName], or [ComponentOntology.EMPTY] when absent or
+     * unknown.
+     *
+     * Reads the ontology parsed once when this catalog was constructed (`anysdui_ontology`,
+     * `allowedParents`, `allowedChildren`, `x-scope`, `x-requiresScope`).
+     *
+     * reversible · confirm at the tag gate
+     */
+    fun ontologyOf(componentName: String): ComponentOntology =
+        componentOntologies[componentName] ?: ComponentOntology.EMPTY
 
     /**
      * A catalog of [catalogId] holding the entries [components] and [functions] list, in list

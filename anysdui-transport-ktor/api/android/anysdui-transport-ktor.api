@@ -1,3 +1,9 @@
+public final class dev/fediim/anysdui/transport/ktor/PinnedEngineKt {
+	public static final fun pinned (Ldev/fediim/anysdui/transport/ktor/WebSocketTransport$Companion;Ljava/lang/String;ILjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;IJILjava/util/Map;Ldev/fediim/anysdui/protocol/AnysduiPlatform;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ldev/fediim/anysdui/transport/ktor/WebSocketTransport;
+	public static synthetic fun pinned$default (Ldev/fediim/anysdui/transport/ktor/WebSocketTransport$Companion;Ljava/lang/String;ILjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;IJILjava/util/Map;Ldev/fediim/anysdui/protocol/AnysduiPlatform;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ldev/fediim/anysdui/transport/ktor/WebSocketTransport;
+	public static final fun pinnedHttpEngine (Ljava/lang/String;)Lio/ktor/client/engine/HttpClientEngine;
+}
+
 public abstract class dev/fediim/anysdui/transport/ktor/WebSocketConnectionState {
 }
 

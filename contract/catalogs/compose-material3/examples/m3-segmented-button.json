@@ -34,7 +34,7 @@
                 },
                 {
                     "id": "name_label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Name"
                 }
             ]

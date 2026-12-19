@@ -65,6 +65,484 @@ public final class dev/fediim/anysdui/agent/catalog/InMemoryCatalogProvider : de
 	public fun load ()Ldev/fediim/anysdui/validation/catalog/RcCatalog;
 }
 
+public final class dev/fediim/anysdui/agent/compile/StructureCompileException : java/lang/RuntimeException {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getErrors ()Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/agent/compile/StructureCompileMode : java/lang/Enum {
+	public static final field CREATE Ldev/fediim/anysdui/agent/compile/StructureCompileMode;
+	public static final field EDIT Ldev/fediim/anysdui/agent/compile/StructureCompileMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/agent/compile/StructureCompileMode;
+	public static fun values ()[Ldev/fediim/anysdui/agent/compile/StructureCompileMode;
+}
+
+public final class dev/fediim/anysdui/agent/compile/StructureCompileOptions {
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/agent/compile/StructureCompileMode;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/agent/compile/StructureCompileMode;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/fediim/anysdui/agent/compile/StructureCompileMode;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Ldev/fediim/anysdui/agent/compile/StructureCompileMode;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;)Ldev/fediim/anysdui/agent/compile/StructureCompileOptions;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/compile/StructureCompileOptions;Ldev/fediim/anysdui/agent/compile/StructureCompileMode;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/compile/StructureCompileOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseMessages ()Ljava/util/List;
+	public final fun getCatalogId ()Ljava/lang/String;
+	public final fun getMode ()Ldev/fediim/anysdui/agent/compile/StructureCompileMode;
+	public final fun getPreserveExplicitIds ()Z
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/compile/StructureCompileResult {
+	public fun <init> (Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;)Ldev/fediim/anysdui/agent/compile/StructureCompileResult;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/compile/StructureCompileResult;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/compile/StructureCompileResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDataModel ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getMessages ()Ljava/util/List;
+	public final fun getSynthesizedIds ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/compile/StructureCompiler {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/AgentLimits;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/AgentLimits;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/AgentLimits;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun compile (Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/agent/compile/StructureCompileOptions;)Ldev/fediim/anysdui/agent/compile/StructureCompileResult;
+	public static synthetic fun compile$default (Ldev/fediim/anysdui/agent/compile/StructureCompiler;Lkotlinx/serialization/json/JsonObject;Ldev/fediim/anysdui/agent/compile/StructureCompileOptions;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/compile/StructureCompileResult;
+}
+
+public final class dev/fediim/anysdui/agent/compile/TsxToIrCompiler {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/AgentLimits;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/AgentLimits;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/AgentLimits;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun compile (Ljava/lang/String;Ldev/fediim/anysdui/agent/compile/StructureCompileOptions;)Ldev/fediim/anysdui/agent/compile/StructureCompileResult;
+	public static synthetic fun compile$default (Ldev/fediim/anysdui/agent/compile/TsxToIrCompiler;Ljava/lang/String;Ldev/fediim/anysdui/agent/compile/StructureCompileOptions;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/compile/StructureCompileResult;
+	public final fun toStructureIr (Ljava/lang/String;Ldev/fediim/anysdui/agent/compile/StructureCompileOptions;)Lkotlinx/serialization/json/JsonObject;
+	public static synthetic fun toStructureIr$default (Ldev/fediim/anysdui/agent/compile/TsxToIrCompiler;Ljava/lang/String;Ldev/fediim/anysdui/agent/compile/StructureCompileOptions;ILjava/lang/Object;)Lkotlinx/serialization/json/JsonObject;
+}
+
+public final class dev/fediim/anysdui/agent/composite/BuiltInComposites {
+	public static final field BASIC_CATALOG_ID Ljava/lang/String;
+	public static final field INSTANCE Ldev/fediim/anysdui/agent/composite/BuiltInComposites;
+	public static final field MATERIAL3_CATALOG_ID Ljava/lang/String;
+	public final fun forCatalog (Ljava/lang/String;)Ldev/fediim/anysdui/agent/composite/CompositeRegistry;
+	public final fun getNAMES ()Ljava/util/Set;
+	public final fun mergeWith (Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ljava/lang/String;)Ldev/fediim/anysdui/agent/composite/CompositeRegistry;
+}
+
+public abstract interface class dev/fediim/anysdui/agent/composite/CompositeCheckResult {
+	public abstract fun getEdgesFollowed ()I
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeCheckResult$Failed : dev/fediim/anysdui/agent/composite/CompositeCheckResult {
+	public fun <init> (Ljava/util/List;I)V
+	public fun getEdgesFollowed ()I
+	public final fun getErrors ()Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeCheckResult$Ok : dev/fediim/anysdui/agent/composite/CompositeCheckResult {
+	public fun <init> (Ldev/fediim/anysdui/agent/composite/CompositeRegistry;I)V
+	public fun getEdgesFollowed ()I
+	public final fun getRegistry ()Ldev/fediim/anysdui/agent/composite/CompositeRegistry;
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeDefinition {
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositeOntology;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositeOntology;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ldev/fediim/anysdui/agent/composite/CompositeOntology;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositeOntology;)Ldev/fediim/anysdui/agent/composite/CompositeDefinition;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/composite/CompositeDefinition;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositeOntology;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/CompositeDefinition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOntology ()Ldev/fediim/anysdui/agent/composite/CompositeOntology;
+	public final fun getProperties ()Ljava/util/Map;
+	public final fun getRootId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeError {
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/agent/composite/CompositeError;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/composite/CompositeError;Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/CompositeError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCompositeName ()Ljava/lang/String;
+	public final fun getInstanceId ()Ljava/lang/String;
+	public final fun getLimit ()Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeExpander {
+	public fun <init> (Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/composite/CompositeLimits;Z)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/composite/CompositeLimits;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun expand (Ljava/util/List;I)Ldev/fediim/anysdui/agent/composite/CompositeExpansionResult;
+	public static synthetic fun expand$default (Ldev/fediim/anysdui/agent/composite/CompositeExpander;Ljava/util/List;IILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/CompositeExpansionResult;
+	public final fun getLimits ()Ldev/fediim/anysdui/agent/composite/CompositeLimits;
+	public final fun getRegistry ()Ldev/fediim/anysdui/agent/composite/CompositeRegistry;
+	public final fun getStrictRfc0012 ()Z
+}
+
+public abstract interface class dev/fediim/anysdui/agent/composite/CompositeExpansionResult {
+	public abstract fun getEmittedNodes ()I
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeExpansionResult$Expanded : dev/fediim/anysdui/agent/composite/CompositeExpansionResult {
+	public fun <init> (Ljava/util/List;I)V
+	public final fun getComponents ()Ljava/util/List;
+	public fun getEmittedNodes ()I
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeExpansionResult$Refused : dev/fediim/anysdui/agent/composite/CompositeExpansionResult {
+	public fun <init> (Ldev/fediim/anysdui/agent/composite/CompositeError;I)V
+	public fun getEmittedNodes ()I
+	public final fun getError ()Ldev/fediim/anysdui/agent/composite/CompositeError;
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeLimitKind : java/lang/Enum {
+	public static final field MAX_COMPONENTS Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;
+	public static final field MAX_COMPOSITES Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;
+	public static final field MAX_COMPOSITE_BYTES Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;
+	public static final field MAX_COMPOSITE_DEPTH Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;
+	public static final field MAX_PAYLOAD_BYTES Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;
+	public static fun values ()[Ldev/fediim/anysdui/agent/composite/CompositeLimitKind;
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeLimits {
+	public static final field Companion Ldev/fediim/anysdui/agent/composite/CompositeLimits$Companion;
+	public fun <init> ()V
+	public fun <init> (IIIIIIII)V
+	public synthetic fun <init> (IIIIIIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun copy (IIIIIIII)Ldev/fediim/anysdui/agent/composite/CompositeLimits;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/composite/CompositeLimits;IIIIIIIIILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/CompositeLimits;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxComponents ()I
+	public final fun getMaxCompositeBytes ()I
+	public final fun getMaxCompositeDepth ()I
+	public final fun getMaxComposites ()I
+	public final fun getMaxEchoedChars ()I
+	public final fun getMaxIdChars ()I
+	public final fun getMaxJsonDepth ()I
+	public final fun getMaxPayloadBytes ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeLimits$Companion {
+	public final fun fromAgentLimits (Ldev/fediim/anysdui/agent/AgentLimits;IIII)Ldev/fediim/anysdui/agent/composite/CompositeLimits;
+	public static synthetic fun fromAgentLimits$default (Ldev/fediim/anysdui/agent/composite/CompositeLimits$Companion;Ldev/fediim/anysdui/agent/AgentLimits;IIIIILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/CompositeLimits;
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeLoadException : java/lang/IllegalArgumentException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeOntology {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Ldev/fediim/anysdui/agent/composite/CompositeOntology;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/composite/CompositeOntology;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/CompositeOntology;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRole ()Ljava/lang/String;
+	public final fun getTraits ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeProperty {
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositePropertyType;Lkotlinx/serialization/json/JsonElement;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositePropertyType;Lkotlinx/serialization/json/JsonElement;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/agent/composite/CompositePropertyType;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositePropertyType;Lkotlinx/serialization/json/JsonElement;Ljava/util/List;Ljava/lang/String;)Ldev/fediim/anysdui/agent/composite/CompositeProperty;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/composite/CompositeProperty;Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositePropertyType;Lkotlinx/serialization/json/JsonElement;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/CompositeProperty;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefault ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getType ()Ldev/fediim/anysdui/agent/composite/CompositePropertyType;
+	public final fun getVariantOptions ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositePropertyType : java/lang/Enum {
+	public static final field ACTION Ldev/fediim/anysdui/agent/composite/CompositePropertyType;
+	public static final field BOOLEAN Ldev/fediim/anysdui/agent/composite/CompositePropertyType;
+	public static final field Companion Ldev/fediim/anysdui/agent/composite/CompositePropertyType$Companion;
+	public static final field DATA_PATH Ldev/fediim/anysdui/agent/composite/CompositePropertyType;
+	public static final field INSTANCE_SWAP Ldev/fediim/anysdui/agent/composite/CompositePropertyType;
+	public static final field NUMBER Ldev/fediim/anysdui/agent/composite/CompositePropertyType;
+	public static final field SLOT Ldev/fediim/anysdui/agent/composite/CompositePropertyType;
+	public static final field TEXT Ldev/fediim/anysdui/agent/composite/CompositePropertyType;
+	public static final field VARIANT Ldev/fediim/anysdui/agent/composite/CompositePropertyType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun isSlotType ()Z
+	public final fun isValueType ()Z
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/agent/composite/CompositePropertyType;
+	public static fun values ()[Ldev/fediim/anysdui/agent/composite/CompositePropertyType;
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositePropertyType$Companion {
+	public final fun getRFC_0012 ()Ljava/util/Set;
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeRegistry {
+	public static final field Companion Ldev/fediim/anysdui/agent/composite/CompositeRegistry$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefinitions ()Ljava/util/Map;
+	public fun hashCode ()I
+}
+
+public final class dev/fediim/anysdui/agent/composite/CompositeRegistry$Companion {
+	public final fun fromDefinitions (Ljava/lang/Iterable;)Ldev/fediim/anysdui/agent/composite/CompositeRegistry;
+	public final fun fromJsonString (Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositeLimits;I)Ldev/fediim/anysdui/agent/composite/CompositeRegistry;
+	public static synthetic fun fromJsonString$default (Ldev/fediim/anysdui/agent/composite/CompositeRegistry$Companion;Ljava/lang/String;Ldev/fediim/anysdui/agent/composite/CompositeLimits;IILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/CompositeRegistry;
+	public final fun getEMPTY ()Ldev/fediim/anysdui/agent/composite/CompositeRegistry;
+	public final fun validate (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeLimits;Ljava/util/Set;Z)Ldev/fediim/anysdui/agent/composite/CompositeCheckResult;
+	public static synthetic fun validate$default (Ldev/fediim/anysdui/agent/composite/CompositeRegistry$Companion;Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeLimits;Ljava/util/Set;ZILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/CompositeCheckResult;
+}
+
+public abstract interface class dev/fediim/anysdui/agent/composite/SduiElement {
+}
+
+public final class dev/fediim/anysdui/agent/composite/SduiNode : dev/fediim/anysdui/agent/composite/SduiElement {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun component7 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)Ldev/fediim/anysdui/agent/composite/SduiNode;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/composite/SduiNode;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/SduiNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getChildrenSlot ()Ljava/lang/String;
+	public final fun getComponent ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getNamedListSlots ()Ljava/util/Map;
+	public final fun getNamedSlots ()Ljava/util/Map;
+	public final fun getProps ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/composite/SduiSlotMarker : dev/fediim/anysdui/agent/composite/SduiElement {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/fediim/anysdui/agent/composite/SduiSlotMarker;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/composite/SduiSlotMarker;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/SduiSlotMarker;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSlotName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/composite/SduiTreeBuilder {
+	public static final field INSTANCE Ldev/fediim/anysdui/agent/composite/SduiTreeBuilder;
+	public final fun flatten (Ldev/fediim/anysdui/agent/composite/SduiNode;Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun flatten$default (Ldev/fediim/anysdui/agent/composite/SduiTreeBuilder;Ldev/fediim/anysdui/agent/composite/SduiNode;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun h (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)Ldev/fediim/anysdui/agent/composite/SduiNode;
+	public static synthetic fun h$default (Ldev/fediim/anysdui/agent/composite/SduiTreeBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/SduiNode;
+	public final fun propMarker (Ljava/lang/String;)Lkotlinx/serialization/json/JsonObject;
+	public final fun slotMarker (Ljava/lang/String;)Ldev/fediim/anysdui/agent/composite/SduiSlotMarker;
+}
+
+public final class dev/fediim/anysdui/agent/decision/DecisionBatchSpec {
+	public fun <init> (Lkotlinx/serialization/json/JsonElement;Ljava/util/Map;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Lkotlinx/serialization/json/JsonElement;Ljava/util/Map;)Ldev/fediim/anysdui/agent/decision/DecisionBatchSpec;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/decision/DecisionBatchSpec;Lkotlinx/serialization/json/JsonElement;Ljava/util/Map;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/decision/DecisionBatchSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getQuestions ()Ljava/util/Map;
+	public final fun getState ()Lkotlinx/serialization/json/JsonElement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/decision/DecisionCatalogHelper {
+	public static final field Companion Ldev/fediim/anysdui/agent/decision/DecisionCatalogHelper$Companion;
+	public static final field DEFAULT_FIND_CANDIDATES I
+	public static final field DEFAULT_FIND_COMPONENT_THRESHOLD D
+	public static final field DEFAULT_MAX_COMPOSITES I
+	public static final field DEFAULT_MAX_SHORTLIST I
+	public static final field DEFAULT_MIN_SHORTLIST I
+	public static final field DEFAULT_SHORTLIST_THRESHOLD D
+	public static final field FITS_QUESTION Ljava/lang/String;
+	public static final field MATCH_QUESTION Ljava/lang/String;
+	public static final field MAX_CONCEPT_CHARS I
+	public static final field MAX_SHORTLIST_LIMIT I
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/agent/AgentLimits;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun buildFidelityBatch (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Ldev/fediim/anysdui/agent/decision/DecisionBatchSpec;
+	public static synthetic fun buildFidelityBatch$default (Ldev/fediim/anysdui/agent/decision/DecisionCatalogHelper;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/decision/DecisionBatchSpec;
+	public final fun buildFindComponentBatch (Ljava/lang/String;Ldev/fediim/anysdui/validation/catalog/RcCatalog;)Ldev/fediim/anysdui/agent/decision/DecisionBatchSpec;
+	public final fun buildIngressBatch (Ljava/lang/String;ZLjava/util/List;I)Ldev/fediim/anysdui/agent/decision/DecisionBatchSpec;
+	public static synthetic fun buildIngressBatch$default (Ldev/fediim/anysdui/agent/decision/DecisionCatalogHelper;Ljava/lang/String;ZLjava/util/List;IILjava/lang/Object;)Ldev/fediim/anysdui/agent/decision/DecisionBatchSpec;
+	public final fun buildShortlistBatch (Ljava/lang/String;Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Z)Ldev/fediim/anysdui/agent/decision/DecisionBatchSpec;
+	public static synthetic fun buildShortlistBatch$default (Ldev/fediim/anysdui/agent/decision/DecisionCatalogHelper;Ljava/lang/String;Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;ZILjava/lang/Object;)Ldev/fediim/anysdui/agent/decision/DecisionBatchSpec;
+	public final fun interpretFindComponent (Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ljava/util/Map;DDI)Ldev/fediim/anysdui/agent/decision/FindComponentResult;
+	public static synthetic fun interpretFindComponent$default (Ldev/fediim/anysdui/agent/decision/DecisionCatalogHelper;Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ljava/util/Map;DDIILjava/lang/Object;)Ldev/fediim/anysdui/agent/decision/FindComponentResult;
+	public final fun selectShortlist (Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ljava/util/Map;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ljava/util/Map;DIILjava/util/Set;I)Ldev/fediim/anysdui/agent/decision/ShortlistResult;
+	public static synthetic fun selectShortlist$default (Ldev/fediim/anysdui/agent/decision/DecisionCatalogHelper;Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ljava/util/Map;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ljava/util/Map;DIILjava/util/Set;IILjava/lang/Object;)Ldev/fediim/anysdui/agent/decision/ShortlistResult;
+}
+
+public final class dev/fediim/anysdui/agent/decision/DecisionCatalogHelper$Companion {
+}
+
+public abstract interface class dev/fediim/anysdui/agent/decision/DecisionQuestionSpec {
+	public static final field Companion Ldev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Companion;
+	public static final field MAX_CHOICE_OPTIONS I
+	public static final field MAX_SCORE_LEVELS I
+	public static final field MIN_SCORE_LEVELS I
+	public abstract fun getInstructions ()Lkotlinx/serialization/json/JsonElement;
+}
+
+public final class dev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Choice : dev/fediim/anysdui/agent/decision/DecisionQuestionSpec {
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;)V
+	public fun <init> (Lkotlinx/serialization/json/JsonElement;Ljava/util/Map;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Lkotlinx/serialization/json/JsonElement;Ljava/util/Map;)Ldev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Choice;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Choice;Lkotlinx/serialization/json/JsonElement;Ljava/util/Map;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Choice;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getInstructions ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getOptions ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Companion {
+	public static final field MAX_CHOICE_OPTIONS I
+	public static final field MAX_SCORE_LEVELS I
+	public static final field MIN_SCORE_LEVELS I
+}
+
+public final class dev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Noul : dev/fediim/anysdui/agent/decision/DecisionQuestionSpec {
+	public fun <init> (Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonElement;)V
+	public synthetic fun <init> (Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonElement;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun copy (Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonElement;)Ldev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Noul;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Noul;Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonElement;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Noul;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getInstructions ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getWhenFalse ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getWhenTrue ()Lkotlinx/serialization/json/JsonElement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Score : dev/fediim/anysdui/agent/decision/DecisionQuestionSpec {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public fun <init> (Lkotlinx/serialization/json/JsonElement;Ljava/util/List;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Lkotlinx/serialization/json/JsonElement;Ljava/util/List;)Ldev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Score;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Score;Lkotlinx/serialization/json/JsonElement;Ljava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/decision/DecisionQuestionSpec$Score;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getInstructions ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getLevels ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/decision/FindComponentResult {
+	public fun <init> (Ljava/lang/String;DZLjava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;DZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;DZLjava/util/List;)Ldev/fediim/anysdui/agent/decision/FindComponentResult;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/decision/FindComponentResult;Ljava/lang/String;DZLjava/util/List;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/decision/FindComponentResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBestMatch ()Ljava/lang/String;
+	public final fun getCandidates ()Ljava/util/List;
+	public final fun getNoFit ()Z
+	public final fun getProbability ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/decision/RepairCandidate {
+	public fun <init> (Ljava/lang/String;D)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun copy (Ljava/lang/String;D)Ldev/fediim/anysdui/agent/decision/RepairCandidate;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/decision/RepairCandidate;Ljava/lang/String;DILjava/lang/Object;)Ldev/fediim/anysdui/agent/decision/RepairCandidate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getProbability ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/decision/ShortlistResult {
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/catalog/ComponentPruningTransformer;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ldev/fediim/anysdui/agent/catalog/ComponentPruningTransformer;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/catalog/ComponentPruningTransformer;)Ldev/fediim/anysdui/agent/decision/ShortlistResult;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/decision/ShortlistResult;Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/catalog/ComponentPruningTransformer;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/decision/ShortlistResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getComponents ()Ljava/util/List;
+	public final fun getComposites ()Ljava/util/List;
+	public final fun getTransformer ()Ldev/fediim/anysdui/agent/catalog/ComponentPruningTransformer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/fediim/anysdui/agent/design/DesignGuideCombine : java/lang/Enum {
 	public static final field LAYER Ldev/fediim/anysdui/agent/design/DesignGuideCombine;
 	public static final field REPLACE Ldev/fediim/anysdui/agent/design/DesignGuideCombine;
@@ -94,6 +572,88 @@ public final class dev/fediim/anysdui/agent/design/DesignGuidesKt {
 	public static final fun withoutFrontMatter (Ljava/lang/String;)Ljava/lang/String;
 }
 
+public final class dev/fediim/anysdui/agent/edge/OnDeviceConstrainedSchema {
+	public static final field INSTANCE Ldev/fediim/anysdui/agent/edge/OnDeviceConstrainedSchema;
+	public final fun buildFlatSurfaceSchema (Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ljava/util/Collection;ZZ)Lkotlinx/serialization/json/JsonObject;
+	public static synthetic fun buildFlatSurfaceSchema$default (Ldev/fediim/anysdui/agent/edge/OnDeviceConstrainedSchema;Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ljava/util/Collection;ZZILjava/lang/Object;)Lkotlinx/serialization/json/JsonObject;
+}
+
+public final class dev/fediim/anysdui/agent/edge/OnDeviceFlatPayloadAdapter {
+	public static final field INSTANCE Ldev/fediim/anysdui/agent/edge/OnDeviceFlatPayloadAdapter;
+	public final fun extractRefusal (Lkotlinx/serialization/json/JsonObject;)Ljava/lang/String;
+	public final fun toA2uiMessages (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;Z)Ljava/util/List;
+	public static synthetic fun toA2uiMessages$default (Ldev/fediim/anysdui/agent/edge/OnDeviceFlatPayloadAdapter;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/agent/edge/OnDeviceFormat : java/lang/Enum {
+	public static final field CALL_SYNTAX Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;
+	public static final field Companion Ldev/fediim/anysdui/agent/edge/OnDeviceFormat$Companion;
+	public static final field DIRECT_JSON Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;
+	public static final field EXPRESS Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;
+	public static final field SEMANTIC Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWireId ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;
+	public static fun values ()[Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;
+}
+
+public final class dev/fediim/anysdui/agent/edge/OnDeviceFormat$Companion {
+	public final fun fromWireId (Ljava/lang/String;)Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;
+}
+
+public final class dev/fediim/anysdui/agent/edge/OnDevicePromptBudget {
+	public fun <init> ()V
+	public fun <init> (IZZZZZZ)V
+	public synthetic fun <init> (IZZZZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun component7 ()Z
+	public final fun copy (IZZZZZZ)Ldev/fediim/anysdui/agent/edge/OnDevicePromptBudget;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/edge/OnDevicePromptBudget;IZZZZZZILjava/lang/Object;)Ldev/fediim/anysdui/agent/edge/OnDevicePromptBudget;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConstrainedDecoding ()Z
+	public final fun getIncludeExplanation ()Z
+	public final fun getIncludeFunctions ()Z
+	public final fun getIncludeRefusal ()Z
+	public final fun getIncludeRequirements ()Z
+	public final fun getIncludeSharedTypes ()Z
+	public final fun getMaxShortlistSize ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/edge/OnDevicePromptBuilder {
+	public static final field INSTANCE Ldev/fediim/anysdui/agent/edge/OnDevicePromptBuilder;
+	public final fun build (Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;Ldev/fediim/anysdui/agent/edge/OnDevicePromptBudget;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;Ljava/util/Collection;Ldev/fediim/anysdui/agent/AgentLimits;)Ldev/fediim/anysdui/agent/edge/OnDevicePromptBundle;
+	public static synthetic fun build$default (Ldev/fediim/anysdui/agent/edge/OnDevicePromptBuilder;Ljava/util/List;Ljava/lang/String;Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;Ldev/fediim/anysdui/agent/edge/OnDevicePromptBudget;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;Ljava/util/Collection;Ldev/fediim/anysdui/agent/AgentLimits;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/edge/OnDevicePromptBundle;
+	public final fun estimateTokens (Ljava/lang/String;)I
+	public final fun selectShortlist (Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ljava/lang/String;ILjava/util/Collection;)Ljava/util/List;
+	public static synthetic fun selectShortlist$default (Ldev/fediim/anysdui/agent/edge/OnDevicePromptBuilder;Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ljava/lang/String;ILjava/util/Collection;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/agent/edge/OnDevicePromptBundle {
+	public fun <init> (Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;I)V
+	public final fun component1 ()Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()I
+	public final fun copy (Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;I)Ldev/fediim/anysdui/agent/edge/OnDevicePromptBundle;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/edge/OnDevicePromptBundle;Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;IILjava/lang/Object;)Ldev/fediim/anysdui/agent/edge/OnDevicePromptBundle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEstimatedTokens ()I
+	public final fun getFormat ()Ldev/fediim/anysdui/agent/edge/OnDeviceFormat;
+	public final fun getResponseJsonSchema ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getShortlistedComponents ()Ljava/util/List;
+	public final fun getSystemPrompt ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract interface class dev/fediim/anysdui/agent/format/InferenceFormat {
 	public abstract fun createParser ()Ldev/fediim/anysdui/agent/parser/Parser;
 	public abstract fun getPromptGenerator ()Ldev/fediim/anysdui/agent/prompt/PromptGenerator;
@@ -108,10 +668,68 @@ public final class dev/fediim/anysdui/agent/format/InferenceFormatFactory$Defaul
 	public static synthetic fun createFormat$default (Ldev/fediim/anysdui/agent/format/InferenceFormatFactory;Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/format/InferenceFormat;
 }
 
+public final class dev/fediim/anysdui/agent/format/callsyntax/CallSyntaxFormat : dev/fediim/anysdui/agent/format/InferenceFormat {
+	public fun createParser ()Ldev/fediim/anysdui/agent/parser/Parser;
+	public fun getPromptGenerator ()Ldev/fediim/anysdui/agent/prompt/PromptGenerator;
+}
+
+public final class dev/fediim/anysdui/agent/format/callsyntax/CallSyntaxFormatFactory : dev/fediim/anysdui/agent/format/InferenceFormatFactory {
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ljava/util/List;Ljava/util/Map;ZLdev/fediim/anysdui/agent/design/DesignGuides;Ldev/fediim/anysdui/protocol/AnysduiPlatform;Ldev/fediim/anysdui/agent/format/callsyntax/CallSyntaxOptions;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ljava/util/List;Ljava/util/Map;ZLdev/fediim/anysdui/agent/design/DesignGuides;Ldev/fediim/anysdui/protocol/AnysduiPlatform;Ldev/fediim/anysdui/agent/format/callsyntax/CallSyntaxOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun createFormat (Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)Ldev/fediim/anysdui/agent/format/InferenceFormat;
+	public final fun getCompositeRegistry ()Ldev/fediim/anysdui/agent/composite/CompositeRegistry;
+	public final fun getDesignGuides ()Ldev/fediim/anysdui/agent/design/DesignGuides;
+	public final fun getOntologyOverlays ()Ljava/util/List;
+	public final fun getOptions ()Ldev/fediim/anysdui/agent/format/callsyntax/CallSyntaxOptions;
+	public final fun getPlatform ()Ldev/fediim/anysdui/protocol/AnysduiPlatform;
+	public final fun getPreferPreferred ()Z
+	public final fun getReferencedDocuments ()Ljava/util/Map;
+}
+
+public final class dev/fediim/anysdui/agent/format/callsyntax/CallSyntaxOptions {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/agent/format/callsyntax/CallSyntaxOptions;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/format/callsyntax/CallSyntaxOptions;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/format/callsyntax/CallSyntaxOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCatalogId ()Ljava/lang/String;
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/format/callsyntax/CallSyntaxParser : dev/fediim/anysdui/agent/parser/Parser {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/AgentLimits;Ljava/util/List;Ljava/util/Map;Ldev/fediim/anysdui/agent/format/callsyntax/CallSyntaxOptions;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/AgentLimits;Ljava/util/List;Ljava/util/Map;Ldev/fediim/anysdui/agent/format/callsyntax/CallSyntaxOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun compile (Ljava/lang/String;)Ljava/util/List;
+	public fun decompile (Ljava/util/List;)Ljava/lang/String;
+	public fun finishChunks ()Ljava/util/List;
+	public fun getSupportsStreaming ()Z
+	public fun hasFormatContent (Ljava/lang/String;Z)Z
+	public fun isInBlock ()Z
+	public fun parseChunk (Ljava/lang/String;Z)Ljava/util/List;
+	public fun parseResponse (Ljava/lang/String;Z)Ljava/util/List;
+	public fun unwrap (Ljava/lang/String;)Ljava/util/List;
+	public fun wrap (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/format/callsyntax/CallSyntaxPromptGenerator : dev/fediim/anysdui/agent/prompt/PromptGenerator {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ljava/util/Collection;ZLjava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;Ljava/util/List;Ljava/util/Map;Ldev/fediim/anysdui/agent/design/DesignGuides;Ldev/fediim/anysdui/protocol/AnysduiPlatform;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ljava/util/Collection;ZLjava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;Ljava/util/List;Ljava/util/Map;Ldev/fediim/anysdui/agent/design/DesignGuides;Ldev/fediim/anysdui/protocol/AnysduiPlatform;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun baseRules ()Ljava/lang/String;
+	public fun generate ()Ljava/lang/String;
+}
+
 public final class dev/fediim/anysdui/agent/format/directjson/CatalogLookup {
 	public fun <init> (Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ljava/util/Map;Ldev/fediim/anysdui/agent/AgentLimits;)V
 	public synthetic fun <init> (Ldev/fediim/anysdui/validation/catalog/RcCatalog;Ljava/util/Map;Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun childSlotProperties (Ljava/lang/String;)Ljava/util/Set;
+	public final fun compactSignatures (Ljava/util/Collection;)Ljava/util/Map;
+	public static synthetic fun compactSignatures$default (Ldev/fediim/anysdui/agent/format/directjson/CatalogLookup;Ljava/util/Collection;ILjava/lang/Object;)Ljava/util/Map;
 	public final fun componentDetail (Ljava/lang/String;)Ljava/lang/String;
 	public final fun componentIndex ()Ljava/util/Map;
 }
@@ -151,6 +769,326 @@ public final class dev/fediim/anysdui/agent/format/directjson/DirectJsonPromptGe
 
 public final class dev/fediim/anysdui/agent/format/directjson/DirectJsonPromptGeneratorKt {
 	public static final fun getProtocolReferencedDocuments ()Ljava/util/Map;
+}
+
+public final class dev/fediim/anysdui/agent/format/express/ExpressFormat : dev/fediim/anysdui/agent/format/InferenceFormat {
+	public fun createParser ()Ldev/fediim/anysdui/agent/parser/Parser;
+	public fun getPromptGenerator ()Ldev/fediim/anysdui/agent/prompt/PromptGenerator;
+}
+
+public final class dev/fediim/anysdui/agent/format/express/ExpressFormatFactory : dev/fediim/anysdui/agent/format/InferenceFormatFactory {
+	public fun <init> ()V
+	public fun createFormat (Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)Ldev/fediim/anysdui/agent/format/InferenceFormat;
+}
+
+public final class dev/fediim/anysdui/agent/format/express/ExpressParser : dev/fediim/anysdui/agent/parser/Parser {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun compile (Ljava/lang/String;)Ljava/util/List;
+	public fun decompile (Ljava/util/List;)Ljava/lang/String;
+	public fun finishChunks ()Ljava/util/List;
+	public fun getSupportsStreaming ()Z
+	public fun hasFormatContent (Ljava/lang/String;Z)Z
+	public fun isInBlock ()Z
+	public fun parseChunk (Ljava/lang/String;Z)Ljava/util/List;
+	public fun parseResponse (Ljava/lang/String;Z)Ljava/util/List;
+	public fun unwrap (Ljava/lang/String;)Ljava/util/List;
+	public fun wrap (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/format/express/ExpressPromptGenerator : dev/fediim/anysdui/agent/prompt/PromptGenerator {
+	public static final field Companion Ldev/fediim/anysdui/agent/format/express/ExpressPromptGenerator$Companion;
+	public static final field EXPRESS_CLOSE_TAG Ljava/lang/String;
+	public static final field EXPRESS_OPEN_TAG Ljava/lang/String;
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun generate ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/format/express/ExpressPromptGenerator$Companion {
+}
+
+public final class dev/fediim/anysdui/agent/format/semantic/SemanticSpecFormat : dev/fediim/anysdui/agent/format/InferenceFormat {
+	public fun createParser ()Ldev/fediim/anysdui/agent/parser/Parser;
+	public fun getPromptGenerator ()Ldev/fediim/anysdui/agent/prompt/PromptGenerator;
+}
+
+public final class dev/fediim/anysdui/agent/format/semantic/SemanticSpecFormatFactory : dev/fediim/anysdui/agent/format/InferenceFormatFactory {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/design/DesignGuides;Ldev/fediim/anysdui/protocol/AnysduiPlatform;Ldev/fediim/anysdui/agent/format/semantic/SemanticSpecOptions;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/design/DesignGuides;Ldev/fediim/anysdui/protocol/AnysduiPlatform;Ldev/fediim/anysdui/agent/format/semantic/SemanticSpecOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun createFormat (Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)Ldev/fediim/anysdui/agent/format/InferenceFormat;
+	public final fun getDesignGuides ()Ldev/fediim/anysdui/agent/design/DesignGuides;
+	public final fun getOntologyOverlays ()Ljava/util/List;
+	public final fun getOptions ()Ldev/fediim/anysdui/agent/format/semantic/SemanticSpecOptions;
+	public final fun getPlatform ()Ldev/fediim/anysdui/protocol/AnysduiPlatform;
+}
+
+public final class dev/fediim/anysdui/agent/format/semantic/SemanticSpecOptions {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/agent/format/semantic/SemanticSpecOptions;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/format/semantic/SemanticSpecOptions;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/format/semantic/SemanticSpecOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCatalogId ()Ljava/lang/String;
+	public final fun getSurfaceId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/format/semantic/SemanticSpecParser : dev/fediim/anysdui/agent/parser/Parser {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;Ldev/fediim/anysdui/agent/format/semantic/SemanticSpecOptions;Ldev/fediim/anysdui/agent/AgentLimits;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;Ldev/fediim/anysdui/agent/format/semantic/SemanticSpecOptions;Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun compile (Ljava/lang/String;)Ljava/util/List;
+	public final fun compileObject (Lkotlinx/serialization/json/JsonObject;)Ljava/util/List;
+	public fun decompile (Ljava/util/List;)Ljava/lang/String;
+	public fun finishChunks ()Ljava/util/List;
+	public fun getSupportsStreaming ()Z
+	public fun hasFormatContent (Ljava/lang/String;Z)Z
+	public fun isInBlock ()Z
+	public fun parseChunk (Ljava/lang/String;Z)Ljava/util/List;
+	public fun parseResponse (Ljava/lang/String;Z)Ljava/util/List;
+	public fun unwrap (Ljava/lang/String;)Ljava/util/List;
+	public fun wrap (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/format/semantic/SemanticSpecPromptGenerator : dev/fediim/anysdui/agent/prompt/PromptGenerator {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;Ldev/fediim/anysdui/agent/design/DesignGuides;Ldev/fediim/anysdui/protocol/AnysduiPlatform;ZZZLdev/fediim/anysdui/agent/AgentLimits;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;Ldev/fediim/anysdui/agent/design/DesignGuides;Ldev/fediim/anysdui/protocol/AnysduiPlatform;ZZZLdev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun baseRules ()Ljava/lang/String;
+	public fun generate ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/format/semantic/SemanticSpecSchema {
+	public static final field INSTANCE Ldev/fediim/anysdui/agent/format/semantic/SemanticSpecSchema;
+	public final fun build (Ljava/util/List;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;ZZZLdev/fediim/anysdui/agent/AgentLimits;)Lkotlinx/serialization/json/JsonObject;
+	public static synthetic fun build$default (Ldev/fediim/anysdui/agent/format/semantic/SemanticSpecSchema;Ljava/util/List;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;ZZZLdev/fediim/anysdui/agent/AgentLimits;ILjava/lang/Object;)Lkotlinx/serialization/json/JsonObject;
+	public final fun hasSynthesizableRoles (Ljava/util/List;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;)Z
+	public static synthetic fun hasSynthesizableRoles$default (Ldev/fediim/anysdui/agent/format/semantic/SemanticSpecSchema;Ljava/util/List;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;ILjava/lang/Object;)Z
+}
+
+public final class dev/fediim/anysdui/agent/format/structureir/StructureIrFormat : dev/fediim/anysdui/agent/format/InferenceFormat {
+	public fun createParser ()Ldev/fediim/anysdui/agent/parser/Parser;
+	public fun getPromptGenerator ()Ldev/fediim/anysdui/agent/prompt/PromptGenerator;
+}
+
+public final class dev/fediim/anysdui/agent/format/structureir/StructureIrFormatFactory : dev/fediim/anysdui/agent/format/InferenceFormatFactory {
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/agent/composite/CompositeRegistry;ZLjava/util/List;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/agent/composite/CompositeRegistry;ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun createFormat (Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)Ldev/fediim/anysdui/agent/format/InferenceFormat;
+}
+
+public final class dev/fediim/anysdui/agent/format/structureir/StructureIrParser : dev/fediim/anysdui/agent/parser/Parser {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;ZLjava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;ZLjava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun compile (Ljava/lang/String;)Ljava/util/List;
+	public fun decompile (Ljava/util/List;)Ljava/lang/String;
+	public fun finishChunks ()Ljava/util/List;
+	public fun getSupportsStreaming ()Z
+	public fun hasFormatContent (Ljava/lang/String;Z)Z
+	public fun isInBlock ()Z
+	public fun parseChunk (Ljava/lang/String;Z)Ljava/util/List;
+	public fun parseResponse (Ljava/lang/String;Z)Ljava/util/List;
+	public fun unwrap (Ljava/lang/String;)Ljava/util/List;
+	public fun wrap (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/format/structureir/StructureIrPromptGenerator : dev/fediim/anysdui/agent/prompt/PromptGenerator {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun generate ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/format/tsx/TsxDtsRenderer {
+	public static final field INSTANCE Ldev/fediim/anysdui/agent/format/tsx/TsxDtsRenderer;
+	public final fun render (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;)Ljava/lang/String;
+	public static synthetic fun render$default (Ldev/fediim/anysdui/agent/format/tsx/TsxDtsRenderer;Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/format/tsx/TsxFormat : dev/fediim/anysdui/agent/format/InferenceFormat {
+	public fun createParser ()Ldev/fediim/anysdui/agent/parser/Parser;
+	public fun getPromptGenerator ()Ldev/fediim/anysdui/agent/prompt/PromptGenerator;
+}
+
+public final class dev/fediim/anysdui/agent/format/tsx/TsxFormatFactory : dev/fediim/anysdui/agent/format/InferenceFormatFactory {
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/agent/composite/CompositeRegistry;ZLjava/util/List;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/agent/composite/CompositeRegistry;ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun createFormat (Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)Ldev/fediim/anysdui/agent/format/InferenceFormat;
+}
+
+public final class dev/fediim/anysdui/agent/format/tsx/TsxParser : dev/fediim/anysdui/agent/parser/Parser {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;ZLjava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;ZLjava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun compile (Ljava/lang/String;)Ljava/util/List;
+	public fun decompile (Ljava/util/List;)Ljava/lang/String;
+	public fun finishChunks ()Ljava/util/List;
+	public fun getSupportsStreaming ()Z
+	public fun hasFormatContent (Ljava/lang/String;Z)Z
+	public fun isInBlock ()Z
+	public fun parseChunk (Ljava/lang/String;Z)Ljava/util/List;
+	public fun parseResponse (Ljava/lang/String;Z)Ljava/util/List;
+	public fun unwrap (Ljava/lang/String;)Ljava/util/List;
+	public fun wrap (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/format/tsx/TsxPromptGenerator : dev/fediim/anysdui/agent/prompt/PromptGenerator {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun generate ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/ontology/CatalogOverlay {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;)Ldev/fediim/anysdui/agent/ontology/CatalogOverlay;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/ontology/CatalogOverlay;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/CatalogOverlay;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCatalogId ()Ljava/lang/String;
+	public final fun getOverrides ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/ontology/ComponentOverride {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Set;
+	public final fun component3 ()Ljava/util/Set;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;)Ldev/fediim/anysdui/agent/ontology/ComponentOverride;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/ontology/ComponentOverride;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/ComponentOverride;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddTraits ()Ljava/util/Set;
+	public final fun getParamOrder ()Ljava/util/List;
+	public final fun getPriority ()Ljava/lang/Integer;
+	public final fun getRemoveTraits ()Ljava/util/Set;
+	public final fun getRole ()Ljava/lang/String;
+	public final fun getTraits ()Ljava/util/Set;
+	public final fun getValueType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/ontology/ComponentSelection {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/validation/catalog/ComponentOntology;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/fediim/anysdui/validation/catalog/ComponentOntology;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/validation/catalog/ComponentOntology;)Ldev/fediim/anysdui/agent/ontology/ComponentSelection;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/ontology/ComponentSelection;Ljava/lang/String;Ljava/lang/String;Ldev/fediim/anysdui/validation/catalog/ComponentOntology;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/ComponentSelection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCatalogId ()Ljava/lang/String;
+	public final fun getComponentName ()Ljava/lang/String;
+	public final fun getOntology ()Ldev/fediim/anysdui/validation/catalog/ComponentOntology;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/ontology/FormInputBinding {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/agent/ontology/FormInputBinding;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/ontology/FormInputBinding;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/FormInputBinding;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getComponentId ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getValueType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/ontology/OntologyFinding {
+	public fun <init> (Ljava/lang/String;Ldev/fediim/anysdui/agent/validation/LintSeverity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/fediim/anysdui/agent/validation/LintSeverity;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ldev/fediim/anysdui/agent/validation/LintSeverity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/fediim/anysdui/agent/ontology/OntologyFinding;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/ontology/OntologyFinding;Ljava/lang/String;Ldev/fediim/anysdui/agent/validation/LintSeverity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/OntologyFinding;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getHint ()Ljava/lang/String;
+	public final fun getJsonPointer ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getSeverity ()Ldev/fediim/anysdui/agent/validation/LintSeverity;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/ontology/OntologyLoadException : java/lang/IllegalArgumentException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class dev/fediim/anysdui/agent/ontology/OntologyOverlay {
+	public static final field Companion Ldev/fediim/anysdui/agent/ontology/OntologyOverlay$Companion;
+	public static final field SUPPORTED_VERSION I
+	public static final field WILDCARD_CATALOG_KEY Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (ILjava/util/Map;Ljava/util/Map;)V
+	public synthetic fun <init> (ILjava/util/Map;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (ILjava/util/Map;Ljava/util/Map;)Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;ILjava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArchetypes ()Ljava/util/Map;
+	public final fun getCatalogs ()Ljava/util/Map;
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public final fun merge (Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;Ldev/fediim/anysdui/agent/AgentLimits;)Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;
+	public static synthetic fun merge$default (Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;Ldev/fediim/anysdui/agent/AgentLimits;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;
+	public final fun overridesFor (Ljava/lang/String;)Ljava/util/Map;
+	public final fun toCompositeRegistry (Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/AgentLimits;)Ldev/fediim/anysdui/agent/composite/CompositeRegistry;
+	public static synthetic fun toCompositeRegistry$default (Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;Ldev/fediim/anysdui/agent/AgentLimits;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/composite/CompositeRegistry;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/agent/ontology/OntologyOverlay$Companion {
+	public final fun getEMPTY ()Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;
+	public final fun parse (Ljava/lang/String;Ldev/fediim/anysdui/agent/AgentLimits;)Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;
+	public static synthetic fun parse$default (Ldev/fediim/anysdui/agent/ontology/OntologyOverlay$Companion;Ljava/lang/String;Ldev/fediim/anysdui/agent/AgentLimits;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;
+}
+
+public final class dev/fediim/anysdui/agent/ontology/OntologyReasoner {
+	public static final field Companion Ldev/fediim/anysdui/agent/ontology/OntologyReasoner$Companion;
+	public static final field ROW_MULTI_TEXT_MISSING_WEIGHT Ljava/lang/String;
+	public final fun enclosingFormInputs (Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun enclosingFormInputs$default (Ldev/fediim/anysdui/agent/ontology/OntologyReasoner;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun evaluate (Ljava/util/Map;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun evaluate$default (Ldev/fediim/anysdui/agent/ontology/OntologyReasoner;Ljava/util/Map;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun resolveRole (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun resolveRole$default (Ldev/fediim/anysdui/agent/ontology/OntologyReasoner;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun selectComponent (Ljava/util/List;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/lang/String;)Ldev/fediim/anysdui/agent/ontology/ComponentSelection;
+	public static synthetic fun selectComponent$default (Ldev/fediim/anysdui/agent/ontology/OntologyReasoner;Ljava/util/List;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/lang/String;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/ComponentSelection;
+}
+
+public final class dev/fediim/anysdui/agent/ontology/OntologyReasoner$Companion {
+	public final fun fromCatalogs (Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)Ldev/fediim/anysdui/agent/ontology/OntologyReasoner;
+	public final fun fromCatalogs (Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;)Ldev/fediim/anysdui/agent/ontology/OntologyReasoner;
+	public static synthetic fun fromCatalogs$default (Ldev/fediim/anysdui/agent/ontology/OntologyReasoner$Companion;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/OntologyReasoner;
+	public static synthetic fun fromCatalogs$default (Ldev/fediim/anysdui/agent/ontology/OntologyReasoner$Companion;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/OntologyReasoner;
+	public final fun fromValidators (Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)Ldev/fediim/anysdui/agent/ontology/OntologyReasoner;
+	public final fun fromValidators (Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;)Ldev/fediim/anysdui/agent/ontology/OntologyReasoner;
+	public static synthetic fun fromValidators$default (Ldev/fediim/anysdui/agent/ontology/OntologyReasoner$Companion;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/OntologyReasoner;
+	public static synthetic fun fromValidators$default (Ldev/fediim/anysdui/agent/ontology/OntologyReasoner$Companion;Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;Ldev/fediim/anysdui/agent/ontology/OntologyOverlay;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/ontology/OntologyReasoner;
 }
 
 public final class dev/fediim/anysdui/agent/parser/A2uiParseException : java/lang/IllegalArgumentException {
@@ -208,6 +1146,19 @@ public final class dev/fediim/anysdui/agent/parser/Parser$DefaultImpls {
 	public static synthetic fun parseChunk$default (Ldev/fediim/anysdui/agent/parser/Parser;Ljava/lang/String;ZILjava/lang/Object;)Ljava/util/List;
 	public static fun parseResponse (Ldev/fediim/anysdui/agent/parser/Parser;Ljava/lang/String;Z)Ljava/util/List;
 	public static synthetic fun parseResponse$default (Ldev/fediim/anysdui/agent/parser/Parser;Ljava/lang/String;ZILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/agent/parser/PartialJsonSnapshot {
+	public static final field INSTANCE Ldev/fediim/anysdui/agent/parser/PartialJsonSnapshot;
+	public final fun parse (Ljava/lang/String;I)Lkotlinx/serialization/json/JsonObject;
+	public final fun parse (Ljava/lang/String;Ldev/fediim/anysdui/agent/AgentLimits;)Lkotlinx/serialization/json/JsonObject;
+	public static synthetic fun parse$default (Ldev/fediim/anysdui/agent/parser/PartialJsonSnapshot;Ljava/lang/String;IILjava/lang/Object;)Lkotlinx/serialization/json/JsonObject;
+	public final fun parseArray (Ljava/lang/String;I)Lkotlinx/serialization/json/JsonArray;
+	public final fun parseArray (Ljava/lang/String;Ldev/fediim/anysdui/agent/AgentLimits;)Lkotlinx/serialization/json/JsonArray;
+	public static synthetic fun parseArray$default (Ldev/fediim/anysdui/agent/parser/PartialJsonSnapshot;Ljava/lang/String;IILjava/lang/Object;)Lkotlinx/serialization/json/JsonArray;
+	public final fun parseElement (Ljava/lang/String;I)Lkotlinx/serialization/json/JsonElement;
+	public final fun parseElement (Ljava/lang/String;Ldev/fediim/anysdui/agent/AgentLimits;)Lkotlinx/serialization/json/JsonElement;
+	public static synthetic fun parseElement$default (Ldev/fediim/anysdui/agent/parser/PartialJsonSnapshot;Ljava/lang/String;IILjava/lang/Object;)Lkotlinx/serialization/json/JsonElement;
 }
 
 public final class dev/fediim/anysdui/agent/parser/RawA2uiPart : dev/fediim/anysdui/agent/parser/RawPart {
@@ -292,7 +1243,30 @@ public final class dev/fediim/anysdui/agent/processor/A2uiRendererCapabilities$C
 	public static synthetic fun fromJson$default (Ldev/fediim/anysdui/agent/processor/A2uiRendererCapabilities$Companion;Ljava/lang/String;Ldev/fediim/anysdui/agent/AgentLimits;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/processor/A2uiRendererCapabilities;
 }
 
+public final class dev/fediim/anysdui/agent/processor/A2uiRepairAttempt {
+	public fun <init> (IILjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/IllegalArgumentException;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/IllegalArgumentException;
+	public final fun copy (IILjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/IllegalArgumentException;)Ldev/fediim/anysdui/agent/processor/A2uiRepairAttempt;
+	public static synthetic fun copy$default (Ldev/fediim/anysdui/agent/processor/A2uiRepairAttempt;IILjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/IllegalArgumentException;ILjava/lang/Object;)Ldev/fediim/anysdui/agent/processor/A2uiRepairAttempt;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailedResponse ()Ljava/lang/String;
+	public final fun getFailure ()Ljava/lang/IllegalArgumentException;
+	public final fun getMaxRepairRounds ()I
+	public final fun getPromptText ()Ljava/lang/String;
+	public final fun getReadableErrors ()Ljava/util/List;
+	public final fun getRound ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/fediim/anysdui/agent/processor/A2uiRequestProcessor {
+	public static final field Companion Ldev/fediim/anysdui/agent/processor/A2uiRequestProcessor$Companion;
+	public static final field MAX_REPAIR_ROUNDS I
 	public fun <init> (Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/format/InferenceFormatFactory;Ldev/fediim/anysdui/agent/AgentLimits;)V
 	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ldev/fediim/anysdui/agent/format/InferenceFormatFactory;Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun createContinuingStream ()Ldev/fediim/anysdui/agent/processor/A2uiContinuingResponseStream;
@@ -301,6 +1275,11 @@ public final class dev/fediim/anysdui/agent/processor/A2uiRequestProcessor {
 	public final fun getExamples ()Ljava/util/List;
 	public final fun getPromptSnippet ()Ljava/lang/String;
 	public final fun parseResponse (Ljava/lang/String;)Ljava/util/List;
+	public final fun parseResponseWithRepair (Ljava/lang/String;ILkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun parseResponseWithRepair$default (Ldev/fediim/anysdui/agent/processor/A2uiRequestProcessor;Ljava/lang/String;ILkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class dev/fediim/anysdui/agent/processor/A2uiRequestProcessor$Companion {
 }
 
 public final class dev/fediim/anysdui/agent/processor/A2uiResponseStream {
@@ -326,9 +1305,60 @@ public abstract interface class dev/fediim/anysdui/agent/prompt/PromptGenerator 
 	public abstract fun generate ()Ljava/lang/String;
 }
 
+public final class dev/fediim/anysdui/agent/schema/StrictSchemaBuilder {
+	public static final field Companion Ldev/fediim/anysdui/agent/schema/StrictSchemaBuilder$Companion;
+	public static final field DEFAULT_MAX_TREE_DEPTH I
+	public static final field MAX_SHORTLIST_SIZE I
+	public fun <init> ()V
+	public fun <init> (Ldev/fediim/anysdui/agent/AgentLimits;)V
+	public synthetic fun <init> (Ldev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun build (Lkotlinx/serialization/json/JsonObject;Ljava/util/Collection;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;ILdev/fediim/anysdui/agent/schema/StructureSchemaMode;)Lkotlinx/serialization/json/JsonObject;
+	public static synthetic fun build$default (Ldev/fediim/anysdui/agent/schema/StrictSchemaBuilder;Lkotlinx/serialization/json/JsonObject;Ljava/util/Collection;Ldev/fediim/anysdui/agent/composite/CompositeRegistry;ILdev/fediim/anysdui/agent/schema/StructureSchemaMode;ILjava/lang/Object;)Lkotlinx/serialization/json/JsonObject;
+}
+
+public final class dev/fediim/anysdui/agent/schema/StrictSchemaBuilder$Companion {
+}
+
+public final class dev/fediim/anysdui/agent/schema/StructureSchemaMode : java/lang/Enum {
+	public static final field CREATE_SURFACE Ldev/fediim/anysdui/agent/schema/StructureSchemaMode;
+	public static final field EDIT_PATCH Ldev/fediim/anysdui/agent/schema/StructureSchemaMode;
+	public static final field SHALLOW_FLAT Ldev/fediim/anysdui/agent/schema/StructureSchemaMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/agent/schema/StructureSchemaMode;
+	public static fun values ()[Ldev/fediim/anysdui/agent/schema/StructureSchemaMode;
+}
+
+public abstract interface class dev/fediim/anysdui/agent/search/CatalogComponentSearch {
+	public abstract fun search (Ljava/lang/String;Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun search$default (Ldev/fediim/anysdui/agent/search/CatalogComponentSearch;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/agent/search/CatalogComponentSearch$DefaultImpls {
+	public static synthetic fun search$default (Ldev/fediim/anysdui/agent/search/CatalogComponentSearch;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/agent/search/EmbeddingComponentSearch {
+	public fun <init> (Ljava/util/Map;)V
+	public final fun search ([FLjava/lang/String;I)Ljava/util/List;
+	public static synthetic fun search$default (Ldev/fediim/anysdui/agent/search/EmbeddingComponentSearch;[FLjava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/agent/search/LexicalComponentSearch : dev/fediim/anysdui/agent/search/CatalogComponentSearch {
+	public static final field Companion Ldev/fediim/anysdui/agent/search/LexicalComponentSearch$Companion;
+	public static final field MAX_QUERY_CHARS I
+	public fun <init> (Ljava/util/List;)V
+	public fun search (Ljava/lang/String;Ljava/lang/String;I)Ljava/util/List;
+}
+
+public final class dev/fediim/anysdui/agent/search/LexicalComponentSearch$Companion {
+	public final fun componentText (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Ljava/lang/String;
+}
+
 public final class dev/fediim/anysdui/agent/skill/SkillGenerator {
 	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Map;ZLdev/fediim/anysdui/agent/AgentLimits;)V
 	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Map;ZLdev/fediim/anysdui/agent/AgentLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Map;ZLdev/fediim/anysdui/agent/AgentLimits;Ldev/fediim/anysdui/agent/format/InferenceFormatFactory;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Map;ZLdev/fediim/anysdui/agent/AgentLimits;Ldev/fediim/anysdui/agent/format/InferenceFormatFactory;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun generate ()Ljava/util/Map;
 }
 
@@ -434,16 +1464,22 @@ public final class dev/fediim/anysdui/agent/validation/RepairHintsKt {
 
 public final class dev/fediim/anysdui/agent/validation/SurfaceLinter {
 	public static final field BINDING_TYPE_MISMATCH Ljava/lang/String;
+	public static final field CYCLIC_OR_DEEP_TREE Ljava/lang/String;
 	public static final field Companion Ldev/fediim/anysdui/agent/validation/SurfaceLinter$Companion;
 	public static final field DANGLING_DATA_PATH Ljava/lang/String;
+	public static final field DEEP_NON_SCROLLABLE Ljava/lang/String;
 	public static final field DOUBLE_CONTAINER_PADDING Ljava/lang/String;
 	public static final field INDEX_OUTSIDE_TEMPLATE Ljava/lang/String;
+	public static final field MISSING_A11Y_LABEL Ljava/lang/String;
 	public static final field MISSING_ROOT Ljava/lang/String;
 	public static final field MODAL_TRIGGER_REDUNDANT_ACTION Ljava/lang/String;
+	public static final field NESTED_INTERACTIVE Ljava/lang/String;
 	public static final field NESTED_PROPERTIES_WRAPPER Ljava/lang/String;
 	public static final field PADDING_BEFORE_DECORATION Ljava/lang/String;
 	public static final field PLACEHOLDER_URL Ljava/lang/String;
 	public static final field RAW_MARKDOWN_IN_TEXT Ljava/lang/String;
+	public static final field ROW_MISSING_WEIGHT Ljava/lang/String;
+	public static final field SCOPE_MISMATCH Ljava/lang/String;
 	public static final field UNBOUND_FORM_INPUTS Ljava/lang/String;
 	public static final field UNUSED_DATA_MODEL_KEY Ljava/lang/String;
 	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;)V
@@ -456,5 +1492,15 @@ public final class dev/fediim/anysdui/agent/validation/SurfaceLinter$Companion {
 
 public final class dev/fediim/anysdui/agent/validation/SurfaceLinterKt {
 	public static final fun toModelReadableError (Ldev/fediim/anysdui/agent/validation/LintFinding;)Ldev/fediim/anysdui/agent/validation/ModelReadableError;
+}
+
+public final class dev/fediim/anysdui/agent/validation/SurfaceNormalizer {
+	public fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/fediim/anysdui/agent/AgentLimits;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun normalizeComponents (Ljava/util/List;Ljava/lang/String;Z)Ljava/util/List;
+	public static synthetic fun normalizeComponents$default (Ldev/fediim/anysdui/agent/validation/SurfaceNormalizer;Ljava/util/List;Ljava/lang/String;ZILjava/lang/Object;)Ljava/util/List;
+	public final fun normalizeIr (Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Lkotlinx/serialization/json/JsonObject;
+	public final fun normalizeMessages (Ljava/util/List;Ljava/lang/String;Z)Ljava/util/List;
+	public static synthetic fun normalizeMessages$default (Ldev/fediim/anysdui/agent/validation/SurfaceNormalizer;Ljava/util/List;Ljava/lang/String;ZILjava/lang/Object;)Ljava/util/List;
 }
 

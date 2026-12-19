@@ -160,7 +160,7 @@ class WebSocketTransport(
 
     @kotlin.concurrent.Volatile private var isClosed = false
 
-    private val ownsClient = client == null
+    internal var ownsClient = client == null
     val client: HttpClient =
         client
             ?: HttpClient {

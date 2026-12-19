@@ -3,7 +3,7 @@
   "private": true,
   "description": "Dev-only tooling for make docs-check (parses every Mermaid diagram under docs/, #351) and make docs-media (Playwright captures of the docs screenshots and clips, #1440). Never shipped.",
   "devDependencies": {
-    "@playwright/test": "1.63.0",
+    "@playwright/test": "1.65.2",
     "mermaid": "^11.17.2"
   }
 }

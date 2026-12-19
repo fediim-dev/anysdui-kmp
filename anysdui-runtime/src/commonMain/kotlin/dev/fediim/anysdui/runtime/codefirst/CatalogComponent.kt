@@ -1,6 +1,7 @@
 package dev.fediim.anysdui.runtime.codefirst
 
 import androidx.compose.runtime.Composable
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.runtime.CatalogRenderer
 import dev.fediim.anysdui.runtime.RenderScope
 import dev.fediim.anysdui.validation.ComponentNode
@@ -11,6 +12,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
 
 /**
  * A component of a [CodeFirstCatalog]: the schema its document entry carries and the code that
@@ -31,22 +33,32 @@ public interface CatalogComponent {
 
 /**
  * A component declared in code: [properties] build [schema], [content] draws it from the same
- * [ComponentProperty] names.
+ * [ComponentProperty] names (reversible · confirm at the tag gate).
  *
  * [Invariant] [schema] is the flat A2UI basic shape: `type`, `description`, `properties` (the
  * `component` constant first, then [properties] in order) and `required` (`component` first, then
- * the required properties in order). It injects no `weight`; declare one with
- * [ComponentProperty.custom] when the component sits in a basic Row or Column.
+ * the required properties in order), plus `metadata.extensions.anysdui_ontology` when [role] is
+ * non-null and `allowedParents` / `allowedChildren` when provided. Derived traits (`has_children`,
+ * `requires_parent`, `bounded_children`, `interactive`) are merged with [traits] and sorted. It
+ * injects no `weight`; declare one with [ComponentProperty.custom] when the component sits in a
+ * basic Row or Column.
  *
  * @param isReady asked before each [content] pass; false draws the surface's loading slot.
- * @throws IllegalArgumentException when [name] is not an identifier, or two [properties] share a
- *   name (the message names it).
+ * @throws IllegalArgumentException when [name] is not an identifier, two [properties] share a name,
+ *   [traits] or [valueType] is given without a [role], [allowedParents]/[allowedChildren] is empty
+ *   or contains a non-UAX-31 identifier, or [valueType] is not one of `string`, `boolean`,
+ *   `number`, `stringList`.
  */
 public class CodeFirstComponent(
     override val name: String,
     description: String,
     properties: List<ComponentProperty>,
     private val isReady: (ComponentNode, RenderScope) -> Boolean = { _, _ -> true },
+    role: SduiSemanticRole? = null,
+    traits: Set<String> = emptySet(),
+    valueType: String? = null,
+    allowedParents: List<String>? = null,
+    allowedChildren: List<String>? = null,
     private val content: @Composable (node: ComponentNode, scope: RenderScope) -> Unit,
 ) : CatalogComponent {
     init {
@@ -57,24 +69,41 @@ public class CodeFirstComponent(
                 "Duplicate property name '${property.name}' in component '$name'"
             }
         }
+        require(role != null || (traits.isEmpty() && valueType == null)) {
+            "Component '$name' cannot declare traits or valueType without a role"
+        }
+        allowedParents?.let { parents ->
+            require(
+                parents.isNotEmpty() && parents.all { !it.startsWith("@") && isUax31Identifier(it) }
+            ) {
+                "Invalid allowedParents in component '$name': must be non-empty UAX #31 identifiers"
+            }
+        }
+        allowedChildren?.let { children ->
+            require(
+                children.isNotEmpty() &&
+                    children.all { !it.startsWith("@") && isUax31Identifier(it) }
+            ) {
+                "Invalid allowedChildren in component '$name': must be non-empty UAX #31 identifiers"
+            }
+        }
+        if (valueType != null) {
+            require(valueType in ALLOWED_VALUE_TYPES) {
+                "Invalid valueType '$valueType' in component '$name'"
+            }
+        }
     }
 
     override val schema: JsonObject =
-        JsonObject(
-            mapOf(
-                "description" to JsonPrimitive(description),
-                "properties" to
-                    JsonObject(
-                        mapOf("component" to JsonObject(mapOf("const" to JsonPrimitive(name)))) +
-                            properties.associate { it.name to it.schema }
-                    ),
-                "required" to
-                    JsonArray(
-                        (listOf("component") + properties.filter { it.required }.map { it.name })
-                            .map { JsonPrimitive(it) }
-                    ),
-                "type" to JsonPrimitive("object"),
-            )
+        buildCodeFirstSchema(
+            name = name,
+            description = description,
+            properties = properties,
+            role = role,
+            traits = traits,
+            valueType = valueType,
+            allowedParents = allowedParents,
+            allowedChildren = allowedChildren,
         )
 
     override fun isReady(node: ComponentNode, scope: RenderScope): Boolean =
@@ -151,3 +180,93 @@ private const val REF = "\$ref"
 private const val LOCAL_DEFS = "#/\$defs/"
 private val UNION_DEFS = setOf("anyComponent", "anyFunction")
 private val NON_LEAF_KEYWORDS = setOf(REF, "properties", "items", "allOf", "oneOf", "anyOf")
+private val ALLOWED_VALUE_TYPES = setOf("string", "boolean", "number", "stringList")
+private val CHILD_REFS =
+    setOf("common_types.json#/\$defs/Child", "common_types.json#/\$defs/ChildList")
+private val ACTION_REFS = setOf("common_types.json#/\$defs/Action")
+
+private fun buildCodeFirstSchema(
+    name: String,
+    description: String,
+    properties: List<ComponentProperty>,
+    role: SduiSemanticRole?,
+    traits: Set<String>,
+    valueType: String?,
+    allowedParents: List<String>?,
+    allowedChildren: List<String>?,
+): JsonObject {
+    val entries = LinkedHashMap<String, JsonElement>()
+    if (allowedChildren != null) {
+        entries["allowedChildren"] = JsonArray(allowedChildren.distinct().map(::JsonPrimitive))
+    }
+    if (allowedParents != null) {
+        entries["allowedParents"] = JsonArray(allowedParents.distinct().map(::JsonPrimitive))
+    }
+    entries["description"] = JsonPrimitive(description)
+    if (role != null) {
+        val hasChildren = properties.any { schemaReferencesRef(it.schema, CHILD_REFS) }
+        val hasAction = properties.any { schemaReferencesRef(it.schema, ACTION_REFS) }
+        val hasTwoWay =
+            "two_way" in traits || properties.any { it.schema["x-twoWay"] == JsonPrimitive(true) }
+        val derivedTraits = buildSet {
+            if (hasChildren) add("has_children")
+            if (!allowedParents.isNullOrEmpty()) add("requires_parent")
+            if (!allowedChildren.isNullOrEmpty()) add("bounded_children")
+            if (
+                role == SduiSemanticRole.INPUT ||
+                    role == SduiSemanticRole.ACTION ||
+                    hasTwoWay ||
+                    hasAction
+            ) {
+                add("interactive")
+            }
+            addAll(traits)
+        }
+            .sorted()
+        entries["metadata"] = buildJsonObject {
+            put(
+                "extensions",
+                buildJsonObject {
+                    put(
+                        "anysdui_ontology",
+                        buildJsonObject {
+                            put("role", JsonPrimitive(role.wireName))
+                            put("traits", JsonArray(derivedTraits.map(::JsonPrimitive)))
+                            if (valueType != null) {
+                                put("valueType", JsonPrimitive(valueType))
+                            }
+                            val paramOrder = properties.map { it.name }.filter { it != "modifier" }
+                            if (paramOrder.isNotEmpty()) {
+                                put("paramOrder", JsonArray(paramOrder.map(::JsonPrimitive)))
+                            }
+                        },
+                    )
+                },
+            )
+        }
+    }
+    entries["properties"] =
+        JsonObject(
+            mapOf("component" to JsonObject(mapOf("const" to JsonPrimitive(name)))) +
+                properties.associate { it.name to it.schema }
+        )
+    entries["required"] =
+        JsonArray(
+            (listOf("component") + properties.filter { it.required }.map { it.name }).map {
+                JsonPrimitive(it)
+            }
+        )
+    entries["type"] = JsonPrimitive("object")
+    return JsonObject(entries)
+}
+
+private fun schemaReferencesRef(element: JsonElement, targets: Set<String>): Boolean =
+    when (element) {
+        is JsonObject -> {
+            val ref = (element[REF] as? JsonPrimitive)?.takeIf { it.isString }?.content
+            (ref != null && ref in targets) ||
+                element.values.any { schemaReferencesRef(it, targets) }
+        }
+        is JsonArray -> element.any { schemaReferencesRef(it, targets) }
+        else -> false
+    }

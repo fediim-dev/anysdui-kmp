@@ -2,7 +2,10 @@ package dev.fediim.anysdui.validation
 
 import dev.fediim.anysdui.protocol.A2uiError
 import dev.fediim.anysdui.protocol.CreateSurface
+import dev.fediim.anysdui.validation.catalog.ComponentOntology
+import dev.fediim.anysdui.validation.catalog.collectModifierRequiredScopes
 import dev.fediim.anysdui.validation.catalog.firstExternalRef
+import dev.fediim.anysdui.validation.catalog.parseComponentOntologies
 import dev.fediim.anysdui.validation.validation.FunctionDefinition
 import dev.fediim.anysdui.validation.validation.LeafAllowance
 import dev.fediim.anysdui.validation.validation.ThemeSchema
@@ -49,15 +52,15 @@ import kotlinx.serialization.json.*
  * with a file that has no `ThemeSpec`, that check finds nothing. [Invariant] The token sets
  * ([colorTokens], [typographyTokens], [iconTokens]) come from the first hit of: the catalog's own
  * `$defs.<ColorRef|TypographyRef|IconRef>` enum; the built-in set, only for a `urn:anysdui:` id
- * whose slug is exactly `compose-material3`, `compose-material` or `compose-foundation` (any other
- * id, one containing `material` or `foundation` included, gets none); the same `$defs` enum of the
- * extension file; else empty. An ill-shaped catalog `$defs.<Ref>`, or one whose enum has a
- * non-string item, gives an empty set. [Invariant] A property value that reaches a leaf `$defs`
- * definition is checked against it, within one allowance per validated message (a `validateTree`,
- * or a lone `validateComponent`): 2^16 schema units plus 8 per JSON node and 1 per 64 characters of
- * key of each such value, and 2^25 regex steps for `pattern`; number reads, name lookups and text
- * compares are charged by length; a value whose charge does not fit fails closed with one
- * `invalid_value` error. [Recipe] Parse validator from JSON string
+ * whose slug is exactly `compose-material3` or `compose-foundation`, or the A2UI basic URL id
+ * (foundation's sets; any other id, one with `material` or `foundation` in it included, gets none);
+ * the same `$defs` enum of the extension file; else empty. An ill-shaped catalog `$defs.<Ref>`, or
+ * one whose enum has a non-string item, gives an empty set. [Invariant] A property value that
+ * reaches a leaf `$defs` definition is checked against it, within one allowance per validated
+ * message (a `validateTree`, or a lone `validateComponent`): 2^16 schema units plus 8 per JSON node
+ * and 1 per 64 characters of key of each such value, and 2^25 regex steps for `pattern`; number
+ * reads, name lookups and text compares are charged by length; a value whose charge does not fit
+ * fails closed with one `invalid_value` error. [Recipe] Parse validator from JSON string
  *
  * ```
  * val validator = CatalogValidator.fromJsonString(catalogJson, extensionTypesJson)
@@ -125,6 +128,28 @@ class CatalogValidator(
     @kotlin.concurrent.Volatile
     internal var sourceExtensionTypes: JsonObject? = null
         private set
+
+    @kotlin.concurrent.Volatile
+    private var componentOntologies: Map<String, ComponentOntology> = emptyMap()
+
+    /**
+     * Required parent receiver scopes keyed by modifier operation `type` token, scanned from
+     * `ModifierOps` variants in `$defs` and `extensionTypes`.
+     *
+     * reversible · confirm at the tag gate
+     */
+    @kotlin.concurrent.Volatile
+    var modifierRequiredScopes: Map<String, Set<String>> = emptyMap()
+        private set
+
+    /**
+     * Parsed [ComponentOntology] for [componentName], or [ComponentOntology.EMPTY] when absent or
+     * unknown.
+     *
+     * reversible · confirm at the tag gate
+     */
+    fun ontologyOf(componentName: String): ComponentOntology =
+        componentOntologies[componentName] ?: ComponentOntology.EMPTY
 
     @kotlin.concurrent.Volatile private var themeSchema: ThemeSchema? = null
 
@@ -447,12 +472,15 @@ class CatalogValidator(
             }
 
             val read = EntryCount()
-            val components = componentsObj.mapValues { (name, compElem) ->
-                parseComponentDefinition(name, compElem.jsonObject, defs, read)
+            val componentSchemas = componentsObj.mapValues { (_, v) -> v.jsonObject }
+            val components = componentSchemas.mapValues { (name, compObj) ->
+                parseComponentDefinition(name, compObj, defs, read)
             }
+            val ontologies = parseComponentOntologies(componentSchemas, defs)
+            val modScopes = collectModifierRequiredScopes(defs, extensionTypes, componentSchemas)
             // After the components, so the refusal naming a component still comes first for a
             // reference the build followed.
-            longRefIn(root)?.let { ref ->
+            longRefIn(root, MAX_REF_CHARS)?.let { ref ->
                 throw IllegalArgumentException(
                     "Catalog '${echoedId(catalogId)}': a \$ref longer than $MAX_REF_CHARS characters, beginning '${echoedId(ref)}'"
                 )
@@ -475,6 +503,8 @@ class CatalogValidator(
                     (root["protocolVersion"] as? JsonPrimitive)?.takeIf { v -> v.isString }?.content
                 it.themeSchema = themeSchema
                 it.sourceExtensionTypes = extensionTypes
+                it.componentOntologies = ontologies
+                it.modifierRequiredScopes = modScopes
             }
         }
 
@@ -529,27 +559,6 @@ class CatalogValidator(
          */
         internal const val MAX_PROPERTY_NAME_CHARS = 256
 
-        /**
-         * The first primitive under a `$ref` key anywhere in [root] longer than [MAX_REF_CHARS].
-         */
-        private fun longRefIn(root: JsonElement): String? {
-            val pending = ArrayDeque<JsonElement>()
-            pending.addLast(root)
-            while (pending.isNotEmpty()) {
-                when (val node = pending.removeLast()) {
-                    is JsonObject ->
-                        for ((key, child) in node) {
-                            if (key == "\$ref" && child is JsonPrimitive) {
-                                if (child.content.length > MAX_REF_CHARS) return child.content
-                            } else pending.addLast(child)
-                        }
-                    is JsonArray -> node.forEach { pending.addLast(it) }
-                    else -> Unit
-                }
-            }
-            return null
-        }
-
         /** The entries read so far while one catalog loads. */
         private class EntryCount {
             var entries = 0
@@ -560,41 +569,6 @@ class CatalogValidator(
 
         private const val DEEP_EXTENSION_TYPES_MESSAGE =
             "Extension types document is nested deeper than $MAX_JSON_DEPTH levels"
-
-        private val COMPONENT_COMMON_SCHEMA: JsonObject by lazy {
-            buildJsonObject {
-                put("type", "object")
-                put(
-                    "properties",
-                    buildJsonObject {
-                        put(
-                            "id",
-                            buildJsonObject {
-                                put(
-                                    "\$ref",
-                                    "https://a2ui.org/specification/v1_0/common_types.json#/\$defs/ComponentId",
-                                )
-                            },
-                        )
-                        put(
-                            "@accessibility",
-                            buildJsonObject {
-                                put(
-                                    "\$ref",
-                                    "https://a2ui.org/specification/v1_0/common_types.json#/\$defs/AccessibilityAttributes",
-                                )
-                            },
-                        )
-                    },
-                )
-                put(
-                    "required",
-                    buildJsonArray {
-                        add("id")
-                    },
-                )
-            }
-        }
 
         private fun parseComponentDefinition(
             name: String,

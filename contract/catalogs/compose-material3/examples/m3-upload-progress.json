@@ -26,15 +26,14 @@
                 },
                 {
                     "id": "upload_column",
-                    "component": "M3Column",
-                    "spacing": 8,
+                    "component": "Column",
                     "modifier": [
                         {
                             "type": "padding",
                             "all": 16
                         }
                     ],
-                    "content": [
+                    "children": [
                         "upload_header",
                         "upload_bar",
                         "upload_status"
@@ -42,10 +41,9 @@
                 },
                 {
                     "id": "upload_header",
-                    "component": "M3Row",
-                    "spacing": 12,
-                    "verticalAlignment": "centerVertically",
-                    "content": [
+                    "component": "Row",
+                    "align": "center",
+                    "children": [
                         "upload_spinner",
                         "upload_name",
                         "upload_cancel"
@@ -57,13 +55,9 @@
                 },
                 {
                     "id": "upload_name",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": {
                         "@path": "/upload/fileName"
-                    },
-                    "style": {
-                        "type": "typography",
-                        "value": "titleMedium"
                     }
                 },
                 {
@@ -85,11 +79,8 @@
                 },
                 {
                     "id": "upload_cancel_icon",
-                    "component": "M3Icon",
-                    "image": {
-                        "type": "icon",
-                        "value": "close"
-                    }
+                    "component": "Icon",
+                    "name": "close"
                 },
                 {
                     "id": "upload_bar",
@@ -102,18 +93,11 @@
                 },
                 {
                     "id": "upload_status",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": {
                         "@path": "/upload/status"
                     },
-                    "style": {
-                        "type": "typography",
-                        "value": "bodySmall"
-                    },
-                    "color": {
-                        "type": "color",
-                        "value": "onSurfaceVariant"
-                    }
+                    "variant": "caption"
                 }
             ]
         }

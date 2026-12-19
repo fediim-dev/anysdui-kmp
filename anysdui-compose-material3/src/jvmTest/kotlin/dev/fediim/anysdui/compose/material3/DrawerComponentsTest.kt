@@ -29,7 +29,7 @@ class DrawerComponentsTest {
             text("body", "Page"),
             """{"id":"bar","component":"M3TopAppBar","title":"t","navigationIcon":"n"}""",
             text("t", "Heading"),
-            """{"id":"n","component":"M3Icon","image":{"type":"icon","value":"menu"}}""",
+            """{"id":"n","component":"Icon","name":"menu"}""",
         )
 
     private fun ComposeUiTest.tapScrim() {

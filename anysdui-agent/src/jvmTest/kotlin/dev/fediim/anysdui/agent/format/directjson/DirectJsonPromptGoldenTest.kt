@@ -19,20 +19,16 @@ class DirectJsonPromptGoldenTest {
         mapOf(
             "compose-3d-catalog.bundle.json" to
                 "19b4855e44c330e017a9e1d6d275102e924deab2cee30e0855f38aa2e6a999ea",
-            "compose-basic-catalog.bundle.json" to
-                "5693c9042e426d40c8bf78345321d9c85ec2471d7558f4a109a09776a429091c",
             "compose-charts-catalog.bundle.json" to
                 "6eebf2bc604801a8d033ec708c3cdae81fbfc795e047c475cec7cea5eaafc232",
             "compose-cupertino-catalog.bundle.json" to
                 "0f604907b9c28044c0c7c6f41d6ee46fb5bcffb9ddff41f001faed7644d4a779",
             "compose-foundation-catalog.bundle.json" to
-                "2ddd5b2b34bb2cfacceefdd8c5eac1a43645a0f613bdf1d5ffc495d8ce7639dc",
+                "3e3e0af1343313387114951e6aaf1049d88d32fbe7d929ea642206f2ba16e274",
             "compose-markdown-catalog.bundle.json" to
                 "f68d8a4898802a80ae67b007ed6dbb2970d8a6b6325993c57e9cc79007e91fae",
-            "compose-material-catalog.bundle.json" to
-                "1528758bc96b7b3fc637c8ce7404292b6ec51237ff0af146f0d58d7f8cb07303",
             "compose-material3-catalog.bundle.json" to
-                "3295cba52b4206f6d7553ef0d325ca231146e59255aedeff8ceab5fe7a6ed116",
+                "1fb6710da12805fd3369967e7f8c2f1dd5d32d1f92336801a817ba05bfdf0f7f",
             "compose-mcp-catalog.bundle.json" to
                 "d6163cb1370810eab25961d4b725c74592b01b9a63b23c6d3d84984c96066ce4",
             "compose-xr-catalog.bundle.json" to

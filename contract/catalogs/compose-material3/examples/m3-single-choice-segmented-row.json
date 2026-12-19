@@ -30,7 +30,7 @@
                 },
                 {
                     "id": "day_label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Day"
                 },
                 {
@@ -41,7 +41,7 @@
                 },
                 {
                     "id": "week_label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Week"
                 }
             ]

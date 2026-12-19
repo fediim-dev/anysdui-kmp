@@ -265,11 +265,11 @@ class MotionStateTransitionsTest {
             ),
         )
 
-    /** An `M3Button` root; [containerColor] is the raw JSON of its `ColorRef`, if any. */
+    /** An `M3ElevatedButton` root; [containerColor] is the raw JSON of its `ColorRef`, if any. */
     private fun button(containerColor: String? = null): List<JsonObject> =
         listOf(
             Json.parseToJsonElement(
-                """{"id":"root","component":"M3Button","onClick":{"event":{"name":"go"}},"content":[]""" +
+                """{"id":"root","component":"M3ElevatedButton","onClick":{"event":{"name":"go"}},"content":[]""" +
                     (containerColor?.let { ""","containerColor":$it""" } ?: "") +
                     "}"
             ) as JsonObject
@@ -287,7 +287,7 @@ class MotionStateTransitionsTest {
                         mode = ThemeMode.LIGHT,
                         components =
                             mapOf(
-                                "M3Button" to
+                                "M3ElevatedButton" to
                                     ComponentOverrideSpec(
                                         states =
                                             mapOf(

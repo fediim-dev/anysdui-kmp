@@ -45,7 +45,7 @@ Operator decisions, 2026-09-27 and 2026-09-28 (RD-5, RD-27 and RD-28, closing th
 - **Compiler.**
   - KSP generates catalogs and renderers.
   - Component and property descriptions come from KDoc, and CI gates catalog documentation.
-  - Ten component-emitting catalogs ship 151 components (`compose-foundation` 17, `compose-material` 20, `compose-material3` 60, `compose-basic` 18, `compose-3d` 1, `compose-charts` 4, `compose-cupertino` 28, `compose-markdown` 1, `compose-mcp` 1, `compose-xr` 1), alongside `anysdui-compose-media` (`Video` and `AudioPlayer` extensions). `anysdui-compose-markdown` renders full GFM with code highlighting and opt-in, bounded images; Mermaid and LaTeX rendering were spiked.
+  - Eight component-emitting catalogs ship 119 components (`compose-foundation` 23, `compose-material3` 60, `compose-3d` 1, `compose-charts` 4, `compose-cupertino` 28, `compose-markdown` 1, `compose-mcp` 1, `compose-xr` 1), alongside `anysdui-compose-media` (`Video` and `AudioPlayer` extensions). `anysdui-compose-markdown` renders full GFM with code highlighting and opt-in, bounded images; Mermaid and LaTeX rendering were spiked.
 - **3D models** (RFC-0001): `Model3D` on Android, iOS, Web and Desktop. Desktop renders through sceneview's Filament JNI path on JDK 21, except on macOS x64, which draws the placeholder.
 - **Theming and states** (RFC-0002):
   - Shipped, rollout Seq 1–15: extended modifier operations, a runtime `ThemeSpec`, component states, `Checkable.checks`, DTCG and AGenUI token import (`anysdui-theme-import`), and the runtime theming docs.
@@ -77,7 +77,7 @@ Pillars keep their original numbers. Pillar 4 is the top priority.
 
 *Replaces the former "Google A2UI interoperability" pillar.*
 
-**Why.** Standard A2UI agents and prompts target the upstream spec and its basic catalog. AnySDUI's message envelope follows v1.0 since MIG-03, its component resolution since MIG-04 and its theme carrier since MIG-06. Its generated catalogs follow v1.0 since MIG-05, but `CatalogValidator` still loads catalogs in the older shape (a v1.0 loader exists since MIG-05b and is not wired in), it had no basic catalog and spoke only its own transport (both since added: `compose-basic` and the A2A client). Upstream publishes a language-neutral conformance suite (281 core cases at the pin, 195 applicable to a v1.0 renderer). AnySDUI runs it since MIG-00, and every case it fails is listed with its fixing issue; see [A2UI Conformance](reference/a2ui-conformance.md).
+**Why.** Standard A2UI agents and prompts target the upstream spec and its basic catalog. AnySDUI's message envelope follows v1.0 since MIG-03, its component resolution since MIG-04 and its theme carrier since MIG-06. Its generated catalogs follow v1.0 since MIG-05, but `CatalogValidator` still loads catalogs in the older shape (a v1.0 loader exists since MIG-05b and is not wired in), it had no basic catalog and spoke only its own transport (both since added: `compose-foundation` and the A2A client). Upstream publishes a language-neutral conformance suite (281 core cases at the pin, 195 applicable to a v1.0 renderer). AnySDUI runs it since MIG-00, and every case it fails is listed with its fixing issue; see [A2UI Conformance](reference/a2ui-conformance.md).
 
 **What changes.**
 
@@ -88,7 +88,7 @@ Pillars keep their original numbers. Pillar 4 is the top priority.
   - requires `protocolVersion` in catalogs;
   - returns `ValidationResult` objects from checks;
   - added `live` and `hidden` accessibility attributes.
-- **Basic catalog.** A new catalog whose 18 components match the upstream basic catalog's schemas exactly. Renaming Material 3 components isn't enough, because the upstream components take different properties. For example, `Button` takes `child` and `action`, while `M3Button` takes `content` and `onClick`.
+- **Basic catalog.** A new catalog whose 18 components match the upstream basic catalog's schemas exactly. Renaming Material 3 components isn't enough, because the upstream components take different properties. For example, `Button` takes `child` and `action`, while `M3ElevatedButton` takes `content` and `onClick`.
 - **Expressions and functions.**
   - A synchronous expression engine for `formatString`, supporting nested calls and escapes, plus `and`, `or` and `not`.
   - `formatNumber`, `formatCurrency`, `formatDate` and `pluralize`, en-US first; locale-aware output shipped.
@@ -108,7 +108,7 @@ Pillars keep their original numbers. Pillar 4 is the top priority.
 
 **Gates.**
 - RFC-0004 (A2UI v1.0 conformance, A2A/ADK and LLM-fast catalogs, one RFC): accepted.
-- Amendments to C2, and to C7 for `anysdui-compose-basic` and `anysdui-a2a`: applied with RFC-0004.
+- Amendments to C2, and to C7 for `anysdui-compose-foundation` and `anysdui-a2a`: applied with RFC-0004.
 
 ### Pillar 1: Figma-to-AnySDUI pipeline
 
@@ -176,14 +176,14 @@ Motion is a non-goal of RFC-0002, so it has its own RFC-0006, accepted on MOT-00
 
 - **Android XR.** An opt-in catalog (`anysdui-compose-xr`) built on Jetpack XR Compose (`1.0.0-rc01`), specified in RFC-0013. Spiked in XR-00 (report, verdict: proceed with an RFC; closed at the three-day timebox by operator decision, with the emulator run moved to implementation). Other targets draw a 2D fallback or a placeholder that names the platform and the reason (C1).
 - **Surface settings.** XR panel settings (`anysdui_xr_panel`) travel in `createSurface.metadata.extensions` and are retained on `SurfaceState.extensions` (RFC-0013 §3–§4), now that `surfaceProperties` is gone.
-- **visionOS.** No Compose Multiplatform visionOS target was found, and C1 doesn't include visionOS. A native SwiftUI renderer of the A2UI wire was spiked in XR-01 (report, verdict: park). Upstream A2UI is building an official Swift renderer, which can already draw basic-catalog surfaces from AnySDUI over C2. Reopen when upstream tags a Swift release with visionOS in its CI, and an AnySDUI-specific catalog is needed in Swift.
+- **visionOS.** No Compose Multiplatform visionOS target was found, and C1 doesn't include visionOS. A native SwiftUI renderer of the A2UI wire was spiked in XR-01 (report, verdict: park). Upstream A2UI's official Swift renderer can draw basic-catalog surfaces from AnySDUI over C2. Since 2026-11-09 it has tagged Swift releases (`v0.13.0+swift` on 2026-12-01), but it declares and builds iOS and macOS only, not visionOS. Reopen when an upstream Swift release builds visionOS in its CI, and an AnySDUI-specific catalog is needed in Swift.
 
 **Gate.** A spike first, then RFC-0013.
 
 ### Pillar 8: Domain catalogs, edge AI and distribution
 
 - **Charts and Cupertino catalogs.** Charts: Vico decided and delivered. Cupertino: hand-built on Compose foundation and delivered. Scope: plans/charts-and-cupertino-catalogs.md.
-- **On-device generation.** The spike ran on 2026-10-12, before the Pillar 3 KPI harness, by operator decision (report, verdict: park). The whole basic catalog fits in Gemini Nano's context on a Pixel 11, but no engine wrote a valid layout on the first pass: the answers that parsed nest child components instead of naming them by id. With that repaired mechanically, 35 % (Gemini Nano, about 4 s per layout) and 40 % (Gemma 4 E2B on CPU, about a minute per layout) are valid. Offline mode is an RFC-0003 §13.6 non-goal.
+- **On-device generation.** Spike v1 ran on 2026-10-12 (EDG-00 report, verdict: park) with free-form Direct JSON at `0%` first-pass validity. **Spike v2 ran on 2026-12-17** on a Pixel 11 (Tensor G6, Android 17) with `litertlm-android:0.20.1`, `litert-npu-runtime-google-tensor:2.4.1`, and `gemma-4-E2B-it_Google_Tensor_G6.litertlm` across `38` scenarios (report, results CSV, verdict: **iterate**): constrained `semantic` (`SemanticSpecSchema` + `SemanticLayoutSynthesizer` + `RepetitionPenaltyConfig(1.15f)` + whitespace-stall guard) reached **`100.0%` (`19/19`) first-pass `STRICT` validity** on `golden_new` and **`100.0%` (`5/5`)** on `edge_specific`, **`0` Skiko hard geometry defects**, steady `30.5–31.3 tok/s` at thermal status `0–1` (`~650–723 MB` PSS) with `0` crashes over a sustained 20-prompt sweep, and verified live on-device Material 3 rendering via `EdgeAiInspectorActivity`. Latency (`p50` `7.27 s`, `TTFP` `1.93 s`) is the only remaining gap to the `5.0 s` / `1.5 s` GO bar; Tensor G6 GPU remains corrupt on `0.20.1`. Offline mode remains an RFC-0003 §13.6 non-goal.
 - **Public release.** Open-core split separating the 25-module Apache-2.0 SDK (`fediim-dev/anysdui-kmp`) from commercial Studio:
   - packages renamed to `dev.fediim.anysdui` (shipped);
   - KGP ABI validation baselines on every published code module;
@@ -278,6 +278,6 @@ Every item links its issues. Phase 1 items are filed with implementation plans a
 | Public release, package rename, Maven Central | P2 | 4 | Open-core SDK split & Maven Central `1.0.0-alpha04` release (C7) | (decision) (`1.0.0-alpha04` on Maven Central, shipped) |
 | Brownfield Android and iOS embedding | P3 | 4 | Public-release decision | (scoping) (SDK-02, SwiftUI) |
 | Charts and Cupertino catalogs | P3 | 4 | Per-catalog decision | (scoping, scope) (charts, Vico, delivered) (Cupertino, hand-built, delivered) |
-| Android XR, edge AI, collaboration | P3 | 5 | Spikes, then RFCs; Android XR: RFC-0013; collaboration: RFC-0011 | (Android XR spike, proceed with an RFC) (visionOS SwiftUI spike, parked) (RFC-0013)– (`XR-03`–`XR-05`) |
+| Android XR, edge AI, collaboration | P3 | 5 | Spikes, then RFCs; Android XR: RFC-0013; collaboration: RFC-0011 | (Android XR spike, proceed with an RFC) (visionOS SwiftUI spike, parked) (Edge AI Spike v2 Pixel 11 NPU, iterate — 100% STRICT, 3/4 GO bars) (RFC-0013)– (`XR-03`–`XR-05`) |
 | General Kotlin agent SDK for third-party agents (option C) | P3 | 5 | In progress under RFC-0008; spike report | (spike) (RFC) (`anysdui-agent` published in `1.0.0-alpha04`) |
 | A2UI v1.0 MCP topologies, bug fixes, and extensible rendering | P2 | 4–5 | RFC-0014 (proposed) | (RFC-0014) |

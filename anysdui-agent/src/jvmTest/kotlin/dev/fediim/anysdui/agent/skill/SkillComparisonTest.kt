@@ -10,9 +10,10 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 
 /**
- * The skill for AnySDUI's compose-basic catalog next to the one `tools/catalog-skills/generate.py`
- * wrote to `contract/skills/`. The two differ by design (text signatures against embedded JSON
- * schemas); this pins what can be pinned and prints the figures the comparison on issue 819 quotes.
+ * The skill for AnySDUI's compose-foundation catalog next to the one
+ * `tools/catalog-skills/generate.py` wrote to `contract/skills/`. The two differ by design (text
+ * signatures against embedded JSON schemas); this pins what can be pinned and prints the figures
+ * the comparison on issue 819 quotes.
  */
 class SkillComparisonTest {
     private fun file(path: String) = File(AgentConformanceSuite.repoRoot, path)
@@ -21,9 +22,10 @@ class SkillComparisonTest {
         Json.parseToJsonElement(file(path).readText()) as JsonObject
 
     @Test
-    fun theComposeBasicSkillNamesEveryComponentAndIsSmallerThanTheSchemaSkill() {
+    fun theComposeFoundationSkillNamesEveryComponentAndIsSmallerThanTheSchemaSkill() {
         val catalog =
-            InMemoryCatalogProvider(document("contract/catalogs/compose-basic-catalog.json")).load()
+            InMemoryCatalogProvider(document("contract/catalogs/compose-foundation-catalog.json"))
+                .load()
         val skills =
             SkillGenerator(
                     listOf(catalog),
@@ -38,9 +40,9 @@ class SkillComparisonTest {
             "\n$name: " in skill || "\n$name\n" in skill,
             "no $name",
         )
-        val existing = file("contract/skills/a2ui-compose-basic/SKILL.md").readText()
+        val existing = file("contract/skills/a2ui-compose-foundation/SKILL.md").readText()
         println(
-            "compose-basic: ${catalog.components.size} components, ${catalog.functions.size} functions; " +
+            "compose-foundation: ${catalog.components.size} components, ${catalog.functions.size} functions; " +
                 "generated ${skill.length} chars, core ${skills.getValue("a2ui-core/SKILL.md").length} chars; " +
                 "contract/skills ${existing.length} chars"
         )

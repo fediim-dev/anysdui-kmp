@@ -49,14 +49,21 @@ class FoundationItemCallsTest {
     private fun tabs(vararg items: JsonObject) =
         listOf(
             node("root", "Tabs", "tabs" to JsonArray(items.toList())),
-            node("c", "BasicText", "text" to JsonPrimitive("c")),
+            node("c", "Text", "text" to JsonPrimitive("c")),
         )
 
     private fun tab(title: JsonElement) =
         JsonObject(mapOf("title" to title, "child" to JsonPrimitive("c")))
 
     private fun picker(vararg items: JsonObject) =
-        listOf(node("root", "ChoicePicker", "options" to JsonArray(items.toList())))
+        listOf(
+            node(
+                "root",
+                "ChoicePicker",
+                "options" to JsonArray(items.toList()),
+                "value" to JsonArray(emptyList()),
+            )
+        )
 
     private fun option(label: JsonElement) =
         JsonObject(mapOf("label" to label, "value" to JsonPrimitive("v")))
@@ -165,8 +172,11 @@ class FoundationItemCallsTest {
             ),
             "a numeric value",
         )
+        // A tab's `child` is typed `Child` in the A2UI catalog, so a non-string is refused.
         assertEquals(
-            emptyList(),
+            listOf(
+                "/components/0/tabs/0/child: Expected Child (a component id string), got: a number. Send the child as its own entry in 'components' and put its id here"
+            ),
             strictErrors(
                 tabs(JsonObject(mapOf("title" to JsonPrimitive("t"), "child" to JsonPrimitive(5))))
             ),
@@ -175,17 +185,16 @@ class FoundationItemCallsTest {
     }
 
     /**
-     * What the item schema gives up: a call where the schema types no `Dynamic*` value (a tab's
-     * `child`, an option's `value`, a key it does not name, the item itself) is no longer checked
-     * against the function list. The foundation `Tabs` and `ChoicePicker` read those as plain
-     * values and never evaluate a call there, and an `agentOnly` function is still refused in each.
+     * What the item schema gives up: a call where the schema types no `Dynamic*` value (an option's
+     * `value`, a key it does not name, the item itself) is no longer checked against the function
+     * list. `Tabs` and `ChoicePicker` read those as plain values and never evaluate a call there,
+     * and an `agentOnly` function is still refused in each. A tab's `child` is typed `Child`, so
+     * any call there is refused as a non-string.
      */
     @Test
     fun aCallWhereTheItemSchemaTypesNoDynamicValueIsCheckedForAgentOnlyAlone() {
         fun positions(call: JsonObject) =
             mapOf(
-                "tabs[].child" to
-                    tabs(JsonObject(mapOf("title" to JsonPrimitive("t"), "child" to call))),
                 "a tab key the schema does not name" to
                     tabs(JsonObject(mapOf("title" to JsonPrimitive("t"), "note" to call))),
                 "a tab that is a call" to tabs(call),
@@ -209,6 +218,14 @@ class FoundationItemCallsTest {
                 .mapValues { strictErrors(it.value) }
                 .filterValues { it.isNotEmpty() },
             "an undeclared function",
+        )
+        val childCall = JsonObject(mapOf("title" to JsonPrimitive("t"), "child" to call("nope")))
+        assertEquals(
+            listOf(
+                "/components/0/tabs/0/child: Expected Child (a component id string), got: an object. Send the child as its own entry in 'components' and put its id here"
+            ),
+            strictErrors(tabs(childCall)),
+            "a call as a tab's child",
         )
         val agentOnly = positions(call("setTheme")).mapValues { strictErrors(it.value) }
         assertEquals(

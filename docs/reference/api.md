@@ -1,6 +1,6 @@
 # API reference
 
-The generated Kotlin API reference covers the 20 published code modules (everything listed in the
+The generated Kotlin API reference covers the 19 published code modules (everything listed in the
 [publishing guide](../guides/release/publishing.md) except the BOM). It documents public declarations
 only: internal and private declarations are hidden.
 

@@ -9,7 +9,9 @@ import androidx.compose.ui.semantics.Role
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import dev.fediim.anysdui.runtime.TwoWayCodec
 import dev.fediim.anysdui.runtime.toggledKeys
@@ -48,6 +50,7 @@ import kotlinx.serialization.json.JsonElement
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.INPUT, "two_way", "choice_input")
 @Composable
 fun CupertinoMultiSegmentedControl(
     @SduiSchema(

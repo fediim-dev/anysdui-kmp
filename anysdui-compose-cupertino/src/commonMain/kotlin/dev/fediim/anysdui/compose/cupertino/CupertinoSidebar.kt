@@ -30,12 +30,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.fediim.anysdui.annotations.SduiAllowedChildren
+import dev.fediim.anysdui.annotations.SduiAllowedParents
 import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiChildren
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import kotlinx.serialization.json.JsonElement
 
@@ -80,6 +84,8 @@ private val LocalSidebar = compositionLocalOf<SidebarContext?> { null }
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
+@SduiAllowedChildren("CupertinoSidebarItem")
 @Composable
 fun CupertinoSidebar(
     @SduiSchema(
@@ -160,6 +166,8 @@ fun CupertinoSidebar(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
+@SduiAllowedParents("CupertinoSidebar")
 @Composable
 fun CupertinoSidebarItem(
     key: String,

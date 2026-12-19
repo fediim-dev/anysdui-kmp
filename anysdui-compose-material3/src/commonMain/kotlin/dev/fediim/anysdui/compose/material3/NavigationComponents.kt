@@ -18,13 +18,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
 import dev.fediim.anysdui.annotations.ResType
+import dev.fediim.anysdui.annotations.SduiAllowedChildren
+import dev.fediim.anysdui.annotations.SduiAllowedParents
 import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiChildren
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
 import dev.fediim.anysdui.annotations.SduiRes
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import dev.fediim.anysdui.runtime.ChildRenderState
 import dev.fediim.anysdui.runtime.LocalRenderScope
@@ -130,11 +134,13 @@ private const val RAIL_OWNER = "navigationRail"
   {"version": "1.0", "updateComponents": {"surfaceId": "tabs", "components": [
     {"id": "root", "component": "M3NavigationBar", "value": {"@path": "/nav/page"}, "content": ["home"]},
     {"id": "home", "component": "M3NavigationBarItem", "key": "home", "icon": "i"},
-    {"id": "i", "component": "M3Icon", "image": {"type": "icon", "value": "home"}}
+    {"id": "i", "component": "Icon", "name": "home"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
+@SduiAllowedChildren("M3NavigationBarItem")
 @Composable
 fun M3NavigationBar(
     value: String,
@@ -192,11 +198,13 @@ fun M3NavigationBar(
   {"version": "1.0", "updateComponents": {"surfaceId": "tabs", "components": [
     {"id": "root", "component": "M3NavigationBar", "value": {"@path": "/nav/page"}, "content": ["inbox"]},
     {"id": "inbox", "component": "M3NavigationBarItem", "key": "inbox", "label": "Inbox", "icon": "i"},
-    {"id": "i", "component": "M3Text", "text": "@"}
+    {"id": "i", "component": "Text", "text": "@"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
+@SduiAllowedParents("M3NavigationBar")
 @Composable
 fun M3NavigationBarItem(
     key: String,
@@ -260,11 +268,12 @@ fun M3NavigationBarItem(
   {"version": "1.0", "updateComponents": {"surfaceId": "side", "components": [
     {"id": "root", "component": "M3NavigationRail", "value": {"@path": "/nav/page"}, "content": ["home"]},
     {"id": "home", "component": "M3NavigationRailItem", "key": "home", "icon": "i"},
-    {"id": "i", "component": "M3Icon", "image": {"type": "icon", "value": "home"}}
+    {"id": "i", "component": "Icon", "name": "home"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
 @Composable
 fun M3NavigationRail(
     value: String,
@@ -326,11 +335,13 @@ fun M3NavigationRail(
   {"version": "1.0", "updateComponents": {"surfaceId": "side", "components": [
     {"id": "root", "component": "M3NavigationRail", "value": {"@path": "/nav/page"}, "content": ["inbox"]},
     {"id": "inbox", "component": "M3NavigationRailItem", "key": "inbox", "label": "Inbox", "icon": "i"},
-    {"id": "i", "component": "M3Text", "text": "@"}
+    {"id": "i", "component": "Text", "text": "@"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
+@SduiAllowedParents("M3NavigationRail")
 @Composable
 fun M3NavigationRailItem(
     key: String,

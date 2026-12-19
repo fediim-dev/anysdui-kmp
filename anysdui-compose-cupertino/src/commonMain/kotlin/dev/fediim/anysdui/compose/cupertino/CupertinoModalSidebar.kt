@@ -13,7 +13,9 @@ import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.runtime.OpenMode
 import dev.fediim.anysdui.runtime.TwoWayCodec
 import dev.fediim.anysdui.validation.AnysduiInternalApi
@@ -76,6 +78,7 @@ internal val LocalModalSidebarClose = compositionLocalOf<(() -> Unit)?> { null }
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.OVERLAY)
 @Composable
 fun CupertinoModalSidebar(
     @SduiSchema(

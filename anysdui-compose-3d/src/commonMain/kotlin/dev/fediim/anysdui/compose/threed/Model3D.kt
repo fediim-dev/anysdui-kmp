@@ -13,15 +13,17 @@ import dev.fediim.anysdui.annotations.SduiCatalog
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import dev.fediim.anysdui.protocol.UpdateDataModel
 import dev.fediim.anysdui.runtime.LocalComponentId
 import dev.fediim.anysdui.runtime.LocalRenderScope
-import dev.fediim.anysdui.runtime.ModelSourcePolicy
-import dev.fediim.anysdui.runtime.ModelSourceVerdict
 import dev.fediim.anysdui.runtime.RenderScope
 import dev.fediim.anysdui.validation.AnysduiInternalApi
 import dev.fediim.anysdui.validation.Model3dCameraController
+import dev.fediim.anysdui.validation.ModelSourcePolicy
+import dev.fediim.anysdui.validation.ModelSourceVerdict
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -114,6 +116,7 @@ object Compose3dCatalog
 )
 @OptIn(AnysduiInternalApi::class)
 @SduiComponent
+@SduiRole(SduiSemanticRole.EMBED, "model3d")
 @Composable
 fun Model3D(
     src: String,

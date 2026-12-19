@@ -17,11 +17,14 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
+import dev.fediim.anysdui.annotations.SduiAllowedParents
 import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.runtime.LocalRenderScope
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -67,7 +70,7 @@ private fun tooltipHasAction(): Boolean {
   {"version": "1.0", "updateComponents": {"surfaceId": "doc", "components": [
     {"id": "root", "component": "M3TooltipBox", "tooltip": "tip", "content": "save"},
     {"id": "tip", "component": "M3PlainTooltip", "text": "Save the file"},
-    {"id": "save", "component": "M3Text", "text": "Save"}
+    {"id": "save", "component": "Text", "text": "Save"}
   ]}}
 ]""",
 )
@@ -107,11 +110,13 @@ fun M3TooltipBox(
   {"version": "1.0", "updateComponents": {"surfaceId": "doc", "components": [
     {"id": "root", "component": "M3TooltipBox", "tooltip": "tip", "content": "save"},
     {"id": "tip", "component": "M3PlainTooltip", "text": "Save the file"},
-    {"id": "save", "component": "M3Text", "text": "Save"}
+    {"id": "save", "component": "Text", "text": "Save"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.OVERLAY)
+@SduiAllowedParents("M3TooltipBox")
 @Composable
 fun M3PlainTooltip(text: String, modifier: Modifier = Modifier) {
     val scope = LocalTooltipScope.current
@@ -141,11 +146,13 @@ fun M3PlainTooltip(text: String, modifier: Modifier = Modifier) {
   {"version": "1.0", "updateComponents": {"surfaceId": "doc", "components": [
     {"id": "root", "component": "M3TooltipBox", "tooltip": "tip", "content": "sync"},
     {"id": "tip", "component": "M3RichTooltip", "title": "Sync", "text": "Keeps the files on all devices the same."},
-    {"id": "sync", "component": "M3Text", "text": "Sync"}
+    {"id": "sync", "component": "Text", "text": "Sync"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.OVERLAY)
+@SduiAllowedParents("M3TooltipBox")
 @Composable
 fun M3RichTooltip(
     text: String,

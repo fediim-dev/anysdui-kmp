@@ -172,7 +172,12 @@ internal fun emitRenderer(
             appendLine("        resolveDsShape(token)")
             appendLine()
         }
-        val sortedComponentNames = validComponents.map { it.name }.sorted()
+        val includedByName =
+            model.includedCatalogs
+                .flatMap { catalog -> catalog.components.keys.map { it to catalog.rendererFqn } }
+                .sortedBy { it.first }
+        val sortedComponentNames =
+            (validComponents.map { it.name } + includedByName.map { it.first }).sorted()
         val setOfNamesExpr = sortedComponentNames.joinToString(", ") { "\"$it\"" }
         appendLine("    override val supportedComponentNames: Set<String> = setOf($setOfNamesExpr)")
         appendLine()
@@ -189,6 +194,9 @@ internal fun emitRenderer(
                     "            \"${component.name}\" -> Render${component.name}(node, scope)"
                 )
             }
+        includedByName.forEach { (name, fqn) ->
+            appendLine("            \"$name\" -> $fqn.Render(node, scope)")
+        }
         appendLine("            else -> scope.UnknownComponent(node)")
         appendLine("        }")
         appendLine("    }")
@@ -209,7 +217,7 @@ internal fun emitRenderer(
                         .takeIf { it.isNotEmpty() }
                         ?.let { component.name to it }
                 }
-        if (readiness.isNotEmpty()) {
+        if (readiness.isNotEmpty() || includedByName.isNotEmpty()) {
             appendLine(
                 "    override fun isReady(node: ComponentNode, scope: RenderScope): Boolean ="
             )
@@ -219,6 +227,9 @@ internal fun emitRenderer(
                     "            \"$name\" -> " +
                         params.joinToString(" && ") { "scope.isResolved(node, \"$it\")" }
                 )
+            }
+            includedByName.forEach { (name, fqn) ->
+                appendLine("            \"$name\" -> $fqn.isReady(node, scope)")
             }
             appendLine("            else -> true")
             appendLine("        }")

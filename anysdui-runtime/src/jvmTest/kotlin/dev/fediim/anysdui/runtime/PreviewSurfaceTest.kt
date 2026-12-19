@@ -6,7 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.runComposeUiTest
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.protocol.A2uiJson
 import dev.fediim.anysdui.protocol.A2uiMessageSerializer
 import dev.fediim.anysdui.validation.CatalogRegistration
@@ -27,9 +27,9 @@ class PreviewSurfaceTest {
     private val registrations: List<CatalogRegistration<CatalogRenderer>> =
         listOf(
             CatalogRegistration(
-                ComposeBasicRenderer,
+                ComposeFoundationRenderer,
                 CatalogValidator.fromJsonString(
-                    contract("catalogs/compose-basic-catalog.json").readText()
+                    contract("catalogs/compose-foundation-catalog.json").readText()
                 ),
             )
         )

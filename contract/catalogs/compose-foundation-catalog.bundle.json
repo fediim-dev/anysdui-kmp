@@ -1,18 +1,25 @@
 {
     "$defs": {
+        "Weight": {
+            "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
+            "type": "number"
+        },
         "anyComponent": {
             "oneOf": [
                 {
                     "$ref": "#/components/AudioPlayer"
                 },
                 {
-                    "$ref": "#/components/BasicText"
-                },
-                {
-                    "$ref": "#/components/BasicTextField"
-                },
-                {
                     "$ref": "#/components/Box"
+                },
+                {
+                    "$ref": "#/components/Button"
+                },
+                {
+                    "$ref": "#/components/Card"
+                },
+                {
+                    "$ref": "#/components/CheckBox"
                 },
                 {
                     "$ref": "#/components/ChoicePicker"
@@ -24,10 +31,16 @@
                     "$ref": "#/components/DateTimeInput"
                 },
                 {
+                    "$ref": "#/components/Divider"
+                },
+                {
                     "$ref": "#/components/FlowColumn"
                 },
                 {
                     "$ref": "#/components/FlowRow"
+                },
+                {
+                    "$ref": "#/components/Icon"
                 },
                 {
                     "$ref": "#/components/Image"
@@ -42,10 +55,19 @@
                     "$ref": "#/components/Row"
                 },
                 {
+                    "$ref": "#/components/Slider"
+                },
+                {
                     "$ref": "#/components/Spacer"
                 },
                 {
                     "$ref": "#/components/Tabs"
+                },
+                {
+                    "$ref": "#/components/Text"
+                },
+                {
+                    "$ref": "#/components/TextField"
                 },
                 {
                     "$ref": "#/components/ThemeScope"
@@ -109,39 +131,10 @@
         }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "catalogId": "urn:anysdui:compose-foundation:1.13.0",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
     "components": {
         "AudioPlayer": {
             "$defs": {
-                "AccessibilityAttributes": {
-                    "additionalProperties": false,
-                    "description": "Attributes to enhance accessibility when using assistive technologies like screen readers or model understanding.",
-                    "properties": {
-                        "description": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "description": "Additional information provided by assistive technologies about an element such as instructions, format requirements, or result of an action. For example, a mute button might have a label of 'Mute' and a description of 'Silences notifications about this conversation'."
-                        },
-                        "hidden": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
-                            "description": "Hides the element and its children from assistive technologies when true. Default is false."
-                        },
-                        "label": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "description": "A short string, typically 1 to 3 words, used by assistive technologies to convey the purpose or intent of an element. For example, an input field might have an accessible label of 'User ID' or a button might be labeled 'Submit'."
-                        },
-                        "live": {
-                            "default": "off",
-                            "description": "Controls screen reader announcements for dynamic updates (WAI-ARIA aria-live). 'polite' waits for user pause; 'assertive' interrupts immediately for alerts.",
-                            "enum": [
-                                "off",
-                                "polite",
-                                "assertive"
-                            ],
-                            "type": "string"
-                        }
-                    },
-                    "type": "object"
-                },
                 "Action": {
                     "description": "Defines an interaction handler that can either trigger an agent-side event or execute a local renderer-side function.",
                     "oneOf": [
@@ -619,16 +612,58 @@
                             "oneOf": [
                                 {
                                     "enum": [
-                                        "black",
-                                        "blue",
-                                        "darkGray",
-                                        "gray",
-                                        "green",
-                                        "lightGray",
-                                        "red",
-                                        "transparent",
-                                        "unspecified",
-                                        "white"
+                                        "background",
+                                        "buttonDisabledContainer",
+                                        "cardDisabledContainer",
+                                        "disabledContent",
+                                        "error",
+                                        "errorContainer",
+                                        "inverseOnSurface",
+                                        "inversePrimary",
+                                        "inverseSurface",
+                                        "onBackground",
+                                        "onError",
+                                        "onErrorContainer",
+                                        "onPrimary",
+                                        "onPrimaryContainer",
+                                        "onPrimaryFixed",
+                                        "onPrimaryFixedVariant",
+                                        "onSecondary",
+                                        "onSecondaryContainer",
+                                        "onSecondaryFixed",
+                                        "onSecondaryFixedVariant",
+                                        "onSurface",
+                                        "onSurfaceVariant",
+                                        "onTertiary",
+                                        "onTertiaryContainer",
+                                        "onTertiaryFixed",
+                                        "onTertiaryFixedVariant",
+                                        "outline",
+                                        "outlineVariant",
+                                        "primary",
+                                        "primaryContainer",
+                                        "primaryFixed",
+                                        "primaryFixedDim",
+                                        "scrim",
+                                        "secondary",
+                                        "secondaryContainer",
+                                        "secondaryFixed",
+                                        "secondaryFixedDim",
+                                        "surface",
+                                        "surfaceBright",
+                                        "surfaceContainer",
+                                        "surfaceContainerHigh",
+                                        "surfaceContainerHighest",
+                                        "surfaceContainerLow",
+                                        "surfaceContainerLowest",
+                                        "surfaceDim",
+                                        "surfaceTint",
+                                        "surfaceVariant",
+                                        "tertiary",
+                                        "tertiaryContainer",
+                                        "tertiaryFixed",
+                                        "tertiaryFixedDim",
+                                        "textFieldDisabledContainer"
                                     ]
                                 },
                                 {
@@ -644,38 +679,6 @@
                     ],
                     "type": "object"
                 },
-                "ComponentCommon": {
-                    "properties": {
-                        "@accessibility": {
-                            "$ref": "#/components/AudioPlayer/$defs/AccessibilityAttributes"
-                        },
-                        "@catalogId": {
-                            "description": "The catalog ID for this component, overriding any surface-level default catalogId.",
-                            "type": "string"
-                        },
-                        "@metadata": {
-                            "additionalProperties": false,
-                            "description": "Optional component-level metadata for vendor extensions.",
-                            "properties": {
-                                "extensions": {
-                                    "$ref": "#/components/AudioPlayer/$defs/Extensions"
-                                }
-                            },
-                            "type": "object"
-                        },
-                        "id": {
-                            "$ref": "#/components/AudioPlayer/$defs/ComponentId"
-                        }
-                    },
-                    "required": [
-                        "id"
-                    ],
-                    "type": "object"
-                },
-                "ComponentId": {
-                    "description": "The unique identifier for a component, used for both definitions and references within the same surface.",
-                    "type": "string"
-                },
                 "DataBinding": {
                     "additionalProperties": false,
                     "properties": {
@@ -688,20 +691,6 @@
                         "@path"
                     ],
                     "type": "object"
-                },
-                "DynamicBoolean": {
-                    "description": "A boolean value that can be a literal, a path, or a function call returning a boolean or a validation result object (coerced to its 'valid' boolean).",
-                    "oneOf": [
-                        {
-                            "type": "boolean"
-                        },
-                        {
-                            "$ref": "#/components/AudioPlayer/$defs/DataBinding"
-                        },
-                        {
-                            "$ref": "#/components/AudioPlayer/$defs/FunctionCall"
-                        }
-                    ]
                 },
                 "DynamicNumber": {
                     "description": "Represents a value that can be either a literal number, a path to a number in the data model, or a function call returning a number.",
@@ -799,14 +788,6 @@
                             "type": "object"
                         }
                     ]
-                },
-                "Extensions": {
-                    "additionalProperties": false,
-                    "description": "Optional extension metadata. Keys MUST be Unicode identifiers (UAX #31). Keys starting with 'a2ui_' are reserved for official extensions.",
-                    "patternProperties": {
-                        "^[\\p{XID_Start}_][\\p{XID_Continue}]*$": {}
-                    },
-                    "type": "object"
                 },
                 "FunctionCall": {
                     "allOf": [
@@ -961,6 +942,10 @@
                                 },
                                 "required": [
                                     "weight"
+                                ],
+                                "x-requiresScope": [
+                                    "ColumnScope",
+                                    "RowScope"
                                 ]
                             },
                             {
@@ -980,6 +965,9 @@
                                 },
                                 "required": [
                                     "alignment"
+                                ],
+                                "x-requiresScope": [
+                                    "ColumnScope"
                                 ]
                             },
                             {
@@ -999,6 +987,9 @@
                                 },
                                 "required": [
                                     "alignment"
+                                ],
+                                "x-requiresScope": [
+                                    "RowScope"
                                 ]
                             },
                             {
@@ -1024,6 +1015,9 @@
                                 },
                                 "required": [
                                     "alignment"
+                                ],
+                                "x-requiresScope": [
+                                    "BoxScope"
                                 ]
                             },
                             {
@@ -1458,7 +1452,13 @@
                                     "const": "shape"
                                 },
                                 "value": {
-                                    "type": "string"
+                                    "enum": [
+                                        "extraLarge",
+                                        "extraSmall",
+                                        "large",
+                                        "medium",
+                                        "small"
+                                    ]
                                 }
                             },
                             "required": [
@@ -1526,182 +1526,59 @@
                     ]
                 }
             },
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+            "description": "An audio player. It plays only when the app provides a player and allows the origin of url; otherwise a labelled placeholder is drawn.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "url",
+                            "description"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "media_audio"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "component": {
+                    "const": "AudioPlayer"
                 },
-                {
-                    "properties": {
-                        "component": {
-                            "const": "AudioPlayer"
-                        },
-                        "description": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "default": "",
-                            "description": "Optional descriptive title or caption for the audio track.",
-                            "x-default": "\"\""
-                        },
-                        "enabled": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
-                            "default": true,
-                            "description": "Whether media playback controls are interactive.",
-                            "x-default": "true"
-                        },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the audio player container."
-                        },
-                        "url": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "description": "Remote media URL or stream locator of the audio resource."
-                        }
-                    },
-                    "required": [
-                        "component",
-                        "url"
+                "description": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                    "description": "Title of the audio and its screen-reader label."
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "url": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                    "description": "Address of the audio."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
                     ]
                 }
+            },
+            "required": [
+                "component",
+                "url"
             ],
-            "description": "Standard A2UI AudioPlayer media playback component conforming to basic catalog schema.",
             "type": "object",
-            "unevaluatedProperties": false,
             "x-example": {
                 "component": "AudioPlayer",
-                "description": {
-                    "@path": "title"
-                },
-                "id": "episode_player",
+                "description": "Episode 1: Getting started",
+                "id": "podcast",
                 "url": {
-                    "@path": "url"
+                    "@path": "/media/episodeUrl"
                 }
             },
-            "x-stateSupport": [
-                "disabled"
-            ]
-        },
-        "BasicText": {
-            "$defs": {
-                "TypographyRef": {
-                    "properties": {
-                        "type": {
-                            "const": "typography"
-                        },
-                        "value": {
-                            "enum": [
-                                "default"
-                            ]
-                        }
-                    },
-                    "required": [
-                        "type",
-                        "value"
-                    ],
-                    "type": "object"
-                }
-            },
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
-                },
-                {
-                    "properties": {
-                        "color": {
-                            "$ref": "#/components/AudioPlayer/$defs/ColorRef",
-                            "description": "Color token to apply to the text.",
-                            "x-default": "androidx.compose.ui.graphics.Color.Unspecified"
-                        },
-                        "component": {
-                            "const": "BasicText"
-                        },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the text."
-                        },
-                        "style": {
-                            "$ref": "#/components/BasicText/$defs/TypographyRef",
-                            "description": "Typography style token to apply.",
-                            "x-default": "androidx.compose.ui.text.TextStyle.Default"
-                        },
-                        "text": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "description": "The text string to display."
-                        }
-                    },
-                    "required": [
-                        "component",
-                        "text"
-                    ]
-                }
-            ],
-            "description": "Basic text component rendering unstyled or custom styled text without Material defaults.",
-            "type": "object",
-            "unevaluatedProperties": false,
-            "x-example": {
-                "component": "BasicText",
-                "id": "booking_title",
-                "text": "Book a room"
-            }
-        },
-        "BasicTextField": {
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
-                },
-                {
-                    "properties": {
-                        "component": {
-                            "const": "BasicTextField"
-                        },
-                        "enabled": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
-                            "default": true,
-                            "description": "Whether the text field accepts user interaction.",
-                            "x-default": "true"
-                        },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the input field."
-                        },
-                        "readOnly": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
-                            "default": false,
-                            "description": "Whether the text field is read-only and prevents editing.",
-                            "x-default": "false"
-                        },
-                        "textStyle": {
-                            "$ref": "#/components/BasicText/$defs/TypographyRef",
-                            "description": "Typography style token to apply to the entered text.",
-                            "x-default": "androidx.compose.ui.text.TextStyle.Default"
-                        },
-                        "value": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "description": "Current text value of the input field.",
-                            "x-twoWay": true
-                        }
-                    },
-                    "required": [
-                        "component",
-                        "value"
-                    ]
-                }
-            ],
-            "description": "Basic text input field providing bare-bones editing functionality without decorations.",
-            "type": "object",
-            "unevaluatedProperties": false,
-            "x-example": {
-                "component": "BasicTextField",
-                "id": "username_field",
-                "value": {
-                    "@path": "/login/username"
-                }
-            },
-            "x-stateSupport": [
-                "disabled",
-                "focused",
-                "hovered",
-                "pressed",
-                "readOnly"
-            ]
+            "x-preferred": true
         },
         "Box": {
             "$defs": {
@@ -1710,7 +1587,7 @@
                         {
                             "description": "A static list of child component IDs.",
                             "items": {
-                                "$ref": "#/components/AudioPlayer/$defs/ComponentId"
+                                "$ref": "#/components/Box/$defs/ComponentId"
                             },
                             "type": "array"
                         },
@@ -1719,7 +1596,7 @@
                             "description": "A template for generating a dynamic list of children from a data model list. The `componentId` is the component to use as a template.",
                             "properties": {
                                 "componentId": {
-                                    "$ref": "#/components/AudioPlayer/$defs/ComponentId"
+                                    "$ref": "#/components/Box/$defs/ComponentId"
                                 },
                                 "path": {
                                     "description": "The path to the list of component property objects in the data model.",
@@ -1733,72 +1610,92 @@
                             "type": "object"
                         }
                     ]
+                },
+                "ComponentId": {
+                    "description": "The unique identifier for a component, used for both definitions and references within the same surface.",
+                    "type": "string"
                 }
             },
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+            "description": "Stacks its children on top of each other, the first at the back.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "children",
+                            "align"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "align": {
+                    "default": "topStart",
+                    "description": "Where the children sit inside the box.",
+                    "enum": [
+                        "topStart",
+                        "topCenter",
+                        "topEnd",
+                        "centerStart",
+                        "center",
+                        "centerEnd",
+                        "bottomStart",
+                        "bottomCenter",
+                        "bottomEnd"
+                    ],
+                    "type": "string",
+                    "x-default": "BoxAlign.TopStart",
+                    "x-enumDescriptions": {
+                        "bottomCenter": "Centred along the bottom edge.",
+                        "bottomEnd": "The bottom-end corner.",
+                        "bottomStart": "The bottom-start corner.",
+                        "center": "The centre.",
+                        "centerEnd": "Centred along the end edge.",
+                        "centerStart": "Centred along the start edge.",
+                        "topCenter": "Centred along the top edge.",
+                        "topEnd": "The top-end corner.",
+                        "topStart": "The top-start corner."
+                    }
                 },
-                {
-                    "properties": {
-                        "component": {
-                            "const": "Box"
-                        },
-                        "content": {
-                            "$ref": "#/components/Box/$defs/ChildList",
-                            "description": "Composable slot for the children elements.",
-                            "x-scope": "BoxScope"
-                        },
-                        "contentAlignment": {
-                            "default": "topStart",
-                            "description": "Alignment of children inside the Box.",
-                            "enum": [
-                                "topStart",
-                                "topCenter",
-                                "topEnd",
-                                "centerStart",
-                                "center",
-                                "centerEnd",
-                                "bottomStart",
-                                "bottomCenter",
-                                "bottomEnd"
-                            ],
-                            "x-default": "SduiAlignment.TopStart"
-                        },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the Box."
-                        },
-                        "propagateMinConstraints": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
-                            "default": false,
-                            "description": "Whether the incoming minimum constraints should be passed to the children.",
-                            "x-default": "false"
-                        }
-                    },
-                    "required": [
-                        "component",
-                        "content"
+                "children": {
+                    "$ref": "#/components/Box/$defs/ChildList",
+                    "description": "Ids of the child components, or a template over a list in the data model."
+                },
+                "component": {
+                    "const": "Box"
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
                     ]
                 }
+            },
+            "required": [
+                "component",
+                "children"
             ],
-            "description": "Layout container that stacks its children on top of each other.",
             "type": "object",
-            "unevaluatedProperties": false,
             "x-example": {
-                "component": "Box",
-                "content": [
-                    "banner_column"
+                "align": "center",
+                "children": [
+                    "panel_text"
                 ],
-                "id": "root",
+                "component": "Box",
+                "id": "panel",
                 "modifier": [
-                    {
-                        "type": "fillMaxWidth"
-                    },
                     {
                         "color": {
                             "type": "color",
-                            "value": "lightGray"
+                            "value": "surface"
                         },
                         "type": "background"
                     },
@@ -1809,10 +1706,303 @@
                 ]
             }
         },
-        "ChoicePicker": {
+        "Button": {
+            "$defs": {
+                "CheckRule": {
+                    "additionalProperties": false,
+                    "description": "A single validation check rule applied to an input component. The condition function or path evaluates to a structured validation result object or a boolean (which is coerced to a validation result object).",
+                    "properties": {
+                        "condition": {
+                            "description": "Path or function call evaluating to a structured validation result object or a boolean.",
+                            "oneOf": [
+                                {
+                                    "$ref": "#/components/AudioPlayer/$defs/DataBinding"
+                                },
+                                {
+                                    "$ref": "#/components/AudioPlayer/$defs/FunctionCall"
+                                }
+                            ]
+                        },
+                        "message": {
+                            "description": "Optional fallback error message.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "condition"
+                    ],
+                    "type": "object"
+                },
+                "Checkable": {
+                    "description": "Properties for components that support renderer-side checks.",
+                    "properties": {
+                        "@checks": {
+                            "description": "A list of validation check rules to perform on the component.",
+                            "items": {
+                                "$ref": "#/components/Button/$defs/CheckRule"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "type": "object"
+                },
+                "Child": {
+                    "$ref": "#/components/Box/$defs/ComponentId",
+                    "description": "A reference to a single child component ID."
+                }
+            },
             "allOf": [
                 {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                    "$ref": "#/components/Button/$defs/Checkable"
+                },
+                {
+                    "properties": {
+                        "action": {
+                            "$ref": "#/components/AudioPlayer/$defs/Action",
+                            "description": "What tapping the button does: an event sent to the agent, or a function call."
+                        },
+                        "child": {
+                            "$ref": "#/components/Button/$defs/Child",
+                            "description": "Id of the component drawn inside the button, usually a Text."
+                        },
+                        "component": {
+                            "const": "Button"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                        },
+                        "variant": {
+                            "default": "default",
+                            "description": "Visual weight of the button.",
+                            "enum": [
+                                "default",
+                                "primary",
+                                "borderless"
+                            ],
+                            "type": "string",
+                            "x-default": "ButtonVariant.Default",
+                            "x-enumDescriptions": {
+                                "borderless": "No border or background; reads like a link.",
+                                "default": "A standard button with a tonal fill.",
+                                "primary": "The main call to action, with a solid fill."
+                            }
+                        },
+                        "weight": {
+                            "$ref": "#/$defs/Weight",
+                            "x-requiresScope": [
+                                "ColumnScope",
+                                "RowScope"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "child",
+                        "action"
+                    ],
+                    "type": "object"
+                }
+            ],
+            "description": "A button that runs its action when tapped. While one of its checks fails as an error it is disabled and shows the check's message; that excludes a check still waiting for an agent's answer.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "child",
+                            "action",
+                            "variant"
+                        ],
+                        "role": "action",
+                        "traits": [
+                            "checkable",
+                            "has_children",
+                            "interactive",
+                            "primary_action"
+                        ]
+                    }
+                }
+            },
+            "type": "object",
+            "x-example": {
+                "action": {
+                    "event": {
+                        "context": {
+                            "projectId": {
+                                "@path": "/project/id"
+                            }
+                        },
+                        "name": "confirm_delete"
+                    }
+                },
+                "child": "confirm_label",
+                "component": "Button",
+                "id": "confirm",
+                "variant": "primary"
+            },
+            "x-preferred": true,
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "Card": {
+            "description": "A Material 3 card around one child.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "child"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "card",
+                            "card_container",
+                            "has_children"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "child": {
+                    "$ref": "#/components/Button/$defs/Child",
+                    "description": "Id of the component drawn inside the card."
+                },
+                "component": {
+                    "const": "Card"
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                }
+            },
+            "required": [
+                "component",
+                "child"
+            ],
+            "type": "object",
+            "x-example": {
+                "child": "body",
+                "component": "Card",
+                "id": "body_card"
+            },
+            "x-preferred": true
+        },
+        "CheckBox": {
+            "$defs": {
+                "DynamicBoolean": {
+                    "description": "A boolean value that can be a literal, a path, or a function call returning a boolean or a validation result object (coerced to its 'valid' boolean).",
+                    "oneOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/DataBinding"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/FunctionCall"
+                        }
+                    ]
+                }
+            },
+            "allOf": [
+                {
+                    "$ref": "#/components/Button/$defs/Checkable"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "CheckBox"
+                        },
+                        "label": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "Text shown next to the box."
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                        },
+                        "value": {
+                            "$ref": "#/components/CheckBox/$defs/DynamicBoolean",
+                            "description": "The current state of the checkbox (true for checked, false for unchecked)."
+                        },
+                        "weight": {
+                            "$ref": "#/$defs/Weight",
+                            "x-requiresScope": [
+                                "ColumnScope",
+                                "RowScope"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            ],
+            "description": "A check box with a label. Bind `value` to a path to store the choice; a value that is not a path is shown and cannot be changed. In a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "label",
+                            "value"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "checkable",
+                            "checkbox_input",
+                            "interactive",
+                            "two_way"
+                        ],
+                        "valueType": "boolean"
+                    }
+                }
+            },
+            "type": "object",
+            "x-example": {
+                "component": "CheckBox",
+                "id": "terms",
+                "label": "I accept the terms",
+                "value": {
+                    "@path": "/form/accepted"
+                }
+            },
+            "x-preferred": true
+        },
+        "ChoicePicker": {
+            "$defs": {
+                "DynamicStringList": {
+                    "description": "Represents a value that can be either a literal array of strings, a path to a string array in the data model, or a function call returning a string array.",
+                    "oneOf": [
+                        {
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/DataBinding"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/FunctionCall"
+                        }
+                    ]
+                }
+            },
+            "allOf": [
+                {
+                    "$ref": "#/components/Button/$defs/Checkable"
                 },
                 {
                     "properties": {
@@ -1820,36 +2010,36 @@
                             "const": "ChoicePicker"
                         },
                         "displayStyle": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
                             "default": "checkbox",
-                            "description": "Visual presentation style (\"checkbox\" or \"chips\").",
-                            "x-default": "\"checkbox\""
-                        },
-                        "enabled": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
-                            "default": true,
-                            "description": "Whether the choice picker is interactive; it is also read-only when value is not a bound path reference.",
-                            "x-default": "true"
+                            "description": "Whether the options are a list of boxes or a row of chips.",
+                            "enum": [
+                                "checkbox",
+                                "chips"
+                            ],
+                            "type": "string",
+                            "x-default": "ChoiceDisplayStyle.Checkbox",
+                            "x-enumDescriptions": {
+                                "checkbox": "A list of check boxes or radio buttons.",
+                                "chips": "A wrapping row of chips."
+                            }
                         },
                         "filterable": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
                             "default": false,
-                            "description": "Whether to display a search text box to filter available options.",
-                            "x-default": "false"
+                            "description": "If true, displays a search input to filter the options.",
+                            "type": "boolean"
                         },
                         "label": {
                             "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "default": "",
-                            "description": "Optional text label displayed above the choice picker.",
-                            "x-default": "\"\""
+                            "description": "Text shown above the options."
                         },
                         "modifier": {
                             "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the container."
+                            "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
                         },
                         "options": {
-                            "description": "Array of selectable option objects each specifying a value and label. At most 200 are drawn.",
+                            "description": "The list of available options to choose from.",
                             "items": {
+                                "additionalProperties": false,
                                 "properties": {
                                     "label": {
                                         "$ref": "#/components/AudioPlayer/$defs/DynamicString",
@@ -1860,139 +2050,195 @@
                                         "type": "string"
                                     }
                                 },
+                                "required": [
+                                    "label",
+                                    "value"
+                                ],
                                 "type": "object"
                             },
                             "type": "array"
                         },
                         "value": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicValue",
-                            "description": "Currently selected option value or bound data model path reference.",
-                            "x-default": "null"
+                            "$ref": "#/components/ChoicePicker/$defs/DynamicStringList",
+                            "description": "The list of currently selected values. This should be bound to a string array in the data model."
                         },
                         "variant": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
                             "default": "mutuallyExclusive",
-                            "description": "Selection behavior variant (\"mutuallyExclusive\" for single select or \"multipleSelection\").",
-                            "x-default": "\"mutuallyExclusive\""
-                        }
-                    },
-                    "required": [
-                        "component"
-                    ]
-                }
-            ],
-            "description": "Standard A2UI ChoicePicker single/multi option selector conforming to basic catalog schema.\n\nSupports structured options array, filterable search query, chips and checkbox display styles.",
-            "type": "object",
-            "unevaluatedProperties": false,
-            "x-example": {
-                "component": "ChoicePicker",
-                "id": "room_picker",
-                "label": "Room",
-                "options": [
-                    {
-                        "label": "Single",
-                        "value": "single"
-                    },
-                    {
-                        "label": "Double",
-                        "value": "double"
-                    },
-                    {
-                        "label": "Suite",
-                        "value": "suite"
-                    }
-                ],
-                "value": {
-                    "@path": "/booking/room"
-                }
-            },
-            "x-stateSupport": [
-                "disabled"
-            ]
-        },
-        "Column": {
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
-                },
-                {
-                    "properties": {
-                        "component": {
-                            "const": "Column"
-                        },
-                        "content": {
-                            "$ref": "#/components/Box/$defs/ChildList",
-                            "description": "Composable slot for the children elements.",
-                            "x-scope": "ColumnScope"
-                        },
-                        "horizontalAlignment": {
-                            "default": "start",
-                            "description": "Alignment of children along the horizontal axis.",
+                            "description": "Whether one option or several can be selected.",
                             "enum": [
-                                "start",
-                                "centerHorizontally",
-                                "end"
+                                "multipleSelection",
+                                "mutuallyExclusive"
                             ],
-                            "x-default": "SduiHorizontalAlignment.Start"
+                            "type": "string",
+                            "x-default": "ChoiceVariant.MutuallyExclusive",
+                            "x-enumDescriptions": {
+                                "multipleSelection": "Any number of options.",
+                                "mutuallyExclusive": "At most one option at a time."
+                            }
                         },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the Column."
-                        },
-                        "spacing": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
-                            "default": 0,
-                            "description": "Spacing in dp between adjacent children with `top`, `center` or `bottom`. Ignored with `spaceBetween`, `spaceAround` and `spaceEvenly`, which share the free space themselves.",
-                            "x-default": "0"
-                        },
-                        "verticalArrangement": {
-                            "default": "top",
-                            "description": "Arrangement of children along the vertical axis.",
-                            "enum": [
-                                "top",
-                                "center",
-                                "bottom",
-                                "spaceBetween",
-                                "spaceAround",
-                                "spaceEvenly"
-                            ],
-                            "x-default": "SduiVerticalArrangement.Top"
+                        "weight": {
+                            "$ref": "#/$defs/Weight",
+                            "x-requiresScope": [
+                                "ColumnScope",
+                                "RowScope"
+                            ]
                         }
                     },
                     "required": [
                         "component",
-                        "content"
-                    ]
+                        "options",
+                        "value"
+                    ],
+                    "type": "object"
                 }
             ],
-            "description": "Vertical layout that places its children in a vertical sequence.",
+            "description": "A group of options to choose from. Bind `value` to a string array to store the selection, also for a single choice; a value that is not a path is shown read-only. In a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "options",
+                            "value",
+                            "label",
+                            "variant",
+                            "displayStyle",
+                            "filterable"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "checkable",
+                            "choice_input",
+                            "interactive",
+                            "two_way"
+                        ],
+                        "valueType": "stringList"
+                    }
+                }
+            },
             "type": "object",
-            "unevaluatedProperties": false,
             "x-example": {
-                "component": "Column",
-                "content": [
-                    "booking_title",
-                    "room_picker",
-                    "booking_gap",
-                    "date_input",
-                    "extras_flow",
-                    "terms_modal",
-                    "confirm_text"
-                ],
-                "id": "root",
-                "modifier": [
+                "component": "ChoicePicker",
+                "id": "plan",
+                "label": "Plan",
+                "options": [
                     {
-                        "all": 16,
-                        "type": "padding"
+                        "label": "Free",
+                        "value": "free"
+                    },
+                    {
+                        "label": "Team",
+                        "value": "team"
                     }
                 ],
-                "spacing": 12
-            }
+                "value": {
+                    "@path": "/form/plan"
+                }
+            },
+            "x-preferred": true
+        },
+        "Column": {
+            "description": "Lays its children out in a vertical line. With `align: stretch`, the default, the children are as wide as the column.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "children",
+                            "justify",
+                            "align"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children",
+                            "vertical_container"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "align": {
+                    "default": "stretch",
+                    "description": "Horizontal placement of the children.",
+                    "enum": [
+                        "center",
+                        "end",
+                        "start",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "ColumnAlign.Stretch",
+                    "x-enumDescriptions": {
+                        "center": "Centred horizontally.",
+                        "end": "At the end.",
+                        "start": "At the start.",
+                        "stretch": "Children are as wide as the column."
+                    }
+                },
+                "children": {
+                    "$ref": "#/components/Box/$defs/ChildList",
+                    "description": "Ids of the child components, or a template over a list in the data model.",
+                    "x-scope": "ColumnScope"
+                },
+                "component": {
+                    "const": "Column"
+                },
+                "justify": {
+                    "default": "start",
+                    "description": "Placement of the children along the column.",
+                    "enum": [
+                        "start",
+                        "center",
+                        "end",
+                        "spaceBetween",
+                        "spaceAround",
+                        "spaceEvenly",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "ColumnJustify.Start",
+                    "x-enumDescriptions": {
+                        "center": "Packed in the centre.",
+                        "end": "Packed at the bottom.",
+                        "spaceAround": "Equal space around each child.",
+                        "spaceBetween": "First and last child at the edges, equal space between.",
+                        "spaceEvenly": "Equal space between children and at the edges.",
+                        "start": "Packed at the top.",
+                        "stretch": "Same as `start`: along the column a child grows only through its `weight`."
+                    }
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                }
+            },
+            "required": [
+                "component",
+                "children"
+            ],
+            "type": "object",
+            "x-example": {
+                "children": [
+                    "header",
+                    "rule",
+                    "hero",
+                    "body_card",
+                    "tags"
+                ],
+                "component": "Column",
+                "id": "root"
+            },
+            "x-preferred": true
         },
         "DateTimeInput": {
             "allOf": [
                 {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                    "$ref": "#/components/Button/$defs/Checkable"
                 },
                 {
                     "properties": {
@@ -2000,595 +2246,1258 @@
                             "const": "DateTimeInput"
                         },
                         "enableDate": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
-                            "default": true,
-                            "description": "Whether selecting a calendar date is enabled.",
-                            "x-default": "true"
+                            "default": false,
+                            "description": "If true, allows the user to select a date.",
+                            "type": "boolean"
                         },
                         "enableTime": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
                             "default": false,
-                            "description": "Whether selecting a time is enabled.",
-                            "x-default": "false"
-                        },
-                        "enabled": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
-                            "default": true,
-                            "description": "Whether the date/time input is interactive.",
-                            "x-default": "true"
+                            "description": "If true, allows the user to select a time.",
+                            "type": "boolean"
                         },
                         "label": {
                             "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "default": "Select Date",
-                            "description": "Descriptive text label for the date/time input field.",
-                            "x-default": "\"Select Date\""
+                            "description": "Label of the field."
                         },
                         "max": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "default": "",
-                            "description": "Maximum allowable date/time in ISO 8601 format.",
-                            "x-default": "\"\""
+                            "allOf": [
+                                {
+                                    "$ref": "#/components/AudioPlayer/$defs/DynamicString"
+                                },
+                                {
+                                    "if": {
+                                        "type": "string"
+                                    },
+                                    "then": {
+                                        "oneOf": [
+                                            {
+                                                "format": "date"
+                                            },
+                                            {
+                                                "format": "time"
+                                            },
+                                            {
+                                                "format": "date-time"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "description": "The maximum allowed date/time in ISO 8601 format."
                         },
                         "min": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/components/AudioPlayer/$defs/DynamicString"
+                                },
+                                {
+                                    "if": {
+                                        "type": "string"
+                                    },
+                                    "then": {
+                                        "oneOf": [
+                                            {
+                                                "format": "date"
+                                            },
+                                            {
+                                                "format": "time"
+                                            },
+                                            {
+                                                "format": "date-time"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "description": "The minimum allowed date/time in ISO 8601 format."
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                        },
+                        "value": {
                             "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "default": "",
-                            "description": "Minimum allowable date/time in ISO 8601 format.",
-                            "x-default": "\"\""
+                            "description": "The selected date and/or time value in ISO 8601 format. If not yet set, initialize with an empty string."
                         },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the input field."
-                        },
-                        "readOnly": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
-                            "default": false,
-                            "description": "Whether the date/time input is read-only and suppresses the picker dialog; a value that is not a bound path reference acts as read-only too.",
-                            "x-default": "false"
-                        },
-                        "value": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicValue",
-                            "description": "Current date/time value or bound data model path reference.",
-                            "x-default": "null"
-                        }
-                    },
-                    "required": [
-                        "component"
-                    ]
-                }
-            ],
-            "description": "Standard A2UI DateTimeInput date/time picker conforming to basic catalog schema.\n\nFormats picked timestamp to exact ISO 8601 string and updates the target data model path.",
-            "type": "object",
-            "unevaluatedProperties": false,
-            "x-example": {
-                "component": "DateTimeInput",
-                "enableDate": true,
-                "enableTime": false,
-                "id": "date_input",
-                "label": "Check-in",
-                "value": {
-                    "@path": "/booking/checkIn"
-                }
-            },
-            "x-stateSupport": [
-                "disabled",
-                "readOnly"
-            ]
-        },
-        "FlowColumn": {
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
-                },
-                {
-                    "properties": {
-                        "component": {
-                            "const": "FlowColumn"
-                        },
-                        "content": {
-                            "$ref": "#/components/Box/$defs/ChildList",
-                            "description": "Composable slot for the children elements.",
-                            "x-scope": "FlowColumnScope"
-                        },
-                        "horizontalArrangement": {
-                            "default": "start",
-                            "description": "Arrangement of columns along the horizontal axis.",
-                            "enum": [
-                                "start",
-                                "center",
-                                "end",
-                                "spaceBetween",
-                                "spaceAround",
-                                "spaceEvenly"
-                            ],
-                            "x-default": "SduiHorizontalArrangement.Start"
-                        },
-                        "horizontalSpacing": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
-                            "default": 0,
-                            "description": "Horizontal spacing in dp between adjacent columns.",
-                            "x-default": "0"
-                        },
-                        "maxItemsInEachColumn": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
-                            "default": 2147483647,
-                            "description": "Maximum number of items permitted in each column before wrapping.",
-                            "x-default": "2147483647"
-                        },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the FlowColumn."
-                        },
-                        "verticalArrangement": {
-                            "default": "top",
-                            "description": "Arrangement of items along the vertical axis.",
-                            "enum": [
-                                "top",
-                                "center",
-                                "bottom",
-                                "spaceBetween",
-                                "spaceAround",
-                                "spaceEvenly"
-                            ],
-                            "x-default": "SduiVerticalArrangement.Top"
-                        },
-                        "verticalSpacing": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
-                            "default": 0,
-                            "description": "Vertical spacing in dp between adjacent items in a column.",
-                            "x-default": "0"
-                        }
-                    },
-                    "required": [
-                        "component",
-                        "content"
-                    ]
-                }
-            ],
-            "description": "Vertical layout that wraps items to a new column when vertical space is exhausted.",
-            "type": "object",
-            "unevaluatedProperties": false,
-            "x-example": {
-                "component": "FlowColumn",
-                "content": [
-                    "topic_design",
-                    "topic_code",
-                    "topic_ops"
-                ],
-                "horizontalSpacing": 16,
-                "id": "topic_flow",
-                "maxItemsInEachColumn": 2,
-                "verticalSpacing": 8
-            }
-        },
-        "FlowRow": {
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
-                },
-                {
-                    "properties": {
-                        "component": {
-                            "const": "FlowRow"
-                        },
-                        "content": {
-                            "$ref": "#/components/Box/$defs/ChildList",
-                            "description": "Composable slot for the children elements.",
-                            "x-scope": "FlowRowScope"
-                        },
-                        "horizontalArrangement": {
-                            "default": "start",
-                            "description": "Arrangement of items along the horizontal axis.",
-                            "enum": [
-                                "start",
-                                "center",
-                                "end",
-                                "spaceBetween",
-                                "spaceAround",
-                                "spaceEvenly"
-                            ],
-                            "x-default": "SduiHorizontalArrangement.Start"
-                        },
-                        "horizontalSpacing": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
-                            "default": 0,
-                            "description": "Horizontal spacing in dp between adjacent items in a row.",
-                            "x-default": "0"
-                        },
-                        "maxItemsInEachRow": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
-                            "default": 2147483647,
-                            "description": "Maximum number of items permitted in each row before wrapping.",
-                            "x-default": "2147483647"
-                        },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the FlowRow."
-                        },
-                        "verticalArrangement": {
-                            "default": "top",
-                            "description": "Arrangement of rows along the vertical axis.",
-                            "enum": [
-                                "top",
-                                "center",
-                                "bottom",
-                                "spaceBetween",
-                                "spaceAround",
-                                "spaceEvenly"
-                            ],
-                            "x-default": "SduiVerticalArrangement.Top"
-                        },
-                        "verticalSpacing": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
-                            "default": 0,
-                            "description": "Vertical spacing in dp between adjacent rows.",
-                            "x-default": "0"
-                        }
-                    },
-                    "required": [
-                        "component",
-                        "content"
-                    ]
-                }
-            ],
-            "description": "Horizontal layout that wraps items to a new line when horizontal space is exhausted.",
-            "type": "object",
-            "unevaluatedProperties": false,
-            "x-example": {
-                "component": "FlowRow",
-                "content": [
-                    "extra_breakfast",
-                    "extra_parking",
-                    "extra_late"
-                ],
-                "horizontalSpacing": 8,
-                "id": "extras_flow",
-                "verticalSpacing": 8
-            }
-        },
-        "Image": {
-            "$defs": {
-                "IconRef": {
-                    "properties": {
-                        "type": {
-                            "const": "icon"
-                        },
-                        "value": {
-                            "enum": [
-                                "dummy"
+                        "weight": {
+                            "$ref": "#/$defs/Weight",
+                            "x-requiresScope": [
+                                "ColumnScope",
+                                "RowScope"
                             ]
                         }
                     },
                     "required": [
-                        "type",
+                        "component",
                         "value"
                     ],
                     "type": "object"
                 }
+            ],
+            "description": "A field that shows a date, a time or both, with a button that opens a picker for what is enabled. With neither enabled (the default), or with a `value` that is not bound to a path, it is read-only. The value is written as ISO 8601 wall-clock text with no zone: `2026-10-05`, `09:05:00` or `2026-10-05T09:05:00`. Bind `value` to a path to store it; in a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "value",
+                            "enableDate",
+                            "enableTime",
+                            "min",
+                            "max",
+                            "label"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "checkable",
+                            "date_input",
+                            "interactive",
+                            "two_way"
+                        ],
+                        "valueType": "string"
+                    }
+                }
             },
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+            "type": "object",
+            "x-example": {
+                "component": "DateTimeInput",
+                "enableDate": true,
+                "id": "start",
+                "label": "Start date",
+                "value": {
+                    "@path": "/form/start"
+                }
+            },
+            "x-preferred": true
+        },
+        "Divider": {
+            "description": "A thin line that separates content.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "axis"
+                        ],
+                        "role": "display",
+                        "traits": []
+                    }
+                }
+            },
+            "properties": {
+                "axis": {
+                    "default": "horizontal",
+                    "description": "Orientation of the line.",
+                    "enum": [
+                        "horizontal",
+                        "vertical"
+                    ],
+                    "type": "string",
+                    "x-default": "DividerAxis.Horizontal",
+                    "x-enumDescriptions": {
+                        "horizontal": "A horizontal line.",
+                        "vertical": "A vertical line."
+                    }
                 },
-                {
-                    "properties": {
-                        "component": {
-                            "const": "Image"
-                        },
-                        "image": {
-                            "$ref": "#/components/Image/$defs/IconRef",
-                            "description": "Vector asset resource token to render."
-                        },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the image."
-                        }
-                    },
-                    "required": [
-                        "component",
-                        "image"
+                "component": {
+                    "const": "Divider"
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
                     ]
                 }
+            },
+            "required": [
+                "component"
             ],
-            "description": "Vector image component that displays an icon or vector asset.",
             "type": "object",
-            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "Divider",
+                "id": "rule"
+            }
+        },
+        "FlowColumn": {
+            "description": "Lays its children out in a column and wraps them into a new column when the column is full.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "children",
+                            "justify",
+                            "align",
+                            "horizontalSpacing",
+                            "verticalSpacing",
+                            "maxItemsInEachColumn"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "align": {
+                    "default": "start",
+                    "description": "Horizontal placement of a child within its column; `stretch` is the same as `start`.",
+                    "enum": [
+                        "center",
+                        "end",
+                        "start",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "ColumnAlign.Start",
+                    "x-enumDescriptions": {
+                        "center": "Centred horizontally.",
+                        "end": "At the end.",
+                        "start": "At the start.",
+                        "stretch": "Children are as wide as the column."
+                    }
+                },
+                "children": {
+                    "$ref": "#/components/Box/$defs/ChildList",
+                    "description": "Ids of the child components, or a template over a list in the data model."
+                },
+                "component": {
+                    "const": "FlowColumn"
+                },
+                "horizontalSpacing": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                    "default": 0,
+                    "description": "Horizontal spacing in dp between adjacent columns.",
+                    "x-default": "0"
+                },
+                "justify": {
+                    "default": "start",
+                    "description": "Placement of the children along each column; `stretch` is the same as `start`.",
+                    "enum": [
+                        "start",
+                        "center",
+                        "end",
+                        "spaceBetween",
+                        "spaceAround",
+                        "spaceEvenly",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "ColumnJustify.Start",
+                    "x-enumDescriptions": {
+                        "center": "Packed in the centre.",
+                        "end": "Packed at the bottom.",
+                        "spaceAround": "Equal space around each child.",
+                        "spaceBetween": "First and last child at the edges, equal space between.",
+                        "spaceEvenly": "Equal space between children and at the edges.",
+                        "start": "Packed at the top.",
+                        "stretch": "Same as `start`: along the column a child grows only through its `weight`."
+                    }
+                },
+                "maxItemsInEachColumn": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                    "default": 2147483647,
+                    "description": "Most children in a column before the next one wraps.",
+                    "x-default": "2147483647"
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "verticalSpacing": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                    "default": 0,
+                    "description": "Vertical spacing in dp between adjacent children in a column; ignored with `spaceBetween`, `spaceAround` and `spaceEvenly`.",
+                    "x-default": "0"
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                }
+            },
+            "required": [
+                "component",
+                "children"
+            ],
+            "type": "object",
+            "x-example": {
+                "children": [
+                    "step_a",
+                    "step_b",
+                    "step_c"
+                ],
+                "component": "FlowColumn",
+                "id": "steps",
+                "maxItemsInEachColumn": 2,
+                "verticalSpacing": 4
+            }
+        },
+        "FlowRow": {
+            "description": "Lays its children out in a line and wraps them onto a new line when the line is full.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "children",
+                            "justify",
+                            "align",
+                            "horizontalSpacing",
+                            "verticalSpacing",
+                            "maxItemsInEachRow"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "align": {
+                    "default": "start",
+                    "description": "Vertical placement of a child within its line; `stretch` is the same as `start`.",
+                    "enum": [
+                        "start",
+                        "center",
+                        "end",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "CrossAlign.Start",
+                    "x-enumDescriptions": {
+                        "center": "Centred on the cross axis.",
+                        "end": "At the end of the cross axis.",
+                        "start": "At the start of the cross axis.",
+                        "stretch": "Children fill the cross axis: in a row they are as tall as the tallest child."
+                    }
+                },
+                "children": {
+                    "$ref": "#/components/Box/$defs/ChildList",
+                    "description": "Ids of the child components, or a template over a list in the data model."
+                },
+                "component": {
+                    "const": "FlowRow"
+                },
+                "horizontalSpacing": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                    "default": 0,
+                    "description": "Horizontal spacing in dp between adjacent children in a line; ignored with `spaceBetween`, `spaceAround` and `spaceEvenly`.",
+                    "x-default": "0"
+                },
+                "justify": {
+                    "default": "start",
+                    "description": "Placement of the children along each line; `stretch` is the same as `start`.",
+                    "enum": [
+                        "center",
+                        "end",
+                        "spaceAround",
+                        "spaceBetween",
+                        "spaceEvenly",
+                        "start",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "RowJustify.Start",
+                    "x-enumDescriptions": {
+                        "center": "Packed in the centre.",
+                        "end": "Packed at the end.",
+                        "spaceAround": "Equal space around each child.",
+                        "spaceBetween": "First and last child at the edges, equal space between.",
+                        "spaceEvenly": "Equal space between children and at the edges.",
+                        "start": "Packed at the start.",
+                        "stretch": "Same as `start`: along the row a child grows only through its `weight`."
+                    }
+                },
+                "maxItemsInEachRow": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                    "default": 2147483647,
+                    "description": "Most children in a line before the next one wraps.",
+                    "x-default": "2147483647"
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "verticalSpacing": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                    "default": 0,
+                    "description": "Vertical spacing in dp between adjacent lines.",
+                    "x-default": "0"
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                }
+            },
+            "required": [
+                "component",
+                "children"
+            ],
+            "type": "object",
+            "x-example": {
+                "align": "center",
+                "children": [
+                    "tag_a",
+                    "tag_b",
+                    "tag_c"
+                ],
+                "component": "FlowRow",
+                "horizontalSpacing": 8,
+                "id": "tags",
+                "justify": "start",
+                "verticalSpacing": 8
+            }
+        },
+        "Icon": {
+            "description": "A 24 dp icon: one of the named icons, or a custom shape given as SVG path data on a 24×24 grid.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "name"
+                        ],
+                        "role": "display",
+                        "traits": []
+                    }
+                }
+            },
+            "properties": {
+                "component": {
+                    "const": "Icon"
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "name": {
+                    "description": "An icon name, a custom svgPath, or a binding to an icon name.",
+                    "oneOf": [
+                        {
+                            "enum": [
+                                "accountCircle",
+                                "add",
+                                "arrowBack",
+                                "arrowForward",
+                                "attachFile",
+                                "calendarToday",
+                                "call",
+                                "camera",
+                                "check",
+                                "close",
+                                "delete",
+                                "download",
+                                "edit",
+                                "event",
+                                "error",
+                                "fastForward",
+                                "favorite",
+                                "favoriteOff",
+                                "folder",
+                                "help",
+                                "home",
+                                "info",
+                                "locationOn",
+                                "lock",
+                                "lockOpen",
+                                "mail",
+                                "menu",
+                                "moreVert",
+                                "moreHoriz",
+                                "notificationsOff",
+                                "notifications",
+                                "pause",
+                                "payment",
+                                "person",
+                                "phone",
+                                "photo",
+                                "play",
+                                "print",
+                                "refresh",
+                                "rewind",
+                                "search",
+                                "send",
+                                "settings",
+                                "share",
+                                "shoppingCart",
+                                "skipNext",
+                                "skipPrevious",
+                                "star",
+                                "starHalf",
+                                "starOff",
+                                "stop",
+                                "upload",
+                                "visibility",
+                                "visibilityOff",
+                                "volumeDown",
+                                "volumeMute",
+                                "volumeOff",
+                                "volumeUp",
+                                "warning"
+                            ],
+                            "type": "string"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "properties": {
+                                "svgPath": {
+                                    "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                                    "description": "SVG path data on a 24x24 grid, at most 4096 characters and 512 commands."
+                                }
+                            },
+                            "required": [
+                                "svgPath"
+                            ],
+                            "type": "object"
+                        },
+                        {
+                            "$ref": "#/components/AudioPlayer/$defs/DataBinding"
+                        }
+                    ]
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                }
+            },
+            "required": [
+                "component",
+                "name"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "Icon",
+                "id": "orders_icon",
+                "name": "shoppingCart"
+            },
+            "x-preferred": true
+        },
+        "Image": {
+            "description": "An image from an https URL. It is drawn only when the app allows the image's origin; otherwise, and while it loads or when it cannot be loaded, a labelled placeholder is drawn.\n\nLimits: PNG, JPEG, GIF, WebP or BMP; at most 10 MB and 4096 pixels on a side.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "url",
+                            "description",
+                            "fit",
+                            "variant"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "media_image"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "component": {
+                    "const": "Image"
+                },
+                "description": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                    "description": "Text alternative, read by screen readers and shown in the placeholder."
+                },
+                "fit": {
+                    "default": "fill",
+                    "description": "How the image fills its box.",
+                    "enum": [
+                        "contain",
+                        "cover",
+                        "fill",
+                        "none",
+                        "scaleDown"
+                    ],
+                    "type": "string",
+                    "x-default": "ImageFit.Fill",
+                    "x-enumDescriptions": {
+                        "contain": "Scaled to fit inside the box, keeping its aspect ratio.",
+                        "cover": "Scaled to cover the box, cropping the overflow.",
+                        "fill": "Stretched to the box, ignoring its aspect ratio.",
+                        "none": "Drawn at its own size.",
+                        "scaleDown": "The smaller of `none` and `contain`."
+                    }
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "url": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                    "description": "Address of the image."
+                },
+                "variant": {
+                    "default": "mediumFeature",
+                    "description": "Size and shape preset.",
+                    "enum": [
+                        "icon",
+                        "avatar",
+                        "smallFeature",
+                        "mediumFeature",
+                        "largeFeature",
+                        "header"
+                    ],
+                    "type": "string",
+                    "x-default": "ImageVariant.MediumFeature",
+                    "x-enumDescriptions": {
+                        "avatar": "A 40 dp circle.",
+                        "header": "The available width (320 dp where it is unbounded), 200 dp high.",
+                        "icon": "A 24 dp square.",
+                        "largeFeature": "The available width (320 dp where it is unbounded), 240 dp high.",
+                        "mediumFeature": "The available width (320 dp where it is unbounded), 160 dp high.",
+                        "smallFeature": "A 96 dp square."
+                    }
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                }
+            },
+            "required": [
+                "component",
+                "url"
+            ],
+            "type": "object",
             "x-example": {
                 "component": "Image",
-                "id": "banner_image",
-                "image": {
-                    "type": "icon",
-                    "value": "dummy"
+                "description": "A mountain lake at sunrise",
+                "id": "hero",
+                "url": {
+                    "@path": "/article/heroUrl"
                 },
-                "modifier": [
-                    {
-                        "height": 64,
-                        "type": "size",
-                        "width": 64
-                    }
-                ]
-            }
+                "variant": "header"
+            },
+            "x-preferred": true
         },
         "List": {
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+            "description": "A scrolling list of children, usually a template over a list in the data model. It scrolls in its direction when its items do not fit; inside another scrolling list of the same direction it is laid out at full length. With `align: stretch`, the default, the items fill the list across its direction.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "children",
+                            "direction",
+                            "align"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children",
+                            "scrollable"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "align": {
+                    "default": "stretch",
+                    "description": "Placement of the items across the list's direction.",
+                    "enum": [
+                        "start",
+                        "center",
+                        "end",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "CrossAlign.Stretch",
+                    "x-enumDescriptions": {
+                        "center": "Centred on the cross axis.",
+                        "end": "At the end of the cross axis.",
+                        "start": "At the start of the cross axis.",
+                        "stretch": "Children fill the cross axis: in a row they are as tall as the tallest child."
+                    }
                 },
-                {
-                    "properties": {
-                        "align": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "default": "stretch",
-                            "description": "Alignment of children perpendicular to the scroll direction (\"start\", \"center\", \"end\", or \"stretch\").",
-                            "x-default": "\"stretch\""
-                        },
-                        "children": {
-                            "$ref": "#/components/Box/$defs/ChildList",
-                            "description": "Composable slot for the list children."
-                        },
-                        "component": {
-                            "const": "List"
-                        },
-                        "direction": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "default": "vertical",
-                            "description": "Layout orientation of the list (\"vertical\" or \"horizontal\").",
-                            "x-default": "\"vertical\""
-                        },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the list."
-                        }
-                    },
-                    "required": [
-                        "children",
-                        "component"
+                "children": {
+                    "$ref": "#/components/Box/$defs/ChildList",
+                    "description": "Ids of the child components, or a template over a list in the data model."
+                },
+                "component": {
+                    "const": "List"
+                },
+                "direction": {
+                    "default": "vertical",
+                    "description": "Whether the items run top to bottom or start to end.",
+                    "enum": [
+                        "vertical",
+                        "horizontal"
+                    ],
+                    "type": "string",
+                    "x-default": "ListDirection.Vertical",
+                    "x-enumDescriptions": {
+                        "horizontal": "Start to end.",
+                        "vertical": "Top to bottom."
+                    }
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
                     ]
                 }
+            },
+            "required": [
+                "component",
+                "children"
             ],
-            "description": "Standard A2UI List component conforming to basic catalog schema.\n\nSupports vertical/horizontal orientation, alignment, and dynamic child templates.",
             "type": "object",
-            "unevaluatedProperties": false,
             "x-example": {
                 "children": {
-                    "componentId": "episode_player",
-                    "path": "/podcast/episodes"
+                    "componentId": "message_card",
+                    "path": "/inbox/messages"
                 },
                 "component": "List",
-                "id": "episode_list"
-            }
+                "id": "root"
+            },
+            "x-preferred": true
         },
         "Modal": {
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+            "description": "Shows its trigger; tapping the trigger opens the content in a dialog.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "trigger",
+                            "content"
+                        ],
+                        "role": "overlay",
+                        "traits": [
+                            "dialog_overlay",
+                            "has_children"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "component": {
+                    "const": "Modal"
                 },
-                {
-                    "properties": {
-                        "component": {
-                            "const": "Modal"
-                        },
-                        "content": {
-                            "$ref": "#/components/Box/$defs/ChildList",
-                            "description": "Composable slot for the modal dialog content."
-                        },
-                        "enabled": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
-                            "default": true,
-                            "description": "Whether the modal trigger is interactive.",
-                            "x-default": "true"
-                        },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the modal trigger wrapper."
-                        },
-                        "trigger": {
-                            "$ref": "#/components/Box/$defs/ChildList",
-                            "description": "Composable slot for the trigger component that opens the modal."
-                        }
-                    },
-                    "required": [
-                        "component",
-                        "content",
-                        "trigger"
+                "content": {
+                    "$ref": "#/components/Button/$defs/Child",
+                    "description": "Id of the component shown inside the dialog."
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "trigger": {
+                    "$ref": "#/components/Button/$defs/Child",
+                    "description": "Id of the component that opens the dialog when tapped."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
                     ]
                 }
+            },
+            "required": [
+                "component",
+                "trigger",
+                "content"
             ],
-            "description": "Standard A2UI Modal dialog container conforming to basic catalog schema.\n\nDisplays interactive trigger element and overlay dialog content on interaction.",
             "type": "object",
-            "unevaluatedProperties": false,
             "x-example": {
                 "component": "Modal",
-                "content": [
-                    "terms_text"
-                ],
-                "id": "terms_modal",
-                "trigger": [
-                    "terms_link"
-                ]
+                "content": "credits_text",
+                "id": "credits",
+                "trigger": "credits_link"
             },
-            "x-stateSupport": [
-                "disabled"
-            ]
+            "x-preferred": true
         },
         "Row": {
+            "description": "Lays its children out in a horizontal line. With `align: stretch`, the default, the children are as tall as the tallest one.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "children",
+                            "justify",
+                            "align"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children",
+                            "horizontal_container"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "align": {
+                    "default": "stretch",
+                    "description": "Vertical placement of the children.",
+                    "enum": [
+                        "start",
+                        "center",
+                        "end",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "CrossAlign.Stretch",
+                    "x-enumDescriptions": {
+                        "center": "Centred on the cross axis.",
+                        "end": "At the end of the cross axis.",
+                        "start": "At the start of the cross axis.",
+                        "stretch": "Children fill the cross axis: in a row they are as tall as the tallest child."
+                    }
+                },
+                "children": {
+                    "$ref": "#/components/Box/$defs/ChildList",
+                    "description": "Ids of the child components, or a template over a list in the data model.",
+                    "x-scope": "RowScope"
+                },
+                "component": {
+                    "const": "Row"
+                },
+                "justify": {
+                    "default": "start",
+                    "description": "Placement of the children along the row.",
+                    "enum": [
+                        "center",
+                        "end",
+                        "spaceAround",
+                        "spaceBetween",
+                        "spaceEvenly",
+                        "start",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "RowJustify.Start",
+                    "x-enumDescriptions": {
+                        "center": "Packed in the centre.",
+                        "end": "Packed at the end.",
+                        "spaceAround": "Equal space around each child.",
+                        "spaceBetween": "First and last child at the edges, equal space between.",
+                        "spaceEvenly": "Equal space between children and at the edges.",
+                        "start": "Packed at the start.",
+                        "stretch": "Same as `start`: along the row a child grows only through its `weight`."
+                    }
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                }
+            },
+            "required": [
+                "component",
+                "children"
+            ],
+            "type": "object",
+            "x-example": {
+                "align": "center",
+                "children": [
+                    "heading_icon",
+                    "heading_text"
+                ],
+                "component": "Row",
+                "id": "heading"
+            },
+            "x-preferred": true
+        },
+        "Slider": {
             "allOf": [
                 {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+                    "$ref": "#/components/Button/$defs/Checkable"
                 },
                 {
                     "properties": {
                         "component": {
-                            "const": "Row"
+                            "const": "Slider"
                         },
-                        "content": {
-                            "$ref": "#/components/Box/$defs/ChildList",
-                            "description": "Composable slot for the children elements.",
-                            "x-scope": "RowScope"
+                        "label": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "Text shown above the slider."
                         },
-                        "horizontalArrangement": {
-                            "default": "start",
-                            "description": "Arrangement of children along the horizontal axis.",
-                            "enum": [
-                                "start",
-                                "center",
-                                "end",
-                                "spaceBetween",
-                                "spaceAround",
-                                "spaceEvenly"
-                            ],
-                            "x-default": "SduiHorizontalArrangement.Start"
+                        "max": {
+                            "description": "The maximum value of the slider.",
+                            "type": "number"
+                        },
+                        "min": {
+                            "default": 0,
+                            "description": "The minimum value of the slider.",
+                            "type": "number"
                         },
                         "modifier": {
                             "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the Row."
+                            "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
                         },
-                        "spacing": {
+                        "steps": {
+                            "description": "The number of discrete divisions in the slider range. If specified, the slider will snap to discrete values.",
+                            "minimum": 1,
+                            "type": "integer"
+                        },
+                        "value": {
                             "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
-                            "default": 0,
-                            "description": "Spacing in dp between adjacent children with `start`, `center` or `end`. Ignored with `spaceBetween`, `spaceAround` and `spaceEvenly`, which share the free space themselves.",
-                            "x-default": "0"
+                            "description": "The current value of the slider."
                         },
-                        "verticalAlignment": {
-                            "default": "top",
-                            "description": "Alignment of children along the vertical axis.",
-                            "enum": [
-                                "top",
-                                "centerVertically",
-                                "bottom"
-                            ],
-                            "x-default": "SduiVerticalAlignment.Top"
+                        "weight": {
+                            "$ref": "#/$defs/Weight",
+                            "x-requiresScope": [
+                                "ColumnScope",
+                                "RowScope"
+                            ]
                         }
                     },
                     "required": [
                         "component",
-                        "content"
-                    ]
+                        "value",
+                        "max"
+                    ],
+                    "type": "object"
                 }
             ],
-            "description": "Horizontal layout that places its children in a horizontal sequence.",
+            "description": "A slider for a number in a range. Bind `value` to a path to store it; a value that is not a path is shown and cannot be changed. In a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "value",
+                            "max",
+                            "label",
+                            "min",
+                            "steps"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "checkable",
+                            "interactive",
+                            "slider_input",
+                            "two_way"
+                        ],
+                        "valueType": "number"
+                    }
+                }
+            },
             "type": "object",
-            "unevaluatedProperties": false,
             "x-example": {
-                "component": "Row",
-                "content": [
-                    "play_text",
-                    "pause_text"
-                ],
-                "id": "controls_row",
-                "spacing": 16
-            }
+                "component": "Slider",
+                "id": "seats",
+                "label": "Seats",
+                "max": 20,
+                "min": 1,
+                "steps": 19,
+                "value": {
+                    "@path": "/form/seats"
+                }
+            },
+            "x-preferred": true
         },
         "Spacer": {
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
-                },
-                {
-                    "properties": {
-                        "component": {
-                            "const": "Spacer"
-                        },
-                        "height": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
-                            "default": 0,
-                            "description": "Height in dp of the spacer.",
-                            "x-default": "0"
-                        },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the spacer."
-                        },
-                        "width": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
-                            "default": 0,
-                            "description": "Width in dp of the spacer.",
-                            "x-default": "0"
-                        }
-                    },
-                    "required": [
-                        "component"
-                    ]
+            "description": "Empty space that separates components.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "width",
+                            "height"
+                        ],
+                        "role": "display",
+                        "traits": []
+                    }
                 }
+            },
+            "properties": {
+                "component": {
+                    "const": "Spacer"
+                },
+                "height": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                    "default": 0,
+                    "description": "Height in dp of the space.",
+                    "x-default": "0"
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                },
+                "width": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicNumber",
+                    "default": 0,
+                    "description": "Width in dp of the space.",
+                    "x-default": "0"
+                }
+            },
+            "required": [
+                "component"
             ],
-            "description": "Empty layout space used to create empty separation between components.",
             "type": "object",
-            "unevaluatedProperties": false,
             "x-example": {
                 "component": "Spacer",
-                "height": 8,
-                "id": "booking_gap"
+                "height": 16,
+                "id": "gap"
             }
         },
         "Tabs": {
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+            "description": "A row of tab titles above the selected tab's child; the first tab starts selected.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "tabs"
+                        ],
+                        "role": "navigation",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "component": {
+                    "const": "Tabs"
                 },
-                {
-                    "properties": {
-                        "component": {
-                            "const": "Tabs"
-                        },
-                        "enabled": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
-                            "default": true,
-                            "description": "Whether tab navigation is enabled.",
-                            "x-default": "true"
-                        },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the tabs container."
-                        },
-                        "tabs": {
-                            "description": "Array of tab descriptor objects containing title and child component reference. At most 200 are drawn.",
-                            "items": {
-                                "properties": {
-                                    "child": {
-                                        "description": "Id of the component shown when the tab is selected.",
-                                        "type": "string"
-                                    },
-                                    "title": {
-                                        "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                                        "description": "The tab's title."
-                                    }
-                                },
-                                "type": "object"
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "tabs": {
+                    "description": "The tabs, each with a title and the id of the component it shows. At most 200 are drawn.",
+                    "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "child": {
+                                "$ref": "#/components/Button/$defs/Child",
+                                "description": "Id of the component shown when the tab is selected."
                             },
-                            "type": "array"
-                        }
+                            "title": {
+                                "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                                "description": "The tab's title."
+                            }
+                        },
+                        "required": [
+                            "title",
+                            "child"
+                        ],
+                        "type": "object"
                     },
-                    "required": [
-                        "component"
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
                     ]
                 }
+            },
+            "required": [
+                "component",
+                "tabs"
             ],
-            "description": "Standard A2UI Tabs navigation row conforming to basic catalog schema.\n\nRenders tab headers with dynamic titles and displays the active tab child component.",
             "type": "object",
-            "unevaluatedProperties": false,
             "x-example": {
                 "component": "Tabs",
                 "id": "root",
                 "tabs": [
                     {
-                        "child": "episode_list",
-                        "title": "Episodes"
+                        "child": "trailer",
+                        "title": "Watch"
                     },
                     {
-                        "child": "topic_flow",
-                        "title": "Topics"
+                        "child": "podcast",
+                        "title": "Listen"
+                    },
+                    {
+                        "child": "credits",
+                        "title": "About"
                     }
                 ]
             },
-            "x-stateSupport": [
-                "disabled"
-            ]
+            "x-preferred": true
+        },
+        "Text": {
+            "description": "Text with a Markdown subset: emphasis, strong, strikethrough, inline code, links, headings, bullet, numbered and task lists, quotes, fenced code, paragraphs and line breaks.\n\nA link, `<https://...>` or bare http(s) address whose host is a name or a dotted IPv4 address, with no user name or password and no invalid port, shows that host and opens only after the user confirms; any other link is shown as its label. A link address ends at its first `)`, and styling inside a link's label is not applied. Tables, images (alt text), reference links and HTML stay text.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "text",
+                            "variant"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "markdown"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "component": {
+                    "const": "Text"
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "text": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                    "description": "The text to show; simple Markdown is styled."
+                },
+                "variant": {
+                    "default": "body",
+                    "description": "Size and emphasis of the text.",
+                    "enum": [
+                        "caption",
+                        "body"
+                    ],
+                    "type": "string",
+                    "x-default": "TextVariant.Body",
+                    "x-enumDescriptions": {
+                        "body": "Regular body text.",
+                        "caption": "Small secondary text."
+                    }
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                }
+            },
+            "required": [
+                "component",
+                "text"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "Text",
+                "id": "title",
+                "text": {
+                    "@path": "/article/title"
+                }
+            },
+            "x-preferred": true
+        },
+        "TextField": {
+            "allOf": [
+                {
+                    "$ref": "#/components/Button/$defs/Checkable"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "TextField"
+                        },
+                        "label": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "Label of the field."
+                        },
+                        "modifier": {
+                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                        },
+                        "placeholder": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "Hint shown while the field is empty."
+                        },
+                        "value": {
+                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                            "description": "The value of the text field."
+                        },
+                        "variant": {
+                            "default": "shortText",
+                            "description": "Kind of text the field takes.",
+                            "enum": [
+                                "longText",
+                                "number",
+                                "shortText",
+                                "obscured"
+                            ],
+                            "type": "string",
+                            "x-default": "TextFieldVariant.ShortText",
+                            "x-enumDescriptions": {
+                                "longText": "Several lines of text.",
+                                "number": "A number, with a numeric keyboard.",
+                                "obscured": "A secret such as a password; the characters are hidden.",
+                                "shortText": "One line of text."
+                            }
+                        },
+                        "weight": {
+                            "$ref": "#/$defs/Weight",
+                            "x-requiresScope": [
+                                "ColumnScope",
+                                "RowScope"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "value"
+                    ],
+                    "type": "object"
+                }
+            ],
+            "description": "A text field. Bind `value` to a path to store what the user types; a value that is not a path, or no value, is shown read-only. In a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "label",
+                            "value",
+                            "placeholder",
+                            "variant"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "checkable",
+                            "interactive",
+                            "text_input",
+                            "two_way"
+                        ],
+                        "valueType": "string"
+                    }
+                }
+            },
+            "type": "object",
+            "x-example": {
+                "component": "TextField",
+                "id": "name",
+                "label": "Full name",
+                "placeholder": "Ada Lovelace",
+                "value": {
+                    "@path": "/form/name"
+                }
+            },
+            "x-preferred": true
         },
         "ThemeScope": {
             "$defs": {
-                "Child": {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentId",
-                    "description": "A reference to a single child component ID."
-                },
                 "ThemeSpec": {
                     "additionalProperties": false,
                     "properties": {
@@ -2947,36 +3856,55 @@
                     "type": "object"
                 }
             },
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+            "description": "Themes its children apart from the rest of the surface: theme is merged over the enclosing theme for them and everything below them, and nowhere else.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "theme",
+                            "children"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "children": {
+                    "$ref": "#/components/Box/$defs/ChildList",
+                    "description": "Ids of the components drawn under theme; `weight` has no effect on a ThemeScope itself, which adds no layout of its own."
                 },
-                {
-                    "properties": {
-                        "child": {
-                            "$ref": "#/components/ThemeScope/$defs/Child",
-                            "description": "Id of the component drawn under theme."
-                        },
-                        "component": {
-                            "const": "ThemeScope"
-                        },
-                        "theme": {
-                            "$ref": "#/components/ThemeScope/$defs/ThemeSpec",
-                            "description": "The theme for the child, in the shape of the createSurface theme extension (mode, colors, components, ...). Ignored under a HOST_ONLY theme policy; motion is ignored."
-                        }
-                    },
-                    "required": [
-                        "child",
-                        "component",
-                        "theme"
+                "component": {
+                    "const": "ThemeScope"
+                },
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "theme": {
+                    "$ref": "#/components/ThemeScope/$defs/ThemeSpec",
+                    "description": "The theme for the children, in the shape of the createSurface theme extension (mode, colors, components, ...). Ignored under a HOST_ONLY theme policy; motion is ignored."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
                     ]
                 }
+            },
+            "required": [
+                "component",
+                "theme",
+                "children"
             ],
-            "description": "Themes its one child apart from the rest of the surface: theme is merged over the enclosing theme for the child and everything below it, and nowhere else.",
             "type": "object",
-            "unevaluatedProperties": false,
             "x-example": {
-                "child": "panel",
+                "children": [
+                    "panel"
+                ],
                 "component": "ThemeScope",
                 "id": "dark_panel",
                 "theme": {
@@ -2985,58 +3913,69 @@
             },
             "x-invariants": [
                 "theme is bounded as the `createSurface` theme is (nesting, size, `checkThemeSpec`) and obeys the host's theme policy: under `HOST_ONLY` it changes nothing.",
-                "A theme that fails is not applied: the child renders under the enclosing theme, one renderer diagnostic is reported, and the agent gets no error.",
+                "A theme that fails is not applied: the children render under the enclosing theme, one renderer diagnostic is reported, and the agent gets no error.",
                 "`motion` in theme is ignored; motion stays the surface's.",
+                "Draws no element of its own, so its children are laid out as the parent's own: the `weight`, `modifier` and `@accessibility` every component of this catalog declares are ignored here; put them on the children.",
                 "Nested ThemeScopes merge, the innermost last; a ThemeScope inside 8 others is refused like a failing theme.",
                 "A theme is checked once per surface, however many template rows hold this component."
             ],
             "x-usage": "Use to theme one subtree, such as a dark panel on a light surface or a brand-coloured card. Do not use it to theme the whole surface; send the theme in createSurface for that."
         },
         "Video": {
-            "allOf": [
-                {
-                    "$ref": "#/components/AudioPlayer/$defs/ComponentCommon"
+            "description": "A video player. It plays only when the app provides a player and allows the origin of url; otherwise a labelled placeholder is drawn.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "url",
+                            "posterUrl"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "media_video"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "component": {
+                    "const": "Video"
                 },
-                {
-                    "properties": {
-                        "component": {
-                            "const": "Video"
-                        },
-                        "description": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "default": "",
-                            "description": "Optional descriptive title or caption for the video.",
-                            "x-default": "\"\""
-                        },
-                        "modifier": {
-                            "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
-                            "description": "Layout and styling modifiers to apply to the video player container."
-                        },
-                        "url": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicString",
-                            "description": "Remote media URL or stream locator of the video resource."
-                        }
-                    },
-                    "required": [
-                        "component",
-                        "url"
+                "modifier": {
+                    "$ref": "#/components/AudioPlayer/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "posterUrl": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                    "description": "Address of an image shown before playback where the player supports it."
+                },
+                "url": {
+                    "$ref": "#/components/AudioPlayer/$defs/DynamicString",
+                    "description": "Address of the video."
+                },
+                "weight": {
+                    "$ref": "#/$defs/Weight",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
                     ]
                 }
+            },
+            "required": [
+                "component",
+                "url"
             ],
-            "description": "Standard A2UI Video media presentation component conforming to basic catalog schema.",
             "type": "object",
-            "unevaluatedProperties": false,
             "x-example": {
                 "component": "Video",
-                "description": "Product introduction",
-                "id": "media_video",
+                "id": "trailer",
                 "url": {
-                    "@path": "/media/videoUrl"
+                    "@path": "/media/trailerUrl"
                 }
-            }
+            },
+            "x-preferred": true
         }
     },
-    "description": "Compose Foundation SDUI catalog providing primitive layout and input components.",
     "functions": {
         "and": {
             "description": "Performs a logical AND operation on a list of boolean values.",
@@ -3049,7 +3988,7 @@
                         "values": {
                             "description": "The list of boolean values to evaluate.",
                             "items": {
-                                "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean"
+                                "$ref": "#/components/CheckBox/$defs/DynamicBoolean"
                             },
                             "minItems": 2,
                             "type": "array"
@@ -3113,7 +4052,7 @@
                             "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
                         },
                         "grouping": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "$ref": "#/components/CheckBox/$defs/DynamicBoolean",
                             "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
                         },
                         "value": {
@@ -3181,7 +4120,7 @@
                             "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
                         },
                         "grouping": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "$ref": "#/components/CheckBox/$defs/DynamicBoolean",
                             "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
                         },
                         "value": {
@@ -3288,7 +4227,7 @@
                 "args": {
                     "properties": {
                         "value": {
-                            "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean",
+                            "$ref": "#/components/CheckBox/$defs/DynamicBoolean",
                             "description": "The boolean value to negate."
                         }
                     },
@@ -3404,7 +4343,7 @@
                         "values": {
                             "description": "The list of boolean values to evaluate.",
                             "items": {
-                                "$ref": "#/components/AudioPlayer/$defs/DynamicBoolean"
+                                "$ref": "#/components/CheckBox/$defs/DynamicBoolean"
                             },
                             "minItems": 2,
                             "type": "array"
@@ -3606,7 +4545,6 @@
             "type": "object"
         }
     },
-    "instructions": "Lay out with Column, Row and Box; use FlowRow or FlowColumn when items must wrap and Spacer for fixed gaps. Exactly one component has the id root; other ids are snake_case names of letters, digits and underscores that say what the component is (username_field, banner_title). A container lists its children as an array of ids in content (List uses children; Modal also needs trigger). Bind a value with {\"@path\": \"/login/username\"} (RFC 6901, leading slash) and send the data in updateDataModel; BasicTextField writes back to the path bound to value; an input is editable only when value is a path. Foundation has no button: make BasicText tappable with the modifier {\"type\": \"clickable\", \"action\": {\"event\": {\"name\": \"login\"}}}. Prefer BasicText for all text and Video or AudioPlayer with an absolute https url for media. Foundation has no theme of its own: colors are literal constants (black, white, red, etc.) or hex strings, written as {\"type\": \"color\", \"value\": \"darkGray\"}, typography is the unstyled default text style, and icons are basic shapes. Give a meaningful Image an accessibility.label. For themed role-based styling, target the Material 3 or Material catalogs.",
-    "protocolVersion": "1.0",
-    "title": "Compose Foundation"
+    "instructions": "Exactly one component has the id root; each is a flat entry with an id and a component name, naming others by id. Row, Column and List take children, an array of ids or a template {\"componentId\": \"item_card\", \"path\": \"/items\"} repeating one component per element; Card and Button take a child; Tabs takes tabs, each a title and a child; Modal takes trigger and content. Text takes text and a variant (body or caption), styling **strong**, *emphasis*, links, # headings and - lists. Bind with {\"@path\": \"/form/email\"} (RFC 6901, leading slash) and send data in updateDataModel. TextField, CheckBox, ChoicePicker, Slider and DateTimeInput are editable only when value is a bound path. Button sends an action like {\"event\": {\"name\": \"submit\"}}. Inputs and Button take checks, each a condition with a message. weight works only on a direct child of Row or Column. Icon takes a catalog icon name. Image takes an https url, drawn only if the app allows its origin, so always give a description. Video and AudioPlayer work the same way. Box, Spacer, FlowRow, FlowColumn and ThemeScope are extras; Material 3 tokens (primary, titleMedium, star) resolve from the host's theme.",
+    "protocolVersion": "1.0"
 }

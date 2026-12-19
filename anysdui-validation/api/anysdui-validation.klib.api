@@ -445,6 +445,27 @@ sealed interface dev.fediim.anysdui.validation/ElevationSpec { // dev.fediim.any
     }
 }
 
+sealed interface dev.fediim.anysdui.validation/ModelSourceVerdict { // dev.fediim.anysdui.validation/ModelSourceVerdict|null[0]
+    final class Rejected : dev.fediim.anysdui.validation/ModelSourceVerdict { // dev.fediim.anysdui.validation/ModelSourceVerdict.Rejected|null[0]
+        constructor <init>(kotlin/String) // dev.fediim.anysdui.validation/ModelSourceVerdict.Rejected.<init>|<init>(kotlin.String){}[0]
+
+        final val reason // dev.fediim.anysdui.validation/ModelSourceVerdict.Rejected.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // dev.fediim.anysdui.validation/ModelSourceVerdict.Rejected.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): kotlin/String // dev.fediim.anysdui.validation/ModelSourceVerdict.Rejected.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): dev.fediim.anysdui.validation/ModelSourceVerdict.Rejected // dev.fediim.anysdui.validation/ModelSourceVerdict.Rejected.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.validation/ModelSourceVerdict.Rejected.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.validation/ModelSourceVerdict.Rejected.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.validation/ModelSourceVerdict.Rejected.toString|toString(){}[0]
+    }
+
+    final object Allowed : dev.fediim.anysdui.validation/ModelSourceVerdict { // dev.fediim.anysdui.validation/ModelSourceVerdict.Allowed|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.validation/ModelSourceVerdict.Allowed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.validation/ModelSourceVerdict.Allowed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.fediim.anysdui.validation/ModelSourceVerdict.Allowed.toString|toString(){}[0]
+    }
+}
+
 sealed interface dev.fediim.anysdui.validation/ModifierOp { // dev.fediim.anysdui.validation/ModifierOp|null[0]
     final class Align : dev.fediim.anysdui.validation/ModifierOp { // dev.fediim.anysdui.validation/ModifierOp.Align|null[0]
         constructor <init>(kotlin/String) // dev.fediim.anysdui.validation/ModifierOp.Align.<init>|<init>(kotlin.String){}[0]
@@ -1102,6 +1123,45 @@ final class <#A: out dev.fediim.anysdui.validation/CatalogIdentity> dev.fediim.a
     }
 }
 
+final class dev.fediim.anysdui.validation.catalog/ComponentOntology { // dev.fediim.anysdui.validation.catalog/ComponentOntology|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin/String? = ..., kotlin.collections/Set<kotlin/String>? = ..., kotlin.collections/Set<kotlin/String>? = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin.collections/Map<kotlin/String, kotlin.collections/Set<kotlin/String>> = ..., kotlin.collections/List<kotlin/String> = ...) // dev.fediim.anysdui.validation.catalog/ComponentOntology.<init>|<init>(kotlin.String?;kotlin.collections.Set<kotlin.String>;kotlin.String?;kotlin.collections.Set<kotlin.String>?;kotlin.collections.Set<kotlin.String>?;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.collections.Map<kotlin.String,kotlin.collections.Set<kotlin.String>>;kotlin.collections.List<kotlin.String>){}[0]
+
+    final val allowedChildren // dev.fediim.anysdui.validation.catalog/ComponentOntology.allowedChildren|{}allowedChildren[0]
+        final fun <get-allowedChildren>(): kotlin.collections/Set<kotlin/String>? // dev.fediim.anysdui.validation.catalog/ComponentOntology.allowedChildren.<get-allowedChildren>|<get-allowedChildren>(){}[0]
+    final val allowedParents // dev.fediim.anysdui.validation.catalog/ComponentOntology.allowedParents|{}allowedParents[0]
+        final fun <get-allowedParents>(): kotlin.collections/Set<kotlin/String>? // dev.fediim.anysdui.validation.catalog/ComponentOntology.allowedParents.<get-allowedParents>|<get-allowedParents>(){}[0]
+    final val paramOrder // dev.fediim.anysdui.validation.catalog/ComponentOntology.paramOrder|{}paramOrder[0]
+        final fun <get-paramOrder>(): kotlin.collections/List<kotlin/String> // dev.fediim.anysdui.validation.catalog/ComponentOntology.paramOrder.<get-paramOrder>|<get-paramOrder>(){}[0]
+    final val propertyRequiredScopes // dev.fediim.anysdui.validation.catalog/ComponentOntology.propertyRequiredScopes|{}propertyRequiredScopes[0]
+        final fun <get-propertyRequiredScopes>(): kotlin.collections/Map<kotlin/String, kotlin.collections/Set<kotlin/String>> // dev.fediim.anysdui.validation.catalog/ComponentOntology.propertyRequiredScopes.<get-propertyRequiredScopes>|<get-propertyRequiredScopes>(){}[0]
+    final val propertyScopes // dev.fediim.anysdui.validation.catalog/ComponentOntology.propertyScopes|{}propertyScopes[0]
+        final fun <get-propertyScopes>(): kotlin.collections/Map<kotlin/String, kotlin/String> // dev.fediim.anysdui.validation.catalog/ComponentOntology.propertyScopes.<get-propertyScopes>|<get-propertyScopes>(){}[0]
+    final val role // dev.fediim.anysdui.validation.catalog/ComponentOntology.role|{}role[0]
+        final fun <get-role>(): kotlin/String? // dev.fediim.anysdui.validation.catalog/ComponentOntology.role.<get-role>|<get-role>(){}[0]
+    final val traits // dev.fediim.anysdui.validation.catalog/ComponentOntology.traits|{}traits[0]
+        final fun <get-traits>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.validation.catalog/ComponentOntology.traits.<get-traits>|<get-traits>(){}[0]
+    final val valueType // dev.fediim.anysdui.validation.catalog/ComponentOntology.valueType|{}valueType[0]
+        final fun <get-valueType>(): kotlin/String? // dev.fediim.anysdui.validation.catalog/ComponentOntology.valueType.<get-valueType>|<get-valueType>(){}[0]
+
+    final fun component1(): kotlin/String? // dev.fediim.anysdui.validation.catalog/ComponentOntology.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.validation.catalog/ComponentOntology.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // dev.fediim.anysdui.validation.catalog/ComponentOntology.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/Set<kotlin/String>? // dev.fediim.anysdui.validation.catalog/ComponentOntology.component4|component4(){}[0]
+    final fun component5(): kotlin.collections/Set<kotlin/String>? // dev.fediim.anysdui.validation.catalog/ComponentOntology.component5|component5(){}[0]
+    final fun component6(): kotlin.collections/Map<kotlin/String, kotlin/String> // dev.fediim.anysdui.validation.catalog/ComponentOntology.component6|component6(){}[0]
+    final fun component7(): kotlin.collections/Map<kotlin/String, kotlin.collections/Set<kotlin/String>> // dev.fediim.anysdui.validation.catalog/ComponentOntology.component7|component7(){}[0]
+    final fun component8(): kotlin.collections/List<kotlin/String> // dev.fediim.anysdui.validation.catalog/ComponentOntology.component8|component8(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin/String? = ..., kotlin.collections/Set<kotlin/String>? = ..., kotlin.collections/Set<kotlin/String>? = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin.collections/Map<kotlin/String, kotlin.collections/Set<kotlin/String>> = ..., kotlin.collections/List<kotlin/String> = ...): dev.fediim.anysdui.validation.catalog/ComponentOntology // dev.fediim.anysdui.validation.catalog/ComponentOntology.copy|copy(kotlin.String?;kotlin.collections.Set<kotlin.String>;kotlin.String?;kotlin.collections.Set<kotlin.String>?;kotlin.collections.Set<kotlin.String>?;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.collections.Map<kotlin.String,kotlin.collections.Set<kotlin.String>>;kotlin.collections.List<kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.validation.catalog/ComponentOntology.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.validation.catalog/ComponentOntology.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.validation.catalog/ComponentOntology.toString|toString(){}[0]
+
+    final object Companion { // dev.fediim.anysdui.validation.catalog/ComponentOntology.Companion|null[0]
+        final val EMPTY // dev.fediim.anysdui.validation.catalog/ComponentOntology.Companion.EMPTY|{}EMPTY[0]
+            final fun <get-EMPTY>(): dev.fediim.anysdui.validation.catalog/ComponentOntology // dev.fediim.anysdui.validation.catalog/ComponentOntology.Companion.EMPTY.<get-EMPTY>|<get-EMPTY>(){}[0]
+    }
+}
+
 final class dev.fediim.anysdui.validation.catalog/RcCatalog { // dev.fediim.anysdui.validation.catalog/RcCatalog|null[0]
     constructor <init>(kotlin/String, kotlin/String, kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonObject>, kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonObject>, kotlinx.serialization.json/JsonObject, kotlinx.serialization.json/JsonObject, kotlin/String?, kotlin/String? = ..., kotlin/String? = ..., kotlinx.serialization.json/JsonObject? = ...) // dev.fediim.anysdui.validation.catalog/RcCatalog.<init>|<init>(kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonObject>;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonObject>;kotlinx.serialization.json.JsonObject;kotlinx.serialization.json.JsonObject;kotlin.String?;kotlin.String?;kotlin.String?;kotlinx.serialization.json.JsonObject?){}[0]
 
@@ -1128,6 +1188,7 @@ final class dev.fediim.anysdui.validation.catalog/RcCatalog { // dev.fediim.anys
 
     final fun componentMetadata(kotlin/String): kotlinx.serialization.json/JsonObject? // dev.fediim.anysdui.validation.catalog/RcCatalog.componentMetadata|componentMetadata(kotlin.String){}[0]
     final fun derive(kotlin/String, kotlin.collections/List<dev.fediim.anysdui.validation.catalog/RcCatalog.Entry>? = ..., kotlin.collections/List<dev.fediim.anysdui.validation.catalog/RcCatalog.Entry>? = ..., kotlin/String? = ...): dev.fediim.anysdui.validation.catalog/RcCatalog // dev.fediim.anysdui.validation.catalog/RcCatalog.derive|derive(kotlin.String;kotlin.collections.List<dev.fediim.anysdui.validation.catalog.RcCatalog.Entry>?;kotlin.collections.List<dev.fediim.anysdui.validation.catalog.RcCatalog.Entry>?;kotlin.String?){}[0]
+    final fun ontologyOf(kotlin/String): dev.fediim.anysdui.validation.catalog/ComponentOntology // dev.fediim.anysdui.validation.catalog/RcCatalog.ontologyOf|ontologyOf(kotlin.String){}[0]
     final fun toSchema(): kotlinx.serialization.json/JsonObject // dev.fediim.anysdui.validation.catalog/RcCatalog.toSchema|toSchema(){}[0]
     final fun validationSchema(): kotlinx.serialization.json/JsonObject // dev.fediim.anysdui.validation.catalog/RcCatalog.validationSchema|validationSchema(){}[0]
 
@@ -1211,9 +1272,13 @@ final class dev.fediim.anysdui.validation/CatalogValidator : dev.fediim.anysdui.
     final val typographyTokens // dev.fediim.anysdui.validation/CatalogValidator.typographyTokens|{}typographyTokens[0]
         final fun <get-typographyTokens>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.validation/CatalogValidator.typographyTokens.<get-typographyTokens>|<get-typographyTokens>(){}[0]
 
+    final var modifierRequiredScopes // dev.fediim.anysdui.validation/CatalogValidator.modifierRequiredScopes|{}modifierRequiredScopes[0]
+        final fun <get-modifierRequiredScopes>(): kotlin.collections/Map<kotlin/String, kotlin.collections/Set<kotlin/String>> // dev.fediim.anysdui.validation/CatalogValidator.modifierRequiredScopes.<get-modifierRequiredScopes>|<get-modifierRequiredScopes>(){}[0]
+
     final fun canValidate(kotlin/String): kotlin/Boolean // dev.fediim.anysdui.validation/CatalogValidator.canValidate|canValidate(kotlin.String){}[0]
     final fun childReferenceField(kotlinx.serialization.json/JsonObject, kotlin/String, kotlin/String?): kotlin/String? // dev.fediim.anysdui.validation/CatalogValidator.childReferenceField|childReferenceField(kotlinx.serialization.json.JsonObject;kotlin.String;kotlin.String?){}[0]
     final fun childReferences(kotlinx.serialization.json/JsonObject, kotlin/String?): kotlin.collections/List<kotlin/String>? // dev.fediim.anysdui.validation/CatalogValidator.childReferences|childReferences(kotlinx.serialization.json.JsonObject;kotlin.String?){}[0]
+    final fun ontologyOf(kotlin/String): dev.fediim.anysdui.validation.catalog/ComponentOntology // dev.fediim.anysdui.validation/CatalogValidator.ontologyOf|ontologyOf(kotlin.String){}[0]
     final fun validateBrushRef(kotlinx.serialization.json/JsonElement, kotlin/String = ..., kotlin/String = ..., kotlin.collections/MutableList<dev.fediim.anysdui.protocol/A2uiError.Validation> = ...): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiError.Validation> // dev.fediim.anysdui.validation/CatalogValidator.validateBrushRef|validateBrushRef(kotlinx.serialization.json.JsonElement;kotlin.String;kotlin.String;kotlin.collections.MutableList<dev.fediim.anysdui.protocol.A2uiError.Validation>){}[0]
     final fun validateColorRef(kotlinx.serialization.json/JsonElement, kotlin/String = ..., kotlin/String = ..., kotlin.collections/MutableList<dev.fediim.anysdui.protocol/A2uiError.Validation> = ...): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiError.Validation> // dev.fediim.anysdui.validation/CatalogValidator.validateColorRef|validateColorRef(kotlinx.serialization.json.JsonElement;kotlin.String;kotlin.String;kotlin.collections.MutableList<dev.fediim.anysdui.protocol.A2uiError.Validation>){}[0]
     final fun validateComponent(kotlinx.serialization.json/JsonObject, kotlin/String, kotlin/Int?, kotlin/String?): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiError.Validation> // dev.fediim.anysdui.validation/CatalogValidator.validateComponent|validateComponent(kotlinx.serialization.json.JsonObject;kotlin.String;kotlin.Int?;kotlin.String?){}[0]
@@ -1429,6 +1494,66 @@ final class dev.fediim.anysdui.validation/ElevationToken { // dev.fediim.anysdui
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.validation/ElevationToken.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.fediim.anysdui.validation/ElevationToken.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.fediim.anysdui.validation/ElevationToken.toString|toString(){}[0]
+}
+
+final class dev.fediim.anysdui.validation/ModelSourceGuard : dev.fediim.anysdui.validation/SduiValidator { // dev.fediim.anysdui.validation/ModelSourceGuard|null[0]
+    constructor <init>(dev.fediim.anysdui.validation/SduiValidator?, dev.fediim.anysdui.validation/ModelSourcePolicy, kotlin/Boolean = ..., kotlin.collections/List<kotlin/String>? = ...) // dev.fediim.anysdui.validation/ModelSourceGuard.<init>|<init>(dev.fediim.anysdui.validation.SduiValidator?;dev.fediim.anysdui.validation.ModelSourcePolicy;kotlin.Boolean;kotlin.collections.List<kotlin.String>?){}[0]
+
+    final val supportedCatalogIds // dev.fediim.anysdui.validation/ModelSourceGuard.supportedCatalogIds|{}supportedCatalogIds[0]
+        final fun <get-supportedCatalogIds>(): kotlin.collections/List<kotlin/String> // dev.fediim.anysdui.validation/ModelSourceGuard.supportedCatalogIds.<get-supportedCatalogIds>|<get-supportedCatalogIds>(){}[0]
+
+    final fun canValidate(kotlin/String): kotlin/Boolean // dev.fediim.anysdui.validation/ModelSourceGuard.canValidate|canValidate(kotlin.String){}[0]
+    final fun childReferenceField(kotlinx.serialization.json/JsonObject, kotlin/String, kotlin/String?): kotlin/String? // dev.fediim.anysdui.validation/ModelSourceGuard.childReferenceField|childReferenceField(kotlinx.serialization.json.JsonObject;kotlin.String;kotlin.String?){}[0]
+    final fun childReferences(kotlinx.serialization.json/JsonObject, kotlin/String?): kotlin.collections/List<kotlin/String>? // dev.fediim.anysdui.validation/ModelSourceGuard.childReferences|childReferences(kotlinx.serialization.json.JsonObject;kotlin.String?){}[0]
+    final fun validateComponent(kotlinx.serialization.json/JsonObject, kotlin/String, kotlin/Int?, kotlin/String?): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiError.Validation> // dev.fediim.anysdui.validation/ModelSourceGuard.validateComponent|validateComponent(kotlinx.serialization.json.JsonObject;kotlin.String;kotlin.Int?;kotlin.String?){}[0]
+    final fun validateTree(kotlin.collections/List<kotlinx.serialization.json/JsonObject>, kotlin/String, dev.fediim.anysdui.validation/ValidationMode, kotlin/String?): dev.fediim.anysdui.validation/ValidationResult // dev.fediim.anysdui.validation/ModelSourceGuard.validateTree|validateTree(kotlin.collections.List<kotlinx.serialization.json.JsonObject>;kotlin.String;dev.fediim.anysdui.validation.ValidationMode;kotlin.String?){}[0]
+    final fun valueProperties(kotlinx.serialization.json/JsonObject, kotlin/String?): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.validation/ModelSourceGuard.valueProperties|valueProperties(kotlinx.serialization.json.JsonObject;kotlin.String?){}[0]
+}
+
+final class dev.fediim.anysdui.validation/ModelSourcePolicy { // dev.fediim.anysdui.validation/ModelSourcePolicy|null[0]
+    constructor <init>(kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Map<kotlin/String, kotlin/Long> = ..., kotlin/Long = ..., kotlin/Int = ..., kotlin/String = ..., kotlin/Boolean? = ...) // dev.fediim.anysdui.validation/ModelSourcePolicy.<init>|<init>(kotlin.collections.Set<kotlin.String>;kotlin.collections.Set<kotlin.String>;kotlin.collections.Map<kotlin.String,kotlin.Long>;kotlin.Long;kotlin.Int;kotlin.String;kotlin.Boolean?){}[0]
+
+    final val allowedOrigins // dev.fediim.anysdui.validation/ModelSourcePolicy.allowedOrigins|{}allowedOrigins[0]
+        final fun <get-allowedOrigins>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.validation/ModelSourcePolicy.allowedOrigins.<get-allowedOrigins>|<get-allowedOrigins>(){}[0]
+    final val allowedSchemes // dev.fediim.anysdui.validation/ModelSourcePolicy.allowedSchemes|{}allowedSchemes[0]
+        final fun <get-allowedSchemes>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.validation/ModelSourcePolicy.allowedSchemes.<get-allowedSchemes>|<get-allowedSchemes>(){}[0]
+    final val componentName // dev.fediim.anysdui.validation/ModelSourcePolicy.componentName|{}componentName[0]
+        final fun <get-componentName>(): kotlin/String // dev.fediim.anysdui.validation/ModelSourcePolicy.componentName.<get-componentName>|<get-componentName>(){}[0]
+    final val maxBytes // dev.fediim.anysdui.validation/ModelSourcePolicy.maxBytes|{}maxBytes[0]
+        final fun <get-maxBytes>(): kotlin/Long // dev.fediim.anysdui.validation/ModelSourcePolicy.maxBytes.<get-maxBytes>|<get-maxBytes>(){}[0]
+    final val maxConcurrentModels // dev.fediim.anysdui.validation/ModelSourcePolicy.maxConcurrentModels|{}maxConcurrentModels[0]
+        final fun <get-maxConcurrentModels>(): kotlin/Int // dev.fediim.anysdui.validation/ModelSourcePolicy.maxConcurrentModels.<get-maxConcurrentModels>|<get-maxConcurrentModels>(){}[0]
+    final val requireSizeManifest // dev.fediim.anysdui.validation/ModelSourcePolicy.requireSizeManifest|{}requireSizeManifest[0]
+        final fun <get-requireSizeManifest>(): kotlin/Boolean // dev.fediim.anysdui.validation/ModelSourcePolicy.requireSizeManifest.<get-requireSizeManifest>|<get-requireSizeManifest>(){}[0]
+    final val sizeManifest // dev.fediim.anysdui.validation/ModelSourcePolicy.sizeManifest|{}sizeManifest[0]
+        final fun <get-sizeManifest>(): kotlin.collections/Map<kotlin/String, kotlin/Long> // dev.fediim.anysdui.validation/ModelSourcePolicy.sizeManifest.<get-sizeManifest>|<get-sizeManifest>(){}[0]
+
+    final fun component1(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.validation/ModelSourcePolicy.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.validation/ModelSourcePolicy.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/Map<kotlin/String, kotlin/Long> // dev.fediim.anysdui.validation/ModelSourcePolicy.component3|component3(){}[0]
+    final fun component4(): kotlin/Long // dev.fediim.anysdui.validation/ModelSourcePolicy.component4|component4(){}[0]
+    final fun component5(): kotlin/Int // dev.fediim.anysdui.validation/ModelSourcePolicy.component5|component5(){}[0]
+    final fun component6(): kotlin/String // dev.fediim.anysdui.validation/ModelSourcePolicy.component6|component6(){}[0]
+    final fun copy(kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Map<kotlin/String, kotlin/Long> = ..., kotlin/Long = ..., kotlin/Int = ..., kotlin/String = ..., kotlin/Boolean? = ...): dev.fediim.anysdui.validation/ModelSourcePolicy // dev.fediim.anysdui.validation/ModelSourcePolicy.copy|copy(kotlin.collections.Set<kotlin.String>;kotlin.collections.Set<kotlin.String>;kotlin.collections.Map<kotlin.String,kotlin.Long>;kotlin.Long;kotlin.Int;kotlin.String;kotlin.Boolean?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.validation/ModelSourcePolicy.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.validation/ModelSourcePolicy.hashCode|hashCode(){}[0]
+    final fun modelNodeIds(kotlin.collections/List<kotlinx.serialization.json/JsonObject>): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.validation/ModelSourcePolicy.modelNodeIds|modelNodeIds(kotlin.collections.List<kotlinx.serialization.json.JsonObject>){}[0]
+    final fun toString(): kotlin/String // dev.fediim.anysdui.validation/ModelSourcePolicy.toString|toString(){}[0]
+    final fun validateByteCount(kotlin/Long): dev.fediim.anysdui.validation/ModelSourceVerdict // dev.fediim.anysdui.validation/ModelSourcePolicy.validateByteCount|validateByteCount(kotlin.Long){}[0]
+    final fun validateModelSize(kotlin/String, kotlin/Long? = ...): dev.fediim.anysdui.validation/ModelSourceVerdict // dev.fediim.anysdui.validation/ModelSourcePolicy.validateModelSize|validateModelSize(kotlin.String;kotlin.Long?){}[0]
+    final fun validateModelSource(kotlin/String): dev.fediim.anysdui.validation/ModelSourceVerdict // dev.fediim.anysdui.validation/ModelSourcePolicy.validateModelSource|validateModelSource(kotlin.String){}[0]
+
+    final object Companion { // dev.fediim.anysdui.validation/ModelSourcePolicy.Companion|null[0]
+        final const val DEFAULT_COMPONENT_NAME // dev.fediim.anysdui.validation/ModelSourcePolicy.Companion.DEFAULT_COMPONENT_NAME|{}DEFAULT_COMPONENT_NAME[0]
+            final fun <get-DEFAULT_COMPONENT_NAME>(): kotlin/String // dev.fediim.anysdui.validation/ModelSourcePolicy.Companion.DEFAULT_COMPONENT_NAME.<get-DEFAULT_COMPONENT_NAME>|<get-DEFAULT_COMPONENT_NAME>(){}[0]
+        final const val DEFAULT_MAX_BYTES // dev.fediim.anysdui.validation/ModelSourcePolicy.Companion.DEFAULT_MAX_BYTES|{}DEFAULT_MAX_BYTES[0]
+            final fun <get-DEFAULT_MAX_BYTES>(): kotlin/Long // dev.fediim.anysdui.validation/ModelSourcePolicy.Companion.DEFAULT_MAX_BYTES.<get-DEFAULT_MAX_BYTES>|<get-DEFAULT_MAX_BYTES>(){}[0]
+        final const val DEFAULT_MAX_CONCURRENT_MODELS // dev.fediim.anysdui.validation/ModelSourcePolicy.Companion.DEFAULT_MAX_CONCURRENT_MODELS|{}DEFAULT_MAX_CONCURRENT_MODELS[0]
+            final fun <get-DEFAULT_MAX_CONCURRENT_MODELS>(): kotlin/Int // dev.fediim.anysdui.validation/ModelSourcePolicy.Companion.DEFAULT_MAX_CONCURRENT_MODELS.<get-DEFAULT_MAX_CONCURRENT_MODELS>|<get-DEFAULT_MAX_CONCURRENT_MODELS>(){}[0]
+
+        final val DEFAULT_ALLOWED_SCHEMES // dev.fediim.anysdui.validation/ModelSourcePolicy.Companion.DEFAULT_ALLOWED_SCHEMES|{}DEFAULT_ALLOWED_SCHEMES[0]
+            final fun <get-DEFAULT_ALLOWED_SCHEMES>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.validation/ModelSourcePolicy.Companion.DEFAULT_ALLOWED_SCHEMES.<get-DEFAULT_ALLOWED_SCHEMES>|<get-DEFAULT_ALLOWED_SCHEMES>(){}[0]
+    }
 }
 
 final class dev.fediim.anysdui.validation/MotionComponentSpec { // dev.fediim.anysdui.validation/MotionComponentSpec|null[0]
@@ -1885,6 +2010,7 @@ final const val dev.fediim.anysdui.validation/MAX_JSON_DEPTH // dev.fediim.anysd
     final fun <get-MAX_JSON_DEPTH>(): kotlin/Int // dev.fediim.anysdui.validation/MAX_JSON_DEPTH.<get-MAX_JSON_DEPTH>|<get-MAX_JSON_DEPTH>(){}[0]
 
 final fun (kotlin.collections/List<dev.fediim.anysdui.validation/CatalogRegistration<*>>).dev.fediim.anysdui.validation/toValidator(): dev.fediim.anysdui.validation/SduiValidator // dev.fediim.anysdui.validation/toValidator|toValidator@kotlin.collections.List<dev.fediim.anysdui.validation.CatalogRegistration<*>>(){}[0]
+final fun dev.fediim.anysdui.validation.catalog/collectModifierRequiredScopes(kotlinx.serialization.json/JsonObject, kotlinx.serialization.json/JsonObject? = ..., kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonObject> = ...): kotlin.collections/Map<kotlin/String, kotlin.collections/Set<kotlin/String>> // dev.fediim.anysdui.validation.catalog/collectModifierRequiredScopes|collectModifierRequiredScopes(kotlinx.serialization.json.JsonObject;kotlinx.serialization.json.JsonObject?;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonObject>){}[0]
 final fun dev.fediim.anysdui.validation/decodeBorderSpec(dev.fediim.anysdui.validation/ComponentNode, kotlin/String): dev.fediim.anysdui.validation/BorderSpec? // dev.fediim.anysdui.validation/decodeBorderSpec|decodeBorderSpec(dev.fediim.anysdui.validation.ComponentNode;kotlin.String){}[0]
 final fun dev.fediim.anysdui.validation/decodeBorderSpec(kotlinx.serialization.json/JsonElement?): dev.fediim.anysdui.validation/BorderSpec // dev.fediim.anysdui.validation/decodeBorderSpec|decodeBorderSpec(kotlinx.serialization.json.JsonElement?){}[0]
 final fun dev.fediim.anysdui.validation/decodeBrushSpec(dev.fediim.anysdui.validation/ComponentNode, kotlin/String): dev.fediim.anysdui.validation/BrushSpec? // dev.fediim.anysdui.validation/decodeBrushSpec|decodeBrushSpec(dev.fediim.anysdui.validation.ComponentNode;kotlin.String){}[0]

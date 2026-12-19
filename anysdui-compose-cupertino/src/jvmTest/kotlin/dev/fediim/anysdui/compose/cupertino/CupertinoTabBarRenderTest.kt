@@ -26,12 +26,15 @@ import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.validation.CatalogRegistration
 import dev.fediim.anysdui.validation.CatalogValidator
 import dev.fediim.anysdui.validation.ColorToken
+import dev.fediim.anysdui.validation.SduiValidator
 import dev.fediim.anysdui.validation.ThemeMode
 import dev.fediim.anysdui.validation.ThemeSpec
 import dev.fediim.anysdui.validation.ValidationMode
+import dev.fediim.anysdui.validation.ValidationResult
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
@@ -55,19 +58,52 @@ class CupertinoTabBarRenderTest {
             it.exists()
         }
 
-    private fun host(mode: ValidationMode, transport: SduiTransport? = null): SurfaceHost =
-        SurfaceHost(
-            listOf(
-                CatalogRegistration(
-                    ComposeCupertinoRenderer,
-                    CatalogValidator.fromJsonString(
-                        contract("compose-cupertino-catalog.json").readText()
-                    ),
-                )
-            ),
-            validationMode = mode,
-            transport = transport,
-        )
+    private fun unvalidatingValidator(): SduiValidator =
+        object : SduiValidator {
+            override val supportedCatalogIds: List<String> =
+                listOf(ComposeCupertinoRenderer.catalogId)
+
+            override fun validateComponent(
+                componentJson: JsonObject,
+                surfaceId: String,
+                componentIndex: Int?,
+                defaultCatalogId: String?,
+            ): List<A2uiError.Validation> = emptyList()
+
+            override fun validateTree(
+                components: List<JsonObject>,
+                surfaceId: String,
+                mode: ValidationMode,
+                defaultCatalogId: String?,
+            ): ValidationResult =
+                ValidationResult(isValid = true, validComponents = components, errors = emptyList())
+        }
+
+    private fun host(
+        mode: ValidationMode,
+        transport: SduiTransport? = null,
+        validate: Boolean = true,
+    ): SurfaceHost =
+        if (validate) {
+            SurfaceHost(
+                listOf(
+                    CatalogRegistration(
+                        ComposeCupertinoRenderer,
+                        CatalogValidator.fromJsonString(
+                            contract("compose-cupertino-catalog.json").readText()
+                        ),
+                    )
+                ),
+                validationMode = mode,
+                transport = transport,
+            )
+        } else {
+            SurfaceHost(
+                transport = transport,
+                validator = unvalidatingValidator(),
+                validationMode = mode,
+            )
+        }
 
     private fun json(text: String): JsonObject = Json.parseToJsonElement(text).jsonObject
 
@@ -75,10 +111,11 @@ class CupertinoTabBarRenderTest {
     private inner class Rig(
         validation: ValidationMode,
         private val surfaceId: String,
+        validate: Boolean = true,
         setup: (SurfaceHost) -> Unit,
     ) {
         val transport = FixtureTransport(emptyList())
-        val host = host(validation, transport)
+        val host = host(validation, transport, validate = validate)
 
         /**
          * Whether the runtime told the agent about a node it replaced with a zero-size fallback.
@@ -236,6 +273,7 @@ class CupertinoTabBarRenderTest {
         val setup: (SurfaceHost) -> Unit,
         val errors: Int = 0,
         val redBox: Boolean = false,
+        val validate: Boolean = true,
     )
 
     private fun strict(name: String, components: List<String>, data: String = navData) =
@@ -247,7 +285,17 @@ class CupertinoTabBarRenderTest {
         data: String = navData,
         errors: Int = 0,
         redBox: Boolean = false,
-    ) = Case(name, ValidationMode.LENIENT, SURFACE, created(components, data), errors, redBox)
+        validate: Boolean = true,
+    ) =
+        Case(
+            name,
+            ValidationMode.LENIENT,
+            SURFACE,
+            created(components, data),
+            errors,
+            redBox,
+            validate,
+        )
 
     private val longText = "W".repeat(100)
 
@@ -377,6 +425,7 @@ class CupertinoTabBarRenderTest {
                 "item outside a bar",
                 listOf(item("root", "k", "L")),
                 redBox = true,
+                validate = false,
             ),
             // CupertinoBadge
             strict("required badge", listOf(badge(""))),
@@ -458,11 +507,28 @@ class CupertinoTabBarRenderTest {
     // --- T2 --------------------------------------------------------------------------------------
 
     @Test
+    fun itemOutsideABarIsRefusedByCatalogValidatorInStrictMode() {
+        val validator =
+            CatalogValidator.fromJsonString(contract("compose-cupertino-catalog.json").readText())
+        val result =
+            validator.validateTree(
+                listOf(json(item("root", "k", "L"))),
+                SURFACE,
+                ValidationMode.STRICT,
+            )
+        assertFalse(result.isValid)
+        assertEquals(emptyList(), result.validComponents)
+        val error = result.errors.single()
+        assertEquals(A2uiError.UNALLOWED_PARENT, error.code)
+        assertEquals("/components/0", error.path)
+    }
+
+    @Test
     fun everyCaseDrawsInsideItsBoxInLightAndDarkAndNeverThrows() {
         for (case in cases()) {
             for (mode in listOf(ThemeMode.LIGHT, ThemeMode.DARK)) {
                 val label = "${case.name} $mode"
-                val rig = Rig(case.validation, case.surface, case.setup)
+                val rig = Rig(case.validation, case.surface, case.validate, case.setup)
                 rig.frame()
                 rig.mode(mode)
                 val frame = rig.frame()
@@ -492,7 +558,7 @@ class CupertinoTabBarRenderTest {
         theme: ThemeSpec? = null,
         data: String = navData,
     ): Pair<IntArray, Rig> {
-        val rig = Rig(ValidationMode.STRICT, SURFACE, created(components, data))
+        val rig = Rig(ValidationMode.STRICT, SURFACE, setup = created(components, data))
         if (theme != null) rig.state.updateTheme(theme)
         rig.frame()
         rig.mode(mode)
@@ -597,7 +663,7 @@ class CupertinoTabBarRenderTest {
 
     @Test
     fun aLiveModeChangeRecoloursTheTabBarInTheSameScene() {
-        val rig = Rig(ValidationMode.STRICT, SURFACE, created(barParts, navData))
+        val rig = Rig(ValidationMode.STRICT, SURFACE, setup = created(barParts, navData))
         val surface = rig.state
         rig.frame()
         rig.mode(ThemeMode.LIGHT)

@@ -13,23 +13,19 @@
             "components": [
                 {
                     "id": "root",
-                    "component": "M3Column",
-                    "spacing": 12,
+                    "component": "Column",
                     "modifier": [
                         {
                             "type": "padding",
                             "all": 16
                         }
                     ],
-                    "content": [
+                    "children": [
                         "title",
-                        "name_label",
                         "name_field",
-                        "email_label",
                         "email_field",
                         "digest_row",
-                        "consent_row",
-                        "volume_label",
+                        "consent_check",
                         "volume_slider",
                         "rule",
                         "data_row",
@@ -38,25 +34,13 @@
                 },
                 {
                     "id": "title",
-                    "component": "M3Text",
-                    "text": "Preferences",
-                    "style": {
-                        "type": "typography",
-                        "value": "titleLarge"
-                    }
-                },
-                {
-                    "id": "name_label",
-                    "component": "M3Text",
-                    "text": "Display name",
-                    "style": {
-                        "type": "typography",
-                        "value": "labelMedium"
-                    }
+                    "component": "Text",
+                    "text": "Preferences"
                 },
                 {
                     "id": "name_field",
-                    "component": "M3TextField",
+                    "component": "TextField",
+                    "label": "Display name",
                     "value": {
                         "@path": "/prefs/name"
                     },
@@ -65,15 +49,6 @@
                             "type": "fillMaxWidth"
                         }
                     ]
-                },
-                {
-                    "id": "email_label",
-                    "component": "M3Text",
-                    "text": "Email",
-                    "style": {
-                        "type": "typography",
-                        "value": "labelMedium"
-                    }
                 },
                 {
                     "id": "email_field",
@@ -89,10 +64,9 @@
                 },
                 {
                     "id": "digest_row",
-                    "component": "M3Row",
-                    "spacing": 8,
-                    "verticalAlignment": "centerVertically",
-                    "content": [
+                    "component": "Row",
+                    "align": "center",
+                    "children": [
                         "digest_daily",
                         "digest_daily_label",
                         "digest_weekly",
@@ -116,12 +90,8 @@
                 },
                 {
                     "id": "digest_daily_label",
-                    "component": "M3Text",
-                    "text": "Daily digest",
-                    "style": {
-                        "type": "typography",
-                        "value": "bodyMedium"
-                    }
+                    "component": "Text",
+                    "text": "Daily digest"
                 },
                 {
                     "id": "digest_weekly",
@@ -140,51 +110,22 @@
                 },
                 {
                     "id": "digest_weekly_label",
-                    "component": "M3Text",
-                    "text": "Weekly digest",
-                    "style": {
-                        "type": "typography",
-                        "value": "bodyMedium"
-                    }
-                },
-                {
-                    "id": "consent_row",
-                    "component": "M3Row",
-                    "spacing": 8,
-                    "verticalAlignment": "centerVertically",
-                    "content": [
-                        "consent_check",
-                        "consent_label"
-                    ]
+                    "component": "Text",
+                    "text": "Weekly digest"
                 },
                 {
                     "id": "consent_check",
-                    "component": "M3Checkbox",
+                    "component": "CheckBox",
+                    "label": "Share anonymous usage data",
                     "value": {
                         "@path": "/prefs/shareUsage"
                     }
                 },
                 {
-                    "id": "consent_label",
-                    "component": "M3Text",
-                    "text": "Share anonymous usage data",
-                    "style": {
-                        "type": "typography",
-                        "value": "bodyMedium"
-                    }
-                },
-                {
-                    "id": "volume_label",
-                    "component": "M3Text",
-                    "text": "Notification volume",
-                    "style": {
-                        "type": "typography",
-                        "value": "labelMedium"
-                    }
-                },
-                {
                     "id": "volume_slider",
-                    "component": "M3Slider",
+                    "component": "Slider",
+                    "label": "Notification volume",
+                    "max": 1,
                     "value": {
                         "@path": "/prefs/volume"
                     },
@@ -196,28 +137,26 @@
                 },
                 {
                     "id": "rule",
-                    "component": "M3Divider"
+                    "component": "Divider"
                 },
                 {
                     "id": "data_row",
-                    "component": "M3Row",
-                    "spacing": 8,
-                    "content": [
+                    "component": "Row",
+                    "children": [
                         "export_button",
                         "preview_button"
                     ]
                 },
                 {
                     "id": "actions",
-                    "component": "M3Row",
-                    "spacing": 8,
-                    "horizontalArrangement": "end",
+                    "component": "Row",
+                    "justify": "end",
                     "modifier": [
                         {
                             "type": "fillMaxWidth"
                         }
                     ],
-                    "content": [
+                    "children": [
                         "reset_button",
                         "save_button"
                     ]
@@ -236,7 +175,7 @@
                 },
                 {
                     "id": "reset_label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Reset"
                 },
                 {
@@ -253,7 +192,7 @@
                 },
                 {
                     "id": "export_label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Export my data"
                 },
                 {
@@ -270,7 +209,7 @@
                 },
                 {
                     "id": "preview_label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Preview digest"
                 },
                 {
@@ -307,7 +246,7 @@
                 },
                 {
                     "id": "save_label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Save"
                 }
             ]

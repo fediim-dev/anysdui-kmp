@@ -225,16 +225,16 @@ abstract class ChildMotionTestBase {
     internal fun ids(vararg ids: String) = JsonArray(ids.map { JsonPrimitive(it) })
 
     internal fun column(id: String, vararg children: String) =
-        node(id, "Column", "content" to ids(*children))
+        node(id, "Column", "children" to ids(*children))
 
     internal fun row(id: String, vararg children: String) =
-        node(id, "Row", "content" to ids(*children))
+        node(id, "Row", "children" to ids(*children))
 
     internal fun templateColumn(id: String, componentId: String, path: String) =
         node(
             id,
             "Column",
-            "content" to
+            "children" to
                 buildJsonObject {
                     put("componentId", componentId)
                     put("path", path)

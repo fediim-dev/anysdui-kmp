@@ -34,14 +34,12 @@ class CatalogBundleTest {
 
     private val catalogs =
         listOf(
-            Bundled("anysdui-compose-material", "compose-material"),
             Bundled("anysdui-compose-material3", "compose-material3"),
-            Bundled("anysdui-compose-foundation", "compose-foundation"),
             Bundled("anysdui-compose-3d", "compose-3d"),
             Bundled("anysdui-compose-charts", "compose-charts"),
             Bundled("anysdui-compose-cupertino", "compose-cupertino"),
             Bundled("anysdui-compose-markdown", "compose-markdown"),
-            Bundled("anysdui-compose-basic", "compose-basic"),
+            Bundled("anysdui-compose-foundation", "compose-foundation"),
             Bundled("anysdui-compose-mcp", "compose-mcp"),
             Bundled("anysdui-compose-xr", "compose-xr"),
         )

@@ -125,7 +125,7 @@ class A2aDiscoveryTest {
     }
 
     @Test
-    fun recordedServerCardGivesTheExtensionAndItsTenCatalogIds() {
+    fun recordedServerCardGivesTheExtensionAndItsEightCatalogIds() {
         val recorded =
             A2aJson.parseToJsonElement(
                     java.io
@@ -149,7 +149,7 @@ class A2aDiscoveryTest {
                 .getValue("supportedCatalogIds")
                 .let { it as JsonArray }
                 .map { it.toString().trim('"') }
-        assertEquals(10, expected.size)
+        assertEquals(8, expected.size)
         agentServing { rpcUrl ->
             val interfaces =
                 JsonArray(

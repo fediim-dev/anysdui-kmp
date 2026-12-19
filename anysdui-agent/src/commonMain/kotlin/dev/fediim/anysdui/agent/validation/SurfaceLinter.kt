@@ -1,6 +1,7 @@
 package dev.fediim.anysdui.agent.validation
 
 import dev.fediim.anysdui.agent.AgentLimits
+import dev.fediim.anysdui.agent.ontology.OntologyReasoner
 import dev.fediim.anysdui.agent.sanitizeForPrompt
 import dev.fediim.anysdui.protocol.A2uiMessage
 import dev.fediim.anysdui.protocol.CreateSurface
@@ -61,8 +62,10 @@ internal val LintFinding.messageIndex: Int
  * wrapping `properties` object, a missing `root`, `@index` outside a template, a binding to a value
  * of the wrong JSON type, a path nothing writes, a data-model key nothing reads, an unbound form
  * input next to an event, a Modal trigger that sends an event, raw Markdown in a plain text, a
- * placeholder URL, and padding on both a card and its only layout child. Pure and deterministic: no
- * I/O, no model.
+ * placeholder URL, padding on both a card and its only layout child, plus ontology-derived nested
+ * interactive controls, scope mismatches, cycles or over-depth trees, missing icon accessibility
+ * labels, unweighted row children, and deep non-scrollable lists or columns. Pure and
+ * deterministic: no I/O, no model.
  *
  * "One call" is the list given to [lint]; a surface, its components and its data-model writes are
  * judged together, whatever the order of the messages. Components of a surface held from earlier
@@ -83,6 +86,7 @@ class SurfaceLinter(
     internal val limits: AgentLimits = AgentLimits(),
 ) {
     private val validators: Map<String, CatalogValidator> = catalogs.associateBy { it.catalogId }
+    internal val reasoner: OntologyReasoner = OntologyReasoner.fromValidators(catalogs, limits)
 
     /**
      * The findings for [messages], as if no surface were held, in message order. Empty when there
@@ -333,6 +337,10 @@ class SurfaceLinter(
         const val UNBOUND_FORM_INPUTS: String = "LINT_UNBOUND_FORM_INPUTS"
         const val MODAL_TRIGGER_REDUNDANT_ACTION: String = "LINT_MODAL_TRIGGER_REDUNDANT_ACTION"
         const val RAW_MARKDOWN_IN_TEXT: String = "LINT_RAW_MARKDOWN_IN_TEXT"
+        /**
+         * WARNING: a `url`, `imageUrl`, `src`, `iconUrl`, or `modelUrl` string holds a placeholder
+         * host (`example.com`, `example.org`, `placeholder.com`, or `localhost`).
+         */
         const val PLACEHOLDER_URL: String = "LINT_PLACEHOLDER_URL"
         const val DOUBLE_CONTAINER_PADDING: String = "LINT_DOUBLE_CONTAINER_PADDING"
 
@@ -342,6 +350,51 @@ class SurfaceLinter(
          * inside the padding.
          */
         const val PADDING_BEFORE_DECORATION: String = "LINT_PADDING_BEFORE_DECORATION"
+
+        /**
+         * ERROR: an interactive control is nested inside another interactive control without schema
+         * permission (`allowedParents`/`allowedChildren`) or an overlay/navigation wrapper.
+         *
+         * reversible · confirm at the tag gate
+         */
+        const val NESTED_INTERACTIVE: String = "LINT_NESTED_INTERACTIVE"
+
+        /**
+         * ERROR: a child component uses a property or modifier op whose `x-requiresScope` does not
+         * match its parent slot's `x-scope`.
+         *
+         * reversible · confirm at the tag gate
+         */
+        const val SCOPE_MISMATCH: String = "LINT_SCOPE_MISMATCH"
+
+        /**
+         * WARNING: an icon-only `role="action"` trigger lacks `@accessibility.label`.
+         *
+         * reversible · confirm at the tag gate
+         */
+        const val MISSING_A11Y_LABEL: String = "LINT_MISSING_A11Y_LABEL"
+
+        /**
+         * WARNING: a `RowScope` container holds two or more unweighted text or input children.
+         *
+         * reversible · confirm at the tag gate
+         */
+        const val ROW_MISSING_WEIGHT: String = "LINT_ROW_MISSING_WEIGHT"
+
+        /**
+         * WARNING: a deep vertical stack or `ChildList` template sits outside a scrollable
+         * container.
+         *
+         * reversible · confirm at the tag gate
+         */
+        const val DEEP_NON_SCROLLABLE: String = "LINT_DEEP_NON_SCROLLABLE"
+
+        /**
+         * ERROR: a component tree contains a cycle or exceeds `AgentLimits.maxJsonDepth`.
+         *
+         * reversible · confirm at the tag gate
+         */
+        const val CYCLIC_OR_DEEP_TREE: String = "LINT_CYCLIC_OR_DEEP_TREE"
 
         private const val ROOT = "root"
         private const val MAX_NAMED = 5

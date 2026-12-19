@@ -1,6 +1,6 @@
 # Installation & Setup Guide
 
-The AnySDUI open-source SDK (`1.0.0-alpha05`) is published to **Maven Central** under `dev.fediim` (`Apache-2.0`). Zero GitHub PATs or private registry tokens are required to consume any published release.
+The AnySDUI open-source SDK (`1.0.0-alpha06`) is published to **Maven Central** under `dev.fediim` (`Apache-2.0`). Zero GitHub PATs or private registry tokens are required to consume any published release.
 
 ## Prerequisites
 
@@ -9,9 +9,9 @@ The AnySDUI open-source SDK (`1.0.0-alpha05`) is published to **Maven Central** 
 *   **Android SDK** *(optional)*: Needed when targeting Android or building Android samples such as `brand-chatbot` in [anysdui-samples](https://github.com/fediim-dev/anysdui-samples) (`ANDROID_HOME` configured).
 *   **macOS on Apple silicon & Xcode** *(optional)*: Needed when compiling Apple targets (`iosArm64`, `iosSimulatorArm64`); Kotlin 2.5 has no Kotlin/Native host on Intel Macs.
 
-## Using the Libraries (`1.0.0-alpha05`)
+## Using the Libraries (`1.0.0-alpha06`)
 
-Add `mavenCentral()` to your consumer build and align library versions using `dev.fediim:anysdui-bom:1.0.0-alpha05`:
+Add `mavenCentral()` to your consumer build and align library versions using `dev.fediim:anysdui-bom:1.0.0-alpha06`:
 
 ```kotlin
 // settings.gradle.kts
@@ -25,7 +25,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 // build.gradle.kts (KMP shared module)
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha06")
 
 kotlin {
     sourceSets {
@@ -54,11 +54,11 @@ For agent backends or JVM services that construct prompts and validate model res
 !!! note "Optional: testing local builds"
     Local builds can be tested via `./gradlew publishToMavenLocal`. Releases live on `mavenCentral()`. See [Publishing & Consuming the Libraries](../guides/release/publishing.md).
 
-### Published Maven Artifacts (21 Artifacts)
+### Published Maven Artifacts (19 Artifacts)
 
 | Artifact | Category | Purpose |
 |---|---|---|
-| `dev.fediim:anysdui-bom` | BOM | Aligns all 20 published libraries at `1.0.0-alpha05` |
+| `dev.fediim:anysdui-bom` | BOM | Aligns all 18 published libraries at `1.0.0-alpha06` |
 | `dev.fediim:anysdui-annotations` | Core | `@SduiComponent`, `@SduiCatalog`, `@SduiTheme`, `@SduiExample`, `@SduiUsage` |
 | `dev.fediim:anysdui-processor` | Codegen | KSP processor generating `<Slug>Renderer`, `catalog.json`, `anysdui_types.<slug>.json`, `catalog.bundle.json` |
 | `dev.fediim:anysdui-protocol` | Core | A2UI v1.0 wire models, JSON serializer (`A2uiJson`), `DataModel`, JSON Pointer |
@@ -68,10 +68,8 @@ For agent backends or JVM services that construct prompts and validate model res
 | `dev.fediim:anysdui-a2a` | Transport | A2A v0.3 / v1.0 JSON-RPC and SSE client & models |
 | `dev.fediim:anysdui-agent` | Agent SDK | Prompt generation, streaming Direct JSON parser, response validator & repair hints |
 | `dev.fediim:anysdui-compose-testing` | Testing | `SduiTestController` and `SduiTestSurface` headless Compose test harness |
-| `dev.fediim:anysdui-compose-foundation` | Catalog | Compose Foundation layout, text, image, surface, and modifier catalog |
-| `dev.fediim:anysdui-compose-material` | Catalog | Material 2 component catalog |
 | `dev.fediim:anysdui-compose-material3` | Catalog | Material 3 Expressive component catalog |
-| `dev.fediim:anysdui-compose-basic` | Catalog | Upstream A2UI v1.0 basic component catalog |
+| `dev.fediim:anysdui-compose-foundation` | Catalog | Upstream A2UI v1.0 basic component catalog, plus layout extras |
 | `dev.fediim:anysdui-compose-charts` | Catalog | Line, bar and pie charts and sparklines (Vico-backed) |
 | `dev.fediim:anysdui-compose-cupertino` | Catalog | iOS-styled Cupertino widget catalog on Compose Foundation |
 | `dev.fediim:anysdui-compose-markdown` | Catalog | GitHub Flavored Markdown & syntax-highlighted code catalog |
@@ -82,7 +80,7 @@ For agent backends or JVM services that construct prompts and validate model res
 
 ### Companion Public SDK Modules (3 Unpublished Source Modules)
 
-In addition to the 21 Maven artifacts, the open-source repository includes **3 companion modules** that are not published to Maven Central. Build them from source or wire them with a Gradle composite build (`includeBuild`). That makes **24 modules in total**:
+In addition to the 19 Maven artifacts, the open-source repository includes **3 companion modules** that are not published to Maven Central. Build them from source or wire them with a Gradle composite build (`includeBuild`). That makes **22 modules in total**:
 
 | Module | Status | Purpose |
 |---|---|---|
@@ -92,7 +90,7 @@ In addition to the 21 Maven artifacts, the open-source repository includes **3 c
 
 ## Building the Open-Source SDK
 
-To build and verify the 24 open-source SDK modules from a checkout of this repository:
+To build and verify the 22 open-source SDK modules from a checkout of this repository:
 
 ```bash
 # Run CI unit tests & protocol/catalog checks across SDK modules
@@ -101,7 +99,7 @@ make test-ci
 # Run the full local verification suite (tests, docs, guards)
 make verify
 
-# Publish all 21 artifacts to your local ~/.m2 repository for testing
+# Publish all 20 artifacts to your local ~/.m2 repository for testing
 ./gradlew publishToMavenLocal
 ```
 
@@ -140,7 +138,7 @@ Use standard Gradle commands on any open-source SDK module:
 ./gradlew :anysdui-processor:test :anysdui-compose-testing:jvmTest
 
 # Compose catalogs
-./gradlew :anysdui-compose-foundation:jvmTest :anysdui-compose-material3:jvmTest :anysdui-compose-basic:jvmTest
+./gradlew :anysdui-compose-foundation:jvmTest :anysdui-compose-material3:jvmTest
 
 # Agent SDK & companion A2A adapter
 ./gradlew :anysdui-agent:jvmTest :anysdui-agent-a2a:jvmTest

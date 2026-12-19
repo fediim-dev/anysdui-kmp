@@ -173,6 +173,15 @@ tasks.register<JavaExec>("lintA2ui") {
     workingDir = rootProject.projectDir
 }
 
+tasks.register<JavaExec>("compileA2ui") {
+    group = "verification"
+    description = "Compiles Structure IR JSON or static TSX into STRICT-validated A2UI messages."
+    classpath =
+        files(jvmMainCompilation.output.allOutputs, jvmMainCompilation.runtimeDependencyFiles)
+    mainClass.set("dev.fediim.anysdui.agent.cli.CompileCliKt")
+    workingDir = rootProject.projectDir
+}
+
 mavenPublishing {
     configure(
         KotlinMultiplatform(

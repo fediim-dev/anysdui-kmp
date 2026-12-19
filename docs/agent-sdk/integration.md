@@ -50,7 +50,7 @@ When the agent is not written in Kotlin, the renderer is still the line of defen
 
 ## Install
 
-Every module below is a Kotlin Multiplatform library under the group `dev.fediim` (`1.0.0-alpha05` on Maven Central, zero GitHub PATs required).
+Every module below is a Kotlin Multiplatform library under the group `dev.fediim` (`1.0.0-alpha06` on Maven Central, zero GitHub PATs required).
 
 | Module | Side | Maven Central | Brings |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Every module below is a Kotlin Multiplatform library under the group `dev.fediim
 | `anysdui-transport-ktor` | renderer | yes | `WebSocketTransport` on the Ktor client |
 | `anysdui-runtime` and a catalog module | renderer | yes | `SurfaceHost`, Compose |
 
-1. **Published modules (`1.0.0-alpha05`).** Add `mavenCentral()` to your repositories, then align dependencies with the BOM (`platform("dev.fediim:anysdui-bom:1.0.0-alpha05")`) plus `implementation("dev.fediim:anysdui-agent")`. *(Optional)* Unreleased `-SNAPSHOT` CI builds are available from GitHub Packages (requires a `read:packages` token) or via `./gradlew publishToMavenLocal`; see [Publishing & Consuming the Libraries](../guides/release/publishing.md).
+1. **Published modules (`1.0.0-alpha06`).** Add `mavenCentral()` to your repositories, then align dependencies with the BOM (`platform("dev.fediim:anysdui-bom:1.0.0-alpha06")`) plus `implementation("dev.fediim:anysdui-agent")`. *(Optional)* Unreleased `-SNAPSHOT` CI builds are available from GitHub Packages (requires a `read:packages` token) or via `./gradlew publishToMavenLocal`; see [Publishing & Consuming the Libraries](../guides/release/publishing.md).
 2. **`anysdui-agent-a2a` (companion source module).** It is open source in this repository and not published to Maven Central (RFC-0008 AD-11). Build it from source with a composite build: `includeBuild("<path to anysdui-kmp>")` in your `settings.gradle.kts`, with a `dependencySubstitution` that maps `dev.fediim:anysdui-agent-a2a` to `project(":anysdui-agent-a2a")`.
 3. **Catalogs.** Ship the renderer's catalog document with the agent, as a resource or a file it reads at start. Update both sides together: a component the agent's copy has and the renderer's lacks is refused by the renderer.
 4. **Skills.** Copy `contract/skills/a2ui-core` and the `a2ui-<slug>` folder of each catalog into the agent framework's skills directory (Loading a skill).

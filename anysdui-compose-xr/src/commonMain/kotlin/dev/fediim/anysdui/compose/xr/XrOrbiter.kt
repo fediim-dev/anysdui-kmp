@@ -12,7 +12,9 @@ import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 
 /** Catalog metadata for the opt-in spatial computing and Android XR catalog (`RFC-0013` §5–§6). */
 @SduiCatalog(
@@ -76,6 +78,7 @@ enum class XrOrbiterFallback2d {
 ]""",
 )
 @SduiComponent("XrOrbiter")
+@SduiRole(SduiSemanticRole.CONTAINER, "xr_orbiter")
 @Composable
 fun XrOrbiter(
     @SduiDefault("XrOrbiterEdge.Top") edge: XrOrbiterEdge = XrOrbiterEdge.Top,

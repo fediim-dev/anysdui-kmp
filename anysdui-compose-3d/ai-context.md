@@ -19,7 +19,7 @@ package dev.fediim.anysdui.compose.threed
 
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.ui.Modifier
-import dev.fediim.anysdui.runtime.ModelSourcePolicy
+import dev.fediim.anysdui.validation.ModelSourcePolicy
 import io.ktor.client.HttpClient
 
 /**

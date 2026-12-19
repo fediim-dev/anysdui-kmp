@@ -1,7 +1,7 @@
 package dev.fediim.anysdui.compose.media
 
-import dev.fediim.anysdui.compose.basic.AudioPlayerRenderer
-import dev.fediim.anysdui.compose.basic.VideoRenderer
+import dev.fediim.anysdui.compose.foundation.AudioPlayerRenderer
+import dev.fediim.anysdui.compose.foundation.VideoRenderer
 
 /**
  * The platform's video player, or null where this platform has none (desktop JVM). Provide it with

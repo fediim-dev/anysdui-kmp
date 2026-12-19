@@ -39,15 +39,23 @@ import androidx.compose.ui.unit.dp
 import dev.fediim.anysdui.compose.cupertino.anysdui.generated.ComposeCupertinoRenderer
 import dev.fediim.anysdui.compose.testing.SduiTestController
 import dev.fediim.anysdui.compose.testing.SduiTestSurface
+import dev.fediim.anysdui.protocol.A2uiError
+import dev.fediim.anysdui.protocol.CreateSurface
+import dev.fediim.anysdui.runtime.SduiSurface
+import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.validation.CatalogRegistration
 import dev.fediim.anysdui.validation.CatalogValidator
+import dev.fediim.anysdui.validation.SduiValidator
 import dev.fediim.anysdui.validation.ThemeMode
+import dev.fediim.anysdui.validation.ValidationMode
+import dev.fediim.anysdui.validation.ValidationResult
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
+import kotlinx.coroutines.cancel
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -305,21 +313,67 @@ class CupertinoSidebarInteractionTest {
         }
     }
 
+    private fun unvalidatingValidator(): SduiValidator =
+        object : SduiValidator {
+            override val supportedCatalogIds: List<String> =
+                listOf(ComposeCupertinoRenderer.catalogId)
+
+            override fun validateComponent(
+                componentJson: JsonObject,
+                surfaceId: String,
+                componentIndex: Int?,
+                defaultCatalogId: String?,
+            ): List<A2uiError.Validation> = emptyList()
+
+            override fun validateTree(
+                components: List<JsonObject>,
+                surfaceId: String,
+                mode: ValidationMode,
+                defaultCatalogId: String?,
+            ): ValidationResult =
+                ValidationResult(isValid = true, validComponents = components, errors = emptyList())
+        }
+
     @Test
     fun anItemOutsideASidebarShowsAnErrorBoxNamingTheSidebar() = runComposeUiTest {
-        val controller = controller()
+        val components = listOf(json(item("root", "k", "L")))
+        val validator = CatalogValidator.fromJsonString(catalogText())
+        val strict = validator.validateTree(components, "test", ValidationMode.STRICT)
+        assertFalse(strict.isValid)
+        assertEquals(emptyList(), strict.validComponents)
+        val parentError = strict.errors.single()
+        assertEquals(A2uiError.UNALLOWED_PARENT, parentError.code)
+        assertEquals("/components/0", parentError.path)
+
+        val host =
+            SurfaceHost(
+                validator = unvalidatingValidator(),
+                validationMode = ValidationMode.LENIENT,
+            )
         val renderErrors = mutableListOf<String>()
-        controller.createSurface(listOf(json(item("root", "k", "L"))), json(NAV_HOME))
+        host.apply(
+            CreateSurface(
+                "test",
+                ComposeCupertinoRenderer.catalogId,
+                components = components,
+                dataModel = json(NAV_HOME),
+            )
+        )
         setContent {
-            SduiTestSurface(controller) { _, error -> renderErrors += error.message.orEmpty() }
+            SduiSurface(
+                host = host,
+                surfaceId = "test",
+                renderer = ComposeCupertinoRenderer,
+                errorComponent = { _, error -> renderErrors += error.message.orEmpty() },
+            )
         }
         waitForIdle()
         assertEquals(
             listOf("CupertinoSidebarItem must be a child of a CupertinoSidebar"),
             renderErrors,
         )
-        assertEquals(emptyList(), controller.errors)
-        controller.close()
+        assertEquals(emptyList(), host.emittedErrors.toList())
+        host.coroutineScope.cancel()
     }
 
     // --- T8: enabled -----------------------------------------------------------------------------

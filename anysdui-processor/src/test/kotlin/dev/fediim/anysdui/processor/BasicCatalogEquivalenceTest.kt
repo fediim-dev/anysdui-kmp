@@ -52,7 +52,7 @@ class BasicCatalogEquivalenceTest {
                 inheritClassPath = true
                 kspArgs =
                     mutableMapOf(
-                        "anysdui.catalogSlug" to "compose-basic",
+                        "anysdui.catalogSlug" to "compose-foundation",
                         "anysdui.schemaStyle" to "a2ui-basic",
                     )
             }
@@ -85,6 +85,8 @@ class BasicCatalogEquivalenceTest {
             else -> this
         }
 
+    private fun JsonObject.withoutComponentMetadata(): JsonObject = JsonObject(this - "metadata")
+
     @Test
     fun `emitted components equal the upstream basic catalog`() {
         val emitted = Json.parseToJsonElement(emittedCatalogText()).jsonObject
@@ -96,16 +98,30 @@ class BasicCatalogEquivalenceTest {
 
         assertEquals(catalogId, emitted.getValue("catalogId").jsonPrimitive.content)
         assertNotNull(
-            kspDir.walkTopDown().firstOrNull { it.name == "anysdui_types.compose-basic.json" },
+            kspDir.walkTopDown().firstOrNull { it.name == "anysdui_types.compose-foundation.json" },
             "the types file is named by anysdui.catalogSlug",
         )
         assertEquals(upstreamComponents.keys, emittedComponents.keys)
         upstreamComponents.forEach { (name, schema) ->
+            val emittedSchema = emittedComponents.getValue(name).jsonObject
             assertEquals(
                 schema.normalised(),
-                emittedComponents.getValue(name).normalised(),
+                emittedSchema.withoutComponentMetadata().normalised(),
                 "component $name",
             )
+            val ontology =
+                emittedSchema["metadata"]
+                    ?.jsonObject
+                    ?.get("extensions")
+                    ?.jsonObject
+                    ?.get("anysdui_ontology")
+                    ?.jsonObject
+            assertNotNull(
+                ontology,
+                "component $name must emit metadata.extensions.anysdui_ontology",
+            )
+            assertNotNull(ontology["role"], "component $name ontology must carry role")
+            assertNotNull(ontology["traits"], "component $name ontology must carry traits")
         }
     }
 

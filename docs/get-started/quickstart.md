@@ -1,12 +1,12 @@
 ---
-description: Integrate AnySDUI 1.0.0-alpha05 from Maven Central in a KMP/Compose project and preview surfaces in Studio Demo or the brand-chatbot sample.
+description: Integrate AnySDUI 1.0.0-alpha06 from Maven Central in a KMP/Compose project and preview surfaces in Studio Demo or the brand-chatbot sample.
 ---
 
 # Quickstart
 
 Choose your starting point:
 
-1. **Consume the libraries** (`dev.fediim:anysdui-bom:1.0.0-alpha05`) directly from `mavenCentral()` in your Kotlin Multiplatform or Android app.
+1. **Consume the libraries** (`dev.fediim:anysdui-bom:1.0.0-alpha06`) directly from `mavenCentral()` in your Kotlin Multiplatform or Android app.
 2. **Try the visual Studio & standalone chatbot** — prototype screens immediately in the **[Live Hosted BYOK Studio Demo](https://studio.anysdui.dev)** or run the end-to-end `brand-chatbot` app from [anysdui-samples](https://github.com/fediim-dev/anysdui-samples).
 
 <figure>
@@ -16,7 +16,7 @@ Choose your starting point:
 
 ## Before you start
 
-Install **JDK 21** (set `JAVA_HOME`). No GitHub PAT or private registry credential is required for `1.0.0-alpha05`.
+Install **JDK 21** (set `JAVA_HOME`). No GitHub PAT or private registry credential is required for `1.0.0-alpha06`.
 
 When running the standalone Android sample (`brand-chatbot`), also set `ANDROID_HOME` to your Android SDK location.
 
@@ -24,7 +24,7 @@ When running the standalone Android sample (`brand-chatbot`), also set `ANDROID_
 
 ### Install
 
-Add `mavenCentral()` (plus `google()` for AndroidX/Compose dependencies) to `settings.gradle.kts`, then declare `dev.fediim:anysdui-bom:1.0.0-alpha05` in your module's `build.gradle.kts`:
+Add `mavenCentral()` (plus `google()` for AndroidX/Compose dependencies) to `settings.gradle.kts`, then declare `dev.fediim:anysdui-bom:1.0.0-alpha06` in your module's `build.gradle.kts`:
 
 ```kotlin
 // settings.gradle.kts
@@ -38,7 +38,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 // build.gradle.kts (KMP common module)
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha06")
 
 kotlin {
     sourceSets {
@@ -48,7 +48,7 @@ kotlin {
                 implementation(anysduiBom)
                 implementation("dev.fediim:anysdui-annotations")
                 implementation("dev.fediim:anysdui-compose-foundation")
-                // Or choose anysdui-compose-material3, anysdui-compose-basic, etc.
+                // Or choose anysdui-compose-material3, anysdui-compose-foundation, etc.
             }
         }
     }
@@ -105,7 +105,7 @@ For production teams needing private cloud deployment (`anysdui-server` + `anysd
 
 ### Run the Brand Chatbot Sample
 
-Run the complete end-to-end sample (`acme-sdui` + `anysdui-agent` + Compose Android chat app) against `1.0.0-alpha05` artifacts. Clone [anysdui-samples](https://github.com/fediim-dev/anysdui-samples) and run these from its root. Until AnySDUI is on Maven Central, run `make publish-local` in this repository first; the samples then resolve the artifacts from `mavenLocal()`.
+Run the complete end-to-end sample (`acme-sdui` + `anysdui-agent` + Compose Android chat app) against `1.0.0-alpha06` artifacts. Clone [anysdui-samples](https://github.com/fediim-dev/anysdui-samples) and run these from its root. Until AnySDUI is on Maven Central, run `make publish-local` in this repository first; the samples then resolve the artifacts from `mavenLocal()`.
 
 ```bash
 ./gradlew -p brand-chatbot :chat-agent:test

@@ -18,7 +18,7 @@
                 },
                 {
                     "id": "count",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "3"
                 }
             ]

@@ -8,9 +8,9 @@ description: Play the basic catalog's Video and AudioPlayer with the optional an
 
 ### The media players
 
-`anysdui-compose-media` (`dev.fediim:anysdui-compose-media`) plays the `Video` and `AudioPlayer` components of [the basic catalog](basic.md). It adds no component and no catalog id: `anysdui-compose-basic` defines two renderer hooks and a media policy, and this module supplies one player per platform for them. Without the module, or without an allowed origin, both components draw the labelled placeholder they always drew.
+`anysdui-compose-media` (`dev.fediim:anysdui-compose-media`) plays the `Video` and `AudioPlayer` components of [the basic catalog](foundation.md). It adds no component and no catalog id: `anysdui-compose-foundation` defines two renderer hooks and a media policy, and this module supplies one player per platform for them. Without the module, or without an allowed origin, both components draw the labelled placeholder they always drew.
 
-**Install.** Add `dev.fediim:anysdui-compose-media`. It exposes `anysdui-compose-basic` as an `api` dependency. On Android it depends on `androidx.media3:media3-exoplayer` and `media3-ui` (runtime scope); no other platform and no other module carries Media3.
+**Install.** Add `dev.fediim:anysdui-compose-media`. It exposes `anysdui-compose-foundation` as an `api` dependency. On Android it depends on `androidx.media3:media3-exoplayer` and `media3-ui` (runtime scope); no other platform and no other module carries Media3.
 
 **Provide the players and the policy.** Around the surface:
 

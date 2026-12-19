@@ -13,75 +13,78 @@
             "components": [
                 {
                     "id": "root",
-                    "component": "M3Card",
+                    "component": "Card",
                     "modifier": [
                         {
                             "type": "padding",
                             "all": 16
                         }
                     ],
-                    "content": [
-                        "contact_column"
-                    ]
+                    "child": "contact_column"
                 },
                 {
                     "id": "contact_column",
-                    "component": "M3Column",
-                    "spacing": 8,
+                    "component": "Column",
                     "modifier": [
                         {
                             "type": "padding",
                             "all": 16
                         }
                     ],
-                    "content": [
+                    "children": [
                         "contact_name",
                         "contact_email",
-                        "message_button"
+                        "message_button",
+                        "call_button"
                     ]
                 },
                 {
                     "id": "contact_name",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": {
                         "@path": "/contact/name"
-                    },
-                    "style": {
-                        "type": "typography",
-                        "value": "titleLarge"
                     }
                 },
                 {
                     "id": "contact_email",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": {
                         "@path": "/contact/email"
                     },
-                    "style": {
-                        "type": "typography",
-                        "value": "bodyMedium"
-                    },
-                    "color": {
-                        "type": "color",
-                        "value": "onSurfaceVariant"
-                    }
+                    "variant": "caption"
                 },
                 {
                     "id": "message_button",
-                    "component": "M3Button",
-                    "onClick": {
+                    "component": "Button",
+                    "variant": "primary",
+                    "action": {
                         "event": {
                             "name": "message_contact"
                         }
                     },
-                    "content": [
-                        "message_label"
-                    ]
+                    "child": "message_label"
                 },
                 {
                     "id": "message_label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Message"
+                },
+                {
+                    "id": "call_button",
+                    "component": "M3ElevatedButton",
+                    "onClick": {
+                        "event": {
+                            "name": "call_contact"
+                        }
+                    },
+                    "content": [
+                        "call_label"
+                    ]
+                },
+                {
+                    "id": "call_label",
+                    "component": "Text",
+                    "text": "Call"
                 }
             ]
         }

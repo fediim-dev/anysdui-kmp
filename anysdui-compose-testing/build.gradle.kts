@@ -68,7 +68,15 @@ kotlin {
             api(libs.compose.ui.test)
             api(libs.compose.runtime)
         }
+        jvmTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(compose.desktop.currentOs)
+        }
     }
+}
+
+tasks.named<Test>("jvmTest") {
+    systemProperty("java.awt.headless", "true")
 }
 
 mavenPublishing {

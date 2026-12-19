@@ -3,6 +3,7 @@ package dev.fediim.anysdui.compose.mcp
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -47,6 +48,8 @@ class McpCatalogSchemaTest {
             else -> this
         }
 
+    private fun JsonObject.withoutComponentMetadata(): JsonObject = JsonObject(this - "metadata")
+
     @Test
     fun theCatalogIdIsUpstreamsAndTheTypesFileUsesTheSlug() {
         assertEquals(upstream.getValue("catalogId"), emitted.getValue("catalogId"))
@@ -59,9 +62,35 @@ class McpCatalogSchemaTest {
         val upstreamComponents = upstream.getValue("components").jsonObject
         assertEquals(setOf("McpApp"), upstreamComponents.keys)
         assertEquals(upstreamComponents.keys, emittedComponents.keys)
+        val emittedSchema = emittedComponents.getValue("McpApp").jsonObject
         assertEquals(
             upstreamComponents.getValue("McpApp").normalised(),
-            emittedComponents.getValue("McpApp").normalised(),
+            emittedSchema.withoutComponentMetadata().normalised(),
+        )
+        val ontology =
+            emittedSchema["metadata"]
+                ?.jsonObject
+                ?.get("extensions")
+                ?.jsonObject
+                ?.get("anysdui_ontology")
+                ?.jsonObject
+        assertNotNull(ontology, "McpApp must emit metadata.extensions.anysdui_ontology")
+        assertEquals("embed", ontology["role"]?.jsonPrimitive?.content)
+        assertEquals(
+            listOf("mcp_app"),
+            ontology["traits"]?.jsonArray?.map { it.jsonPrimitive.content },
+        )
+        assertEquals(
+            listOf(
+                "htmlContent",
+                "title",
+                "allowedTools",
+                "allowedFunctions",
+                "data",
+                "csp",
+                "permissions",
+            ),
+            ontology["paramOrder"]?.jsonArray?.map { it.jsonPrimitive.content },
         )
     }
 

@@ -24,9 +24,9 @@ description: Generate the renderer and the catalog.json file from your annotated
 1. Annotate a composable:
 
     ```kotlin
-    @SduiComponent(name = "M3Card")
+    @SduiComponent(name = "M3ElevatedCard")
     @Composable
-    fun M3Card(
+    fun M3ElevatedCard(
         modifier: Modifier = Modifier,
         @SduiChildren content: @Composable ColumnScope.() -> Unit
     ) { ... }
@@ -51,8 +51,8 @@ Details: [Design System Author Guide](annotate-components.md#1-design-system-aut
 A design system's desktop (JVM) JAR names what it was built against in two main attributes of `META-INF/MANIFEST.MF`. The build writes them from the resolved `jvmRuntimeClasspath`; never type them by hand:
 
 ```text
-AnySDUI-Version: 1.0.0-alpha05
-AnySDUI-Dependencies: dev.fediim:anysdui-compose-material3-jvm:1.0.0-alpha05
+AnySDUI-Version: 1.0.0-alpha06
+AnySDUI-Dependencies: dev.fediim:anysdui-compose-material3-jvm:1.0.0-alpha06
 ```
 
 - `AnySDUI-Version` is the resolved `dev.fediim:anysdui-runtime` version. The build fails when no `anysdui-runtime` is on the classpath. The AnySDUI marketplace rejects a JAR without it and matches it exactly.

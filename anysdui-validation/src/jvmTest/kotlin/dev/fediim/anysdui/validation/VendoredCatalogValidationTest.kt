@@ -20,10 +20,10 @@ class VendoredCatalogValidationTest {
     }
 
     @Test
-    fun testM3CardWithSpecShapedAccessibilityValidatesInStrictModeAgainstVendoredCatalog() {
+    fun testM3ElevatedCardWithSpecShapedAccessibilityValidatesInStrictModeAgainstVendoredCatalog() {
         val validCard = buildJsonObject {
             put("id", "card_1")
-            put("component", "M3Card")
+            put("component", "M3ElevatedCard")
             put("content", buildJsonArray { add(JsonPrimitive("child_1")) })
             put(
                 "accessibility",
@@ -38,7 +38,7 @@ class VendoredCatalogValidationTest {
             validator.validateComponent(validCard, surfaceId = "surf_1", componentIndex = 0)
         assertTrue(
             errors.isEmpty(),
-            "M3Card with accessibility should validate with 0 errors in STRICT mode against vendored catalog: $errors",
+            "M3ElevatedCard with accessibility should validate with 0 errors in STRICT mode against vendored catalog: $errors",
         )
     }
 
@@ -46,7 +46,7 @@ class VendoredCatalogValidationTest {
     fun testNodeWithUndeclaredPropertyIsRejectedInStrictModeAgainstVendoredCatalog() {
         val cardWithUndeclared = buildJsonObject {
             put("id", "card_1")
-            put("component", "M3Card")
+            put("component", "M3ElevatedCard")
             put("content", buildJsonArray { add(JsonPrimitive("child_1")) })
             put(
                 "accessibility",
@@ -65,7 +65,7 @@ class VendoredCatalogValidationTest {
             )
         assertEquals(1, errors.size)
         assertEquals(
-            "Unknown property 'inventedProp' for component 'M3Card'",
+            "Unknown property 'inventedProp' for component 'M3ElevatedCard'",
             errors.first().message,
         )
         assertEquals("/components/0/inventedProp", errors.first().path)
@@ -79,7 +79,7 @@ class VendoredCatalogValidationTest {
     fun basicFunctionCallValidatesAgainstVendoredCatalog() {
         val text = buildJsonObject {
             put("id", "text_1")
-            put("component", "M3Text")
+            put("component", "Text")
             put(
                 "text",
                 buildJsonObject {
@@ -143,7 +143,6 @@ class VendoredCatalogValidationTest {
         val catalogFiles =
             listOf(
                 "compose-foundation-catalog.json",
-                "compose-material-catalog.json",
                 "compose-material3-catalog.json",
                 "compose-3d-catalog.json",
                 "compose-charts-catalog.json",

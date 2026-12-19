@@ -20,7 +20,6 @@ class VendoredCatalogValidationRuntimeTest {
         val catalogFiles =
             listOf(
                 "compose-foundation-catalog.json",
-                "compose-material-catalog.json",
                 "compose-material3-catalog.json",
                 "compose-3d-catalog.json",
                 "compose-charts-catalog.json",
@@ -39,7 +38,12 @@ class VendoredCatalogValidationRuntimeTest {
                     .getValue("components")
                     .jsonObject
                     .entries
-                    .first { (_, definition) -> "\"modifier\"" in definition.toString() }
+                    .let { components ->
+                        // The A2UI basic components declare no `modifier`: any component then.
+                        components.firstOrNull { (_, definition) ->
+                            "\"modifier\"" in definition.toString()
+                        } ?: components.first()
+                    }
                     .key
             val props = buildJsonObject {
                 put("id", "n")

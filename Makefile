@@ -83,7 +83,7 @@ abi-check: ## Check published-module ABI dump coverage and run KGP checkKotlinAb
 .PHONY: test-ci
 test-ci: abi-check ## Run exact CI test suite (ABI checks, multi-module JVM tests, and browser test suites)
 	@echo "$(BOLD)$(GREEN)Running CI test suite...$(RESET)"
-	$(GRADLEW) :anysdui-protocol:jvmTest :anysdui-a2a:jvmTest :anysdui-agent:jvmTest :anysdui-agent-a2a:jvmTest :anysdui-runtime:jvmTest :anysdui-validation:jvmTest :anysdui-transport-ktor:jvmTest :anysdui-processor:test :anysdui-compose-material3:jvmTest :anysdui-compose-foundation:jvmTest :anysdui-compose-material:jvmTest :anysdui-compose-3d:jvmTest :anysdui-compose-charts:jvmTest :anysdui-compose-cupertino:jvmTest :anysdui-compose-markdown:jvmTest :anysdui-compose-basic:jvmTest :anysdui-compose-basic:jsBrowserTest :anysdui-compose-basic:wasmJsBrowserTest :anysdui-compose-mcp:jvmTest :anysdui-compose-mcp:jsBrowserTest :anysdui-compose-mcp:wasmJsBrowserTest :anysdui-compose-xr:jvmTest :anysdui-theme-import:test
+	$(GRADLEW) :anysdui-protocol:jvmTest :anysdui-a2a:jvmTest :anysdui-agent:jvmTest :anysdui-agent-a2a:jvmTest :anysdui-runtime:jvmTest :anysdui-validation:jvmTest :anysdui-transport-ktor:jvmTest :anysdui-processor:test :anysdui-compose-material3:jvmTest :anysdui-compose-foundation:jvmTest :anysdui-compose-3d:jvmTest :anysdui-compose-charts:jvmTest :anysdui-compose-cupertino:jvmTest :anysdui-compose-markdown:jvmTest :anysdui-compose-foundation:jsBrowserTest :anysdui-compose-foundation:wasmJsBrowserTest :anysdui-compose-mcp:jvmTest :anysdui-compose-mcp:jsBrowserTest :anysdui-compose-mcp:wasmJsBrowserTest :anysdui-compose-xr:jvmTest :anysdui-theme-import:test
 
 .PHONY: test-conformance
 test-conformance: ## Run A2UI protocol conformance validation suite
@@ -122,17 +122,16 @@ test-validation: ## Run catalog model and validator tests
 .PHONY: lint-android
 lint-android: ## Run Android lint on the Android target of the published modules (errors fail, warnings print)
 	@echo "$(BOLD)$(GREEN)Running Android lint...$(RESET)"
-	$(GRADLEW) :anysdui-runtime:lintAndroidMain :anysdui-validation:lintAndroidMain :anysdui-a2a:lintAndroidMain :anysdui-compose-basic:lintAndroidMain :anysdui-compose-3d:lintAndroidMain :anysdui-compose-charts:lintAndroidMain :anysdui-compose-cupertino:lintAndroidMain :anysdui-compose-markdown:lintAndroidMain :anysdui-compose-mcp:lintAndroidMain :anysdui-protocol:lintAndroidMain :anysdui-annotations:lintAndroidMain :anysdui-agent:lintAndroidMain :anysdui-transport-ktor:lintAndroidMain :anysdui-compose-foundation:lintAndroidMain :anysdui-compose-material:lintAndroidMain :anysdui-compose-material3:lintAndroidMain :anysdui-compose-testing:lintAndroidMain :anysdui-compose-media:lintAndroidMain :anysdui-compose-xr:lintAndroidMain
+	$(GRADLEW) :anysdui-runtime:lintAndroidMain :anysdui-validation:lintAndroidMain :anysdui-a2a:lintAndroidMain :anysdui-compose-foundation:lintAndroidMain :anysdui-compose-3d:lintAndroidMain :anysdui-compose-charts:lintAndroidMain :anysdui-compose-cupertino:lintAndroidMain :anysdui-compose-markdown:lintAndroidMain :anysdui-compose-mcp:lintAndroidMain :anysdui-protocol:lintAndroidMain :anysdui-annotations:lintAndroidMain :anysdui-agent:lintAndroidMain :anysdui-transport-ktor:lintAndroidMain :anysdui-compose-material3:lintAndroidMain :anysdui-compose-testing:lintAndroidMain :anysdui-compose-media:lintAndroidMain :anysdui-compose-xr:lintAndroidMain
 
 ##@ Code Generation & KSP
 
 .PHONY: ksp
 # <module>:<slug> of every catalog module; must match the lists in CatalogTest and CatalogBundleTest.
-CATALOG_MODULES = anysdui-compose-material:compose-material \
-	anysdui-compose-material3:compose-material3 anysdui-compose-foundation:compose-foundation \
+CATALOG_MODULES = anysdui-compose-material3:compose-material3 \
+	anysdui-compose-foundation:compose-foundation \
 	anysdui-compose-3d:compose-3d anysdui-compose-charts:compose-charts \
 	anysdui-compose-cupertino:compose-cupertino anysdui-compose-markdown:compose-markdown \
-	anysdui-compose-basic:compose-basic \
 	anysdui-compose-mcp:compose-mcp anysdui-compose-xr:compose-xr
 
 ksp: ## Run KSP code generators and component catalog emission; vendors catalog.bundle.json and the generation profile

@@ -20,7 +20,7 @@
                 },
                 {
                     "id": "hint",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "3 unread"
                 }
             ]

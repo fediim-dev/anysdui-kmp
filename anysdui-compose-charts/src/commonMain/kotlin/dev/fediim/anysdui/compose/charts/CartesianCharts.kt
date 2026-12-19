@@ -48,7 +48,9 @@ import dev.fediim.anysdui.annotations.SduiCatalog
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import dev.fediim.anysdui.runtime.LocalRenderScope
 import dev.fediim.anysdui.validation.SduiDiagnostics
@@ -89,6 +91,7 @@ object ComposeChartsCatalog
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.DISPLAY, "line_chart")
 @Composable
 fun LineChart(
     @SduiSchema(
@@ -140,6 +143,7 @@ fun LineChart(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.DISPLAY, "bar_chart")
 @Composable
 fun BarChart(
     @SduiSchema(
@@ -188,6 +192,7 @@ fun BarChart(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.DISPLAY, "sparkline")
 @Composable
 fun Sparkline(
     @SduiSchema(

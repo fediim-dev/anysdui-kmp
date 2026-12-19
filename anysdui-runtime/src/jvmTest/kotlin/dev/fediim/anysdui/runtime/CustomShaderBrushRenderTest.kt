@@ -275,7 +275,7 @@ class CustomShaderBrushRenderTest {
     fun theSchemaCapsEqualTheConstants() {
         val file =
             listOf("", "../")
-                .map { File("${it}contract/catalogs/anysdui_types.compose-basic.json") }
+                .map { File("${it}contract/catalogs/anysdui_types.compose-foundation.json") }
                 .first { it.isFile }
         val branch =
             Json.parseToJsonElement(file.readText())

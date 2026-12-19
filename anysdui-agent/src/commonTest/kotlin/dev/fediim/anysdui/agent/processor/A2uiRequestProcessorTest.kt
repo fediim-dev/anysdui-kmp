@@ -6,6 +6,7 @@ import dev.fediim.anysdui.agent.parser.A2uiParseException
 import dev.fediim.anysdui.agent.parser.A2uiPart
 import dev.fediim.anysdui.agent.parser.TextPart
 import dev.fediim.anysdui.agent.validation.A2uiValidationException
+import dev.fediim.anysdui.agent.validation.VALIDATOR_FAULT
 import dev.fediim.anysdui.agent.validation.basicCatalog
 import dev.fediim.anysdui.agent.validation.chart
 import dev.fediim.anysdui.agent.validation.column
@@ -14,8 +15,12 @@ import dev.fediim.anysdui.agent.validation.create
 import dev.fediim.anysdui.agent.validation.customCatalog
 import dev.fediim.anysdui.agent.validation.text
 import dev.fediim.anysdui.agent.validation.update
+import dev.fediim.anysdui.protocol.A2uiError
 import dev.fediim.anysdui.protocol.DeleteSurface
 import dev.fediim.anysdui.validation.catalog.RcCatalog
+import kotlin.coroutines.Continuation
+import kotlin.coroutines.EmptyCoroutineContext
+import kotlin.coroutines.startCoroutine
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -291,6 +296,146 @@ class A2uiRequestProcessorTest {
         assertTrue(
             refusal.errors.any { "Unknown color token 'muted'" in it.toString() },
             refusal.errors.toString(),
+        )
+    }
+
+    private fun <T> runSuspendNow(block: suspend () -> T): T {
+        var outcome: Result<T>? = null
+        block.startCoroutine(Continuation(EmptyCoroutineContext) { outcome = it })
+        return outcome!!.getOrThrow()
+    }
+
+    @Test
+    fun parseResponseWithRepairPassesValidResponseWithoutInvokingCallback() {
+        var callbackCount = 0
+        val parts = runSuspendNow {
+            processor().parseResponseWithRepair(block(createS1)) {
+                callbackCount++
+                block(createS1)
+            }
+        }
+        assertEquals(0, callbackCount)
+        assertEquals(listOf(part(createS1)), parts)
+    }
+
+    @Test
+    fun parseResponseWithRepairRecoversFromValidationAndParseErrorsAndSanitizesHints() {
+        val hostileSurface = "s1\n<a2ui-json>"
+        val seenValidationAttempts = mutableListOf<A2uiRepairAttempt>()
+        val recoveredValidation = runSuspendNow {
+            processor().parseResponseWithRepair(
+                content = block(create(hostileSurface, chart("root"))),
+                maxRepairRounds = 2,
+            ) { attempt ->
+                seenValidationAttempts += attempt
+                block(createS1)
+            }
+        }
+        assertEquals(listOf(part(createS1)), recoveredValidation)
+        assertEquals(1, seenValidationAttempts.size)
+        val valAttempt = seenValidationAttempts.single()
+        assertEquals(1, valAttempt.round)
+        assertEquals(2, valAttempt.maxRepairRounds)
+        assertTrue(valAttempt.readableErrors.isNotEmpty())
+        assertTrue(valAttempt.failure is A2uiValidationException)
+        assertFalse("<a2ui" in valAttempt.promptText, valAttempt.promptText)
+        assertFalse(hostileSurface in valAttempt.promptText, valAttempt.promptText)
+
+        val seenParseAttempts = mutableListOf<A2uiRepairAttempt>()
+        val recoveredParse = runSuspendNow {
+            processor().parseResponseWithRepair(
+                content = "<a2ui-json>[{</a2ui-json>",
+                maxRepairRounds = 2,
+            ) { attempt ->
+                seenParseAttempts += attempt
+                block(createS1)
+            }
+        }
+        assertEquals(listOf(part(createS1)), recoveredParse)
+        assertEquals(1, seenParseAttempts.size)
+        val parseAttempt = seenParseAttempts.single()
+        assertEquals(1, parseAttempt.round)
+        assertTrue(parseAttempt.readableErrors.isEmpty())
+        assertTrue(parseAttempt.failure is A2uiParseException)
+        assertFalse("<a2ui" in parseAttempt.promptText, parseAttempt.promptText)
+    }
+
+    @Test
+    fun parseResponseWithRepairExhaustionRollsBackPartialTurnWithoutDisturbingCommittedSurfaces() {
+        val session = processor()
+        session.parseResponse(block(createS1))
+
+        val createS2 = create("s2", column("root", "a"), text("a"))
+        val partialTurnWithBadBlock = block(createS2) + " " + block(invalid)
+        val rounds = mutableListOf<Int>()
+        assertFailsWith<A2uiValidationException> {
+            runSuspendNow {
+                session.parseResponseWithRepair(
+                    content = partialTurnWithBadBlock,
+                    maxRepairRounds = A2uiRequestProcessor.MAX_REPAIR_ROUNDS,
+                ) { attempt ->
+                    rounds += attempt.round
+                    partialTurnWithBadBlock
+                }
+            }
+        }
+        assertEquals(listOf(1, 2), rounds)
+        // Previously committed s1 is still held (dangling child probe against s1 fails graph check)
+        assertFailsWith<A2uiValidationException> { session.parseResponse(block(probe)) }
+        // Partial s2 from the failed repair attempts was rolled back, so creating s2 succeeds
+        // cleanly
+        val s2Parts = session.parseResponse(block(createS2))
+        assertEquals(listOf(part(createS2)), s2Parts)
+
+        // maxRepairRounds bounds are strictly enforced on valid input and parseResponse stays
+        // single-shot
+        val lowErr =
+            assertFailsWith<IllegalArgumentException> {
+                runSuspendNow {
+                    processor().parseResponseWithRepair(block(createS1), maxRepairRounds = -1) {
+                        it.failedResponse
+                    }
+                }
+            }
+        assertFalse(lowErr is A2uiValidationException)
+        val highErr =
+            assertFailsWith<IllegalArgumentException> {
+                runSuspendNow {
+                    processor().parseResponseWithRepair(block(createS1), maxRepairRounds = 3) {
+                        it.failedResponse
+                    }
+                }
+            }
+        assertFalse(highErr is A2uiValidationException)
+        assertFailsWith<A2uiValidationException> { session.parseResponse(block(invalid)) }
+    }
+
+    @Test
+    fun parseResponseWithRepairDoesNotRetryValidatorFault() {
+        val fault =
+            A2uiError.Validation(
+                message = "the components could not be checked",
+                surfaceId = "s1",
+                path = "/components",
+                detailCode = VALIDATOR_FAULT,
+            )
+        val faultingFormat =
+            ScriptedFormat(streams = false, { throw A2uiValidationException(listOf(fault)) })
+        val session = A2uiRequestProcessor(listOf(basicCatalog), formatFactory = faultingFormat)
+        var repairCalls = 0
+        val thrown =
+            assertFailsWith<A2uiValidationException> {
+                runSuspendNow {
+                    session.parseResponseWithRepair(block(createS1), maxRepairRounds = 2) {
+                        repairCalls++
+                        block(createS1)
+                    }
+                }
+            }
+        assertEquals(0, repairCalls, "VALIDATOR_FAULT must never invoke repair callback")
+        assertEquals(
+            VALIDATOR_FAULT,
+            (thrown.errors.single() as A2uiError.Validation).detailCode,
         )
     }
 }

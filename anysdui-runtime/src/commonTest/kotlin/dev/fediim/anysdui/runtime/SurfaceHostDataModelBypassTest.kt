@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import dev.fediim.anysdui.protocol.CreateSurface
 import dev.fediim.anysdui.protocol.UpdateDataModel
 import dev.fediim.anysdui.validation.ComponentNode
+import dev.fediim.anysdui.validation.ModelSourceVerdict
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs

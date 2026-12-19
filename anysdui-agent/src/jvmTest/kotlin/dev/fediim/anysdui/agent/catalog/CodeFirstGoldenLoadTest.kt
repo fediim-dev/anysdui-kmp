@@ -35,7 +35,7 @@ class CodeFirstGoldenLoadTest {
             Json.parseToJsonElement(
                     File(
                             AgentConformanceSuite.repoRoot,
-                            "contract/catalogs/compose-basic-catalog.json",
+                            "contract/catalogs/compose-foundation-catalog.json",
                         )
                         .readText()
                 )

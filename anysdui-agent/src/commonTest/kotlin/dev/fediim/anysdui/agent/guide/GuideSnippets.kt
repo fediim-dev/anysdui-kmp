@@ -3,7 +3,12 @@ package dev.fediim.anysdui.agent.guide
 import dev.fediim.anysdui.agent.AgentLimits
 import dev.fediim.anysdui.agent.catalog.A2uiCatalogException
 import dev.fediim.anysdui.agent.catalog.InMemoryCatalogProvider
+import dev.fediim.anysdui.agent.compile.StructureCompileResult
+import dev.fediim.anysdui.agent.compile.StructureCompiler
+import dev.fediim.anysdui.agent.compile.TsxToIrCompiler
 import dev.fediim.anysdui.agent.format.directjson.CatalogLookup
+import dev.fediim.anysdui.agent.format.structureir.StructureIrFormatFactory
+import dev.fediim.anysdui.agent.format.tsx.TsxFormatFactory
 import dev.fediim.anysdui.agent.parser.A2uiPart
 import dev.fediim.anysdui.agent.parser.ResponsePart
 import dev.fediim.anysdui.agent.parser.TextPart
@@ -112,6 +117,29 @@ fun framesFor(parts: List<ResponsePart>): List<String> =
 fun skillFiles(catalog: RcCatalog): Map<String, String> =
     // Relative path ("a2ui-core/SKILL.md") to file content; the caller writes the files.
     SkillGenerator(listOf(catalog)).generate()
+
+fun compileStructureIr(catalog: RcCatalog, irJson: JsonObject): StructureCompileResult =
+    // Lowers nested IR ($bind, $event, $role, $composite) into STRICT-validated A2UI wire messages.
+    StructureCompiler(listOf(catalog)).compile(irJson)
+
+fun structureIrGenerator(catalog: RcCatalog): A2uiGenerator =
+    // Opt-in Structure IR format; DirectJsonFormatFactory remains the default on A2uiGenerator.
+    A2uiGenerator(
+        catalogs = listOf(CatalogConfig(catalog)),
+        inferenceFormatFactory = StructureIrFormatFactory(),
+    )
+
+fun compileTsx(catalog: RcCatalog, tsx: String): StructureCompileResult =
+    // Lowers static JSX/TSX (<Surface>, $bind, $event, $role, $composite) into STRICT wire
+    // messages.
+    TsxToIrCompiler(listOf(catalog)).compile(tsx)
+
+fun tsxGenerator(catalog: RcCatalog): A2uiGenerator =
+    // Opt-in TSX format; DirectJsonFormatFactory remains the default on A2uiGenerator.
+    A2uiGenerator(
+        catalogs = listOf(CatalogConfig(catalog)),
+        inferenceFormatFactory = TsxFormatFactory(),
+    )
 
 fun componentsForPrompt(catalog: RcCatalog, used: List<String>): String {
     val lookup = CatalogLookup(catalog)
@@ -249,5 +277,28 @@ class GuideSnippetsTest {
     @Test
     fun skillsAreReturnedNotWritten() {
         assertEquals(setOf("a2ui-core/SKILL.md", "a2ui-guide/SKILL.md"), skillFiles(catalog).keys)
+    }
+
+    @Test
+    fun structureCompilerAndIrFormatCompileNestedIr() {
+        val ir =
+            Json.parseToJsonElement(
+                    """{"surfaceId":"ir1","catalogId":"guide/catalog","root":{"component":"Column","children":[{"component":"Text","text":"Hi"}]}}"""
+                )
+                .jsonObject
+        val compiled = compileStructureIr(catalog, ir)
+        assertTrue(compiled.messages.any { it is CreateSurface && it.surfaceId == "ir1" })
+        val irProcessor = sessionFor(structureIrGenerator(catalog), capabilities)
+        assertTrue("<a2ui-ir>" in irProcessor.promptSnippet)
+    }
+
+    @Test
+    fun tsxCompilerAndFormatCompileDeclarativeJsx() {
+        val tsx =
+            """<Surface surfaceId="tsx1" catalogId="guide/catalog"><Column><Text text="Hi" /></Column></Surface>"""
+        val compiled = compileTsx(catalog, tsx)
+        assertTrue(compiled.messages.any { it is CreateSurface && it.surfaceId == "tsx1" })
+        val tsxProcessor = sessionFor(tsxGenerator(catalog), capabilities)
+        assertTrue("<a2ui-tsx>" in tsxProcessor.promptSnippet)
     }
 }

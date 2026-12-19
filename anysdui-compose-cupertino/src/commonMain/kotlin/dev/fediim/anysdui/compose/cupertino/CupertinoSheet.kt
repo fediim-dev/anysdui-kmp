@@ -24,7 +24,9 @@ import dev.fediim.anysdui.annotations.SduiChildren
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.runtime.OpenMode
 import dev.fediim.anysdui.runtime.TwoWayCodec
 import dev.fediim.anysdui.validation.AnysduiInternalApi
@@ -68,6 +70,7 @@ private const val DEFAULT_SHEET_CLOSE_LABEL = "Close sheet"
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.OVERLAY, "sheet_overlay")
 @Composable
 fun CupertinoSheet(
     @SduiSchema(

@@ -1,7 +1,7 @@
 # AnySDUI for Kotlin Multiplatform
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
-[![Maven Central](https://img.shields.io/badge/maven%20central-1.0.0--alpha05-ff4f8b)](https://central.sonatype.com/namespace/dev.fediim)
+[![Maven Central](https://img.shields.io/badge/maven%20central-1.0.0--alpha06-ff4f8b)](https://central.sonatype.com/namespace/dev.fediim)
 [![KMP Targets](https://img.shields.io/badge/KMP-6%20targets%20(Android%20%7C%20JVM%20%7C%20iOS%20%7C%20JS%20%7C%20WasmJs)-7F52FF)](#supported-targets)
 [![Protocol](https://img.shields.io/badge/A2UI-v1.0%20%2B%20A2A-2ea44f)](docs/reference/a2ui-conformance.md)
 
@@ -9,13 +9,13 @@
 
 > **Live Hosted Studio Demo (BYOK):** Try generating screens and previewing live A2UI surfaces in the browser without installing anything at **[studio.anysdui.dev](https://studio.anysdui.dev)** (bring your own Gemini, Anthropic, or OpenAI key over TLS — keys are never stored server-side).
 
-> **Alpha release:** `1.0.0-alpha05` is an early pre-release published to **Maven Central**. [Public APIs may still evolve between alpha cuts](COMPATIBILITY.md).
+> **Alpha release:** `1.0.0-alpha06` is an early pre-release published to **Maven Central**. [Public APIs may still evolve between alpha cuts](COMPATIBILITY.md).
 
 ---
 
 ## 30-Second Quickstart (Zero Tokens / No PAT Required)
 
-All published `dev.fediim` libraries resolve directly from `mavenCentral()`. Use the BOM so every AnySDUI dependency aligns to `1.0.0-alpha05`:
+All published `dev.fediim` libraries resolve directly from `mavenCentral()`. Use the BOM so every AnySDUI dependency aligns to `1.0.0-alpha06`:
 
 ```kotlin
 // settings.gradle.kts
@@ -35,7 +35,7 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha05")
+val anysduiBom = project.dependencies.platform("dev.fediim:anysdui-bom:1.0.0-alpha06")
 
 kotlin {
     sourceSets {
@@ -45,7 +45,7 @@ kotlin {
                 implementation(anysduiBom)
                 implementation("dev.fediim:anysdui-annotations")
                 implementation("dev.fediim:anysdui-compose-material3")
-                // Or pick anysdui-compose-foundation, anysdui-compose-basic, anysdui-compose-charts, etc.
+                // Or pick anysdui-compose-foundation, anysdui-compose-charts, etc.
             }
         }
     }
@@ -66,15 +66,15 @@ dependencies {
 
 ---
 
-## Published Artifacts (`1.0.0-alpha05`)
+## Published Artifacts (`1.0.0-alpha06`)
 
-All **21 Maven artifacts** (`20` libraries + `anysdui-bom`) are published to Maven Central under `dev.fediim` (`Apache-2.0`):
+All **19 Maven artifacts** (`18` libraries + `anysdui-bom`) are published to Maven Central under `dev.fediim` (`Apache-2.0`):
 
 ### Core, Agent SDK & Transports
 
 | Artifact | Purpose |
 |---|---|
-| `dev.fediim:anysdui-bom` | Version-alignment BOM for all 20 published AnySDUI libraries |
+| `dev.fediim:anysdui-bom` | Version-alignment BOM for all 18 published AnySDUI libraries |
 | `dev.fediim:anysdui-annotations` | Compile-time annotations (`@SduiComponent`, `@SduiCatalog`, `@SduiTheme`, `@SduiExample`, `@SduiUsage`) |
 | `dev.fediim:anysdui-processor` | KSP generator emitting `<Slug>Renderer`, `catalog.json`, `anysdui_types.<slug>.json`, and `catalog.bundle.json` |
 | `dev.fediim:anysdui-protocol` | A2UI v1.0 wire DTOs, JSON codec (`A2uiJson`), `DataModel`, and RFC 6901 JSON Pointer engine |
@@ -82,17 +82,15 @@ All **21 Maven artifacts** (`20` libraries + `anysdui-bom`) are published to Mav
 | `dev.fediim:anysdui-runtime` | `SurfaceHost`, `SduiSurface`, `CatalogRenderer`, `ThemeSpec`, and `ActionInterceptor` |
 | `dev.fediim:anysdui-transport-ktor` | Ktor WebSocket client transport with bounded frames, headers redaction, and backoff |
 | `dev.fediim:anysdui-a2a` | A2A v0.3 / v1.0 JSON-RPC + SSE client and wire models |
-| `dev.fediim:anysdui-agent` | Kotlin Agent SDK (capability negotiation, prompts, streaming Direct JSON parser, repair validation) |
+| `dev.fediim:anysdui-agent` | Kotlin Agent SDK (capability negotiation, multi-format prompts, streaming partials, on-device constrained schemas & budgets, repair validation) |
 | `dev.fediim:anysdui-compose-testing` | `SduiTestController` and `SduiTestSurface` for headless Compose UI tests |
 
-### Official Compose Catalogs & Renderers (11 Modules)
+### Official Compose Catalogs & Renderers (9 Modules)
 
 | Artifact | Purpose |
 |---|---|
-| `dev.fediim:anysdui-compose-foundation` | Core Compose Foundation layout, typography, image, spacer, and modifier catalog |
-| `dev.fediim:anysdui-compose-material` | Material 2 component catalog |
 | `dev.fediim:anysdui-compose-material3` | Material 3 Expressive component catalog |
-| `dev.fediim:anysdui-compose-basic` | Upstream A2UI v1.0 basic catalog for portable cross-renderer agents |
+| `dev.fediim:anysdui-compose-foundation` | Upstream A2UI v1.0 basic catalog for portable cross-renderer agents, plus layout extras (`Box`, `Spacer`, `FlowRow`, `FlowColumn`, `ThemeScope`) |
 | `dev.fediim:anysdui-compose-charts` | Charts catalog (`LineChart`, `BarChart`, `PieChart` and `Sparkline`, drawn with Vico) |
 | `dev.fediim:anysdui-compose-cupertino` | iOS-styled Cupertino component catalog built on Compose Foundation |
 | `dev.fediim:anysdui-compose-markdown` | GitHub Flavored Markdown and syntax-highlighted code catalog |
@@ -103,7 +101,7 @@ All **21 Maven artifacts** (`20` libraries + `anysdui-bom`) are published to Mav
 
 ### Companion Open-Source SDK Modules (Repository Source)
 
-The public SDK repository also exports **3 modules that are not published** to Maven Central. Build them from source or through a Gradle composite build (`includeBuild`). That makes **24 exported modules**: the 21 published artifacts above plus these 3.
+The public SDK repository also exports **3 modules that are not published** to Maven Central. Build them from source or through a Gradle composite build (`includeBuild`). That makes **22 exported modules**: the 19 published artifacts above plus these 3.
 
 | Module | Status | Purpose |
 |---|---|---|
@@ -152,7 +150,7 @@ All samples are listed in the [anysdui-samples README](https://github.com/fediim
 
 ## AnySDUI Studio Cloud, Self-Hosted Pro & Integration Sprints
 
-The open-source AnySDUI SDK (these 24 modules under Apache 2.0) gives you the full runtime, KSP compiler, A2UI/A2A protocols, Compose catalogs, and Kotlin Agent SDK. Teams that also want a visual AI screen builder, collaborative device rooms, share links, and Figma-to-device workflows can choose from:
+The open-source AnySDUI SDK (these 23 modules under Apache 2.0) gives you the full runtime, KSP compiler, A2UI/A2A protocols, Compose catalogs, and Kotlin Agent SDK. Teams that also want a visual AI screen builder, collaborative device rooms, share links, and Figma-to-device workflows can choose from:
 
 - **Hosted BYOK Studio Demo (Free):** [studio.anysdui.dev](https://studio.anysdui.dev) — instant browser workspace using your own model API key.
 - **AnySDUI Studio Cloud Pro:** Managed workspace, persistent screen library, team collaboration rooms, and hosted design-to-device sharing.

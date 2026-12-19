@@ -81,6 +81,8 @@ Besides `/a2ui`, AnySDUI's commercial Studio server (`anysdui-server`) serves it
 | DEV_LOOPBACK: no `Origin` header, so no browser page can drive the unauthenticated agent | 403 |
 | BEARER: a secure transport, meaning direct https, `X-Forwarded-Proto: https` from a trusted proxy (`AI_TRUSTED_PROXY=true`), or loopback http with `A2A_ALLOW_LOOPBACK_HTTP=true` | 403 |
 | BEARER: exactly one `Authorization: Bearer <token>`, token68, 32–512 characters; its SHA-256 is compared in constant time with every configured digest | 401 with `WWW-Authenticate: Bearer realm="anysdui-a2a"`, plus `error="invalid_token"` when a header was sent |
+| Proxy pairing only (`PROXY_PAIRING=true`), for a token that matched no static digest and is exactly one `Bearer asd_` plus 43 base64url characters: the pairing hash sets have loaded once; the token's SHA-256 is in the in-memory set of live device tokens (no database read for an unknown one); the device row decides (expiry, revoked, pairing mode `proxy`, owner still in `PROXY_PAIRING_OWNERS`, owner claim and `AUTH_PROXY_ISSUER` unchanged, used within 5 minutes of approval) ([proxy pairing](#proxy-pairing-routes), RFC-0015 §10.3) | 503 before the first load or on a database outage; otherwise 401 with `error="invalid_token"`, never 429; refusals are counted and audited as `device-pairing` |
+| Proxy pairing only: an accepted device token with an `Origin` header | 403 |
 | The principal's request rate and requests in flight | 429 |
 | A body-read permit: 4 per principal, 16 server-wide | 503 |
 | The body, counted while read | 413 over the cap, 408 past the read deadline |
@@ -158,6 +160,41 @@ In an edit turn, removing a component also removes the components it named that 
 | Server-key model calls at once | 1 per principal, 2 in all | `REJECTED` (busy) |
 | A lagging stream subscriber | 64 buffered events | its stream is closed; re-subscribe for a snapshot |
 | A connection with no traffic either way | the longest AI turn + 30 s, 330 s by default (`connectionIdleTimeout`, Main.kt; every connection on the server) | closed |
+
+
+### LAN pairing listener
+
+With `LAN_PAIRING=true` (server configuration, RFC-0015 §3.1) the server opens a second listener on one private IPv4 address and `LAN_PAIRING_PORT`. It is its own engine: no route or plugin of the main server is installed on it, so every main route (`/playground/ws`, images, models, and `/a2a/` with the slash) answers 404 there. Its `POST /a2a` and `GET /a2ui` are its own routes for device tokens only.
+
+| Step | Rejection |
+|---|---|
+| TLS only, with the server's own EC P-256 key; phones check the key's pin, not the certificate | plain http gets no HTTP answer |
+| HTTP/1.1 only; `h2` is never chosen over ALPN | — |
+| Every handler first checks the connection's local port and scheme: the LAN port over https | 404 |
+| Any `Origin` header, so no browser page can drive a LAN route; no CORS header is ever sent | 403 |
+
+Routes: `GET /.well-known/agent-card.json`, `POST /pair/redeem`, `POST /pair/redeem/wait`, `POST /a2a` and `GET /a2ui` (LAN pairing). The card is its own: interface URL `LAN_PAIRING_ORIGIN` plus `/a2a`, never built from `Host`; no `screen-library` skill; the extended card off. The two pairing routes are unauthenticated: each reads at most 1 KB of body within 10 s, from their own pool of 4 body reads (503 when it is taken), releases the read before `/wait` holds (at most 25 s), and refuses an unknown ticket or token from memory. The LAN `POST /a2a` (RFC-0015 K8) accepts only a paired device's token (`Authorization: Bearer asd_…`); a static `A2A_BEARER_TOKENS` token is refused there, and with LAN pairing the main `/a2a` refuses device tokens. Its admission order:
+
+1. The local port and scheme, then no `Origin` header, as above.
+2. 503 while the server's shared A2A state is not ready; 404 when no pairing mode is set, so there is no device branch.
+3. Exactly one `Authorization: Bearer` header holding `asd_` and 43 base64url characters; otherwise 401.
+4. 503 until the pairing hash sets have loaded once.
+5. The token's SHA-256 must be in the in-memory set of live device tokens; an unknown token is refused with no database read (401).
+6. The device row decides: expiry (the earlier of `expires_at` and creation plus the current `PAIRING_TOKEN_DAYS`), revoked, pairing mode, the issuing static token still configured, and the LAN key's pin unchanged; a token never used within 5 minutes of approval is refused and revoked. Any of these is 401; a database outage is 503, never 401.
+7. Refusals (401) are counted per source after the lookup; over `AUTH_REFUSALS_PER_MINUTE` the answer is 429. A valid token is never refused for its source.
+8. Then the main `/a2a` admission from the rate step on (per-principal rate, in-flight and read limits).
+
+Both listeners' `/a2a` draw on one body-read pool (the "Body reads at once" bound above), never on a second one; devices together may hold at most half of it, and one server-key model call fewer than the server-wide total at once (one by default). Statuses: 401 with `WWW-Authenticate: Bearer realm="anysdui-a2a", error="invalid_token"` (without `error` when no header was sent), 429 and 503 as above, each with `Connection: close`.
+
+The LAN `GET /a2ui` (WebSocket; RFC-0015 §7) is admitted before the upgrade: the local port and scheme, then no `Origin` header, as above; 503 while the shared state is not ready; 404 without a pairing mode or playground; 400 unless the query is exactly `scenario=playground` (a pairing code or share-link grant is never accepted there); then steps 3 to 7 above, with the same statuses and `WWW-Authenticate`. The room comes only from the issuer's binding (device sessions).
+
+### Proxy pairing routes
+
+With `PROXY_PAIRING=true` (server configuration, RFC-0015 §10.3) the server sits behind an identity proxy, and the operator bypasses the proxy for exactly `/device/`, `/.well-known/agent-card.json`, `/a2a` and `/a2a/`. There is no second listener.
+
+- **Request targets.** Before routing, on every path of the server, a request whose raw path is not already normalised gets 400: a `.` or `..` segment, `%2e`, `%2f` or `%5c` in any case, `\`, `//` or `;`. A proxy that matches a bypass on the raw path therefore never hands the server a target that its router would resolve to a route behind the proxy.
+- **`POST /device/pair/redeem` and `POST /device/pair/redeem/wait`** (unauthenticated): an `Origin` header gets 403; a request that did not arrive over TLS (direct https, or `X-Forwarded-Proto: https` with `AI_TRUSTED_PROXY=true`) gets 403. Each then reads at most 1 KB of body within 10 s from the pairing routes' own pool of 4 body reads (503 when it is taken), and `/wait` holds at most 25 s, one call per token hash (409 for a second). A refused ticket or token is 401, or 503 before the pairing hash sets have loaded, never 429: every phone behind the proxy shares its source address. Any other path under `/device/` is 404.
+- **`POST /a2a`** takes device tokens after the static tokens, as in the admission table above.
 
 ---
 

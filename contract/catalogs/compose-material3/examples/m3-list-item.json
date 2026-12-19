@@ -18,7 +18,7 @@
                 },
                 {
                     "id": "title",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Weekly report"
                 }
             ]

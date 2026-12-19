@@ -33,7 +33,9 @@ import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import dev.fediim.anysdui.runtime.TwoWayCodec
 import kotlinx.coroutines.delay
@@ -80,6 +82,7 @@ enum class CupertinoToastDuration {
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.FEEDBACK)
 @Composable
 fun CupertinoToast(
     message: String,
@@ -161,6 +164,7 @@ fun CupertinoToast(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.FEEDBACK)
 @Composable
 fun CupertinoToastHost(
     @SduiSchema(

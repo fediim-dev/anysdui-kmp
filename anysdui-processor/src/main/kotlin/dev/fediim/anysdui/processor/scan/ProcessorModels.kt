@@ -53,6 +53,17 @@ internal data class ResolvedComponent(
      * [twoWayKind].
      */
     val twoWay: TwoWayKind? = null,
+    val ontology: ResolvedOntology? = null,
+    val allowedParents: List<String>? = null,
+    val allowedChildren: List<String>? = null,
+)
+
+/** Derived semantic ontology emitted into `metadata.extensions.anysdui_ontology`. */
+internal data class ResolvedOntology(
+    val role: String,
+    val traits: List<String> = emptyList(),
+    val valueType: String? = null,
+    val paramOrder: List<String> = emptyList(),
 )
 
 /**
@@ -165,8 +176,14 @@ internal data class CatalogModel(
     val schemaStyle: SchemaStyle,
     /** The `anysdui.componentWeight` entry: `a2ui-basic` components carry `weight` when true. */
     val componentWeight: Boolean,
+    /**
+     * The `anysdui.componentModifier` entry: `a2ui-basic` components carry `modifier` when true.
+     */
+    val componentModifier: Boolean,
     /** File declaring `@SduiCatalog`, if any. */
     val catalogFile: KSFile?,
     val exportedCount: Int,
     val skippedCount: Int,
+    /** Catalogs merged in by the `anysdui.includeCatalogs` KSP option. */
+    val includedCatalogs: List<IncludedCatalog> = emptyList(),
 )

@@ -15,13 +15,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.unit.Dp
 import dev.fediim.anysdui.annotations.ResType
+import dev.fediim.anysdui.annotations.SduiAllowedChildren
+import dev.fediim.anysdui.annotations.SduiAllowedParents
 import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiChildren
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
 import dev.fediim.anysdui.annotations.SduiRes
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 
 private const val TAB_ROW_OWNER = "tabRow"
@@ -58,6 +62,8 @@ private const val TAB_ROW_OWNER = "tabRow"
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
+@SduiAllowedChildren("M3Tab")
 @Composable
 fun M3PrimaryTabRow(
     value: String,
@@ -132,6 +138,8 @@ fun M3PrimaryTabRow(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
+@SduiAllowedChildren("M3Tab")
 @Composable
 fun M3SecondaryTabRow(
     value: String,
@@ -197,6 +205,8 @@ fun M3SecondaryTabRow(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
+@SduiAllowedParents("M3PrimaryTabRow", "M3SecondaryTabRow")
 @Composable
 fun M3Tab(
     key: String,

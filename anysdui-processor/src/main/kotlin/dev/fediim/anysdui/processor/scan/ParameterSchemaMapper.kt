@@ -39,13 +39,15 @@ internal class ParameterSchemaMapper(
             typeDeclaration.qualifiedName?.asString() ?: typeDeclaration.simpleName.asString()
         val isRequired = !param.hasDefault
 
-        // Extract @SduiDefault annotation (checking for both "expression" and "value" fields to be
-        // resilient)
-        val sduiDefault =
+        fun annotation(simpleName: String) =
             param.annotations.firstOrNull { annotation ->
                 annotation.annotationType.resolve().declaration.qualifiedName?.asString() ==
-                    "dev.fediim.anysdui.annotations.SduiDefault"
+                    "dev.fediim.anysdui.annotations.$simpleName"
             }
+
+        // Extract @SduiDefault annotation (checking for both "expression" and "value" fields to be
+        // resilient)
+        val sduiDefault = annotation("SduiDefault")
         val defaultValueString =
             ((sduiDefault?.arguments?.firstOrNull { it.name?.asString() == "expression" }?.value
                     ?: sduiDefault
@@ -54,12 +56,6 @@ internal class ParameterSchemaMapper(
                         ?.value)
                     as? String)
                 ?.takeUnless { schemaStyle == SchemaStyle.A2UI_BASIC && it == "null" }
-
-        fun annotation(simpleName: String) =
-            param.annotations.firstOrNull { annotation ->
-                annotation.annotationType.resolve().declaration.qualifiedName?.asString() ==
-                    "dev.fediim.anysdui.annotations.$simpleName"
-            }
         val isSingleChild = annotation("SduiChild") != null
         // `@SduiPreferred` marks the property for the generation profile; written after the schema
         // is decided, also on an `@SduiSchema` override.
@@ -97,11 +93,7 @@ internal class ParameterSchemaMapper(
                 parsed
             }
 
-        val sduiRes =
-            param.annotations.firstOrNull { annotation ->
-                annotation.annotationType.resolve().declaration.qualifiedName?.asString() ==
-                    "dev.fediim.anysdui.annotations.SduiRes"
-            }
+        val sduiRes = annotation("SduiRes")
         val sduiResTypeArg =
             sduiRes
                 ?.arguments
@@ -132,11 +124,7 @@ internal class ParameterSchemaMapper(
 
                 // 2. Composable Lambda Slot
                 isFunctionType && isComposableType -> {
-                    val isExtension =
-                        type.annotations.any { it.shortName.asString() == "ExtensionFunctionType" }
-                    val receiverType =
-                        if (isExtension) type.arguments.firstOrNull()?.type?.resolve() else null
-                    val receiverName = receiverType?.declaration?.simpleName?.asString()
+                    val receiverName = receiverScopeName(type)
 
                     buildJsonObject {
                         put(
@@ -435,7 +423,10 @@ internal class ParameterSchemaMapper(
             }
 
         if (schemaOverride != null) {
-            return ResolvedParameter(paramName, marked(schemaOverride), isRequired)
+            val scoped =
+                applyScopeAnnotations(schemaOverride, param, componentName, environment)
+                    ?: return null
+            return ResolvedParameter(paramName, marked(scoped), isRequired)
         }
 
         val schemaMap = schema.toMutableMap()
@@ -482,7 +473,10 @@ internal class ParameterSchemaMapper(
             schemaMap["description"] = JsonPrimitive(resolvedDoc)
         }
 
-        return ResolvedParameter(paramName, marked(JsonObject(schemaMap)), isRequired)
+        val scoped =
+            applyScopeAnnotations(JsonObject(schemaMap), param, componentName, environment)
+                ?: return null
+        return ResolvedParameter(paramName, marked(scoped), isRequired)
     }
 
     /**

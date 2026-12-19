@@ -2,16 +2,16 @@
 
 ## Interactive Component State Consistency (RFC-0002 §4.3, §8)
 
-All interactive components across all three standard catalogs (`compose-foundation`, `compose-material`, `compose-material3`) expose a unified, consistent state property vocabulary:
+All interactive components across both standard catalogs (`compose-foundation`, `compose-material3`) expose a unified, consistent state property vocabulary:
 
 1. **`enabled` (`DynamicBoolean = true`)**:
    - Exposed on all interactive components (buttons, input fields, pickers, tabs, modals, audio player).
    - Informs `disabled` state tracking and emits `"disabled"` into schema `x-stateSupport`.
 2. **`selected` (`DynamicBoolean = false`)**:
-   - Exposed on selectable components (`M2RadioButton`, `M3RadioButton`, `M3InputChip`).
+   - Exposed on selectable components (`M3RadioButton`, `M3InputChip`).
    - Informs selection state tracking and emits `"selected"` into schema `x-stateSupport`.
 3. **`readOnly` (`DynamicBoolean = false`)**:
-   - Exposed on input components (`BasicTextField`, `DateTimeInput`, `M2TextField`, `M2OutlinedTextField`, `M3TextField`, `M3OutlinedTextField`).
+   - Exposed on input components (`TextField`, `DateTimeInput`, `M3OutlinedTextField`).
    - Prevents editing while preserving focus and selection, and emits `"readOnly"` into schema `x-stateSupport`.
    - A two-way `value` that is not a `{"@path": ...}` binding cannot be stored, so the generated renderer draws the component read-only, or disabled when it has no `readOnly` parameter ([Two-way binding](../../guides/catalog/annotate-components.md#two-way-binding)). This comes from the binding, not from the node's `readOnly` or `enabled` property, so theme state styling does not see it. The basic catalog's inputs do the same for a literal, function-call or missing `value`. The Material 3 content tier adds three two-way components: `M3FilterChip` (a boolean `value`, disabled without a binding, as above) and `M3SingleChoiceSegmentedButtonRow` and `M3MultiChoiceSegmentedButtonRow` (a string and a list-of-strings `value`). The navigation tier adds five selection containers with a string `value`, each holding the `key` of the selected child (`M3PrimaryTabRow`, `M3SecondaryTabRow`, `M3NavigationBar`, `M3NavigationRail` and `M3ModalDrawerSheet`), and `M3ModalNavigationDrawer.open`, an optional boolean that is two-way when it is a `{"@path"}` binding (the string `"true"` fails STRICT validation). The overlay tier adds the same optional `open` to `M3AlertDialog`, `M3ModalBottomSheet` and `M3DropdownMenu`, and a required string `message` on `M3SnackbarHost`, two-way when it is a `{"@path"}` binding: the host writes `""` to it when the snackbar ends, before it sends `onAction` or `onDismiss`. A row has no `enabled`, so it checks its own `value` and disables its `M3SegmentedButton` children when it is not a `{"@path"}` binding.
 4. **`loading` (`DynamicBoolean = false`)**:
@@ -22,7 +22,7 @@ All interactive components across all three standard catalogs (`compose-foundati
 
 ## Material 3 Token Set: Shapes & Disabled Containers (RFC-0002 §9 Seq 10)
 
-The `compose-material3` catalog provides full coverage for Material 3 shape scale and per-component disabled styling tokens:
+The `Material3Colors`, `Material3Shapes`, `Material3Typography` and `Material3Icons` token objects live in `anysdui-compose-foundation` (package `dev.fediim.anysdui.compose.foundation`); `compose-material3` lists the same tokens through its `anysdui.themeObjects` KSP option. The `compose-material3` catalog provides full coverage for Material 3 shape scale and per-component disabled styling tokens:
 
 1. **Shape Scale Tokens**:
    - Declared via `@SduiTheme(ResType.SHAPE)` on `Material3Shapes`: `extraSmall`, `small`, `medium`, `large`, `extraLarge`.
@@ -34,9 +34,9 @@ The `compose-material3` catalog provides full coverage for Material 3 shape scal
      - `textFieldDisabledContainer` (`onSurface` with alpha 0.04)
      - `disabledContent` (`onSurface` with alpha 0.38)
 3. **Per-Component Styling**:
-   - `M3Button`, `M3ElevatedButton`, `M3FilledTonalButton`, `M3OutlinedButton`, `M3TextButton`, and `M3IconButton` support `disabledContainerColor` and `disabledContentColor`.
-   - `M3Card`, `M3ElevatedCard`, and `M3OutlinedCard` support `enabled`, `disabledContainerColor`, and `disabledContentColor`, automatically switching to disabled tokens when `enabled = false`.
-   - `M3TextField` and `M3OutlinedTextField` support `containerColor` and `disabledContainerColor`.
+   - `M3ElevatedButton`, `M3FilledTonalButton`, `M3OutlinedButton`, `M3TextButton`, and `M3IconButton` support `disabledContainerColor` and `disabledContentColor`.
+   - `M3ElevatedCard` and `M3OutlinedCard` support `enabled`, `disabledContainerColor`, and `disabledContentColor`, automatically switching to disabled tokens when `enabled = false`.
+   - `M3OutlinedTextField` supports `containerColor` and `disabledContainerColor`.
 
 ## Playground Theme Creator, State Matrix & Contrast Warnings (RFC-0002 §9 Seq 12)
 

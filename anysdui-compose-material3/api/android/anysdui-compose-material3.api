@@ -7,7 +7,6 @@ public final class dev/fediim/anysdui/compose/material3/AppBarComponentsKt {
 }
 
 public final class dev/fediim/anysdui/compose/material3/ButtonComponentsKt {
-	public static final fun M3Button-md9il-k (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZZJJJJLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun M3ElevatedButton-md9il-k (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZZJJJJLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun M3FAB (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun M3FilledTonalButton-md9il-k (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZZJJJJLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
@@ -17,15 +16,8 @@ public final class dev/fediim/anysdui/compose/material3/ButtonComponentsKt {
 }
 
 public final class dev/fediim/anysdui/compose/material3/CardComponentsKt {
-	public static final fun M3Card-Denoh9s (Landroidx/compose/ui/Modifier;ZJJJJLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun M3ElevatedCard-Denoh9s (Landroidx/compose/ui/Modifier;ZJJJJLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun M3OutlinedCard-Denoh9s (Landroidx/compose/ui/Modifier;ZJJJJLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
-}
-
-public final class dev/fediim/anysdui/compose/material3/ComponentsKt {
-	public static final fun M3Box (Landroidx/compose/ui/Modifier;Ldev/fediim/anysdui/annotations/SduiAlignment;ZLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
-	public static final fun M3Column (ILdev/fediim/anysdui/annotations/SduiVerticalArrangement;Ldev/fediim/anysdui/annotations/SduiHorizontalAlignment;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
-	public static final fun M3Row (ILdev/fediim/anysdui/annotations/SduiHorizontalArrangement;Ldev/fediim/anysdui/annotations/SduiVerticalAlignment;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/fediim/anysdui/compose/material3/ContentComponentsKt {
@@ -36,15 +28,11 @@ public final class dev/fediim/anysdui/compose/material3/ContentComponentsKt {
 	public static final fun M3InputChip (ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;ZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun M3ListItem (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun M3SuggestionChip (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;ZLkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun M3VerticalDivider-3IgeMak (FJLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/fediim/anysdui/compose/material3/DisplayComponentsKt {
 	public static final fun M3CircularProgressIndicator (Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun M3Divider-3J-VO9M (JLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun M3Icon-3IgeMak (Landroidx/compose/ui/graphics/vector/ImageVector;JLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun M3LinearProgressIndicator (Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun M3Text-DIANMbU (Ljava/lang/String;JLdev/fediim/anysdui/annotations/SduiTextAlign;Ldev/fediim/anysdui/annotations/SduiTextOverflow;ZIILandroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/fediim/anysdui/compose/material3/DrawerComponentsKt {
@@ -59,12 +47,9 @@ public final class dev/fediim/anysdui/compose/material3/DsTheme {
 }
 
 public final class dev/fediim/anysdui/compose/material3/InputComponentsKt {
-	public static final fun M3Checkbox (ZLkotlin/jvm/functions/Function1;ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun M3OutlinedTextField-nBX6wN0 (Ljava/lang/String;Lkotlin/jvm/functions/Function1;ZZJJLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun M3RadioButton (ZLkotlin/jvm/functions/Function0;ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun M3Slider (FLkotlin/jvm/functions/Function1;ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun M3Switch (ZLkotlin/jvm/functions/Function1;ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun M3TextField-nBX6wN0 (Ljava/lang/String;Lkotlin/jvm/functions/Function1;ZZJJLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/fediim/anysdui/compose/material3/LoadingPlaceholderKt {
@@ -104,119 +89,6 @@ public final class dev/fediim/anysdui/compose/material3/M3TopAppBarScroll : java
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/compose/material3/M3TopAppBarScroll;
 	public static fun values ()[Ldev/fediim/anysdui/compose/material3/M3TopAppBarScroll;
-}
-
-public final class dev/fediim/anysdui/compose/material3/Material3Colors {
-	public static final field $stable I
-	public static final field INSTANCE Ldev/fediim/anysdui/compose/material3/Material3Colors;
-	public final fun getBackground (Landroidx/compose/runtime/Composer;I)J
-	public final fun getButtonDisabledContainer (Landroidx/compose/runtime/Composer;I)J
-	public final fun getCardDisabledContainer (Landroidx/compose/runtime/Composer;I)J
-	public final fun getDisabledContent (Landroidx/compose/runtime/Composer;I)J
-	public final fun getError (Landroidx/compose/runtime/Composer;I)J
-	public final fun getErrorContainer (Landroidx/compose/runtime/Composer;I)J
-	public final fun getInverseOnSurface (Landroidx/compose/runtime/Composer;I)J
-	public final fun getInversePrimary (Landroidx/compose/runtime/Composer;I)J
-	public final fun getInverseSurface (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnBackground (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnError (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnErrorContainer (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnPrimary (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnPrimaryContainer (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnPrimaryFixed (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnPrimaryFixedVariant (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnSecondary (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnSecondaryContainer (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnSecondaryFixed (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnSecondaryFixedVariant (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnSurface (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnSurfaceVariant (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnTertiary (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnTertiaryContainer (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnTertiaryFixed (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOnTertiaryFixedVariant (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOutline (Landroidx/compose/runtime/Composer;I)J
-	public final fun getOutlineVariant (Landroidx/compose/runtime/Composer;I)J
-	public final fun getPrimary (Landroidx/compose/runtime/Composer;I)J
-	public final fun getPrimaryContainer (Landroidx/compose/runtime/Composer;I)J
-	public final fun getPrimaryFixed (Landroidx/compose/runtime/Composer;I)J
-	public final fun getPrimaryFixedDim (Landroidx/compose/runtime/Composer;I)J
-	public final fun getScrim (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSecondary (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSecondaryContainer (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSecondaryFixed (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSecondaryFixedDim (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSurface (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSurfaceBright (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSurfaceContainer (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSurfaceContainerHigh (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSurfaceContainerHighest (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSurfaceContainerLow (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSurfaceContainerLowest (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSurfaceDim (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSurfaceTint (Landroidx/compose/runtime/Composer;I)J
-	public final fun getSurfaceVariant (Landroidx/compose/runtime/Composer;I)J
-	public final fun getTertiary (Landroidx/compose/runtime/Composer;I)J
-	public final fun getTertiaryContainer (Landroidx/compose/runtime/Composer;I)J
-	public final fun getTertiaryFixed (Landroidx/compose/runtime/Composer;I)J
-	public final fun getTertiaryFixedDim (Landroidx/compose/runtime/Composer;I)J
-	public final fun getTextFieldDisabledContainer (Landroidx/compose/runtime/Composer;I)J
-}
-
-public final class dev/fediim/anysdui/compose/material3/Material3Icons {
-	public static final field $stable I
-	public static final field INSTANCE Ldev/fediim/anysdui/compose/material3/Material3Icons;
-	public final fun getAdd ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getArrowBack ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getArrowDropDown ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getArrowForward ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getCheck ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getClose ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getDelete ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getEdit ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getEmail ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getFavorite ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getHome ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getInfo ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getMenu ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getNotifications ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getPerson ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getRefresh ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getSearch ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getSettings ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getShare ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getStar ()Landroidx/compose/ui/graphics/vector/ImageVector;
-	public final fun getWarning ()Landroidx/compose/ui/graphics/vector/ImageVector;
-}
-
-public final class dev/fediim/anysdui/compose/material3/Material3Shapes {
-	public static final field $stable I
-	public static final field INSTANCE Ldev/fediim/anysdui/compose/material3/Material3Shapes;
-	public final fun getExtraLarge (Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/shape/CornerBasedShape;
-	public final fun getExtraSmall (Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/shape/CornerBasedShape;
-	public final fun getLarge (Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/shape/CornerBasedShape;
-	public final fun getMedium (Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/shape/CornerBasedShape;
-	public final fun getSmall (Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/shape/CornerBasedShape;
-}
-
-public final class dev/fediim/anysdui/compose/material3/Material3Typography {
-	public static final field $stable I
-	public static final field INSTANCE Ldev/fediim/anysdui/compose/material3/Material3Typography;
-	public final fun getBodyLarge (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getBodyMedium (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getBodySmall (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getDisplayLarge (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getDisplayMedium (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getDisplaySmall (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getHeadlineLarge (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getHeadlineMedium (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getHeadlineSmall (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getLabelLarge (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getLabelMedium (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getLabelSmall (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getTitleLarge (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getTitleMedium (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
-	public final fun getTitleSmall (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
 }
 
 public final class dev/fediim/anysdui/compose/material3/MenuComponentsKt {

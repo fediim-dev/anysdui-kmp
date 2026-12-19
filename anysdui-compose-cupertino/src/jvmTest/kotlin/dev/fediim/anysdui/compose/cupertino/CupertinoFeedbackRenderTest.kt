@@ -39,13 +39,16 @@ import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.validation.CatalogRegistration
 import dev.fediim.anysdui.validation.CatalogValidator
 import dev.fediim.anysdui.validation.ColorToken
+import dev.fediim.anysdui.validation.SduiValidator
 import dev.fediim.anysdui.validation.ThemeMode
 import dev.fediim.anysdui.validation.ThemeSpec
 import dev.fediim.anysdui.validation.ValidationMode
+import dev.fediim.anysdui.validation.ValidationResult
 import java.io.File
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
@@ -73,24 +76,55 @@ class CupertinoFeedbackRenderTest {
             it.exists()
         }
 
+    private fun unvalidatingValidator(): SduiValidator =
+        object : SduiValidator {
+            override val supportedCatalogIds: List<String> =
+                listOf(ComposeCupertinoRenderer.catalogId)
+
+            override fun validateComponent(
+                componentJson: JsonObject,
+                surfaceId: String,
+                componentIndex: Int?,
+                defaultCatalogId: String?,
+            ): List<A2uiError.Validation> = emptyList()
+
+            override fun validateTree(
+                components: List<JsonObject>,
+                surfaceId: String,
+                mode: ValidationMode,
+                defaultCatalogId: String?,
+            ): ValidationResult =
+                ValidationResult(isValid = true, validComponents = components, errors = emptyList())
+        }
+
     private fun host(
         mode: ValidationMode,
         motion: MotionPolicy,
         transport: SduiTransport? = null,
+        validate: Boolean = true,
     ): SurfaceHost =
-        SurfaceHost(
-            listOf(
-                CatalogRegistration(
-                    ComposeCupertinoRenderer,
-                    CatalogValidator.fromJsonString(
-                        contract("compose-cupertino-catalog.json").readText()
-                    ),
-                )
-            ),
-            validationMode = mode,
-            transport = transport,
-            motionPolicy = motion,
-        )
+        if (validate) {
+            SurfaceHost(
+                listOf(
+                    CatalogRegistration(
+                        ComposeCupertinoRenderer,
+                        CatalogValidator.fromJsonString(
+                            contract("compose-cupertino-catalog.json").readText()
+                        ),
+                    )
+                ),
+                validationMode = mode,
+                transport = transport,
+                motionPolicy = motion,
+            )
+        } else {
+            SurfaceHost(
+                transport = transport,
+                validator = unvalidatingValidator(),
+                validationMode = mode,
+                motionPolicy = motion,
+            )
+        }
 
     private fun json(text: String): JsonObject = Json.parseToJsonElement(text).jsonObject
 
@@ -107,10 +141,11 @@ class CupertinoFeedbackRenderTest {
         val boxW: Int = BOX_W,
         val boxH: Int = BOX_H,
         motion: MotionPolicy = MotionPolicy.SYSTEM,
+        validate: Boolean = true,
         setup: (SurfaceHost) -> Unit,
     ) {
         val transport = FixtureTransport(emptyList())
-        val host = host(validation, motion, transport)
+        val host = host(validation, motion, transport, validate = validate)
 
         /**
          * Whether the runtime told the agent about a node it replaced with a zero-size fallback.
@@ -360,6 +395,7 @@ class CupertinoFeedbackRenderTest {
         val hover: Boolean = false,
         val blank: Boolean = false,
         val errorPanel: Boolean = false,
+        val validate: Boolean = true,
     )
 
     private val tipBoxSize = ANCHOR_W to ANCHOR_H
@@ -394,6 +430,7 @@ class CupertinoFeedbackRenderTest {
         hover: Boolean = false,
         hosting: Hosting = Hosting.Plain,
         errorPanel: Boolean = false,
+        validate: Boolean = true,
     ) =
         Case(
             name,
@@ -407,6 +444,7 @@ class CupertinoFeedbackRenderTest {
             box,
             hover,
             errorPanel = errorPanel,
+            validate = validate,
         )
 
     private fun cases(): List<Case> =
@@ -582,6 +620,7 @@ class CupertinoFeedbackRenderTest {
                 listOf("""{"id":"root","component":"CupertinoTooltip","text":"Hello"}"""),
                 redBox = true,
                 message = "CupertinoTooltip must be the tooltip of a CupertinoTooltipBox",
+                validate = false,
             ),
             // CupertinoToast
             strict("toast required only", toast(), box = toastBox),
@@ -755,6 +794,23 @@ class CupertinoFeedbackRenderTest {
         IntRect(BOX_X * 3, BOX_X * 3, (BOX_X + ANCHOR_W) * 3, (BOX_X + ANCHOR_H) * 3)
 
     @Test
+    fun tooltipOutsideABoxIsRefusedByCatalogValidatorInStrictMode() {
+        val validator =
+            CatalogValidator.fromJsonString(contract("compose-cupertino-catalog.json").readText())
+        val result =
+            validator.validateTree(
+                listOf(json("""{"id":"root","component":"CupertinoTooltip","text":"Hello"}""")),
+                SURFACE,
+                ValidationMode.STRICT,
+            )
+        assertFalse(result.isValid)
+        assertEquals(emptyList(), result.validComponents)
+        val error = result.errors.single()
+        assertEquals(A2uiError.UNALLOWED_PARENT, error.code)
+        assertEquals("/components/0", error.path)
+    }
+
+    @Test
     fun everyCaseDrawsInsideItsBoxInLightAndDarkAndNeverThrows() {
         for (case in cases()) {
             for (mode in listOf(ThemeMode.LIGHT, ThemeMode.DARK)) {
@@ -766,6 +822,7 @@ class CupertinoFeedbackRenderTest {
                         case.hosting,
                         case.box.first,
                         case.box.second,
+                        validate = case.validate,
                         setup = case.setup,
                     )
                 rig.frame()

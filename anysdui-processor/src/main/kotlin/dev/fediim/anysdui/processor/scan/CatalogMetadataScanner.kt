@@ -23,6 +23,8 @@ internal data class CatalogMetadata(
     val schemaStyle: SchemaStyle,
     /** The `anysdui.componentWeight` option: whether the `a2ui-basic` style injects `weight`. */
     val componentWeight: Boolean,
+    /** The `anysdui.componentModifier` option: whether `a2ui-basic` injects a `modifier` list. */
+    val componentModifier: Boolean,
     /**
      * File declaring `@SduiCatalog`, if any; the emit phase registers it as an input of the
      * catalog.
@@ -59,6 +61,10 @@ internal data class CatalogMetadata(
  * `anysdui.componentWeight` is `true` (default) or `false`; it only matters in the `a2ui-basic`
  * style, where `false` leaves out the injected `weight` property (a catalog whose upstream
  * components declare none, such as the MCP catalog). Any other value is a compile error.
+ *
+ * `anysdui.componentModifier` is `true` or `false` (default); it only matters in the `a2ui-basic`
+ * style, where `true` injects an optional `modifier` property (a ModifierOps reference) on every
+ * component. Any other value is a compile error.
  *
  * [Invariant] An explicit, non-empty `@SduiCatalog.catalogId` wins over
  * `<option>:<libraryVersion>`.
@@ -153,6 +159,14 @@ internal fun scanCatalogMetadata(
     }
     val componentWeight = weightOption != "false"
 
+    val modifierOption = environment.options["anysdui.componentModifier"]?.trim()?.ifEmpty { null }
+    if (modifierOption != null && modifierOption != "true" && modifierOption != "false") {
+        environment.logger.error(
+            "Unknown anysdui.componentModifier '$modifierOption'; expected true or false"
+        )
+    }
+    val componentModifier = modifierOption == "true"
+
     return CatalogMetadata(
         finalCatalogId = finalCatalogId,
         catalogSlug = catalogSlug,
@@ -166,6 +180,7 @@ internal fun scanCatalogMetadata(
         animatedFloats = animatedFloats,
         schemaStyle = schemaStyle ?: SchemaStyle.ANYSDUI,
         componentWeight = componentWeight,
+        componentModifier = componentModifier,
         catalogFile = catalogAnnotationSymbols.firstOrNull()?.containingFile,
     )
 }

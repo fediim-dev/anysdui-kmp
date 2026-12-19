@@ -1,7 +1,6 @@
 [versions]
 agp = "9.5.3"
 android-compileSdk = "37"
-# Compose 1.13 needs 37.1 or later (checkAarMetadata); a minor level needs the compileSdk { } block.
 android-compileSdkMinor = "2"
 android-minSdk = "28"
 android-targetSdk = "36"
@@ -17,7 +16,7 @@ androidx-testExt = "1.3.0"
 composeMultiplatform = "1.13.0"
 junit = "4.13.2"
 kotlin = "2.5.0"
-kotlin-wrappers = "2026.12.0"
+kotlin-wrappers = "2026.12.2"
 kotlinx-benchmark = "0.5.0"
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
@@ -33,7 +32,7 @@ koog = "1.4.0"
 koog-google = "1.4.0-beta"
 # LangChain4j for the benchmark-only server-ai-langchain4j module (#1486); human gate 2 approved at
 # #1480
-langchain4j = "1.24.1"
+langchain4j = "1.25.0"
 jsonSchemaValidator = "3.0.7"
 snakeyamlEngine = "3.2"
 # JetBrains Markdown parser for the opt-in anysdui-compose-markdown module only (#1640); human gate 2
@@ -41,7 +40,7 @@ snakeyamlEngine = "3.2"
 markdown = "0.7.18"
 # Roborazzi iOS screenshot goldens (#1992): test-only, used by the unpublished screenshot module only, never in a POM;
 # human gate 2 approved by the operator in chat on 2026-12-06 (#1992)
-roborazzi = "1.81.0"
+roborazzi = "1.82.0"
 # syntax highlighter for anysdui-compose-markdown only (#1641); human gate 2 approved at
 # #1640
 highlights = "1.2.0"
@@ -52,13 +51,17 @@ media3 = "1.11.1"
 androidx-xr-compose = "1.0.0-rc01"
 androidx-xr-scenecore = "1.0.0"
 mavenPublish = "0.37.0"
-# Dokka API reference and javadoc jars (#1688); human gate 2 approval pending (operator comment URL goes here)
-dokka = "2.3.0"
+# Dokka API reference and javadoc jars (#1688; merged in PR #1713)
+dokka = "2.3.1"
 exposed = "1.6.1"
-flyway = "13.13.0"
+flyway = "13.14.0"
 postgresql = "42.7.15"
-sqlite-jdbc = "3.54.1.0"
+sqlite-jdbc = "3.55.0.0"
 h2 = "2.5.252"
+# LiteRT-LM on-device Gemma runtime for the unpublished :benchmarks-edge-ai Pixel 11 harness only
+# (Spike v2); Human Gate 2 approved by operator in chat on 2026-12-16.
+litertlm = "0.20.1"
+litert-npu = "2.4.1"
 embedded-postgres = "2.2.3"
 embedded-postgres-binaries = "18.7.0"
 
@@ -87,7 +90,6 @@ androidx-lifecycle-viewmodelCompose = { module = "org.jetbrains.androidx.lifecyc
 androidx-lifecycle-runtimeCompose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
-compose-material = { module = "org.jetbrains.compose.material:material", version.ref = "composeMultiplatform" }
 compose-material-icons-core = { module = "org.jetbrains.compose.material:material-icons-core", version = "1.7.3" }
 compose-material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version = "1.7.3" }
 compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
@@ -152,6 +154,8 @@ flyway-database-postgresql = { module = "org.flywaydb:flyway-database-postgresql
 postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
 sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite-jdbc" }
 h2 = { module = "com.h2database:h2", version.ref = "h2" }
+litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "litertlm" }
+litert-npu-google-tensor = { module = "com.google.ai.edge.litert:litert-npu-runtime-google-tensor", version.ref = "litert-npu" }
 embedded-postgres = { module = "io.zonky.test:embedded-postgres", version.ref = "embedded-postgres" }
 embedded-postgres-binaries-bom = { module = "io.zonky.test.postgres:embedded-postgres-binaries-bom", version.ref = "embedded-postgres-binaries" }
 

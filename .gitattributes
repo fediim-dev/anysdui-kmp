@@ -1,0 +1,2 @@
+# Track committed AI eval Skiko PNG renders in Git LFS (#2171)
+docs/eval/**/*.png filter=lfs diff=lfs merge=lfs -text

@@ -13,9 +13,9 @@
             "components": [
                 {
                     "id": "root",
-                    "component": "M3Row",
-                    "horizontalArrangement": "spaceBetween",
-                    "verticalAlignment": "centerVertically",
+                    "component": "Row",
+                    "justify": "spaceBetween",
+                    "align": "center",
                     "modifier": [
                         {
                             "type": "fillMaxWidth"
@@ -26,19 +26,15 @@
                             "vertical": 12
                         }
                     ],
-                    "content": [
+                    "children": [
                         "dark_mode_label",
                         "dark_mode_switch"
                     ]
                 },
                 {
                     "id": "dark_mode_label",
-                    "component": "M3Text",
-                    "text": "Dark mode",
-                    "style": {
-                        "type": "typography",
-                        "value": "bodyLarge"
-                    }
+                    "component": "Text",
+                    "text": "Dark mode"
                 },
                 {
                     "id": "dark_mode_switch",

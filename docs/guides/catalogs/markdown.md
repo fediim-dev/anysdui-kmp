@@ -6,7 +6,7 @@ description: Render long-form GitHub-flavoured Markdown on every target with the
 
 ## Install
 
-1. Add `dev.fediim:anysdui-compose-markdown`. It loads images through `anysdui-compose-basic`'s image loader, which it brings in (and with it Ktor and its engines). It parses with `org.jetbrains:markdown` 0.7.18, colours code with `dev.snipme:highlights` 1.2.0 and draws with Compose on Android, Desktop, iOS and Web; no other module carries those libraries.
+1. Add `dev.fediim:anysdui-compose-markdown`. It loads images through `anysdui-compose-foundation`'s image loader, which it brings in (and with it Ktor and its engines). It parses with `org.jetbrains:markdown` 0.7.18, colours code with `dev.snipme:highlights` 1.2.0 and draws with Compose on Android, Desktop, iOS and Web; no other module carries those libraries.
 
 ## Use
 

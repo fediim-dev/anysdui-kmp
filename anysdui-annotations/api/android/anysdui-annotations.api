@@ -28,6 +28,14 @@ public final class dev/fediim/anysdui/annotations/SduiAlignment : java/lang/Enum
 	public static fun values ()[Ldev/fediim/anysdui/annotations/SduiAlignment;
 }
 
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiAllowedChildren : java/lang/annotation/Annotation {
+	public abstract fun children ()[Ljava/lang/String;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiAllowedParents : java/lang/annotation/Annotation {
+	public abstract fun parents ()[Ljava/lang/String;
+}
+
 public abstract interface annotation class dev/fediim/anysdui/annotations/SduiCatalog : java/lang/annotation/Annotation {
 	public abstract fun catalogId ()Ljava/lang/String;
 	public abstract fun description ()Ljava/lang/String;
@@ -87,12 +95,40 @@ public abstract interface annotation class dev/fediim/anysdui/annotations/SduiPr
 public abstract interface annotation class dev/fediim/anysdui/annotations/SduiReadyWhenResolved : java/lang/annotation/Annotation {
 }
 
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiRequiresScope : java/lang/annotation/Annotation {
+	public abstract fun scopes ()[Ljava/lang/String;
+}
+
 public abstract interface annotation class dev/fediim/anysdui/annotations/SduiRes : java/lang/annotation/Annotation {
 	public abstract fun type ()Ldev/fediim/anysdui/annotations/ResType;
 }
 
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiRole : java/lang/annotation/Annotation {
+	public abstract fun role ()Ldev/fediim/anysdui/annotations/SduiSemanticRole;
+	public abstract fun traits ()[Ljava/lang/String;
+}
+
 public abstract interface annotation class dev/fediim/anysdui/annotations/SduiSchema : java/lang/annotation/Annotation {
 	public abstract fun json ()Ljava/lang/String;
+}
+
+public abstract interface annotation class dev/fediim/anysdui/annotations/SduiScope : java/lang/annotation/Annotation {
+	public abstract fun scope ()Ljava/lang/String;
+}
+
+public final class dev/fediim/anysdui/annotations/SduiSemanticRole : java/lang/Enum {
+	public static final field ACTION Ldev/fediim/anysdui/annotations/SduiSemanticRole;
+	public static final field CONTAINER Ldev/fediim/anysdui/annotations/SduiSemanticRole;
+	public static final field DISPLAY Ldev/fediim/anysdui/annotations/SduiSemanticRole;
+	public static final field EMBED Ldev/fediim/anysdui/annotations/SduiSemanticRole;
+	public static final field FEEDBACK Ldev/fediim/anysdui/annotations/SduiSemanticRole;
+	public static final field INPUT Ldev/fediim/anysdui/annotations/SduiSemanticRole;
+	public static final field NAVIGATION Ldev/fediim/anysdui/annotations/SduiSemanticRole;
+	public static final field OVERLAY Ldev/fediim/anysdui/annotations/SduiSemanticRole;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWireName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/fediim/anysdui/annotations/SduiSemanticRole;
+	public static fun values ()[Ldev/fediim/anysdui/annotations/SduiSemanticRole;
 }
 
 public final class dev/fediim/anysdui/annotations/SduiTextAlign : java/lang/Enum {

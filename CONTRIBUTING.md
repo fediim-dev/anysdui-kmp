@@ -5,11 +5,11 @@ Thank you for your interest in contributing to AnySDUI (`fediim-dev/anysdui-kmp`
 ## Prerequisites
 
 - **JDK 21** (all Gradle modules emit JVM 21 bytecode).
-- **Android SDK** (`compileSdk` 37, `minSdk` 28) if building Android targets.
+- **Android SDK** (`compileSdk` 37.2, so platform `android-37.2`; `minSdk` 28) if building Android targets.
 - **Xcode / macOS on Apple silicon** if compiling or testing Apple (`iosArm64`, `iosSimulatorArm64`) targets; Kotlin 2.5 has no Kotlin/Native host on Intel Macs.
 - **Node.js / Chromium** (if running Kotlin/JS or WasmJs browser tests) and **Python / MkDocs** (`pip install -r docs/requirements.txt` or project venv) if editing documentation under `docs/`.
 
-## Public SDK Module Layout (24 Modules)
+## Public SDK Module Layout (23 Modules)
 
 ### Published Maven Artifacts (`dev.fediim:*`, 19 Code Modules + 1 BOM)
 
@@ -23,10 +23,8 @@ Thank you for your interest in contributing to AnySDUI (`fediim-dev/anysdui-kmp`
 | Transport & Agents | `anysdui-transport-ktor` | Ktor WebSocket & HTTP/SSE transport implementation |
 | Transport & Agents | `anysdui-a2a` | Agent-to-Agent (A2A 0.3 / 1.0 JSON-RPC + SSE) client extension (`https://a2ui.org/a2a-extension/a2ui/v1.0`) |
 | Transport & Agents | `anysdui-agent` | Headless Kotlin agent SDK (protocol + validation + skills, without Compose or Ktor dependencies) |
-| Catalogs (UI) | `anysdui-compose-foundation` | Core Compose layout and widget catalog (`Row`, `Column`, `Box`, etc.) |
-| Catalogs (UI) | `anysdui-compose-material` | Material 2 catalog bindings |
 | Catalogs (UI) | `anysdui-compose-material3` | Material 3 catalog bindings |
-| Catalogs (UI) | `anysdui-compose-basic` | Standard A2UI basic catalog implementation |
+| Catalogs (UI) | `anysdui-compose-foundation` | Standard A2UI basic catalog implementation, plus the layout extras `Box`, `Spacer`, `FlowRow`, `FlowColumn` and `ThemeScope` |
 | Catalogs (UI) | `anysdui-compose-charts` | Chart components powered by Vico (`com.patrykandpatrick.vico:compose`) |
 | Catalogs (UI) | `anysdui-compose-cupertino` | Cupertino / iOS-styled Compose foundation components |
 | Catalogs (UI) | `anysdui-compose-markdown` | GitHub Flavored Markdown & code-highlighting catalog (`org.jetbrains:markdown`, `dev.snipme:highlights`) |

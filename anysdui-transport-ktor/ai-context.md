@@ -6,6 +6,8 @@ Ktor WebSocket transport.
 ## L1 — Symbol Index
 class dev.fediim.anysdui.transport.ktor.WebSocketConnectionState — Connection lifecycle states for [WebSocketTransport]. (anysdui-transport-ktor/src/commonMain/kotlin/dev/fediim/anysdui/transport/ktor/WebSocketTransport.kt:39-56)
 class dev.fediim.anysdui.transport.ktor.WebSocketTransport — Real WebSocket client transport implementing [SduiTransport]. (anysdui-transport-ktor/src/commonMain/kotlin/dev/fediim/anysdui/transport/ktor/WebSocketTransport.kt:112)
+fun dev.fediim.anysdui.transport.ktor.pinned — Builds a [WebSocketTransport] over `wss://` whose engine trusts only a server whose TLS key matches [pin], under the same rules as [pinnedHttpEngine]. (anysdui-transport-ktor/src/commonMain/kotlin/dev/fediim/anysdui/transport/ktor/PinnedEngine.kt:46)
+fun dev.fediim.anysdui.transport.ktor.pinnedHttpEngine — An HTTP engine that trusts only a server whose TLS key matches [pin], the RFC 7638 SHA-256 thumbprint of its P-256 public key as 43 base64url characters without padding. (anysdui-transport-ktor/src/commonMain/kotlin/dev/fediim/anysdui/transport/ktor/PinnedEngine.kt:35)
 
 ## L2 — Signatures & Contracts
 ```kotlin
@@ -15,6 +17,7 @@ import dev.fediim.anysdui.protocol.A2uiMessage
 import dev.fediim.anysdui.protocol.AnysduiPlatform
 import dev.fediim.anysdui.runtime.SduiTransport
 import io.ktor.client.HttpClient
+import io.ktor.client.engine.HttpClientEngine
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -97,6 +100,32 @@ class WebSocketTransport : SduiTransport, AutoCloseable {
     override fun close(): Unit
     constructor(host: String, port: Int, path: String, supportedCatalogIds: List<String>, assetFormats: List<String>, maxConsecutiveDecodeFailures: Int, maxFrameSizeBytes: Long, maxPayloadSizeBytes: Int, isSecure: Boolean, headers: Map<String, String>, platform: AnysduiPlatform?, client: HttpClient?, onMessageSent: Function1<A2uiMessage, Unit>?, onStateChanged: Function1<WebSocketConnectionState, Unit>?)
 }
+
+/**
+ * which [WebSocketTransport.close] closes. No `isSecure` or `client` parameter exists, so neither
+ *  cleartext nor an injected client can weaken the pin. The client never follows redirects. A bad
+ *  [pin] throws [IllegalArgumentException] before any connection is made.
+ */
+// [Invariant] The transport is always secure and always owns a client and engine it builds itself,
+fun WebSocketTransport.Companion.pinned(host: String, port: Int, path: String, supportedCatalogIds: List<String>, pin: String, assetFormats: List<String>, maxConsecutiveDecodeFailures: Int, maxFrameSizeBytes: Long, maxPayloadSizeBytes: Int, headers: Map<String, String>, platform: AnysduiPlatform?, onMessageSent: Function1<A2uiMessage, Unit>?, onStateChanged: Function1<WebSocketConnectionState, Unit>?): WebSocketTransport
+
+/**
+ * has a SubjectPublicKeyInfo that is exactly the P-256 header and a 65-byte uncompressed point
+ *  whose thumbprint equals [pin], and the TLS handshake proved possession of that key. Later chain
+ *  elements are ignored. The system trust store is never consulted and there is no fallback to it.
+ *  Validity dates are not checked, so an expired or self-signed certificate with the pinned key is
+ *  accepted; the host name is not used, only the key. Any failure of the check refuses the
+ *  connection with a fixed message that repeats neither the pin nor the certificate. [Invariant] A
+ *  [pin] that is not exactly 43 canonical base64url characters throws [IllegalArgumentException]
+ *  before any platform code runs. [Invariant] The engine does not follow redirects and does not
+ *  retry a connection, and it refuses `http://`. [Recipe] Each call returns a new engine and the
+ *  caller closes it. Ktor's `HttpRedirect` plugin lives outside the engine, so build the client with
+ *  `followRedirects = false`. [Anti-Pattern] Do not expect pinning in a browser: the JS and Wasm
+ *  targets throw [UnsupportedOperationException] because a browser cannot pin a TLS key. On iOS the
+ *  call throws [UnsupportedOperationException] until the check is verified on a macOS host.
+ */
+// [Invariant] A connection succeeds only when the certificate at position 0 of the server's chain
+fun pinnedHttpEngine(pin: String): HttpClientEngine
 
 ```
 

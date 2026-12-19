@@ -6,7 +6,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getAllSemanticsNodes
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.unit.Density
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.contract.A2uiSchemas
 import dev.fediim.anysdui.protocol.A2uiPrettyJson
 import dev.fediim.anysdui.protocol.CreateSurface
@@ -35,7 +35,7 @@ class CodeFirstMergeTest {
 
     private val basicDocument: JsonObject =
         A2uiPrettyJson.parseToJsonElement(
-                File(A2uiSchemas.repoRoot, "contract/catalogs/compose-basic-catalog.json")
+                File(A2uiSchemas.repoRoot, "contract/catalogs/compose-foundation-catalog.json")
                     .readText()
             )
             .jsonObject
@@ -143,7 +143,7 @@ class CodeFirstMergeTest {
             assertFailsWith<IllegalArgumentException> {
                     CodeFirstCatalog(
                         "urn:example:clash",
-                        basic.componentsRenderedBy(ComposeBasicRenderer) +
+                        basic.componentsRenderedBy(ComposeFoundationRenderer) +
                             CodeFirstComponent("Text", "Clash.", emptyList()) { _, _ -> },
                     )
                 }

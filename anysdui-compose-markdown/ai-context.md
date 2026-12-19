@@ -4,10 +4,10 @@ Opt-in GFM Markdown catalog.
 > Compiled automatically — do not edit. (SAKL-JSON schema v2 / AI-First Documentation spec v1.0)
 
 ## L1 — Symbol Index
-object dev.fediim.anysdui.compose.markdown.ComposeMarkdownCatalog — Catalog metadata for the opt-in Markdown catalog. (anysdui-compose-markdown/src/commonMain/kotlin/dev/fediim/anysdui/compose/markdown/Markdown.kt:37)
-object dev.fediim.anysdui.compose.markdown.LocalMarkdownImageLoading — The host's consent for the `loadImages` property of the Markdown component, which text from an agent sets. (anysdui-compose-markdown/src/commonMain/kotlin/dev/fediim/anysdui/compose/markdown/Markdown.kt:52-54)
-fun dev.fediim.anysdui.compose.markdown.Markdown — Draws [text] as GitHub-flavoured Markdown: headings, bullet, numbered and task lists, quotes, fenced and indented code, tables, rules, emphasis, strikethrough, code spans and links. (anysdui-compose-markdown/src/commonMain/kotlin/dev/fediim/anysdui/compose/markdown/Markdown.kt:115-124)
-fun dev.fediim.anysdui.compose.markdown.MarkdownComponent — Long-form Markdown text: headings, bullet, numbered and task lists, quotes, fenced code, tables, emphasis, strikethrough and links. (anysdui-compose-markdown/src/commonMain/kotlin/dev/fediim/anysdui/compose/markdown/Markdown.kt:155-171)
+object dev.fediim.anysdui.compose.markdown.ComposeMarkdownCatalog — Catalog metadata for the opt-in Markdown catalog. (anysdui-compose-markdown/src/commonMain/kotlin/dev/fediim/anysdui/compose/markdown/Markdown.kt:39)
+object dev.fediim.anysdui.compose.markdown.LocalMarkdownImageLoading — The host's consent for the `loadImages` property of the Markdown component, which text from an agent sets. (anysdui-compose-markdown/src/commonMain/kotlin/dev/fediim/anysdui/compose/markdown/Markdown.kt:54-56)
+fun dev.fediim.anysdui.compose.markdown.Markdown — Draws [text] as GitHub-flavoured Markdown: headings, bullet, numbered and task lists, quotes, fenced and indented code, tables, rules, emphasis, strikethrough, code spans and links. (anysdui-compose-markdown/src/commonMain/kotlin/dev/fediim/anysdui/compose/markdown/Markdown.kt:117-126)
+fun dev.fediim.anysdui.compose.markdown.MarkdownComponent — Long-form Markdown text: headings, bullet, numbered and task lists, quotes, fenced code, tables, emphasis, strikethrough and links. (anysdui-compose-markdown/src/commonMain/kotlin/dev/fediim/anysdui/compose/markdown/Markdown.kt:158-174)
 
 ## L2 — Signatures & Contracts
 ```kotlin

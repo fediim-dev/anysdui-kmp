@@ -14,9 +14,9 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 
 /**
- * #1081, on the generated basic catalog (`contract/catalogs/compose-basic-catalog.json`): a child
- * written inline, where the catalog asks for a component id, is refused with a line that says what
- * to send instead.
+ * #1081, on the generated basic catalog (`contract/catalogs/compose-foundation-catalog.json`): a
+ * child written inline, where the catalog asks for a component id, is refused with a line that says
+ * what to send instead.
  */
 class AgentChildReferenceTest {
     private val catalog =
@@ -24,7 +24,7 @@ class AgentChildReferenceTest {
                 Json.parseToJsonElement(
                     File(
                             AgentConformanceSuite.repoRoot,
-                            "contract/catalogs/compose-basic-catalog.json",
+                            "contract/catalogs/compose-foundation-catalog.json",
                         )
                         .readText()
                 ) as JsonObject

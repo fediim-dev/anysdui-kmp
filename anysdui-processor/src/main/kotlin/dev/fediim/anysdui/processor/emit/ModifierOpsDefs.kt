@@ -4,7 +4,7 @@ import kotlinx.serialization.json.*
 
 // Extension-types `$defs` entry for ModifierOps.
 
-internal fun JsonObjectBuilder.putModifierOpsDefs() {
+internal fun JsonObjectBuilder.putModifierOpsDefs() = putScopedModifierOps {
     put(
         "ModifierOps",
         buildJsonObject {

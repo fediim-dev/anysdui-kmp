@@ -30,7 +30,7 @@
                 },
                 {
                     "id": "i",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "@"
                 }
             ]

@@ -21,12 +21,12 @@
                 },
                 {
                     "id": "ask",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Share"
                 },
                 {
                     "id": "body",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Share with a link"
                 }
             ]

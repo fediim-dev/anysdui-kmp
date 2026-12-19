@@ -1,40 +1,42 @@
 package dev.fediim.anysdui.agent.validation
 
+import dev.fediim.anysdui.agent.ontology.OntologyReasoner
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
-private val INPUT_SUFFIXES =
-    listOf("TextField", "CheckBox", "Checkbox", "Switch", "Slider", "ChoicePicker", "DateTimeInput")
-private val MARKDOWN_TEXTS = setOf("M3Text", "M2Text", "DsText", "BasicText")
-private val CARDS = setOf("Card", "M3Card", "M2Card", "DsCard")
-private val LAYOUTS = setOf("Column", "M3Column", "M2Column", "DsColumn", "Box")
 private val URL_KEYS = setOf("url", "imageUrl", "src", "iconUrl", "modelUrl")
 private val BANNED_HOSTS = listOf("example.com", "example.org", "placeholder.com", "localhost")
 private val WEB_SCHEMES = setOf("http", "https")
 private val DECORATION_OPS = setOf("shadow", "clip", "background", "border")
-private const val MODAL = "Modal"
 private const val MAX_HOST_SCAN = 2048
 
 /**
- * Runs the semantic and UX rules over the components [turn] sends: unbound form inputs, a Modal
- * trigger that sends an event, raw Markdown in a plain text, a placeholder URL and padding on both
- * a card and its only layout child, and a `padding` op ahead of a decoration op in a modifier
- * array. Work is linear in the size of the components.
+ * Runs the semantic and UX rules over the components [turn] sends: unbound form inputs, an overlay
+ * trigger that sends an event, raw Markdown in a plain text, a placeholder URL, padding on both a
+ * card and its only layout child, a `padding` op ahead of a decoration op in a modifier array, and
+ * [OntologyReasoner] tree/scope/a11y/layout rules. Work is linear in the size of the components.
  */
 internal fun SurfaceLinter.semanticRules(turn: SurfaceTurn, sink: FindingSink) {
     if (turn.incoming.isEmpty()) return
     val merged = turn.merged()
     val maxKey = limits.maxEchoedValueChars
     val anyEvent by lazy { merged.values.any { eventOf(it) != null } }
-    val modalTriggers by lazy { modalTriggerIds(merged) }
+    val overlayTriggers by lazy { overlayTriggerIds(merged, turn.catalogId) }
+    val incomingById = HashMap<String, Incoming>(turn.incoming.size)
     for (incoming in turn.incoming) {
         val component = incoming.component
         val base = incoming.base()
         val name = stringOf(component["component"])
         val id = idOf(component)
-        if (name != null && isInput(name) && hasValueProperty(component, turn.catalogId)) {
+        if (id != null) incomingById[id] = incoming
+        val compCatalogId = componentCatalogId(component, turn.catalogId)
+        if (
+            name != null &&
+                reasoner.isInput(name, compCatalogId) &&
+                hasValueProperty(component, turn.catalogId)
+        ) {
             val value = component["value"]
             if ((value == null || !isBinding(value)) && anyEvent) {
                 sink.add(
@@ -50,7 +52,7 @@ internal fun SurfaceLinter.semanticRules(turn: SurfaceTurn, sink: FindingSink) {
                 }
             }
         }
-        if (id != null && id in modalTriggers) {
+        if (id != null && id in overlayTriggers) {
             eventOf(component)?.let { event ->
                 sink.add(
                     SurfaceLinter.MODAL_TRIGGER_REDUNDANT_ACTION,
@@ -65,7 +67,7 @@ internal fun SurfaceLinter.semanticRules(turn: SurfaceTurn, sink: FindingSink) {
                 }
             }
         }
-        if (name != null && name in MARKDOWN_TEXTS) {
+        if (name != null && reasoner.isPlainText(name, compCatalogId)) {
             val text = stringOf(component["text"])
             if (text != null && hasRawMarkdown(text)) {
                 sink.add(
@@ -83,7 +85,30 @@ internal fun SurfaceLinter.semanticRules(turn: SurfaceTurn, sink: FindingSink) {
         }
         placeholderUrls(incoming, base, sink)
         paddingBeforeDecoration(incoming, base, sink)
-        if (name != null && name in CARDS) doublePadding(turn, incoming, merged, base, sink)
+        if (name != null && reasoner.isCard(name, compCatalogId)) {
+            doublePadding(turn, incoming, merged, base, sink)
+        }
+    }
+
+    val fallbackMessageIndex = turn.incoming.first().messageIndex
+    val incomingParentOfChild = HashMap<String, Incoming>()
+    for (incoming in turn.incoming) {
+        val compCatalogId = componentCatalogId(incoming.component, turn.catalogId)
+        for (edge in reasoner.slotEdgesOf(incoming.component, compCatalogId)) {
+            incomingParentOfChild.getOrPut(edge.targetId) { incoming }
+        }
+    }
+    for (finding in reasoner.evaluate(merged, turn.catalogId)) {
+        val raw = finding.jsonPointer.removePrefix("/")
+        val compId = raw.substringBefore('/')
+        val suffix = if ('/' in raw) "/" + raw.substringAfter('/') else ""
+        val target = incomingById[compId]
+        val anchor = target ?: incomingParentOfChild[compId] ?: turn.incoming.first()
+        val messageIndex = if (target != null) target.messageIndex else anchor.messageIndex
+        val pointer = if (target != null) target.base() + suffix else anchor.base()
+        sink.add(finding.code, finding.severity, messageIndex) {
+            FindingText(pointer, finding.message, finding.hint)
+        }
     }
 }
 
@@ -94,7 +119,7 @@ private fun SurfaceLinter.placeholderUrls(incoming: Incoming, base: String, sink
             val url = stringOf(element[key]) ?: continue
             val host = hostOf(url)
             if (host == null || !isBannedHost(host)) continue
-            sink.add(SurfaceLinter.PLACEHOLDER_URL, LintSeverity.ERROR, incoming.messageIndex) {
+            sink.add(SurfaceLinter.PLACEHOLDER_URL, LintSeverity.WARNING, incoming.messageIndex) {
                 FindingText(
                     pointerOf(base, Frame(frame, key), limits.maxEchoedValueChars),
                     "'${echoed(key)}' holds a placeholder host '${echoed(host)}'",
@@ -139,7 +164,13 @@ private fun SurfaceLinter.doublePadding(
     if (!isPadded(incoming.component["padding"])) return
     val child = slotTargets(incoming.component, turn.catalogId).singleOrNull() ?: return
     val layout = merged[child] ?: return
-    if (stringOf(layout["component"]) !in LAYOUTS || !isPadded(layout["padding"])) return
+    val layoutName = stringOf(layout["component"]) ?: return
+    if (
+        !reasoner.isLayoutContainer(layoutName, componentCatalogId(layout, turn.catalogId)) ||
+            !isPadded(layout["padding"])
+    ) {
+        return
+    }
     sink.add(
         SurfaceLinter.DOUBLE_CONTAINER_PADDING,
         LintSeverity.WARNING,
@@ -153,7 +184,8 @@ private fun SurfaceLinter.doublePadding(
     }
 }
 
-private fun isInput(name: String): Boolean = INPUT_SUFFIXES.any { name.endsWith(it) }
+private fun componentCatalogId(component: JsonObject, defaultCatalogId: String?): String? =
+    stringOf(component["@catalogId"] ?: component["catalogId"]) ?: defaultCatalogId
 
 private fun SurfaceLinter.hasValueProperty(component: JsonObject, catalogId: String?): Boolean =
     definitionOf(component, catalogId)?.properties?.containsKey("value") == true
@@ -161,10 +193,15 @@ private fun SurfaceLinter.hasValueProperty(component: JsonObject, catalogId: Str
 private fun isBinding(value: JsonElement): Boolean =
     value is JsonObject && stringOf(value["@path"]) != null
 
-private fun modalTriggerIds(merged: Map<String, JsonObject>): Set<String> {
+private fun SurfaceLinter.overlayTriggerIds(
+    merged: Map<String, JsonObject>,
+    defaultCatalogId: String?,
+): Set<String> {
     val ids = HashSet<String>()
     for (component in merged.values) {
-        if (stringOf(component["component"]) != MODAL) continue
+        val name = stringOf(component["component"]) ?: continue
+        if (!reasoner.isModalOverlay(name, componentCatalogId(component, defaultCatalogId)))
+            continue
         for (key in listOf("trigger", "entryPointChild")) {
             when (val slot = component[key]) {
                 is JsonPrimitive -> stringOf(slot)?.let { ids += it }

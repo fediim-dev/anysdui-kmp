@@ -62,10 +62,10 @@ class ListEnterExitTest {
     private fun json(text: String): JsonObject = Json.parseToJsonElement(text).jsonObject
 
     private fun box(id: String, width: Int?, extra: String = "", content: String? = null) =
-        """{"id":"$id","component":"M3Box","@accessibility":{"label":"$id"},$extra"modifier":[{"type":"size",${width?.let { "\"width\":$it," } ?: ""}"height":20},{"type":"background","color":"#FF0000"}]${content?.let { ""","content":$it""" } ?: ""}}"""
+        """{"id":"$id","component":"Box","@accessibility":{"label":"$id"},$extra"modifier":[{"type":"size",${width?.let { "\"width\":$it," } ?: ""}"height":20},{"type":"background","color":"#FF0000"}]${content?.let { ""","children":$it""" } ?: ""}}"""
 
     private fun container(id: String, component: String, vararg children: String) =
-        """{"id":"$id","component":"$component","content":[${children.joinToString(",") { "\"$it\"" }}]}"""
+        """{"id":"$id","component":"$component","children":[${children.joinToString(",") { "\"$it\"" }}]}"""
 
     private val fade =
         MotionEnterExit(
@@ -79,7 +79,7 @@ class ListEnterExitTest {
             motion =
                 ThemeMotion(
                     durations = mapOf("d300" to MotionDurationToken(millis = 300)),
-                    components = mapOf("M3Box" to MotionComponentSpec(enter = fade, exit = fade)),
+                    components = mapOf("Box" to MotionComponentSpec(enter = fade, exit = fade)),
                 ),
         )
 
@@ -128,11 +128,11 @@ class ListEnterExitTest {
             val state =
                 surface(
                     motionTheme,
-                    container("root", "M3Column", "a"),
+                    container("root", "Column", "a"),
                     box("a", 48),
                 )
             show(state)
-            state.update(container("root", "M3Column", "a", "p"), box("p", 48))
+            state.update(container("root", "Column", "a", "p"), box("p", 48))
             mainClock.advanceTimeBy(16)
             val p = bounds("p")
             assertTrue(alphaAt(p) < 0.15f, "enters from nothing")
@@ -141,7 +141,7 @@ class ListEnterExitTest {
             mainClock.advanceTimeBy(200)
             assertEquals(1f, alphaAt(p), "full at 300 ms")
 
-            state.update(container("root", "M3Column", "a"))
+            state.update(container("root", "Column", "a"))
             mainClock.advanceTimeBy(16)
             mainClock.advanceTimeBy(100)
             val copy = alphaAt(p)
@@ -155,7 +155,7 @@ class ListEnterExitTest {
         val state =
             surface(
                 null,
-                container("root", "M3Row", "fixed", "weighted"),
+                container("root", "Row", "fixed", "weighted"),
                 box("fixed", 48),
                 box("weighted", null, extra = "\"weight\":1,"),
             )
@@ -175,7 +175,7 @@ class ListEnterExitTest {
         val state =
             surface(
                 null,
-                container("root", "M3Column", "frame"),
+                container("root", "Column", "frame"),
                 box("frame", null, content = "[\"inner\"]"),
                 box("inner", 48, extra = "\"weight\":1,"),
             )
@@ -205,17 +205,17 @@ class ListEnterExitTest {
         val state =
             surface(
                 dialogTheme,
-                container("root", "M3Column", "keep", "dlg"),
+                container("root", "Column", "keep", "dlg"),
                 box("keep", 48),
                 """{"id":"dlg","component":"M3AlertDialog","open":true,"confirmButton":"ok","text":"body"}""",
-                """{"id":"ok","component":"M3Text","text":"Confirm"}""",
-                """{"id":"body","component":"M3Text","text":"Really?"}""",
+                """{"id":"ok","component":"Text","text":"Confirm"}""",
+                """{"id":"body","component":"Text","text":"Really?"}""",
             )
         show(state)
         // The control: the live dialog is a window of its own.
         onAllNodesWithText("Really?").assertCountEquals(1)
 
-        state.update(container("root", "M3Column", "keep"))
+        state.update(container("root", "Column", "keep"))
         mainClock.advanceTimeBy(16)
         mainClock.advanceTimeBy(100)
         onAllNodesWithText("Really?").assertCountEquals(0)

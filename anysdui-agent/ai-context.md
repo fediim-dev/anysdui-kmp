@@ -12,7 +12,38 @@ class dev.fediim.anysdui.agent.catalog.ComponentPruningTransformer — Keeps onl
 class dev.fediim.anysdui.agent.catalog.FileSystemCatalogProvider — Loads a catalog from a UTF-8 JSON file. (anysdui-agent/src/jvmMain/kotlin/dev/fediim/anysdui/agent/catalog/FileSystemCatalogProvider.kt:24-84)
 class dev.fediim.anysdui.agent.catalog.FunctionPruningTransformer — Keeps only the functions named in the allow-list, in the catalog's own order. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/catalog/PruningTransformers.kt:35-50)
 class dev.fediim.anysdui.agent.catalog.InMemoryCatalogProvider — Loads a catalog from a document the developer already holds in memory. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/catalog/InMemoryCatalogProvider.kt:18-31)
+fun dev.fediim.anysdui.agent.cli.main — Compiles Structure IR JSON or static TSX into `STRICT`-validated A2UI v1.0 wire JSON against catalog bundles, as `./gradlew :anysdui-agent:compileA2ui --args="<input.{json,tsx}> <bundle.json>..."`. (anysdui-agent/src/jvmMain/kotlin/dev/fediim/anysdui/agent/cli/CompileCli.kt:38-40)
 fun dev.fediim.anysdui.agent.cli.main — Lints the A2UI payload in a file against catalog bundles, as `./gradlew :anysdui-agent:lintA2ui --args="<candidate.json> <bundle.json>..."`. (anysdui-agent/src/jvmMain/kotlin/dev/fediim/anysdui/agent/cli/LintCli.kt:35-37)
+class dev.fediim.anysdui.agent.compile.StructureCompileException — Cause-free refusal raised when Structure IR compilation or `STRICT` validation fails. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/compile/StructureModels.kt:76-86)
+enum dev.fediim.anysdui.agent.compile.StructureCompileMode — Compilation mode for [StructureCompiler.compile]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/compile/StructureModels.kt:29-39)
+class dev.fediim.anysdui.agent.compile.StructureCompileOptions — Options controlling [StructureCompiler.compile]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/compile/StructureModels.kt:49)
+class dev.fediim.anysdui.agent.compile.StructureCompileResult — Canonical A2UI wire output and lowered initial/merged data model produced by [StructureCompiler]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/compile/StructureModels.kt:62)
+class dev.fediim.anysdui.agent.compile.StructureCompiler — Atomic, iterative compiler lowering Nested Structure IR into canonical `STRICT`-validated A2UI v1.0 wire messages. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/compile/StructureCompiler.kt:34-450)
+class dev.fediim.anysdui.agent.compile.TsxToIrCompiler — Pure-Kotlin, zero-JS-eval compiler lowering static declarative TSX into Nested Structure IR and `STRICT`-validated A2UI v1.0 wire messages. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/compile/TsxToIrCompiler.kt:35-463)
+const dev.fediim.anysdui.agent.composite.AI_COMPOSITES_DIR_ENV — Environment variable naming the static directory holding `<slug>.composites.json` files. (anysdui-agent/src/jvmMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeLoader.kt:10)
+const dev.fediim.anysdui.agent.composite.COMPOSITES_FILE_SUFFIX — Filename suffix required for composite definition files in a composites directory. (anysdui-agent/src/jvmMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeLoader.kt:13)
+interface dev.fediim.anysdui.agent.composite.CompositeCheckResult — Outcome of validating composite definitions and their reference DAG. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeRegistry.kt:23-34)
+class dev.fediim.anysdui.agent.composite.CompositeDefinition — Validated composite definition with normalized flat [body] nodes and resolved [rootId]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeDefinition.kt:130)
+class dev.fediim.anysdui.agent.composite.CompositeError — Structured refusal produced when composite validation or expansion fails. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeDefinition.kt:140)
+class dev.fediim.anysdui.agent.composite.CompositeExpander — Iterative, cycle-safe, bounded expander for composite instances against [registry]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeExpander.kt:28-63)
+interface dev.fediim.anysdui.agent.composite.CompositeExpansionResult — Outcome of iteratively expanding composite instances inside a component list. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeExpander.kt:9-20)
+enum dev.fediim.anysdui.agent.composite.CompositeLimitKind — Hard resource limits enforced during composite validation and expansion. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeDefinition.kt:41-47)
+class dev.fediim.anysdui.agent.composite.CompositeLimits — Bounds applied to composite definition parsing, graph validation, and iterative expansion. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeDefinition.kt:57)
+class dev.fediim.anysdui.agent.composite.CompositeLoadException — Raised when static composite JSON or directory loading fails validation or bounds checks. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeDefinition.kt:148)
+class dev.fediim.anysdui.agent.composite.CompositeOntology — Optional semantic metadata describing a composite's role and behavioural traits. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeDefinition.kt:110)
+class dev.fediim.anysdui.agent.composite.CompositeProperty — Declared input property or child slot of a [CompositeDefinition]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeDefinition.kt:116)
+enum dev.fediim.anysdui.agent.composite.CompositePropertyType — Property kinds declared by a composite definition: RFC-0012 (`TEXT`, `BOOLEAN`, `VARIANT`, `INSTANCE_SWAP`, `SLOT`) and additive agent extensions (`NUMBER`, `ACTION`, `DATA_PATH`). (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeDefinition.kt:15-38)
+class dev.fediim.anysdui.agent.composite.CompositeRegistry — Immutable, validated registry of composite definitions keyed by composite name. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeRegistry.kt:52-195)
+fun dev.fediim.anysdui.agent.composite.loadCompositeFile — Loads and validates a single `<slug>.composites.json` [file] with bounded reads and depth checks. (anysdui-agent/src/jvmMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeLoader.kt:23-35)
+fun dev.fediim.anysdui.agent.composite.loadCompositesDirectory — Loads and merges all `*.composites.json` files in [directory] into a single [CompositeRegistry], validating cross-file references, duplicate names, cycles, and bounds once across the merged set. (anysdui-agent/src/jvmMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeLoader.kt:74-129)
+fun dev.fediim.anysdui.agent.composite.loadCompositesForSlug — Loads `<slug>.composites.json` from [directory], rejecting invalid slugs and symlink escapes. (anysdui-agent/src/jvmMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeLoader.kt:43-65)
+fun dev.fediim.anysdui.agent.composite.loadCompositesFromEnv — Loads composites from the directory named by `AI_COMPOSITES_DIR`, returning [CompositeRegistry.EMPTY] when the variable is unset or blank. (anysdui-agent/src/jvmMain/kotlin/dev/fediim/anysdui/agent/composite/CompositeLoader.kt:135-143)
+class dev.fediim.anysdui.agent.decision.DecisionBatchSpec — A single batched System-1 decision payload with shared [state] and non-empty [questions]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/decision/DecisionCatalogModels.kt:112-119)
+class dev.fediim.anysdui.agent.decision.DecisionCatalogHelper — Pure `commonMain` System-1 decision helper constructing bounded, prompt-sanitized question batches from [RcCatalog], [ComponentOntology], and [CompositeRegistry], and interpreting probabilities deterministically into [ShortlistResult] and [FindComponentResult]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/decision/DecisionCatalogHelper.kt:29-451)
+interface dev.fediim.anysdui.agent.decision.DecisionQuestionSpec — Typed System-1 decision question specification compatible with Jev/Clef/Gemini decision models. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/decision/DecisionCatalogModels.kt:21-103)
+class dev.fediim.anysdui.agent.decision.FindComponentResult — Interpreted `findComponent` decision outcome; [noFit] is true and [bestMatch] is null when fit probability is below threshold or no live catalog component matches. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/decision/DecisionCatalogModels.kt:146)
+class dev.fediim.anysdui.agent.decision.RepairCandidate — Ranked component repair suggestion with probability in `[0.0, 1.0]`. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/decision/DecisionCatalogModels.kt:138)
+class dev.fediim.anysdui.agent.decision.ShortlistResult — Deterministic shortlist selection outcome with separate component and composite allowlists and a [ComponentPruningTransformer] over [components]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/decision/DecisionCatalogModels.kt:127)
 enum dev.fediim.anysdui.agent.design.DesignGuideCombine — How a custom set and the built-in set combine in a prompt. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/design/DesignGuides.kt:38-43)
 class dev.fediim.anysdui.agent.design.DesignGuideSet — One set of design guide texts: a core text for every platform and, optionally, one overlay per platform. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/design/DesignGuides.kt:17-35)
 class dev.fediim.anysdui.agent.design.DesignGuides — The design guides a prompt generator may write, chosen by the platform it is given. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/design/DesignGuides.kt:54-64)
@@ -22,16 +53,40 @@ fun dev.fediim.anysdui.agent.design.section — The design-guide text a prompt w
 fun dev.fediim.anysdui.agent.design.withoutFrontMatter — [text] without a leading front-matter block: when it starts with a `---` line and a later `---` line ends in a newline, everything up to and including that line is removed; otherwise [text] as it is. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/design/DesignGuides.kt:96-100)
 interface dev.fediim.anysdui.agent.format.InferenceFormat — One way of asking a model for A2UI: the prompt generator that explains the notation and the parser that reads it. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/InferenceFormat.kt:13-18)
 interface dev.fediim.anysdui.agent.format.InferenceFormatFactory — Builds an [InferenceFormat] for the catalogs negotiated with one renderer. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/InferenceFormat.kt:21-33)
+class dev.fediim.anysdui.agent.format.callsyntax.CallSyntaxFormat — KSP-driven Compose-style call syntax [InferenceFormat] pairing [CallSyntaxPromptGenerator] with a streaming-capable [CallSyntaxParser]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/callsyntax/CallSyntaxFormat.kt:67-105)
+class dev.fediim.anysdui.agent.format.callsyntax.CallSyntaxFormatFactory — Opt-in [InferenceFormatFactory] producing [CallSyntaxFormat] instances for KSP-driven Compose-style call syntax wrapped in `<a2ui-call>...</a2ui-call>` blocks. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/callsyntax/CallSyntaxFormat.kt:25-59)
+class dev.fediim.anysdui.agent.format.callsyntax.CallSyntaxOptions — Options configuring how Compose-style call syntax compiles to Nested Structure IR and A2UI v1.0 wire messages. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/callsyntax/CallSyntaxAst.kt:21-24)
+class dev.fediim.anysdui.agent.format.callsyntax.CallSyntaxParser — [Parser] for Compose-style call syntax blocks wrapped in `<a2ui-call>...</a2ui-call>` (with dedicated Kotlin/Compose fence stripping and `STRICT` streaming support via [PartialCallSyntaxSnapshot]). (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/callsyntax/CallSyntaxParser.kt:26-33)
+class dev.fediim.anysdui.agent.format.callsyntax.CallSyntaxPromptGenerator — Generates deterministic KSP-driven Compose-style Call Syntax prompts (syntax rules, optional [DesignGuides] section, prioritized `x-preferred`/shortlisted signatures, `$defs` modifier/token docs, `$composite` definitions, and decompiled examples) within [AgentLimits.maxPromptChars]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/callsyntax/CallSyntaxPromptGenerator.kt:28-39)
 class dev.fediim.anysdui.agent.format.directjson.CatalogLookup — Looks up one catalog's components in the text form [DirectJsonPromptGenerator] writes, for an agent that puts only the components a turn needs into its prompt instead of the whole catalog. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/directjson/CatalogLookup.kt:30-95)
 class dev.fediim.anysdui.agent.format.directjson.DirectJsonFormat — The Direct JSON prompt generator and parser for one set of catalogs; made by [DirectJsonFormatFactory]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/directjson/DirectJsonFormat.kt:53)
 class dev.fediim.anysdui.agent.format.directjson.DirectJsonFormatFactory — Builds the Direct JSON format: A2UI v1.0 messages as JSON between `<a2ui-json>` tags. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/directjson/DirectJsonFormat.kt:24-47)
 class dev.fediim.anysdui.agent.format.directjson.DirectJsonParser — Reads A2UI v1.0 messages a model wrote as JSON between `<a2ui-json>` tags, and writes them back. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/directjson/DirectJsonParser.kt:46)
 class dev.fediim.anysdui.agent.format.directjson.DirectJsonPromptGenerator — Renders the Direct JSON prompt snippet: how to write `<a2ui-json>` blocks, each catalog in the order given (its `instructions`, components, functions), the types they refer to, and the example turns in the order given. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/directjson/DirectJsonPromptGenerator.kt:66)
 object dev.fediim.anysdui.agent.format.directjson.protocolReferencedDocuments — The documents the A2UI protocol publishes that a catalog's `$ref` names: `common_types.json` at the wire pin (`contract/a2ui/PROVENANCE.md`), under the exact key `common_types.json`. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/directjson/DirectJsonPromptGenerator.kt:30-32)
+class dev.fediim.anysdui.agent.format.semantic.SemanticSpecFormat — Semantic Ontology [InferenceFormat] pairing [SemanticSpecPromptGenerator] with a streaming-capable [SemanticSpecParser]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/semantic/SemanticSpecFormat.kt:62-88)
+class dev.fediim.anysdui.agent.format.semantic.SemanticSpecFormatFactory — Opt-in [InferenceFormatFactory] producing [SemanticSpecFormat] instances backed by the deterministic [OntologyReasoner]-driven static layout synthesizer (`D11`: leaves `DirectJsonFormatFactory` as `A2uiGenerator`'s unchanged default). (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/semantic/SemanticSpecFormat.kt:31-54)
+class dev.fediim.anysdui.agent.format.semantic.SemanticSpecOptions — Options controlling surface and catalog binding when compiling `ScreenSpec` payloads. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/semantic/SemanticSpecFormat.kt:19-22)
+class dev.fediim.anysdui.agent.format.semantic.SemanticSpecParser — Streaming-capable [Parser] for Semantic Screen Ontology (`ScreenSpec`) JSON blocks (`<a2ui-semantic>` or unwrapped raw JSON) backed by [PartialJsonSnapshot] and [SemanticLayoutSynthesizer]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/semantic/SemanticSpecParser.kt:37-342)
+class dev.fediim.anysdui.agent.format.semantic.SemanticSpecPromptGenerator — Generates deterministic, cache-aligned prompts teaching the compact `ScreenSpec` JSON ontology, gated to active [catalogs] and [overlay], with [DesignGuides] and `<a2ui` tag neutralization bounded by [AgentLimits.maxPromptChars]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/semantic/SemanticSpecPromptGenerator.kt:20-151)
+object dev.fediim.anysdui.agent.format.semantic.SemanticSpecSchema — Dynamically generates a catalog- and overlay-gated Draft 2020-12 JSON Schema for `ScreenSpec` strictly bounded within provider structured-output complexity caps. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/semantic/SemanticSpecSchema.kt:21-429)
+class dev.fediim.anysdui.agent.format.structureir.StructureIrFormat — Structure IR [PromptGenerator] and streaming [Parser] for one set of catalogs. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/structureir/StructureIrFormat.kt:54)
+class dev.fediim.anysdui.agent.format.structureir.StructureIrFormatFactory — Builds the declarative Structure IR [InferenceFormat]: prompts teaching nested Structure IR with `$bind`, `$event`, `$role`, and `$composite` directives, paired with a streaming-capable parser backed by [dev.fediim.anysdui.agent.compile.StructureCompiler]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/structureir/StructureIrFormat.kt:21-47)
+class dev.fediim.anysdui.agent.format.structureir.StructureIrParser — Streaming atomic [Parser] reading `<a2ui-ir>` blocks and lowering partial prefixes and completed blocks via [StructureCompiler]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/structureir/StructureIrParser.kt:43-184)
+class dev.fediim.anysdui.agent.format.structureir.StructureIrPromptGenerator — Generates deterministic prompts teaching Nested Structure IR (`<a2ui-ir>` blocks, `$bind`, `$event`, `$role`, `$composite`, and catalog component/role signatures). (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/structureir/StructureIrPromptGenerator.kt:22-140)
+object dev.fediim.anysdui.agent.format.tsx.TsxDtsRenderer — Renders ambient TypeScript `.d.ts` declarations directly from loaded [RcCatalog] models and optional [CompositeRegistry] entries (for CLI `--typecheck` fallback and `CodeFirstCatalog` bundles lacking a sibling KSP `.d.ts` file). (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/tsx/TsxDtsRenderer.kt:18-446)
+class dev.fediim.anysdui.agent.format.tsx.TsxFormat — Static TSX [PromptGenerator] and non-streaming atomic [Parser] for one set of catalogs. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/tsx/TsxFormat.kt:49)
+class dev.fediim.anysdui.agent.format.tsx.TsxFormatFactory — Builds the opt-in static TSX [InferenceFormat]: prompts teaching declarative TSX inside `<a2ui-tsx>` blocks with `$bind`, `$event`, `$role`, `$composite`, and `data(...).map(...)`, paired with a non-streaming atomic parser backed by [dev.fediim.anysdui.agent.compile.TsxToIrCompiler]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/tsx/TsxFormat.kt:20-46)
+class dev.fediim.anysdui.agent.format.tsx.TsxParser — Non-streaming atomic [Parser] scanning `<a2ui-tsx>` blocks outside quoted strings and comments, stripping optional markdown fences, and lowering static TSX via [TsxToIrCompiler]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/tsx/TsxParser.kt:32)
+class dev.fediim.anysdui.agent.format.tsx.TsxPromptGenerator — Generates deterministic prompts teaching static declarative TSX (`<a2ui-tsx>` blocks, `<Surface>`, `<Edit>`, `$bind`, `$event`, `$role`, `$composite`, `data("/path").map(...)`, and catalog signatures). (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/format/tsx/TsxPromptGenerator.kt:21-142)
+class dev.fediim.anysdui.agent.ontology.FormInputBinding — Bound input control discovered within an action trigger's enclosing form container. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/ontology/OntologyReasoner.kt:32)
+class dev.fediim.anysdui.agent.ontology.OntologyFinding — Semantic, scope, accessibility, or layout defect reported by [OntologyReasoner.evaluate]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/ontology/OntologyReasoner.kt:19)
+class dev.fediim.anysdui.agent.ontology.OntologyReasoner — Iterative, closed-world ontology reasoner over parsed catalog component schemas. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/ontology/OntologyReasoner.kt:51-423)
 class dev.fediim.anysdui.agent.parser.A2uiParseException — The one refusal a [Parser] raises for model output it cannot read. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/parser/Parser.kt:114-121)
 class dev.fediim.anysdui.agent.parser.A2uiPart — Messages compiled from one payload block. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/parser/ResponsePart.kt:39)
 class dev.fediim.anysdui.agent.parser.ErrorPart — A block that was refused, in the place the model wrote it; reading goes on after the block. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/parser/StreamPart.kt:26)
 interface dev.fediim.anysdui.agent.parser.Parser — Reads one inference format out of a model response: finds its payload blocks and compiles them into messages. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/parser/Parser.kt:14-104)
+object dev.fediim.anysdui.agent.parser.PartialJsonSnapshot — Pure iterative KMP parser closing truncated JSON object or array prefixes into valid [JsonElement] snapshots within `maxDepth` and [AgentLimits]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/parser/PartialJsonSnapshot.kt:24-415)
 class dev.fediim.anysdui.agent.parser.RawA2uiPart — The content of one payload block exactly as the model wrote it, sentinel tags removed. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/parser/ResponsePart.kt:21)
 interface dev.fediim.anysdui.agent.parser.RawPart — One piece of a tokenized, not yet compiled response: conversational text or the raw content of a payload block. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/parser/ResponsePart.kt:15)
 class dev.fediim.anysdui.agent.parser.RawResponsePart (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/parser/ResponsePart.kt:24)
@@ -39,28 +94,34 @@ class dev.fediim.anysdui.agent.parser.ReadPart — A part of the response, as a 
 interface dev.fediim.anysdui.agent.parser.ResponsePart — One piece of a parsed model response, in the order the model wrote it: conversational text or A2UI messages. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/parser/ResponsePart.kt:9)
 interface dev.fediim.anysdui.agent.parser.StreamPart — One result of a continuing stream: a part read from the response, or the refusal of one block. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/parser/StreamPart.kt:9)
 class dev.fediim.anysdui.agent.parser.TextPart — Conversational text meant for the user. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/parser/ResponsePart.kt:18)
-class dev.fediim.anysdui.agent.processor.A2uiContinuingResponseStream — One streamed response of an [A2uiRequestProcessor] that goes on after a rejected block, from [A2uiRequestProcessor.createContinuingStream]: text as it arrives, each valid A2UI message once it has closed, and an [ErrorPart] in place of each group of messages that cannot be read or that the renderer… (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/A2uiRequestProcessor.kt:235-292)
+class dev.fediim.anysdui.agent.processor.A2uiContinuingResponseStream — One streamed response of an [A2uiRequestProcessor] that goes on after a rejected block, from [A2uiRequestProcessor.createContinuingStream]: text as it arrives, each valid A2UI message once it has closed, and an [ErrorPart] in place of each group of messages that cannot be read or that the renderer… (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/A2uiRequestProcessor.kt:362-419)
 class dev.fediim.anysdui.agent.processor.A2uiGenerator — What an agent registers once: its catalogs, examples, inference format and limits. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/A2uiGenerator.kt:25)
 class dev.fediim.anysdui.agent.processor.A2uiRendererCapabilities — What a renderer said it can render: the catalogs it supports by id, and catalog documents it sent inline. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/A2uiRendererCapabilities.kt:22-89)
-class dev.fediim.anysdui.agent.processor.A2uiRequestProcessor — One renderer session: the prompt snippet for its active catalogs, and the model's responses read into text and A2UI messages checked as a STRICT renderer holding those catalogs would check them. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/A2uiRequestProcessor.kt:45-123)
-class dev.fediim.anysdui.agent.processor.A2uiResponseStream — One streamed response of an [A2uiRequestProcessor]: text as it arrives, and each A2UI message once it has closed and been validated. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/A2uiRequestProcessor.kt:142-210)
+class dev.fediim.anysdui.agent.processor.A2uiRepairAttempt — Feedback from one refused attempt inside [A2uiRequestProcessor.parseResponseWithRepair]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/A2uiRequestProcessor.kt:243)
+class dev.fediim.anysdui.agent.processor.A2uiRequestProcessor — One renderer session: the prompt snippet for its active catalogs, and the model's responses read into text and A2UI messages checked as a STRICT renderer holding those catalogs would check them. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/A2uiRequestProcessor.kt:54-232)
+class dev.fediim.anysdui.agent.processor.A2uiResponseStream — One streamed response of an [A2uiRequestProcessor]: text as it arrives, and each A2UI message once it has closed and been validated. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/A2uiRequestProcessor.kt:269-337)
 class dev.fediim.anysdui.agent.processor.CatalogConfig — One catalog an agent supports, with the transformers to apply to it before it is negotiated, shown to the model and used for validation. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/CatalogConfig.kt:10-18)
 fun dev.fediim.anysdui.agent.processor.resolveCatalogs — Negotiates the catalogs active for one renderer: the registered catalogs it names and, when accepted, the catalogs it sent inline. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/processor/CatalogResolver.kt:45-86)
 interface dev.fediim.anysdui.agent.prompt.PromptGenerator — Renders the system prompt snippet of one inference format: its instructions, the active catalogs and the examples. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/prompt/PromptGenerator.kt:10-13)
-class dev.fediim.anysdui.agent.skill.SkillGenerator — Renders agent skills (`SKILL.md` files) that teach a coding agent to write A2UI Direct JSON for the catalogs: `a2ui-core` with the format's rules and a pre-return lint checklist, and one `a2ui-<name>` per catalog with its components, functions, types and examples, or one `a2ui` skill with… (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/skill/SkillGenerator.kt:45)
+class dev.fediim.anysdui.agent.schema.StrictSchemaBuilder — Pure `commonMain` builder compiling a per-shortlist, acyclic, closed Draft 2020-12 JSON Schema for Nested Structure IR from `<slug>.generation-profile.json` and optional [CompositeRegistry]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/schema/StrictSchemaBuilder.kt:36-114)
+enum dev.fediim.anysdui.agent.schema.StructureSchemaMode — Target Structure IR payload shape produced by [StrictSchemaBuilder]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/schema/StrictSchemaBuilder.kt:15-23)
+interface dev.fediim.anysdui.agent.search.CatalogComponentSearch — Ranked retrieval of a catalog's components for a free-text request, to shortlist what a layout model is shown. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/search/CatalogComponentSearch.kt:17-24)
+class dev.fediim.anysdui.agent.search.EmbeddingComponentSearch — Dot-product search over component vectors that were computed elsewhere, such as at build time. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/search/EmbeddingComponentSearch.kt:10-30)
+class dev.fediim.anysdui.agent.search.LexicalComponentSearch — BM25 search over the text a catalog carries for each component. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/search/LexicalComponentSearch.kt:25-221)
+class dev.fediim.anysdui.agent.skill.SkillGenerator — Renders agent skills (`SKILL.md` files) that teach a coding agent to write A2UI Direct JSON for the catalogs: `a2ui-core` with the format's rules and a pre-return lint checklist, and one `a2ui-<name>` per catalog with its components, functions, types and examples, or one `a2ui` skill with… (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/skill/SkillGenerator.kt:49)
 fun dev.fediim.anysdui.agent.skill.exportSkills — Writes [skills] (relative filename to text, as [SkillGenerator.generate] returns) under [outputDirectory], creating it when absent, and returns [skills]. (anysdui-agent/src/jvmMain/kotlin/dev/fediim/anysdui/agent/skill/SkillExport.kt:25-65)
 class dev.fediim.anysdui.agent.validation.A2uiValidationException — Messages a renderer would refuse; [errors] are sanitised copies, at most 21 of them, safe to log and to render with [toPromptText]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/A2uiValidationException.kt:23-45)
-class dev.fediim.anysdui.agent.validation.AgentMessageValidator — Checks the messages an agent is about to send as a STRICT renderer holding the same catalogs would: surface lifecycle and limits, each component and function call against the catalog it resolves to, ids, the component graph and a `createSurface` theme. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/AgentMessageValidator.kt:75-644)
+class dev.fediim.anysdui.agent.validation.AgentMessageValidator — Checks the messages an agent is about to send as a STRICT renderer holding the same catalogs would: surface lifecycle and limits, each component and function call against the catalog it resolves to, ids, the component graph and a `createSurface` theme. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/AgentMessageValidator.kt:72)
 class dev.fediim.anysdui.agent.validation.AstCanonicalizer — Fixes three structural slips a model makes in a component list, without a repair turn: a `properties` object wrapping a component's properties, an inline component object where a slot wants an id, and children listed before their parents. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/AstCanonicalizer.kt:39-182)
-class dev.fediim.anysdui.agent.validation.LintFinding — One mistake a model tends to make that a renderer would not name, found by [SurfaceLinter]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/SurfaceLinter.kt:34)
-enum dev.fediim.anysdui.agent.validation.LintSeverity — How a [LintFinding] counts: an ERROR fails validation, a WARNING is only advice. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/SurfaceLinter.kt:18-21)
+class dev.fediim.anysdui.agent.validation.LintFinding — One mistake a model tends to make that a renderer would not name, found by [SurfaceLinter]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/SurfaceLinter.kt:35)
+enum dev.fediim.anysdui.agent.validation.LintSeverity — How a [LintFinding] counts: an ERROR fails validation, a WARNING is only advice. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/SurfaceLinter.kt:19-22)
 enum dev.fediim.anysdui.agent.validation.ModelErrorKind — What a [ModelReadableError] reports; decides which of its optional fields are set. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/ModelReadableError.kt:13-38)
 class dev.fediim.anysdui.agent.validation.ModelReadableError — One validation failure written for a model to repair: where, what was expected, and for a closed set the allowed values. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/ModelReadableError.kt:54)
 const dev.fediim.anysdui.agent.validation.REPAIR_FRAME — The frame both `toPromptText` functions write before their lines. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/RepairHints.kt:45)
-class dev.fediim.anysdui.agent.validation.SurfaceLinter — Finds mistakes in the messages of one call that the catalog check passes or names badly: a wrapping `properties` object, a missing `root`, `@index` outside a template, a binding to a value of the wrong JSON type, a path nothing writes, a data-model key nothing reads, an unbound form input next to… (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/SurfaceLinter.kt:81-351)
-const dev.fediim.anysdui.agent.validation.VALIDATOR_FAULT — `detailCode` of the error [AgentMessageValidator] returns when the runtime's component check threw instead of answering: the message was not judged, is refused all the same and must not be sent; retrying the model with this error teaches it nothing. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/AgentMessageValidator.kt:34)
+class dev.fediim.anysdui.agent.validation.SurfaceLinter — Finds mistakes in the messages of one call that the catalog check passes or names badly: a wrapping `properties` object, a missing `root`, `@index` outside a template, a binding to a value of the wrong JSON type, a path nothing writes, a data-model key nothing reads, an unbound form input next to… (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/SurfaceLinter.kt:84-404)
+const dev.fediim.anysdui.agent.validation.VALIDATOR_FAULT — `detailCode` of the error [AgentMessageValidator] returns when the runtime's component check threw instead of answering: the message was not judged, is refused all the same and must not be sent; retrying the model with this error teaches it nothing. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/AgentMessageValidator.kt:32)
 fun dev.fediim.anysdui.agent.validation.classifyComponentErrors — Classifies [errors], which a runtime validator returned for [components] (paths `/components/<index>/…`), against the node each addresses and the catalog that node resolves to: its own `@catalogId`, else [defaultCatalogId]. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/ModelReadableError.kt:78)
-fun dev.fediim.anysdui.agent.validation.toModelReadableError — [this] as a [ModelReadableError] of kind [ModelErrorKind.INVALID_VALUE]: [LintFinding.message] is `expected` and [LintFinding.hint] the hint. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/SurfaceLinter.kt:47-49)
+fun dev.fediim.anysdui.agent.validation.toModelReadableError — [this] as a [ModelReadableError] of kind [ModelErrorKind.INVALID_VALUE]: [LintFinding.message] is `expected` and [LintFinding.hint] the hint. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/SurfaceLinter.kt:48-50)
 fun dev.fediim.anysdui.agent.validation.toPromptText — Renders validation errors for the model's next turn: a fixed frame, then one line per error, within `limits.maxRepairHintChars` and at most `limits.maxReportedErrors + 1` lines (what [AgentMessageValidator.validate] returns at most, its own count of unlisted errors included); the lines left out… (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/RepairHints.kt:24-38)
 fun dev.fediim.anysdui.agent.validation.toPromptText — Renders classified errors for the model's next turn: [frame] as given, then one line per error (`<path>: <kind> "<name>"; expected <expected>; hint: <hint>; allowed: <a>, <b>`; the hint is left out when there is none), lines joined by a line break. (anysdui-agent/src/commonMain/kotlin/dev/fediim/anysdui/agent/validation/RepairHints.kt:63-94)
 
@@ -73,6 +134,7 @@ import dev.fediim.anysdui.validation.CatalogValidator
 import dev.fediim.anysdui.validation.catalog.RcCatalog
 import java.io.File
 import kotlin.enums.EnumEntries
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 
 // package dev.fediim.anysdui.agent
@@ -177,6 +239,13 @@ class InMemoryCatalogProvider : CatalogProvider {
 
 // package dev.fediim.anysdui.agent.cli
 /**
+ * Exit code 0: stdout gets canonical Direct JSON messages. Exit code 1: stderr gets sanitized
+ *  validation/compile or `tsc --noEmit` diagnostics. Exit code 2: stderr gets one line for usage,
+ *  missing `tsc`, I/O, JSON syntax, catalog/composite, or unsupported `--format` errors.
+ */
+fun main(args: Array<String>): Unit
+
+/**
  * The candidate is one A2UI message or a list of them, without `<a2ui-json>` tags. It is
  *  canonicalized with [AstCanonicalizer], then validated as [AgentMessageValidator] does.
  * 
@@ -185,6 +254,252 @@ class InMemoryCatalogProvider : CatalogProvider {
  *  error. Exit codes 0 and 1 also write the warnings to stderr, one line each.
  */
 fun main(args: Array<String>): Unit
+
+// package dev.fediim.anysdui.agent.compile
+/**
+ * injection and bounded by `AgentLimits.maxEchoedValueChars`.
+ * 
+ *  reversible · confirm at the tag gate
+ */
+// [Invariant] [cause] is always null and every field in [errors] is sanitized against prompt
+class StructureCompileException : RuntimeException {
+    val errors: List<ModelReadableError>
+    constructor(errors: List<ModelReadableError>)
+}
+
+/**
+ * reversible · confirm at the tag gate
+ */
+enum StructureCompileMode : Enum<StructureCompileMode> {
+    val entries: EnumEntries<StructureCompileMode>
+}
+
+/**
+ * to validate `(base - deleteIds + upsert)` and compute incremental data updates.
+ * 
+ *  reversible · confirm at the tag gate
+ */
+// [Invariant] In [StructureCompileMode.EDIT], [baseMessages] supplies the held surface state used
+data class StructureCompileOptions {
+    val mode: StructureCompileMode
+    val surfaceId: String?
+    val catalogId: String?
+    val preserveExplicitIds: Boolean
+    val baseMessages: List<A2uiMessage>
+}
+
+/**
+ * reversible · confirm at the tag gate
+ */
+data class StructureCompileResult {
+    val messages: List<A2uiMessage>
+    val dataModel: JsonObject
+    val synthesizedIds: Map<String, String>
+}
+
+/**
+ * component count, and character budgets before returning. All failures throw a cause-free
+ *  [StructureCompileException] with `EchoedText`-sanitized diagnostics.
+ * 
+ *  reversible · confirm at the tag gate
+ */
+// [Invariant] Traversal is strictly iterative (zero recursion) and enforces [AgentLimits] depth,
+class StructureCompiler {
+    fun compile(input: JsonObject, options: StructureCompileOptions): StructureCompileResult
+    constructor(catalogs: List<RcCatalog>, compositeRegistry: CompositeRegistry, limits: AgentLimits)
+}
+
+/**
+ * [StructureCompiler] across calls for sub-2 ms p95 latency on 100-node surfaces. All rejections
+ *  throw a cause-free [StructureCompileException] with sanitized diagnostics.
+ */
+// [Invariant] Traversal is strictly iterative (zero recursion) and shares a cached
+class TsxToIrCompiler {
+    fun toStructureIr(tsx: String, options: StructureCompileOptions): JsonObject
+    fun compile(tsx: String, options: StructureCompileOptions): StructureCompileResult
+    constructor(catalogs: List<RcCatalog>, compositeRegistry: CompositeRegistry, limits: AgentLimits)
+    constructor(catalogs: List<RcCatalog>, compositeRegistry: CompositeRegistry, limits: AgentLimits, ontologyOverlay: OntologyOverlay)
+}
+
+// package dev.fediim.anysdui.agent.composite
+const val AI_COMPOSITES_DIR_ENV: String
+
+const val COMPOSITES_FILE_SUFFIX: String
+
+sealed interface CompositeCheckResult {
+    val edgesFollowed: Int
+}
+
+/**
+ * `root` tree; [body] is non-empty and its root node id equals [rootId].
+ */
+// [Invariant] Either parsed from an RFC-0012 `body` array or normalized from a nested Structure IR
+data class CompositeDefinition {
+    val name: String
+    val properties: Map<String, CompositeProperty>
+    val body: List<JsonObject>
+    val rootId: String
+    val description: String?
+    val ontology: CompositeOntology?
+}
+
+data class CompositeError {
+    val message: String
+    val limit: CompositeLimitKind?
+    val compositeName: String?
+    val instanceId: String?
+}
+
+/**
+ * literal `$prop` values are spliced directly without re-expansion or ID rewriting.
+ */
+// [Invariant] Zero recursion, live depth/node/payload bounds enforced before full allocation, and
+class CompositeExpander {
+    val registry: CompositeRegistry
+    val limits: CompositeLimits
+    val strictRfc0012: Boolean
+    fun expand(components: List<JsonObject>, initialPayloadBytes: Int): CompositeExpansionResult
+    constructor(registry: CompositeRegistry, limits: CompositeLimits, strictRfc0012: Boolean)
+}
+
+sealed interface CompositeExpansionResult {
+    val emittedNodes: Int
+}
+
+enum CompositeLimitKind : Enum<CompositeLimitKind> {
+    val entries: EnumEntries<CompositeLimitKind>
+}
+
+/**
+ * @throws IllegalArgumentException naming the field when a bound is non-positive or [maxJsonDepth]
+ *    exceeds [MAX_JSON_DEPTH].
+ */
+// [Invariant] Every field is positive and [maxJsonDepth] is at most [MAX_JSON_DEPTH].
+data class CompositeLimits {
+    val maxCompositeDepth: Int
+    val maxComposites: Int
+    val maxCompositeBytes: Int
+    val maxComponents: Int
+    val maxPayloadBytes: Int
+    val maxIdChars: Int
+    val maxEchoedChars: Int
+    val maxJsonDepth: Int
+}
+
+class CompositeLoadException : IllegalArgumentException {
+    constructor(message: String)
+}
+
+data class CompositeOntology {
+    val role: String?
+    val traits: List<String>
+}
+
+data class CompositeProperty {
+    val name: String
+    val type: CompositePropertyType
+    val default: JsonElement?
+    val variantOptions: List<String>?
+    val description: String?
+}
+
+enum CompositePropertyType : Enum<CompositePropertyType> {
+    val isValueType: Boolean
+    val isSlotType: Boolean
+    val entries: EnumEntries<CompositePropertyType>
+}
+
+/**
+ * normalized to a flat [CompositeDefinition.body] with resolved [CompositeDefinition.rootId].
+ */
+// [Invariant] Every definition in [definitions] is cycle-free, within [CompositeLimits], and
+class CompositeRegistry {
+    val definitions: Map<String, CompositeDefinition>
+}
+
+/**
+ * @throws CompositeLoadException with a sanitized message and no cause if the file cannot be read,
+ *    exceeds bounds, or fails validation.
+ */
+fun loadCompositeFile(file: File, limits: AgentLimits, compositeLimits: CompositeLimits): CompositeRegistry
+
+/**
+ * @throws CompositeLoadException if [directory] cannot be read, a file escapes [directory], bounds
+ *    are exceeded, or merged validation fails.
+ */
+fun loadCompositesDirectory(directory: File, limits: AgentLimits, compositeLimits: CompositeLimits): CompositeRegistry
+
+/**
+ * @throws CompositeLoadException if [slug] is invalid, [directory] is unreadable, the target file
+ *    escapes [directory], or validation fails.
+ */
+fun loadCompositesForSlug(directory: File, slug: String, limits: AgentLimits, compositeLimits: CompositeLimits): CompositeRegistry
+
+fun loadCompositesFromEnv(env: Function1<String, String?>, limits: AgentLimits, compositeLimits: CompositeLimits): CompositeRegistry
+
+// package dev.fediim.anysdui.agent.decision
+/**
+ * @throws IllegalArgumentException when [questions] is empty.
+ * 
+ *  reversible · confirm at the tag gate
+ */
+data class DecisionBatchSpec {
+    val state: JsonElement
+    val questions: Map<String, DecisionQuestionSpec>
+}
+
+/**
+ * `sanitizeForPrompt` and bounded by [limits].
+ * 
+ *  reversible · confirm at the tag gate
+ */
+// [Invariant] Zero network/HTTP I/O and zero unbounded recursion; echoed strings are sanitized via
+class DecisionCatalogHelper {
+    fun buildIngressBatch(prompt: String, hasExistingSurface: Boolean, catalogIds: List<String>, maxPromptChars: Int): DecisionBatchSpec
+    fun buildShortlistBatch(prompt: String, catalog: RcCatalog, composites: CompositeRegistry, includeModeAndIngress: Boolean): DecisionBatchSpec
+    fun selectShortlist(catalog: RcCatalog, componentProbabilities: Map<String, Double>, composites: CompositeRegistry, compositeProbabilities: Map<String, Double>, threshold: Double, minCount: Int, maxCount: Int, alwaysInclude: Set<String>, maxComposites: Int): ShortlistResult
+    fun buildFindComponentBatch(concept: String, catalog: RcCatalog): DecisionBatchSpec
+    fun interpretFindComponent(catalog: RcCatalog, probabilities: Map<String, Double>, fitProbability: Double, threshold: Double, maxCandidates: Int): FindComponentResult
+    fun buildFidelityBatch(prompt: String, requirements: List<String>, treeOutline: String, dataModel: JsonObject): DecisionBatchSpec
+    constructor(limits: AgentLimits)
+}
+
+/**
+ * [instructions] may be a string primitive or structured JSON object whose fields the question text
+ *  references by name.
+ * 
+ *  reversible · confirm at the tag gate
+ */
+sealed interface DecisionQuestionSpec {
+    val instructions: JsonElement
+}
+
+/**
+ * reversible · confirm at the tag gate
+ */
+data class FindComponentResult {
+    val bestMatch: String?
+    val probability: Double
+    val noFit: Boolean
+    val candidates: List<RepairCandidate>
+}
+
+/**
+ * reversible · confirm at the tag gate
+ */
+data class RepairCandidate {
+    val name: String
+    val probability: Double
+}
+
+/**
+ * reversible · confirm at the tag gate
+ */
+data class ShortlistResult {
+    val components: List<String>
+    val composites: List<String>
+    val transformer: ComponentPruningTransformer
+}
 
 // package dev.fediim.anysdui.agent.design
 enum DesignGuideCombine : Enum<DesignGuideCombine> {
@@ -253,6 +568,51 @@ interface InferenceFormat {
 
 interface InferenceFormatFactory {
     fun createFormat(catalogs: List<RcCatalog>, examples: List<List<A2uiMessage>>, limits: AgentLimits): InferenceFormat
+}
+
+// package dev.fediim.anysdui.agent.format.callsyntax
+class CallSyntaxFormat : InferenceFormat {
+    override val promptGenerator: PromptGenerator
+    override fun createParser(): Parser
+}
+
+// [Invariant] `DirectJsonFormatFactory` remains `A2uiGenerator`'s unchanged default (`D11`).
+class CallSyntaxFormatFactory : InferenceFormatFactory {
+    val compositeRegistry: CompositeRegistry
+    val ontologyOverlays: List<OntologyOverlay>
+    val referencedDocuments: Map<String, JsonObject>
+    val preferPreferred: Boolean
+    val designGuides: DesignGuides?
+    val platform: AnysduiPlatform?
+    val options: CallSyntaxOptions
+    override fun createFormat(catalogs: List<RcCatalog>, examples: List<List<A2uiMessage>>, limits: AgentLimits): InferenceFormat
+    constructor(compositeRegistry: CompositeRegistry, ontologyOverlays: List<OntologyOverlay>, referencedDocuments: Map<String, JsonObject>, preferPreferred: Boolean, designGuides: DesignGuides?, platform: AnysduiPlatform?, options: CallSyntaxOptions)
+}
+
+// [Invariant] Explicit [surfaceId] and [catalogId] override header attributes or `Surface(...)` arguments.
+data class CallSyntaxOptions {
+    val surfaceId: String?
+    val catalogId: String?
+    constructor(surfaceId: String?, catalogId: String?)
+}
+
+class CallSyntaxParser : Parser {
+    override val supportsStreaming: Boolean
+    override val isInBlock: Boolean
+    override fun hasFormatContent(content: String, complete: Boolean): Boolean
+    override fun wrap(blocks: List<RawResponsePart>): String
+    override fun unwrap(content: String): List<RawResponsePart>
+    override fun compile(formatContent: String): List<A2uiMessage>
+    override fun decompile(a2uiPayload: List<A2uiMessage>): String
+    override fun parseResponse(content: String, wrapped: Boolean): List<ResponsePart>
+    override fun parseChunk(chunk: String, wrapped: Boolean): List<ResponsePart>
+    override fun finishChunks(): List<ResponsePart>
+    constructor(catalogs: List<RcCatalog>, compositeRegistry: CompositeRegistry, limits: AgentLimits, ontologyOverlays: List<OntologyOverlay>, referencedDocuments: Map<String, JsonObject>, options: CallSyntaxOptions)
+}
+
+class CallSyntaxPromptGenerator : PromptGenerator {
+    override fun generate(): String
+    constructor(catalogs: List<RcCatalog>, compositeRegistry: CompositeRegistry, shortlist: Collection<String>?, preferPreferred: Boolean, examples: List<List<A2uiMessage>>, limits: AgentLimits, ontologyOverlays: List<OntologyOverlay>, referencedDocuments: Map<String, JsonObject>, designGuides: DesignGuides?, platform: AnysduiPlatform?)
 }
 
 // package dev.fediim.anysdui.agent.format.directjson
@@ -372,6 +732,215 @@ class DirectJsonPromptGenerator : PromptGenerator {
 // [Invariant] The default `referencedDocuments` of [DirectJsonPromptGenerator],
 val protocolReferencedDocuments: Map<String, JsonObject>
 
+// package dev.fediim.anysdui.agent.format.semantic
+/**
+ * Streaming-capable [InferenceFormat] for Semantic Screen Ontology (`ScreenSpec`) payloads
+ * compiled deterministically via [SemanticLayoutSynthesizer].
+ * 
+ *  reversible · confirm at the tag gate
+ */
+class SemanticSpecFormat : InferenceFormat {
+    override val promptGenerator: PromptGenerator
+    override fun createParser(): Parser
+}
+
+/**
+ * [DirectJsonFormatFactory] as `A2uiGenerator`'s unchanged default).
+ * 
+ *  reversible · confirm at the tag gate
+ */
+// [Invariant] Opt-in format producing [SemanticSpecFormat] instances (`D11`: leaves
+class SemanticSpecFormatFactory : InferenceFormatFactory {
+    val ontologyOverlays: List<OntologyOverlay>
+    val designGuides: DesignGuides?
+    val platform: AnysduiPlatform?
+    val options: SemanticSpecOptions
+    override fun createFormat(catalogs: List<RcCatalog>, examples: List<List<A2uiMessage>>, limits: AgentLimits): InferenceFormat
+    constructor(ontologyOverlays: List<OntologyOverlay>, designGuides: DesignGuides?, platform: AnysduiPlatform?, options: SemanticSpecOptions)
+}
+
+/**
+ * reversible · confirm at the tag gate
+ */
+data class SemanticSpecOptions {
+    val surfaceId: String?
+    val catalogId: String?
+    constructor(surfaceId: String?, catalogId: String?)
+}
+
+/**
+ * Streaming-capable [Parser] for Semantic Screen Ontology (`ScreenSpec`) JSON blocks
+ * (`<a2ui-semantic>` or unwrapped raw JSON) backed by [PartialJsonSnapshot] and
+ * [SemanticLayoutSynthesizer].
+ * 
+ *  reversible · confirm at the tag gate
+ */
+class SemanticSpecParser : Parser {
+    override val supportsStreaming: Boolean
+    override val isInBlock: Boolean
+    override fun hasFormatContent(content: String, complete: Boolean): Boolean
+    override fun wrap(blocks: List<RawResponsePart>): String
+    override fun unwrap(content: String): List<RawResponsePart>
+    override fun compile(formatContent: String): List<A2uiMessage>
+    fun compileObject(obj: JsonObject): List<A2uiMessage>
+    override fun parseChunk(chunk: String, wrapped: Boolean): List<ResponsePart>
+    override fun finishChunks(): List<ResponsePart>
+    override fun decompile(a2uiPayload: List<A2uiMessage>): String
+    constructor(catalogs: List<RcCatalog>, overlay: OntologyOverlay, options: SemanticSpecOptions, limits: AgentLimits)
+}
+
+/**
+ * bounded by [AgentLimits.maxPromptChars].
+ * 
+ *  reversible · confirm at the tag gate
+ */
+// [Invariant] Neutralizes `<a2ui` tags in untrusted catalog/overlay/design-guide text and
+class SemanticSpecPromptGenerator : PromptGenerator {
+    fun baseRules(): String
+    override fun generate(): String
+    constructor(catalogs: List<RcCatalog>, overlay: OntologyOverlay, designGuides: DesignGuides?, platform: AnysduiPlatform?, includeRefusal: Boolean, includeRequirements: Boolean, includeExplanation: Boolean, limits: AgentLimits)
+}
+
+/**
+ * unions, `<= 20` optionals, `additionalProperties = false`, acyclic `$defs`).
+ * 
+ *  reversible · confirm at the tag gate
+ */
+// [Invariant] Dynamically generates Draft 2020-12 `ScreenSpec` schemas bounded by provider caps.
+object SemanticSpecSchema {
+    fun hasSynthesizableRoles(catalogs: List<RcCatalog>, overlay: OntologyOverlay): Boolean
+    fun build(catalogs: List<RcCatalog>, overlay: OntologyOverlay, includeRequirements: Boolean, includeExplanation: Boolean, includeRefusal: Boolean, limits: AgentLimits): JsonObject
+}
+
+// package dev.fediim.anysdui.agent.format.structureir
+/**
+ * reversible · confirm at the tag gate
+ */
+class StructureIrFormat : InferenceFormat {
+    val promptGenerator: PromptGenerator
+    override fun createParser(): Parser
+}
+
+/**
+ * reversible · confirm at the tag gate
+ */
+// [Invariant] Opt-in format leaving `DirectJsonFormatFactory` as `A2uiGenerator`'s default.
+class StructureIrFormatFactory : InferenceFormatFactory {
+    override fun createFormat(catalogs: List<RcCatalog>, examples: List<List<A2uiMessage>>, limits: AgentLimits): InferenceFormat
+    constructor(compositeRegistry: CompositeRegistry, preserveExplicitIds: Boolean, baseMessages: List<A2uiMessage>)
+}
+
+/**
+ * cause-free [A2uiParseException] carrying sanitized diagnostics.
+ * 
+ *  reversible · confirm at the tag gate
+ */
+// [Invariant] Refuses invalid JSON, limit breaches, and compile/validation failures with a
+class StructureIrParser : Parser {
+    override val supportsStreaming: Boolean
+    override val isInBlock: Boolean
+    override fun parseChunk(chunk: String, wrapped: Boolean): List<ResponsePart>
+    override fun finishChunks(): List<ResponsePart>
+    override fun hasFormatContent(content: String, complete: Boolean): Boolean
+    override fun wrap(blocks: List<RawResponsePart>): String
+    override fun unwrap(content: String): List<RawResponsePart>
+    override fun parseResponse(content: String, wrapped: Boolean): List<ResponsePart>
+    override fun compile(formatContent: String): List<A2uiMessage>
+    override fun decompile(a2uiPayload: List<A2uiMessage>): String
+    constructor(catalogs: List<RcCatalog>, compositeRegistry: CompositeRegistry, preserveExplicitIds: Boolean, baseMessages: List<A2uiMessage>, limits: AgentLimits)
+}
+
+/**
+ * tags in untrusted catalog/composite descriptions.
+ * 
+ *  reversible · confirm at the tag gate
+ */
+// [Invariant] Enforces [AgentLimits.maxPromptChars] across generated text and neutralizes `a2ui`
+class StructureIrPromptGenerator : PromptGenerator {
+    override fun generate(): String
+    constructor(catalogs: List<RcCatalog>, compositeRegistry: CompositeRegistry, examples: List<List<A2uiMessage>>, limits: AgentLimits)
+}
+
+// package dev.fediim.anysdui.agent.format.tsx
+object TsxDtsRenderer {
+    fun render(catalogs: List<RcCatalog>, composites: CompositeRegistry): String
+    constructor()
+}
+
+class TsxFormat : InferenceFormat {
+    val promptGenerator: PromptGenerator
+    override fun createParser(): Parser
+}
+
+// [Invariant] Opt-in format leaving `DirectJsonFormatFactory` as `A2uiGenerator`'s default.
+class TsxFormatFactory : InferenceFormatFactory {
+    override fun createFormat(catalogs: List<RcCatalog>, examples: List<List<A2uiMessage>>, limits: AgentLimits): InferenceFormat
+    constructor(compositeRegistry: CompositeRegistry, preserveExplicitIds: Boolean, baseMessages: List<A2uiMessage>)
+}
+
+/**
+ * failures with a cause-free [A2uiParseException] carrying sanitized diagnostics.
+ */
+// [Invariant] Refuses unclosed blocks, limit breaches, JS-eval constructs, and `STRICT` validation
+class TsxParser : Parser {
+    val supportsStreaming: Boolean
+    override fun hasFormatContent(content: String, complete: Boolean): Boolean
+    override fun wrap(blocks: List<RawResponsePart>): String
+    override fun unwrap(content: String): List<RawResponsePart>
+    override fun parseResponse(content: String, wrapped: Boolean): List<ResponsePart>
+    override fun compile(formatContent: String): List<A2uiMessage>
+    override fun decompile(a2uiPayload: List<A2uiMessage>): String
+    constructor(catalogs: List<RcCatalog>, compositeRegistry: CompositeRegistry, preserveExplicitIds: Boolean, baseMessages: List<A2uiMessage>, limits: AgentLimits)
+}
+
+/**
+ * catalog and composite descriptions.
+ */
+// [Invariant] Enforces [AgentLimits.maxPromptChars] and neutralizes `a2ui` tags in untrusted
+class TsxPromptGenerator : PromptGenerator {
+    override fun generate(): String
+    constructor(catalogs: List<RcCatalog>, compositeRegistry: CompositeRegistry, examples: List<List<A2uiMessage>>, limits: AgentLimits)
+}
+
+// package dev.fediim.anysdui.agent.ontology
+/**
+ * reversible · confirm at the tag gate
+ */
+data class FormInputBinding {
+    val componentId: String
+    val path: String
+    val valueType: String?
+}
+
+/**
+ * reversible · confirm at the tag gate
+ */
+// [Invariant] All text fields are sanitized against prompt injection and bounded by `AgentLimits`.
+data class OntologyFinding {
+    val code: String
+    val severity: LintSeverity
+    val jsonPointer: String
+    val message: String
+    val hint: String
+}
+
+/**
+ * Evaluates nested interactive controls, property and modifier-op `x-requiresScope` compatibility
+ *  against parent slot `x-scope`, icon-only action accessibility labels, static layout heuristics,
+ *  and cycle/depth bounds without recursion. Also provides pure read-only role resolution and
+ *  enclosing-form input queries.
+ * 
+ *  operations.
+ * 
+ *  reversible · confirm at the tag gate
+ */
+// [Invariant] Never mutates input component maps and performs zero network, I/O, or OWL/RDF
+class OntologyReasoner {
+    fun resolveRole(role: String, catalogId: String, requiredTraits: Set<String>, preferredName: String?): List<String>
+    fun enclosingFormInputs(components: Map<String, JsonObject>, triggerId: String, catalogId: String?): List<FormInputBinding>
+    fun evaluate(components: Map<String, JsonObject>, catalogId: String?): List<OntologyFinding>
+}
+
 // package dev.fediim.anysdui.agent.parser
 /**
  * untrusted text only sanitised and cut (RFC-0008 §10.2 row 12). [Invariant] [partialResults] is
@@ -427,6 +996,15 @@ interface Parser {
     fun parseResponse(content: String, wrapped: Boolean): List<ResponsePart>
     fun parseChunk(chunk: String, wrapped: Boolean): List<ResponsePart>
     fun finishChunks(): List<ResponsePart>
+}
+
+object PartialJsonSnapshot {
+    fun parse(prefix: String, maxDepth: Int): JsonObject?
+    fun parse(prefix: String, limits: AgentLimits): JsonObject?
+    fun parseArray(prefix: String, maxDepth: Int): JsonArray?
+    fun parseArray(prefix: String, limits: AgentLimits): JsonArray?
+    fun parseElement(prefix: String, maxDepth: Int): JsonElement?
+    fun parseElement(prefix: String, limits: AgentLimits): JsonElement?
 }
 
 data class RawA2uiPart : RawPart {
@@ -527,6 +1105,24 @@ class A2uiRendererCapabilities {
 }
 
 /**
+ * Feedback from one refused attempt inside [A2uiRequestProcessor.parseResponseWithRepair].
+ * 
+ *  [Invariant] [promptText] is sanitized against control characters and `<a2ui` tags, but still
+ *  quotes model-chosen values; send it to the model in a user or tool turn, never in the system
+ *  prompt.
+ * 
+ *  reversible · confirm at the tag gate
+ */
+data class A2uiRepairAttempt {
+    val round: Int
+    val maxRepairRounds: Int
+    val failedResponse: String
+    val readableErrors: List<ModelReadableError>
+    val promptText: String
+    val failure: IllegalArgumentException
+}
+
+/**
  * It remembers the surfaces its accepted responses created, so later responses are checked against
  *  them. An update to a surface it does not hold passes on its own merits (see
  *  [AgentMessageValidator]); a renderer that does not hold it either refuses it. [Invariant] An A2UI
@@ -548,6 +1144,7 @@ class A2uiRequestProcessor {
     val examples: List<List<A2uiMessage>>
     val promptSnippet: String
     fun parseResponse(content: String): List<ResponsePart>
+    suspend fun parseResponseWithRepair(content: String, maxRepairRounds: Int, repair: SuspendFunction1<A2uiRepairAttempt, String>): List<ResponsePart>
     fun createStream(): A2uiResponseStream
     fun createContinuingStream(): A2uiContinuingResponseStream
     constructor(catalogs: List<RcCatalog>, examples: List<List<A2uiMessage>>, formatFactory: InferenceFormatFactory, limits: AgentLimits)
@@ -618,6 +1215,71 @@ fun interface PromptGenerator {
     fun generate(): String
 }
 
+// package dev.fediim.anysdui.agent.schema
+/**
+ * `metadata` keys recursively, unrolls `StructureNode` depth `0..maxTreeDepth` (zero recursive
+ *  `$ref`), closes `$bind`/`$event`/`$role`/`$composite` branches, and models `dataModelEntries` as
+ *  a typed entry array.
+ * 
+ *  reversible · confirm at the tag gate
+ */
+// [Invariant] Emits `additionalProperties: false` on every object, strips `x-*`, `returnType`, and
+class StrictSchemaBuilder {
+    fun build(generationProfile: JsonObject, shortlist: Collection<String>, composites: CompositeRegistry, maxTreeDepth: Int, mode: StructureSchemaMode): JsonObject
+    constructor(limits: AgentLimits)
+}
+
+/**
+ * reversible · confirm at the tag gate
+ */
+enum StructureSchemaMode : Enum<StructureSchemaMode> {
+    val entries: EnumEntries<StructureSchemaMode>
+}
+
+// package dev.fediim.anysdui.agent.search
+/**
+ * Implementations hold their index in memory and do no I/O. [Recipe] Shortlist for an on-device
+ *  model
+ * 
+ *  ```
+ *  val catalog = RcCatalog.fromJson(Json.parseToJsonElement(bundledCatalogText).jsonObject)
+ *  val search: CatalogComponentSearch = LexicalComponentSearch(listOf(catalog))
+ *  val shortlist = search.search("login form with email and password", catalog.catalogId)
+ *  // prompt = the component index + the full detail of `shortlist` only
+ *  ```
+ */
+interface CatalogComponentSearch {
+    fun search(query: String, catalogId: String, limit: Int): List<String>
+}
+
+/**
+ * Immutable; [vectors] is catalog id → component name → vector and is not copied. It computes no
+ *  embedding: the query vector must come from the model that produced the stored ones, normalised
+ *  the same way.
+ */
+class EmbeddingComponentSearch {
+    fun search(queryVector: FloatArray, catalogId: String, limit: Int): List<String>
+    constructor(vectors: Map<String, Map<String, FloatArray>>)
+}
+
+/**
+ * Immutable and thread-safe; the index is built once, here. A component is found by its name (split
+ *  on camel case, weighted 3), its `description` (2), and its property names and descriptions,
+ *  `x-usage`, `x-invariants`, `x-antiPatterns` and the component named by `x-example` (1).
+ *  Properties are read at the entry root and in `allOf` members; no `$ref` is followed. Words are
+ *  compared lower-cased, without a final `s` and without common English words. A query is cut to
+ *  [MAX_QUERY_CHARS] characters; a query word that names a UI archetype (`login`, `form`,
+ *  `dashboard`, `media`, `navigation`, `settings`, `list`, `profile`, `checkout`, `search`) also
+ *  searches for the kinds of component such a screen is made of. A component whose every name word
+ *  is among the searched words ranks ahead of every other hit, so `text` finds `Text` however many
+ *  other components mention text. Equal ranks keep catalog order. `IllegalArgumentException` at
+ *  construction when two catalogs share a `catalogId`.
+ */
+class LexicalComponentSearch : CatalogComponentSearch {
+    override fun search(query: String, catalogId: String, limit: Int): List<String>
+    constructor(catalogs: List<RcCatalog>)
+}
+
 // package dev.fediim.anysdui.agent.skill
 /**
  * Renders agent skills (`SKILL.md` files) that teach a coding agent to write A2UI Direct JSON for
@@ -652,6 +1314,7 @@ fun interface PromptGenerator {
 class SkillGenerator {
     fun generate(): Map<String, String>
     constructor(catalogs: List<RcCatalog>, examples: List<List<A2uiMessage>>, referencedDocuments: Map<String, JsonObject>, monolithic: Boolean, limits: AgentLimits)
+    constructor(catalogs: List<RcCatalog>, examples: List<List<A2uiMessage>>, referencedDocuments: Map<String, JsonObject>, monolithic: Boolean, limits: AgentLimits, inferenceFormatFactory: InferenceFormatFactory)
 }
 
 /**
@@ -706,19 +1369,18 @@ class A2uiValidationException : IllegalArgumentException {
  *  (eight path characters per character of a block), so a very small `maxBlockChars` also refuses
  *  ordinary components. [Invariant] The surfaces held are bounded in number (`maxSurfaces` of
  *  `maxComponentsPerSurface` components), not in characters: a component is kept as it was sent.
- *  object, a missing `root` on an update, `@index` outside a template, a binding to a value of the
- *  wrong JSON type) refuse the call and come first in `validate` and `validateReadable`, the latter
- *  with a `hint`; its WARNING findings are in [advisories] and never refuse. A call with a message
- *  over `maxComponentsPerSurface` components is not linted. A `root` sent only in a later call does
- *  not count. [Anti-Pattern] Not checked here, because only the renderer can: which functions the
- *  registry lets an agent call, argument kinds, data-model size and transport limits. A catalog
- *  built by hand for a protocol before 1.0 is not refused either. [Recipe] `val errors =
+ *  missing `root`, `@index` outside template, wrong-type bindings, nested interactive, scope
+ *  mismatch, cycle/depth) refuse first; WARNINGs go in [advisories] and never refuse. A call with a
+ *  message over `maxComponentsPerSurface` components is not linted. A `root` sent only in a later
+ *  call does not count. [Anti-Pattern] Not checked here, because only the renderer can: which
+ *  functions the registry lets an agent call, argument kinds, data-model size and transport limits.
+ *  A catalog built by hand for a protocol before 1.0 is not refused either. [Recipe] `val errors =
  *  validator.validate(messages); if (errors.isNotEmpty()) retryWith(errors.toPromptText())`
  * 
  *  @throws A2uiCatalogException without a catalog, for two catalogs with one id, for a catalog whose
  *    `$ref`s form a cycle or too long a chain, or one the runtime's validator cannot be built from.
  */
-// [Invariant] A [SurfaceLinter] runs over every call: its ERROR findings (a wrapping `properties`
+// [Invariant] A [SurfaceLinter] runs over every call: its ERROR findings (wrapped `properties`,
 class AgentMessageValidator {
     var advisories: List<LintFinding>
     // [Invariant] All or nothing: surfaces are remembered only when the result is empty.
@@ -810,8 +1472,10 @@ const val REPAIR_FRAME: String
  *  wrapping `properties` object, a missing `root`, `@index` outside a template, a binding to a value
  *  of the wrong JSON type, a path nothing writes, a data-model key nothing reads, an unbound form
  *  input next to an event, a Modal trigger that sends an event, raw Markdown in a plain text, a
- *  placeholder URL, and padding on both a card and its only layout child. Pure and deterministic: no
- *  I/O, no model.
+ *  placeholder URL, padding on both a card and its only layout child, plus ontology-derived nested
+ *  interactive controls, scope mismatches, cycles or over-depth trees, missing icon accessibility
+ *  labels, unweighted row children, and deep non-scrollable lists or columns. Pure and
+ *  deterministic: no I/O, no model.
  * 
  *  "One call" is the list given to [lint]; a surface, its components and its data-model writes are
  *  judged together, whatever the order of the messages. Components of a surface held from earlier

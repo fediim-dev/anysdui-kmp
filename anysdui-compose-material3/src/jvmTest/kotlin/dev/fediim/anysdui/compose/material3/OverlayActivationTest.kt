@@ -33,7 +33,7 @@ class OverlayActivationTest {
         listOf(
             """{"id":"root","component":"M3AlertDialog","trigger":"$trigger","onDismissRequest":{"event":{"name":"dismissed"}},"confirmButton":"ok","dismissButton":"no","text":"body"}""",
             text("t", "Open it"),
-            """{"id":"bt","component":"M3Button","enabled":$enabled,"onClick":{"event":{"name":"opened"}},"content":["btl"]}""",
+            """{"id":"bt","component":"M3FilledTonalButton","enabled":$enabled,"onClick":{"event":{"name":"opened"}},"content":["btl"]}""",
             text("btl", "Open btn"),
             text("body", "Really?"),
             """{"id":"ok","component":"M3TextButton","onClick":{"event":{"name":"confirmed"}},"content":["okl"]}""",

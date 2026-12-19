@@ -88,17 +88,15 @@ Read from `contract/catalogs/<slug>-catalog.json`. Padding is a `modifier` entry
 
 | Catalog | Containers | Gap between children | Padding | Button emphasis |
 |---|---|---|---|---|
-| compose-material3 | `M3Column`, `M3Row`, `M3Box`; groups in `M3Card`, `M3ElevatedCard`, `M3OutlinedCard` | `spacing` on `M3Column` and `M3Row` (dp, default 0). `M3Box` stacks and has no gap. | `modifier` padding on any component; put it on the container (`M3Column` inside a card, or the card). | One component per level: `M3Button` (filled), `M3FilledTonalButton`, `M3OutlinedButton`, `M3TextButton`; `M3ElevatedButton` for elevated. |
-| compose-foundation | `Column`, `Row`, `Box`, `FlowRow`, `FlowColumn` | `spacing` on `Column` and `Row` (ignored with `spaceBetween`, `spaceAround`, `spaceEvenly`); `horizontalSpacing` and `verticalSpacing` on `FlowRow` and `FlowColumn`. `Spacer` for a single fixed gap. | `modifier` padding on any component. | No button component. A tappable element is `BasicText` with a `clickable` modifier; it has no emphasis levels, so show the primary action with a `background` modifier in a strong colour and keep the others as plain text. |
-| compose-basic | `Column`, `Row`, `List`; groups in `Card` | None. `Column` and `Row` have only `align`, `children`, `justify`, `weight`; there is no `spacing` and no `modifier`. | None: no component takes `modifier`, and `Card` adds no padding of its own. | `Button.variant`: `primary` for the one main action, `default` (tonal) for secondary ones, `borderless` for the least important. |
+| compose-material3 | `Column`, `Row`, `Box` with `children` (the A2UI components it includes); groups in `Card` (`child`), `M3ElevatedCard`, `M3OutlinedCard` | None on `Column` and `Row`: no `spacing`. `Spacer` for a gap, or `modifier` padding on a child. `Box` stacks and has no gap. | `modifier` padding on any component; put it on the container (`Column` inside a card, or the card). | `Button.variant`: `primary` (filled), `default` (tonal), `borderless`; or one component per level: `M3FilledTonalButton`, `M3OutlinedButton`, `M3TextButton`, `M3ElevatedButton`. |
+| compose-foundation | `Column`, `Row`, `List`, `Box`, `FlowRow`, `FlowColumn`; groups in `Card` | None on `Column` and `Row`, which have only `align`, `children`, `justify`, `weight`; there is no `spacing` and no `modifier`. `Spacer` for a single fixed gap; `horizontalSpacing` and `verticalSpacing` on `FlowRow` and `FlowColumn`. | None: no component takes `modifier`, and `Card` adds no padding of its own. | `Button.variant`: `primary` for the one main action, `default` (tonal) for secondary ones, `borderless` for the least important. |
 | compose-cupertino | None of its own. Place its components in a layout container from another catalog the client supports, by setting `@catalogId` on that container. | Whatever that container's catalog provides (see its row). | `modifier` padding on Cupertino components; padding on the container follows its catalog. | `CupertinoButton` with `filled: true` for the one main action; the default (plain tinted text) for the others. |
 
 What to do where a property is missing:
 
-- **compose-basic, no gap or padding.** Do not emit `spacing` or `modifier`: STRICT validation rejects them. Separate groups with `Card` and `Divider` instead of space, use `justify: "spaceBetween"` only to push a row's items to its ends, and keep each `Column` to one group. If the client also supports compose-material3 and exact spacing matters, build the layout from that catalog.
-- **compose-cupertino, no container.** Do not invent a Cupertino container. Take `M3Column` or foundation `Column` when the client supports one of them, so that the gap and padding rules apply; with only compose-basic, the compose-basic row applies.
-- **compose-foundation, no theme.** It has no colour roles: colours are literal names or hex strings. Prefer compose-material3 when the client supports it and the rule about theme roles matters.
-- **compose-basic and compose-cupertino, colours.** They have no colour properties; the host theme decides.
+- **compose-foundation, no gap or padding.** Do not emit `spacing` or `modifier`: STRICT validation rejects them. Separate groups with `Card` and `Divider` instead of space, use `justify: "spaceBetween"` only to push a row's items to its ends, and keep each `Column` to one group. If the client also supports compose-material3 and exact spacing matters, build the layout from that catalog.
+- **compose-cupertino, no container.** Do not invent a Cupertino container. Take a `Column` when the client supports one of them, so that the gap and padding rules apply; with only compose-foundation, the compose-foundation row applies.
+- **compose-foundation and compose-cupertino, colours.** They have no colour properties; the host theme decides.
 
 ## Example
 
@@ -120,16 +118,14 @@ A settings card in compose-material3: padding and gaps on the containers only, o
       "components": [
         {
           "id": "root",
-          "component": "M3Column",
-          "spacing": 8,
+          "component": "Column",
           "modifier": [{"type": "padding", "all": 16}],
-          "content": ["page_title", "settings_card"]
+          "children": ["page_title", "settings_card"]
         },
         {
           "id": "page_title",
-          "component": "M3Text",
-          "text": "Notifications",
-          "style": {"type": "typography", "value": "headlineSmall"}
+          "component": "Text",
+          "text": "Notifications"
         },
         {
           "id": "settings_card",
@@ -138,23 +134,20 @@ A settings card in compose-material3: padding and gaps on the containers only, o
         },
         {
           "id": "card_column",
-          "component": "M3Column",
-          "spacing": 16,
+          "component": "Column",
           "modifier": [{"type": "padding", "horizontal": 16, "vertical": 16}],
-          "content": ["header_row", "card_body", "card_divider", "actions_row"]
+          "children": ["header_row", "card_body", "card_divider", "actions_row"]
         },
         {
           "id": "header_row",
-          "component": "M3Row",
-          "spacing": 8,
-          "verticalAlignment": "centerVertically",
-          "content": ["card_title", "help_button"]
+          "component": "Row",
+          "align": "center",
+          "children": ["card_title", "help_button"]
         },
         {
           "id": "card_title",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Email alerts",
-          "style": {"type": "typography", "value": "titleMedium"},
           "modifier": [{"type": "weight", "weight": 1}]
         },
         {
@@ -166,27 +159,24 @@ A settings card in compose-material3: padding and gaps on the containers only, o
         },
         {
           "id": "help_icon",
-          "component": "M3Icon",
-          "image": {"type": "icon", "value": "info"}
+          "component": "Icon",
+          "name": "info"
         },
         {
           "id": "card_body",
-          "component": "M3Text",
-          "text": "Get an email when someone mentions you.",
-          "style": {"type": "typography", "value": "bodyMedium"},
-          "color": {"type": "color", "value": "onSurfaceVariant"}
+          "component": "Text",
+          "text": "Get an email when someone mentions you."
         },
         {
           "id": "card_divider",
-          "component": "M3Divider",
+          "component": "Divider",
           "@accessibility": {"hidden": true}
         },
         {
           "id": "actions_row",
-          "component": "M3Row",
-          "spacing": 8,
-          "horizontalArrangement": "end",
-          "content": ["skip_button", "turn_on_button"]
+          "component": "Row",
+          "justify": "end",
+          "children": ["skip_button", "turn_on_button"]
         },
         {
           "id": "skip_button",
@@ -196,18 +186,18 @@ A settings card in compose-material3: padding and gaps on the containers only, o
         },
         {
           "id": "skip_label",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Not now"
         },
         {
           "id": "turn_on_button",
-          "component": "M3Button",
-          "onClick": {"event": {"name": "turn_on_alerts"}},
-          "content": ["turn_on_label"]
+          "component": "Button",
+          "action": {"event": {"name": "turn_on_alerts"}},
+          "child": "turn_on_label"
         },
         {
           "id": "turn_on_label",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Turn on"
         }
       ]

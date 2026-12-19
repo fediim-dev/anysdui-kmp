@@ -7,7 +7,7 @@
     "components": [
       {
         "id": "root",
-        "component": "M3Text",
+        "component": "Text",
         "text": "Themed surface"
       }
     ],

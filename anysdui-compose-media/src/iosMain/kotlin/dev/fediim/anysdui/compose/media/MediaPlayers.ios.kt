@@ -14,8 +14,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.UIKitViewController
-import dev.fediim.anysdui.compose.basic.AudioPlayerRenderer
-import dev.fediim.anysdui.compose.basic.VideoRenderer
+import dev.fediim.anysdui.compose.foundation.AudioPlayerRenderer
+import dev.fediim.anysdui.compose.foundation.VideoRenderer
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.delay
 import platform.AVFoundation.AVPlayer

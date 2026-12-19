@@ -16,8 +16,11 @@ import dev.fediim.anysdui.processor.emit.emitRenderer
 import dev.fediim.anysdui.processor.emit.resolveExamples
 import dev.fediim.anysdui.processor.scan.CatalogModel
 import dev.fediim.anysdui.processor.scan.ParameterSchemaMapper
+import dev.fediim.anysdui.processor.scan.checkIncludedNameClashes
+import dev.fediim.anysdui.processor.scan.includeCatalogEntries
 import dev.fediim.anysdui.processor.scan.scanCatalogMetadata
 import dev.fediim.anysdui.processor.scan.scanComponents
+import dev.fediim.anysdui.processor.scan.scanIncludedCatalogs
 import dev.fediim.anysdui.processor.scan.scanThemeTokens
 
 /**
@@ -51,7 +54,8 @@ class AnySduiProcessor(private val environment: SymbolProcessorEnvironment) : Sy
         }
 
         val metadata = scanCatalogMetadata(resolver, environment)
-        val themeTokens = scanThemeTokens(resolver)
+        val included = scanIncludedCatalogs(resolver, environment, metadata.typesFileName)
+        val themeTokens = scanThemeTokens(resolver, environment)
         val parameterSchemaMapper =
             ParameterSchemaMapper(environment, enumClasses, metadata.schemaStyle)
         val componentScan =
@@ -62,6 +66,18 @@ class AnySduiProcessor(private val environment: SymbolProcessorEnvironment) : Sy
                 typographyTokens = themeTokens.typographyTokens,
                 parameterSchemaMapper = parameterSchemaMapper,
             )
+        // A bad include entry or a name clash is already reported; nothing is written.
+        if (
+            included.size != includeCatalogEntries(environment).size ||
+                !checkIncludedNameClashes(
+                    componentScan.validComponents,
+                    included,
+                    environment.logger,
+                )
+        ) {
+            generated = true
+            return emptyList()
+        }
         val model =
             CatalogModel(
                 finalCatalogId = metadata.finalCatalogId,
@@ -82,9 +98,11 @@ class AnySduiProcessor(private val environment: SymbolProcessorEnvironment) : Sy
                 animatedFloats = metadata.animatedFloats,
                 schemaStyle = metadata.schemaStyle,
                 componentWeight = metadata.componentWeight,
+                componentModifier = metadata.componentModifier,
                 catalogFile = metadata.catalogFile,
                 exportedCount = componentScan.exportedCount,
                 skippedCount = componentScan.skippedCount,
+                includedCatalogs = included,
             )
 
         // Steps 0–3 scan (scan/*); steps 4–6 emit catalog.json, anysdui_types.<slug>.json,
@@ -122,7 +140,8 @@ class AnySduiProcessor(private val environment: SymbolProcessorEnvironment) : Sy
  * KSP entry point registered through `META-INF/services`; apply it with `ksp(...)` rather than
  * instantiating it. Returns a new [AnySduiProcessor] per KSP run, which reads the `anysdui.*` KSP
  * options (`catalogId`, `catalogSlug`, `libraryVersion`, `schemaStyle`, `componentWeight`,
- * `instructions`, `functionSets`, `animatesInternally`, `animatedFloats`).
+ * `componentModifier`, `instructions`, `functionSets`, `includeCatalogs`, `themeObjects`,
+ * `animatesInternally`, `animatedFloats`).
  */
 class AnySduiProcessorProvider : SymbolProcessorProvider {
     override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor {

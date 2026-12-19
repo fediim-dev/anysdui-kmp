@@ -3,8 +3,12 @@ package dev.fediim.anysdui.agent.format.directjson
 import dev.fediim.anysdui.agent.AgentLimits
 import dev.fediim.anysdui.agent.catalog.A2uiCatalogException
 import dev.fediim.anysdui.agent.sanitizeEchoed
+import dev.fediim.anysdui.agent.sanitizeForPrompt
 import dev.fediim.anysdui.validation.catalog.RcCatalog
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 
 /**
  * Looks up one catalog's components in the text form [DirectJsonPromptGenerator] writes, for an
@@ -81,11 +85,184 @@ class CatalogLookup(
         return snippet().slotProperties(schema, OWNER)
     }
 
+    /**
+     * Compact one-line typed signatures (`Component(req:S, opt?:N, children?:#ids): First
+     * sentence.`) for all catalog components in catalog order when [names] is null, or for the
+     * distinct requested [names] in order.
+     *
+     * Omits structural keys and optional low-value style/scope-footgun properties (such as
+     * `weight`, `modifier`, `colors`, `elevation`, `border`, `shape`, `typography`,
+     * `contentPadding`, `interactionSource`, `testTag`) from the signature while `CatalogValidator`
+     * still accepts them. Bounded by `limits.maxPromptChars` and `limits.maxJsonDepth`.
+     *
+     * @throws IllegalArgumentException when [names] contains a component name the catalog does not
+     *   have.
+     * @throws A2uiCatalogException when rendering exceeds `limits.maxPromptChars` or
+     *   `limits.maxJsonDepth`.
+     *
+     * reversible · confirm at the tag gate
+     */
+    fun compactSignatures(names: Collection<String>? = null): Map<String, String> {
+        val targetNames =
+            if (names == null) {
+                components.keys.toList()
+            } else {
+                names.distinct().also { list ->
+                    for (name in list) {
+                        require(name in components) {
+                            "Unknown component: " + sanitizeEchoed(name, limits.maxEchoedValueChars)
+                        }
+                    }
+                }
+            }
+        val snippet = snippet()
+        val out = LinkedHashMap<String, String>(targetNames.size)
+        for (name in targetNames) {
+            val schema = components.getValue(name)
+            val from = snippet.length
+            val (props, required) = collectPropsAndRequired(schema)
+            val orderedKeys =
+                props.keys
+                    .filter { key ->
+                        key !in COMPACT_STRUCTURAL_KEYS &&
+                            (key in required || key !in COMPACT_OMITTED_OPTIONAL_KEYS)
+                    }
+                    .sortedWith(compareByDescending<String> { it in required }.thenBy { it })
+            snippet.fixed(sanitizeCompact(name))
+            snippet.fixed("(")
+            for ((idx, key) in orderedKeys.withIndex()) {
+                if (idx > 0) snippet.fixed(", ")
+                val typeCode = compactTypeOf(props.getValue(key))
+                val optMark = if (key in required) "" else "?"
+                snippet.fixed("${sanitizeCompact(key)}$optMark:$typeCode")
+            }
+            snippet.fixed(")")
+            val summaryStart = snippet.length
+            snippet.summary(schema, OWNER)
+            val summary = snippet.since(summaryStart)
+            val signature = snippet.since(from)
+            out[name] =
+                if (summary.isNotEmpty()) {
+                    val head = signature.removeSuffix(summary)
+                    snippet.fixed(": ")
+                    "$head: $summary"
+                } else {
+                    signature
+                }
+        }
+        return out
+    }
+
+    private fun collectPropsAndRequired(
+        rootSchema: JsonObject
+    ): Pair<Map<String, JsonObject>, Set<String>> {
+        val props = LinkedHashMap<String, JsonObject>()
+        val required = LinkedHashSet<String>()
+        val stack = ArrayDeque<Pair<JsonObject, Int>>()
+        val visitedDefs = HashSet<String>()
+        stack.addLast(rootSchema to 0)
+        while (stack.isNotEmpty()) {
+            val (schema, depth) = stack.removeLast()
+            if (depth > limits.maxJsonDepth) {
+                throw A2uiCatalogException(
+                    "Catalog schema exceeds maxJsonDepth (${limits.maxJsonDepth})."
+                )
+            }
+            val ref = strOf(schema["\$ref"])
+            if (ref != null && ref.startsWith("#/\$defs/")) {
+                val defKey = ref.removePrefix("#/\$defs/")
+                if (visitedDefs.add(defKey)) {
+                    (definitions[defKey] as? JsonObject)?.let { stack.addLast(it to depth + 1) }
+                }
+            }
+            (schema["allOf"] as? JsonArray)?.forEach { member ->
+                if (member is JsonObject) stack.addLast(member to depth + 1)
+            }
+            (schema["properties"] as? JsonObject)?.forEach { (k, v) ->
+                if (v is JsonObject && k !in props) props[k] = v
+            }
+            (schema["required"] as? JsonArray)?.forEach { item ->
+                strOf(item)?.let { required.add(it) }
+            }
+        }
+        return props to required
+    }
+
+    private fun compactTypeOf(propSchema: JsonObject): String {
+        val ref = strOf(propSchema["\$ref"])
+        val refType = ref?.substringAfterLast("/")
+        val resolved =
+            if (ref != null && ref.startsWith("#/\$defs/") && refType != null) {
+                (definitions[refType] as? JsonObject) ?: propSchema
+            } else {
+                propSchema
+            }
+        val directEnum =
+            (resolved["enum"] as? JsonArray)?.mapNotNull(::strOf)
+                ?: (propSchema["enum"] as? JsonArray)?.mapNotNull(::strOf)
+        if (!directEnum.isNullOrEmpty() && directEnum.size <= MAX_INLINE_ENUM) {
+            return directEnum.joinToString("|", transform = ::sanitizeCompact)
+        }
+        return when (refType) {
+            "Child",
+            "ComponentId" -> "#id"
+            "ChildList" -> "#ids"
+            "DynamicString" -> "S"
+            "DynamicNumber" -> "N"
+            "DynamicBoolean" -> "B"
+            "DynamicStringList" -> "S[]"
+            "Action" -> "Act"
+            null ->
+                when (strOf(resolved["type"]) ?: strOf(propSchema["type"])) {
+                    "string" -> "S"
+                    "number",
+                    "integer" -> "N"
+                    "boolean" -> "B"
+                    "array" -> "Arr"
+                    "object" -> "Obj"
+                    else -> "Any"
+                }
+            else -> sanitizeCompact(refType)
+        }
+    }
+
+    private fun sanitizeCompact(raw: String): String =
+        sanitizeForPrompt(raw, limits.maxEchoedValueChars)
+
+    private fun strOf(el: JsonElement?): String? =
+        (el as? JsonPrimitive)?.takeIf { it.isString }?.content
+
     private fun snippet() =
         PromptSnippet(documents, limits).also { it.definitions(OWNER, definitions) }
 
     private companion object {
         const val DEFS = "\$defs"
+        const val MAX_INLINE_ENUM = 5
+
+        val COMPACT_STRUCTURAL_KEYS =
+            setOf(
+                "id",
+                "component",
+                "catalogId",
+                "@catalogId",
+                "@accessibility",
+                "@metadata",
+                "@checks",
+            )
+
+        val COMPACT_OMITTED_OPTIONAL_KEYS =
+            setOf(
+                "weight",
+                "modifier",
+                "colors",
+                "elevation",
+                "border",
+                "shape",
+                "typography",
+                "contentPadding",
+                "interactionSource",
+                "testTag",
+            )
 
         /**
          * The generator's owner of the first catalog, so that a detail equals that catalog's block.

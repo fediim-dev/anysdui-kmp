@@ -28,6 +28,8 @@ import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 
 private const val FLOATING_BUTTON_SIZE_DP = 56
@@ -61,6 +63,7 @@ private const val CHIP_MARK_DP = 16
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.ACTION, "primary_action")
 @Composable
 fun CupertinoFloatingButton(
     label: String,
@@ -136,6 +139,7 @@ enum class CupertinoChipStyle {
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.ACTION, "secondary_action")
 @Composable
 fun CupertinoChip(
     label: String,

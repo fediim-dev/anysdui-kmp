@@ -13,33 +13,27 @@
             "components": [
                 {
                     "id": "root",
-                    "component": "M3Column",
-                    "spacing": 16,
+                    "component": "Column",
                     "modifier": [
                         {
                             "type": "padding",
                             "all": 16
                         }
                     ],
-                    "content": [
+                    "children": [
                         "dashboard_title",
                         "stats_row"
                     ]
                 },
                 {
                     "id": "dashboard_title",
-                    "component": "M3Text",
-                    "text": "Today",
-                    "style": {
-                        "type": "typography",
-                        "value": "headlineSmall"
-                    }
+                    "component": "Text",
+                    "text": "Today"
                 },
                 {
                     "id": "stats_row",
-                    "component": "M3Row",
-                    "spacing": 16,
-                    "content": [
+                    "component": "Row",
+                    "children": [
                         "users_card",
                         "revenue_card"
                     ]
@@ -53,45 +47,29 @@
                 },
                 {
                     "id": "users_column",
-                    "component": "M3Column",
-                    "spacing": 4,
+                    "component": "Column",
                     "modifier": [
                         {
                             "type": "padding",
                             "all": 16
                         }
                     ],
-                    "content": [
+                    "children": [
                         "users_label",
                         "users_value"
                     ]
                 },
                 {
                     "id": "users_label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Active users",
-                    "style": {
-                        "type": "typography",
-                        "value": "labelLarge"
-                    },
-                    "color": {
-                        "type": "color",
-                        "value": "onSurfaceVariant"
-                    }
+                    "variant": "caption"
                 },
                 {
                     "id": "users_value",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": {
                         "@path": "/stats/activeUsers"
-                    },
-                    "style": {
-                        "type": "typography",
-                        "value": "headlineMedium"
-                    },
-                    "color": {
-                        "type": "color",
-                        "value": "primary"
                     }
                 },
                 {
@@ -103,45 +81,29 @@
                 },
                 {
                     "id": "revenue_column",
-                    "component": "M3Column",
-                    "spacing": 4,
+                    "component": "Column",
                     "modifier": [
                         {
                             "type": "padding",
                             "all": 16
                         }
                     ],
-                    "content": [
+                    "children": [
                         "revenue_label",
                         "revenue_value"
                     ]
                 },
                 {
                     "id": "revenue_label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Revenue",
-                    "style": {
-                        "type": "typography",
-                        "value": "labelLarge"
-                    },
-                    "color": {
-                        "type": "color",
-                        "value": "onSurfaceVariant"
-                    }
+                    "variant": "caption"
                 },
                 {
                     "id": "revenue_value",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": {
                         "@path": "/stats/revenue"
-                    },
-                    "style": {
-                        "type": "typography",
-                        "value": "headlineMedium"
-                    },
-                    "color": {
-                        "type": "color",
-                        "value": "primary"
                     }
                 }
             ]

@@ -59,7 +59,7 @@ open class dev.fediim.anysdui.compose.threed/ModelAssetLoader : kotlin/AutoClose
     final val client // dev.fediim.anysdui.compose.threed/ModelAssetLoader.client|{}client[0]
         final fun <get-client>(): io.ktor.client/HttpClient // dev.fediim.anysdui.compose.threed/ModelAssetLoader.client.<get-client>|<get-client>(){}[0]
 
-    final suspend fun loadModelAsset(kotlin/String, dev.fediim.anysdui.runtime/ModelSourcePolicy, kotlin/Int = ...): dev.fediim.anysdui.compose.threed/ModelAssetResult // dev.fediim.anysdui.compose.threed/ModelAssetLoader.loadModelAsset|loadModelAsset(kotlin.String;dev.fediim.anysdui.runtime.ModelSourcePolicy;kotlin.Int){}[0]
+    final suspend fun loadModelAsset(kotlin/String, dev.fediim.anysdui.validation/ModelSourcePolicy, kotlin/Int = ...): dev.fediim.anysdui.compose.threed/ModelAssetResult // dev.fediim.anysdui.compose.threed/ModelAssetLoader.loadModelAsset|loadModelAsset(kotlin.String;dev.fediim.anysdui.validation.ModelSourcePolicy;kotlin.Int){}[0]
     open fun close() // dev.fediim.anysdui.compose.threed/ModelAssetLoader.close|close(){}[0]
 
     final object Companion { // dev.fediim.anysdui.compose.threed/ModelAssetLoader.Companion|null[0]
@@ -93,7 +93,7 @@ final val dev.fediim.anysdui.compose.threed.anysdui.generated/dev_fediim_anysdui
 final val dev.fediim.anysdui.compose.threed/LocalModelAssetLoader // dev.fediim.anysdui.compose.threed/LocalModelAssetLoader|{}LocalModelAssetLoader[0]
     final fun <get-LocalModelAssetLoader>(): androidx.compose.runtime/ProvidableCompositionLocal<dev.fediim.anysdui.compose.threed/ModelAssetLoader> // dev.fediim.anysdui.compose.threed/LocalModelAssetLoader.<get-LocalModelAssetLoader>|<get-LocalModelAssetLoader>(){}[0]
 final val dev.fediim.anysdui.compose.threed/LocalModelSourcePolicy // dev.fediim.anysdui.compose.threed/LocalModelSourcePolicy|{}LocalModelSourcePolicy[0]
-    final fun <get-LocalModelSourcePolicy>(): androidx.compose.runtime/ProvidableCompositionLocal<dev.fediim.anysdui.runtime/ModelSourcePolicy> // dev.fediim.anysdui.compose.threed/LocalModelSourcePolicy.<get-LocalModelSourcePolicy>|<get-LocalModelSourcePolicy>(){}[0]
+    final fun <get-LocalModelSourcePolicy>(): androidx.compose.runtime/ProvidableCompositionLocal<dev.fediim.anysdui.validation/ModelSourcePolicy> // dev.fediim.anysdui.compose.threed/LocalModelSourcePolicy.<get-LocalModelSourcePolicy>|<get-LocalModelSourcePolicy>(){}[0]
 final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_Compose3dCatalog$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_Compose3dCatalog$stableprop|#static{}dev_fediim_anysdui_compose_threed_Compose3dCatalog$stableprop[0]
 final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_DefaultModelAssetLoader$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_DefaultModelAssetLoader$stableprop|#static{}dev_fediim_anysdui_compose_threed_DefaultModelAssetLoader$stableprop[0]
 final val dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetLoader$stableprop // dev.fediim.anysdui.compose.threed/dev_fediim_anysdui_compose_threed_ModelAssetLoader$stableprop|#static{}dev_fediim_anysdui_compose_threed_ModelAssetLoader$stableprop[0]

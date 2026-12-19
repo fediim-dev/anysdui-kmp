@@ -162,6 +162,31 @@
                 }
             ],
             "description": "Renders one remote 3D model inside a bounded viewport, orbitable by the user.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "src",
+                            "alt",
+                            "autoRotate",
+                            "cameraDistance",
+                            "cameraAzimuth",
+                            "cameraElevation",
+                            "gesturesEnabled",
+                            "environment",
+                            "lightIntensity",
+                            "castShadows",
+                            "onTap",
+                            "onLoadError"
+                        ],
+                        "role": "embed",
+                        "traits": [
+                            "interactive",
+                            "model3d"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-antiPatterns": [

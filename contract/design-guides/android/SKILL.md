@@ -31,7 +31,7 @@ Margins separate content from the window edge, and the spacer separates panes ([
 - Compact: 16dp on the start and end edges.
 - Medium and wider: 24dp on the start and end edges, and 24dp between panes.
 
-Carry the margin as horizontal padding on the root container (`modifier` `{"type": "padding", "horizontal": 16}`), and the spacer as the `spacing` of the `M3Row` that holds the panes.
+Carry the margin as horizontal padding on the root container (`modifier` `{"type": "padding", "horizontal": 16}`), and the spacer as a `Spacer` in the `Row` that holds the panes.
 
 ## Navigation
 
@@ -91,52 +91,46 @@ A compact feed screen: 16dp window margin on the content column, a navigation ba
         },
         {
           "id": "top_bar_title",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Today"
         },
         {
           "id": "page_column",
-          "component": "M3Column",
-          "spacing": 8,
+          "component": "Column",
           "modifier": [{"type": "padding", "horizontal": 16, "vertical": 16}],
-          "content": ["hero_card", "next_card"]
+          "children": ["hero_card", "next_card"]
         },
         {
           "id": "hero_card",
-          "component": "M3Card",
+          "component": "M3ElevatedCard",
           "containerColor": {"type": "color", "value": "primaryContainer"},
           "content": ["hero_column"]
         },
         {
           "id": "hero_column",
-          "component": "M3Column",
-          "spacing": 8,
+          "component": "Column",
           "modifier": [{"type": "padding", "all": 16}],
-          "content": ["hero_steps", "hero_caption", "hero_button"]
+          "children": ["hero_steps", "hero_caption", "hero_button"]
         },
         {
           "id": "hero_steps",
-          "component": "M3Text",
-          "text": "8,204 steps",
-          "style": {"type": "typography", "value": "displaySmall"},
-          "color": {"type": "color", "value": "onPrimaryContainer"}
+          "component": "Text",
+          "text": "8,204 steps"
         },
         {
           "id": "hero_caption",
-          "component": "M3Text",
-          "text": "Your best day this week.",
-          "style": {"type": "typography", "value": "bodyLarge"},
-          "color": {"type": "color", "value": "onPrimaryContainer"}
+          "component": "Text",
+          "text": "Your best day this week."
         },
         {
           "id": "hero_button",
-          "component": "M3Button",
-          "onClick": {"event": {"name": "share_steps"}},
-          "content": ["hero_button_label"]
+          "component": "Button",
+          "action": {"event": {"name": "share_steps"}},
+          "child": "hero_button_label"
         },
         {
           "id": "hero_button_label",
-          "component": "M3Text",
+          "component": "Text",
           "text": "Share"
         },
         {
@@ -146,23 +140,19 @@ A compact feed screen: 16dp window margin on the content column, a navigation ba
         },
         {
           "id": "next_column",
-          "component": "M3Column",
-          "spacing": 4,
+          "component": "Column",
           "modifier": [{"type": "padding", "all": 16}],
-          "content": ["next_title", "next_body"]
+          "children": ["next_title", "next_body"]
         },
         {
           "id": "next_title",
-          "component": "M3Text",
-          "text": "Evening walk",
-          "style": {"type": "typography", "value": "titleMedium"}
+          "component": "Text",
+          "text": "Evening walk"
         },
         {
           "id": "next_body",
-          "component": "M3Text",
-          "text": "Planned for 19:00",
-          "style": {"type": "typography", "value": "bodyMedium"},
-          "color": {"type": "color", "value": "onSurfaceVariant"}
+          "component": "Text",
+          "text": "Planned for 19:00"
         },
         {
           "id": "nav_bar",
@@ -180,8 +170,8 @@ A compact feed screen: 16dp window margin on the content column, a navigation ba
         },
         {
           "id": "nav_today_icon",
-          "component": "M3Icon",
-          "image": {"type": "icon", "value": "home"},
+          "component": "Icon",
+          "name": "home",
           "@accessibility": {"hidden": true}
         },
         {
@@ -194,8 +184,8 @@ A compact feed screen: 16dp window margin on the content column, a navigation ba
         },
         {
           "id": "nav_history_icon",
-          "component": "M3Icon",
-          "image": {"type": "icon", "value": "star"},
+          "component": "Icon",
+          "name": "star",
           "@accessibility": {"hidden": true}
         }
       ]

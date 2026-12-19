@@ -138,10 +138,10 @@ ksp {
 
 dependencies {
     implementation(project(":acme-designsystem"))
-    implementation("dev.fediim:anysdui-annotations:1.0.0-alpha05")
-    api("dev.fediim:anysdui-runtime:1.0.0-alpha05")
+    implementation("dev.fediim:anysdui-annotations:1.0.0-alpha06")
+    api("dev.fediim:anysdui-runtime:1.0.0-alpha06")
     implementation(libs.compose.foundation)
-    ksp("dev.fediim:anysdui-processor:1.0.0-alpha05")
+    ksp("dev.fediim:anysdui-processor:1.0.0-alpha06")
 }
 ```
 
@@ -183,8 +183,8 @@ kotlin {
         commonMain {
             kotlin.srcDir(layout.buildDirectory.dir("generated/ksp/metadata/commonMain/kotlin"))
             dependencies {
-                implementation("dev.fediim:anysdui-annotations:1.0.0-alpha05")
-                api("dev.fediim:anysdui-runtime:1.0.0-alpha05")
+                implementation("dev.fediim:anysdui-annotations:1.0.0-alpha06")
+                api("dev.fediim:anysdui-runtime:1.0.0-alpha06")
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)
                 implementation(libs.compose.ui)
@@ -209,7 +209,7 @@ ksp {
 }
 
 dependencies {
-    add("kspCommonMainMetadata", "dev.fediim:anysdui-processor:1.0.0-alpha05")
+    add("kspCommonMainMetadata", "dev.fediim:anysdui-processor:1.0.0-alpha06")
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
@@ -425,7 +425,7 @@ val syncAcmeCatalog by
         }
         // The basic catalog is mixed in alongside the brand catalog (multi-catalog rendering).
         from(layout.projectDirectory.dir("../contract/catalogs")) {
-            include("compose-basic-catalog.json", "compose-basic-catalog.bundle.json")
+            include("compose-foundation-catalog.json", "compose-foundation-catalog.bundle.json")
         }
         into(layout.buildDirectory.dir("acme-catalog"))
     }
@@ -680,7 +680,7 @@ The app reads the catalog and its types file from its assets and passes both to 
         val catalog = assets.open("catalog.json").bufferedReader().use { it.readText() }
         val types = assets.open("anysdui_types.brand.json").bufferedReader().use { it.readText() }
         val basicCatalog =
-            assets.open("compose-basic-catalog.json").bufferedReader().use { it.readText() }
+            assets.open("compose-foundation-catalog.json").bufferedReader().use { it.readText() }
         val client = ChatClient(catalog, types, basicCatalog, lifecycleScope)
 ```
 

@@ -27,7 +27,7 @@
                 },
                 {
                     "id": "label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Ada"
                 }
             ]

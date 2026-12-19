@@ -7,6 +7,20 @@
     "components": {
         "AudioPlayer": {
             "description": "An audio player. It plays only when the app provides a player and allows the origin of url; otherwise a labelled placeholder is drawn.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "url",
+                            "description"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "media_audio"
+                        ]
+                    }
+                }
+            },
             "properties": {
                 "component": {
                     "const": "AudioPlayer"
@@ -15,13 +29,21 @@
                     "$ref": "common_types.json#/$defs/DynamicString",
                     "description": "Title of the audio and its screen-reader label."
                 },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
                 "url": {
                     "$ref": "common_types.json#/$defs/DynamicString",
                     "description": "Address of the audio."
                 },
                 "weight": {
                     "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                    "type": "number"
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
                 }
             },
             "required": [
@@ -56,6 +78,98 @@
             ],
             "type": "object"
         },
+        "Box": {
+            "description": "Stacks its children on top of each other, the first at the back.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "children",
+                            "align"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "align": {
+                    "default": "topStart",
+                    "description": "Where the children sit inside the box.",
+                    "enum": [
+                        "topStart",
+                        "topCenter",
+                        "topEnd",
+                        "centerStart",
+                        "center",
+                        "centerEnd",
+                        "bottomStart",
+                        "bottomCenter",
+                        "bottomEnd"
+                    ],
+                    "type": "string",
+                    "x-default": "BoxAlign.TopStart",
+                    "x-enumDescriptions": {
+                        "bottomCenter": "Centred along the bottom edge.",
+                        "bottomEnd": "The bottom-end corner.",
+                        "bottomStart": "The bottom-start corner.",
+                        "center": "The centre.",
+                        "centerEnd": "Centred along the end edge.",
+                        "centerStart": "Centred along the start edge.",
+                        "topCenter": "Centred along the top edge.",
+                        "topEnd": "The top-end corner.",
+                        "topStart": "The top-start corner."
+                    }
+                },
+                "children": {
+                    "$ref": "common_types.json#/$defs/ChildList",
+                    "description": "Ids of the child components, or a template over a list in the data model."
+                },
+                "component": {
+                    "const": "Box"
+                },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "weight": {
+                    "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                }
+            },
+            "required": [
+                "component",
+                "children"
+            ],
+            "type": "object",
+            "x-example": {
+                "align": "center",
+                "children": [
+                    "panel_text"
+                ],
+                "component": "Box",
+                "id": "panel",
+                "modifier": [
+                    {
+                        "color": {
+                            "type": "color",
+                            "value": "surface"
+                        },
+                        "type": "background"
+                    },
+                    {
+                        "all": 16,
+                        "type": "padding"
+                    }
+                ]
+            }
+        },
         "Button": {
             "allOf": [
                 {
@@ -73,6 +187,10 @@
                         },
                         "component": {
                             "const": "Button"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
                         },
                         "variant": {
                             "default": "default",
@@ -92,7 +210,11 @@
                         },
                         "weight": {
                             "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                            "type": "number"
+                            "type": "number",
+                            "x-requiresScope": [
+                                "ColumnScope",
+                                "RowScope"
+                            ]
                         }
                     },
                     "required": [
@@ -104,6 +226,24 @@
                 }
             ],
             "description": "A button that runs its action when tapped. While one of its checks fails as an error it is disabled and shows the check's message; that excludes a check still waiting for an agent's answer.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "child",
+                            "action",
+                            "variant"
+                        ],
+                        "role": "action",
+                        "traits": [
+                            "checkable",
+                            "has_children",
+                            "interactive",
+                            "primary_action"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "x-example": {
                 "action": {
@@ -130,6 +270,21 @@
         },
         "Card": {
             "description": "A Material 3 card around one child.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "child"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "card",
+                            "card_container",
+                            "has_children"
+                        ]
+                    }
+                }
+            },
             "properties": {
                 "child": {
                     "$ref": "common_types.json#/$defs/Child",
@@ -138,9 +293,17 @@
                 "component": {
                     "const": "Card"
                 },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
                 "weight": {
                     "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                    "type": "number"
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
                 }
             },
             "required": [
@@ -169,13 +332,21 @@
                             "$ref": "common_types.json#/$defs/DynamicString",
                             "description": "Text shown next to the box."
                         },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                        },
                         "value": {
                             "$ref": "common_types.json#/$defs/DynamicBoolean",
                             "description": "The current state of the checkbox (true for checked, false for unchecked)."
                         },
                         "weight": {
                             "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                            "type": "number"
+                            "type": "number",
+                            "x-requiresScope": [
+                                "ColumnScope",
+                                "RowScope"
+                            ]
                         }
                     },
                     "required": [
@@ -187,6 +358,24 @@
                 }
             ],
             "description": "A check box with a label. Bind `value` to a path to store the choice; a value that is not a path is shown and cannot be changed. In a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "label",
+                            "value"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "checkable",
+                            "checkbox_input",
+                            "interactive",
+                            "two_way"
+                        ],
+                        "valueType": "boolean"
+                    }
+                }
+            },
             "type": "object",
             "x-example": {
                 "component": "CheckBox",
@@ -231,6 +420,10 @@
                             "$ref": "common_types.json#/$defs/DynamicString",
                             "description": "Text shown above the options."
                         },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                        },
                         "options": {
                             "description": "The list of available options to choose from.",
                             "items": {
@@ -273,7 +466,11 @@
                         },
                         "weight": {
                             "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                            "type": "number"
+                            "type": "number",
+                            "x-requiresScope": [
+                                "ColumnScope",
+                                "RowScope"
+                            ]
                         }
                     },
                     "required": [
@@ -285,6 +482,28 @@
                 }
             ],
             "description": "A group of options to choose from. Bind `value` to a string array to store the selection, also for a single choice; a value that is not a path is shown read-only. In a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "options",
+                            "value",
+                            "label",
+                            "variant",
+                            "displayStyle",
+                            "filterable"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "checkable",
+                            "choice_input",
+                            "interactive",
+                            "two_way"
+                        ],
+                        "valueType": "stringList"
+                    }
+                }
+            },
             "type": "object",
             "x-example": {
                 "component": "ChoicePicker",
@@ -308,6 +527,22 @@
         },
         "Column": {
             "description": "Lays its children out in a vertical line. With `align: stretch`, the default, the children are as wide as the column.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "children",
+                            "justify",
+                            "align"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children",
+                            "vertical_container"
+                        ]
+                    }
+                }
+            },
             "properties": {
                 "align": {
                     "default": "stretch",
@@ -329,7 +564,8 @@
                 },
                 "children": {
                     "$ref": "common_types.json#/$defs/ChildList",
-                    "description": "Ids of the child components, or a template over a list in the data model."
+                    "description": "Ids of the child components, or a template over a list in the data model.",
+                    "x-scope": "ColumnScope"
                 },
                 "component": {
                     "const": "Column"
@@ -358,9 +594,17 @@
                         "stretch": "Same as `start`: along the column a child grows only through its `weight`."
                     }
                 },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
                 "weight": {
                     "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                    "type": "number"
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
                 }
             },
             "required": [
@@ -457,13 +701,21 @@
                             ],
                             "description": "The minimum allowed date/time in ISO 8601 format."
                         },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                        },
                         "value": {
                             "$ref": "common_types.json#/$defs/DynamicString",
                             "description": "The selected date and/or time value in ISO 8601 format. If not yet set, initialize with an empty string."
                         },
                         "weight": {
                             "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                            "type": "number"
+                            "type": "number",
+                            "x-requiresScope": [
+                                "ColumnScope",
+                                "RowScope"
+                            ]
                         }
                     },
                     "required": [
@@ -474,6 +726,28 @@
                 }
             ],
             "description": "A field that shows a date, a time or both, with a button that opens a picker for what is enabled. With neither enabled (the default), or with a `value` that is not bound to a path, it is read-only. The value is written as ISO 8601 wall-clock text with no zone: `2026-10-05`, `09:05:00` or `2026-10-05T09:05:00`. Bind `value` to a path to store it; in a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "value",
+                            "enableDate",
+                            "enableTime",
+                            "min",
+                            "max",
+                            "label"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "checkable",
+                            "date_input",
+                            "interactive",
+                            "two_way"
+                        ],
+                        "valueType": "string"
+                    }
+                }
+            },
             "type": "object",
             "x-example": {
                 "component": "DateTimeInput",
@@ -488,6 +762,17 @@
         },
         "Divider": {
             "description": "A thin line that separates content.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "axis"
+                        ],
+                        "role": "display",
+                        "traits": []
+                    }
+                }
+            },
             "properties": {
                 "axis": {
                     "default": "horizontal",
@@ -506,9 +791,17 @@
                 "component": {
                     "const": "Divider"
                 },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
                 "weight": {
                     "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                    "type": "number"
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
                 }
             },
             "required": [
@@ -520,11 +813,264 @@
                 "id": "rule"
             }
         },
+        "FlowColumn": {
+            "description": "Lays its children out in a column and wraps them into a new column when the column is full.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "children",
+                            "justify",
+                            "align",
+                            "horizontalSpacing",
+                            "verticalSpacing",
+                            "maxItemsInEachColumn"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "align": {
+                    "default": "start",
+                    "description": "Horizontal placement of a child within its column; `stretch` is the same as `start`.",
+                    "enum": [
+                        "center",
+                        "end",
+                        "start",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "ColumnAlign.Start",
+                    "x-enumDescriptions": {
+                        "center": "Centred horizontally.",
+                        "end": "At the end.",
+                        "start": "At the start.",
+                        "stretch": "Children are as wide as the column."
+                    }
+                },
+                "children": {
+                    "$ref": "common_types.json#/$defs/ChildList",
+                    "description": "Ids of the child components, or a template over a list in the data model."
+                },
+                "component": {
+                    "const": "FlowColumn"
+                },
+                "horizontalSpacing": {
+                    "$ref": "common_types.json#/$defs/DynamicNumber",
+                    "default": 0,
+                    "description": "Horizontal spacing in dp between adjacent columns.",
+                    "x-default": "0"
+                },
+                "justify": {
+                    "default": "start",
+                    "description": "Placement of the children along each column; `stretch` is the same as `start`.",
+                    "enum": [
+                        "start",
+                        "center",
+                        "end",
+                        "spaceBetween",
+                        "spaceAround",
+                        "spaceEvenly",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "ColumnJustify.Start",
+                    "x-enumDescriptions": {
+                        "center": "Packed in the centre.",
+                        "end": "Packed at the bottom.",
+                        "spaceAround": "Equal space around each child.",
+                        "spaceBetween": "First and last child at the edges, equal space between.",
+                        "spaceEvenly": "Equal space between children and at the edges.",
+                        "start": "Packed at the top.",
+                        "stretch": "Same as `start`: along the column a child grows only through its `weight`."
+                    }
+                },
+                "maxItemsInEachColumn": {
+                    "$ref": "common_types.json#/$defs/DynamicNumber",
+                    "default": 2147483647,
+                    "description": "Most children in a column before the next one wraps.",
+                    "x-default": "2147483647"
+                },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "verticalSpacing": {
+                    "$ref": "common_types.json#/$defs/DynamicNumber",
+                    "default": 0,
+                    "description": "Vertical spacing in dp between adjacent children in a column; ignored with `spaceBetween`, `spaceAround` and `spaceEvenly`.",
+                    "x-default": "0"
+                },
+                "weight": {
+                    "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                }
+            },
+            "required": [
+                "component",
+                "children"
+            ],
+            "type": "object",
+            "x-example": {
+                "children": [
+                    "step_a",
+                    "step_b",
+                    "step_c"
+                ],
+                "component": "FlowColumn",
+                "id": "steps",
+                "maxItemsInEachColumn": 2,
+                "verticalSpacing": 4
+            }
+        },
+        "FlowRow": {
+            "description": "Lays its children out in a line and wraps them onto a new line when the line is full.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "children",
+                            "justify",
+                            "align",
+                            "horizontalSpacing",
+                            "verticalSpacing",
+                            "maxItemsInEachRow"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "align": {
+                    "default": "start",
+                    "description": "Vertical placement of a child within its line; `stretch` is the same as `start`.",
+                    "enum": [
+                        "start",
+                        "center",
+                        "end",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "CrossAlign.Start",
+                    "x-enumDescriptions": {
+                        "center": "Centred on the cross axis.",
+                        "end": "At the end of the cross axis.",
+                        "start": "At the start of the cross axis.",
+                        "stretch": "Children fill the cross axis: in a row they are as tall as the tallest child."
+                    }
+                },
+                "children": {
+                    "$ref": "common_types.json#/$defs/ChildList",
+                    "description": "Ids of the child components, or a template over a list in the data model."
+                },
+                "component": {
+                    "const": "FlowRow"
+                },
+                "horizontalSpacing": {
+                    "$ref": "common_types.json#/$defs/DynamicNumber",
+                    "default": 0,
+                    "description": "Horizontal spacing in dp between adjacent children in a line; ignored with `spaceBetween`, `spaceAround` and `spaceEvenly`.",
+                    "x-default": "0"
+                },
+                "justify": {
+                    "default": "start",
+                    "description": "Placement of the children along each line; `stretch` is the same as `start`.",
+                    "enum": [
+                        "center",
+                        "end",
+                        "spaceAround",
+                        "spaceBetween",
+                        "spaceEvenly",
+                        "start",
+                        "stretch"
+                    ],
+                    "type": "string",
+                    "x-default": "RowJustify.Start",
+                    "x-enumDescriptions": {
+                        "center": "Packed in the centre.",
+                        "end": "Packed at the end.",
+                        "spaceAround": "Equal space around each child.",
+                        "spaceBetween": "First and last child at the edges, equal space between.",
+                        "spaceEvenly": "Equal space between children and at the edges.",
+                        "start": "Packed at the start.",
+                        "stretch": "Same as `start`: along the row a child grows only through its `weight`."
+                    }
+                },
+                "maxItemsInEachRow": {
+                    "$ref": "common_types.json#/$defs/DynamicNumber",
+                    "default": 2147483647,
+                    "description": "Most children in a line before the next one wraps.",
+                    "x-default": "2147483647"
+                },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "verticalSpacing": {
+                    "$ref": "common_types.json#/$defs/DynamicNumber",
+                    "default": 0,
+                    "description": "Vertical spacing in dp between adjacent lines.",
+                    "x-default": "0"
+                },
+                "weight": {
+                    "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                }
+            },
+            "required": [
+                "component",
+                "children"
+            ],
+            "type": "object",
+            "x-example": {
+                "align": "center",
+                "children": [
+                    "tag_a",
+                    "tag_b",
+                    "tag_c"
+                ],
+                "component": "FlowRow",
+                "horizontalSpacing": 8,
+                "id": "tags",
+                "justify": "start",
+                "verticalSpacing": 8
+            }
+        },
         "Icon": {
             "description": "A 24 dp icon: one of the named icons, or a custom shape given as SVG path data on a 24×24 grid.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "name"
+                        ],
+                        "role": "display",
+                        "traits": []
+                    }
+                }
+            },
             "properties": {
                 "component": {
                     "const": "Icon"
+                },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
                 },
                 "name": {
                     "description": "An icon name, a custom svgPath, or a binding to an icon name.",
@@ -613,7 +1159,11 @@
                 },
                 "weight": {
                     "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                    "type": "number"
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
                 }
             },
             "required": [
@@ -630,6 +1180,22 @@
         },
         "Image": {
             "description": "An image from an https URL. It is drawn only when the app allows the image's origin; otherwise, and while it loads or when it cannot be loaded, a labelled placeholder is drawn.\n\nLimits: PNG, JPEG, GIF, WebP or BMP; at most 10 MB and 4096 pixels on a side.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "url",
+                            "description",
+                            "fit",
+                            "variant"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "media_image"
+                        ]
+                    }
+                }
+            },
             "properties": {
                 "component": {
                     "const": "Image"
@@ -657,6 +1223,10 @@
                         "none": "Drawn at its own size.",
                         "scaleDown": "The smaller of `none` and `contain`."
                     }
+                },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
                 },
                 "url": {
                     "$ref": "common_types.json#/$defs/DynamicString",
@@ -686,7 +1256,11 @@
                 },
                 "weight": {
                     "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                    "type": "number"
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
                 }
             },
             "required": [
@@ -707,6 +1281,22 @@
         },
         "List": {
             "description": "A scrolling list of children, usually a template over a list in the data model. It scrolls in its direction when its items do not fit; inside another scrolling list of the same direction it is laid out at full length. With `align: stretch`, the default, the items fill the list across its direction.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "children",
+                            "direction",
+                            "align"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children",
+                            "scrollable"
+                        ]
+                    }
+                }
+            },
             "properties": {
                 "align": {
                     "default": "stretch",
@@ -747,9 +1337,17 @@
                         "vertical": "Top to bottom."
                     }
                 },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
                 "weight": {
                     "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                    "type": "number"
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
                 }
             },
             "required": [
@@ -769,6 +1367,21 @@
         },
         "Modal": {
             "description": "Shows its trigger; tapping the trigger opens the content in a dialog.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "trigger",
+                            "content"
+                        ],
+                        "role": "overlay",
+                        "traits": [
+                            "dialog_overlay",
+                            "has_children"
+                        ]
+                    }
+                }
+            },
             "properties": {
                 "component": {
                     "const": "Modal"
@@ -777,13 +1390,21 @@
                     "$ref": "common_types.json#/$defs/Child",
                     "description": "Id of the component shown inside the dialog."
                 },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
                 "trigger": {
                     "$ref": "common_types.json#/$defs/Child",
                     "description": "Id of the component that opens the dialog when tapped."
                 },
                 "weight": {
                     "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                    "type": "number"
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
                 }
             },
             "required": [
@@ -802,6 +1423,22 @@
         },
         "Row": {
             "description": "Lays its children out in a horizontal line. With `align: stretch`, the default, the children are as tall as the tallest one.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "children",
+                            "justify",
+                            "align"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children",
+                            "horizontal_container"
+                        ]
+                    }
+                }
+            },
             "properties": {
                 "align": {
                     "default": "stretch",
@@ -823,7 +1460,8 @@
                 },
                 "children": {
                     "$ref": "common_types.json#/$defs/ChildList",
-                    "description": "Ids of the child components, or a template over a list in the data model."
+                    "description": "Ids of the child components, or a template over a list in the data model.",
+                    "x-scope": "RowScope"
                 },
                 "component": {
                     "const": "Row"
@@ -852,9 +1490,17 @@
                         "stretch": "Same as `start`: along the row a child grows only through its `weight`."
                     }
                 },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
                 "weight": {
                     "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                    "type": "number"
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
                 }
             },
             "required": [
@@ -896,6 +1542,10 @@
                             "description": "The minimum value of the slider.",
                             "type": "number"
                         },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                        },
                         "steps": {
                             "description": "The number of discrete divisions in the slider range. If specified, the slider will snap to discrete values.",
                             "minimum": 1,
@@ -907,7 +1557,11 @@
                         },
                         "weight": {
                             "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                            "type": "number"
+                            "type": "number",
+                            "x-requiresScope": [
+                                "ColumnScope",
+                                "RowScope"
+                            ]
                         }
                     },
                     "required": [
@@ -919,6 +1573,27 @@
                 }
             ],
             "description": "A slider for a number in a range. Bind `value` to a path to store it; a value that is not a path is shown and cannot be changed. In a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "value",
+                            "max",
+                            "label",
+                            "min",
+                            "steps"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "checkable",
+                            "interactive",
+                            "slider_input",
+                            "two_way"
+                        ],
+                        "valueType": "number"
+                    }
+                }
+            },
             "type": "object",
             "x-example": {
                 "component": "Slider",
@@ -933,11 +1608,81 @@
             },
             "x-preferred": true
         },
+        "Spacer": {
+            "description": "Empty space that separates components.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "width",
+                            "height"
+                        ],
+                        "role": "display",
+                        "traits": []
+                    }
+                }
+            },
+            "properties": {
+                "component": {
+                    "const": "Spacer"
+                },
+                "height": {
+                    "$ref": "common_types.json#/$defs/DynamicNumber",
+                    "default": 0,
+                    "description": "Height in dp of the space.",
+                    "x-default": "0"
+                },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "weight": {
+                    "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                },
+                "width": {
+                    "$ref": "common_types.json#/$defs/DynamicNumber",
+                    "default": 0,
+                    "description": "Width in dp of the space.",
+                    "x-default": "0"
+                }
+            },
+            "required": [
+                "component"
+            ],
+            "type": "object",
+            "x-example": {
+                "component": "Spacer",
+                "height": 16,
+                "id": "gap"
+            }
+        },
         "Tabs": {
             "description": "A row of tab titles above the selected tab's child; the first tab starts selected.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "tabs"
+                        ],
+                        "role": "navigation",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
             "properties": {
                 "component": {
                     "const": "Tabs"
+                },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
                 },
                 "tabs": {
                     "description": "The tabs, each with a title and the id of the component it shows. At most 200 are drawn.",
@@ -964,7 +1709,11 @@
                 },
                 "weight": {
                     "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                    "type": "number"
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
                 }
             },
             "required": [
@@ -994,9 +1743,27 @@
         },
         "Text": {
             "description": "Text with a Markdown subset: emphasis, strong, strikethrough, inline code, links, headings, bullet, numbered and task lists, quotes, fenced code, paragraphs and line breaks.\n\nA link, `<https://...>` or bare http(s) address whose host is a name or a dotted IPv4 address, with no user name or password and no invalid port, shows that host and opens only after the user confirms; any other link is shown as its label. A link address ends at its first `)`, and styling inside a link's label is not applied. Tables, images (alt text), reference links and HTML stay text.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "text",
+                            "variant"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "markdown"
+                        ]
+                    }
+                }
+            },
             "properties": {
                 "component": {
                     "const": "Text"
+                },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
                 },
                 "text": {
                     "$ref": "common_types.json#/$defs/DynamicString",
@@ -1018,7 +1785,11 @@
                 },
                 "weight": {
                     "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                    "type": "number"
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
                 }
             },
             "required": [
@@ -1049,6 +1820,10 @@
                             "$ref": "common_types.json#/$defs/DynamicString",
                             "description": "Label of the field."
                         },
+                        "modifier": {
+                            "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                            "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                        },
                         "placeholder": {
                             "$ref": "common_types.json#/$defs/DynamicString",
                             "description": "Hint shown while the field is empty."
@@ -1077,7 +1852,11 @@
                         },
                         "weight": {
                             "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                            "type": "number"
+                            "type": "number",
+                            "x-requiresScope": [
+                                "ColumnScope",
+                                "RowScope"
+                            ]
                         }
                     },
                     "required": [
@@ -1089,6 +1868,26 @@
                 }
             ],
             "description": "A text field. Bind `value` to a path to store what the user types; a value that is not a path, or no value, is shown read-only. In a list template a relative path stores each row's own value; an absolute path (including `/global/...`) is shared by all rows.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "label",
+                            "value",
+                            "placeholder",
+                            "variant"
+                        ],
+                        "role": "input",
+                        "traits": [
+                            "checkable",
+                            "interactive",
+                            "text_input",
+                            "two_way"
+                        ],
+                        "valueType": "string"
+                    }
+                }
+            },
             "type": "object",
             "x-example": {
                 "component": "TextField",
@@ -1101,11 +1900,96 @@
             },
             "x-preferred": true
         },
+        "ThemeScope": {
+            "description": "Themes its children apart from the rest of the surface: theme is merged over the enclosing theme for them and everything below them, and nowhere else.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "theme",
+                            "children"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children"
+                        ]
+                    }
+                }
+            },
+            "properties": {
+                "children": {
+                    "$ref": "common_types.json#/$defs/ChildList",
+                    "description": "Ids of the components drawn under theme; `weight` has no effect on a ThemeScope itself, which adds no layout of its own."
+                },
+                "component": {
+                    "const": "ThemeScope"
+                },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
+                },
+                "theme": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ThemeSpec",
+                    "description": "The theme for the children, in the shape of the createSurface theme extension (mode, colors, components, ...). Ignored under a HOST_ONLY theme policy; motion is ignored."
+                },
+                "weight": {
+                    "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
+                }
+            },
+            "required": [
+                "component",
+                "theme",
+                "children"
+            ],
+            "type": "object",
+            "x-example": {
+                "children": [
+                    "panel"
+                ],
+                "component": "ThemeScope",
+                "id": "dark_panel",
+                "theme": {
+                    "mode": "dark"
+                }
+            },
+            "x-invariants": [
+                "theme is bounded as the `createSurface` theme is (nesting, size, `checkThemeSpec`) and obeys the host's theme policy: under `HOST_ONLY` it changes nothing.",
+                "A theme that fails is not applied: the children render under the enclosing theme, one renderer diagnostic is reported, and the agent gets no error.",
+                "`motion` in theme is ignored; motion stays the surface's.",
+                "Draws no element of its own, so its children are laid out as the parent's own: the `weight`, `modifier` and `@accessibility` every component of this catalog declares are ignored here; put them on the children.",
+                "Nested ThemeScopes merge, the innermost last; a ThemeScope inside 8 others is refused like a failing theme.",
+                "A theme is checked once per surface, however many template rows hold this component."
+            ],
+            "x-usage": "Use to theme one subtree, such as a dark panel on a light surface or a brand-coloured card. Do not use it to theme the whole surface; send the theme in createSurface for that."
+        },
         "Video": {
             "description": "A video player. It plays only when the app provides a player and allows the origin of url; otherwise a labelled placeholder is drawn.",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "url",
+                            "posterUrl"
+                        ],
+                        "role": "display",
+                        "traits": [
+                            "media_video"
+                        ]
+                    }
+                }
+            },
             "properties": {
                 "component": {
                     "const": "Video"
+                },
+                "modifier": {
+                    "$ref": "anysdui_types.compose-foundation.json#/$defs/ModifierOps",
+                    "description": "Layout and styling modifiers to apply to the component, such as padding, size, border and clickable; an AnySDUI extension beyond the upstream A2UI properties."
                 },
                 "posterUrl": {
                     "$ref": "common_types.json#/$defs/DynamicString",
@@ -1117,7 +2001,11 @@
                 },
                 "weight": {
                     "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column.",
-                    "type": "number"
+                    "type": "number",
+                    "x-requiresScope": [
+                        "ColumnScope",
+                        "RowScope"
+                    ]
                 }
             },
             "required": [
@@ -1646,7 +2534,7 @@
                             "type": "string"
                         },
                         "theme": {
-                            "$ref": "anysdui_types.compose-basic.json#/$defs/ThemeSpec",
+                            "$ref": "anysdui_types.compose-foundation.json#/$defs/ThemeSpec",
                             "description": "The ThemeSpec to apply."
                         }
                     },
@@ -1714,6 +2602,9 @@
                     "$ref": "#/components/Badge"
                 },
                 {
+                    "$ref": "#/components/Box"
+                },
+                {
                     "$ref": "#/components/Button"
                 },
                 {
@@ -1735,6 +2626,12 @@
                     "$ref": "#/components/Divider"
                 },
                 {
+                    "$ref": "#/components/FlowColumn"
+                },
+                {
+                    "$ref": "#/components/FlowRow"
+                },
+                {
                     "$ref": "#/components/Icon"
                 },
                 {
@@ -1753,6 +2650,9 @@
                     "$ref": "#/components/Slider"
                 },
                 {
+                    "$ref": "#/components/Spacer"
+                },
+                {
                     "$ref": "#/components/Tabs"
                 },
                 {
@@ -1760,6 +2660,9 @@
                 },
                 {
                     "$ref": "#/components/TextField"
+                },
+                {
+                    "$ref": "#/components/ThemeScope"
                 },
                 {
                     "$ref": "#/components/Video"

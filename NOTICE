@@ -70,7 +70,7 @@ embedded upstream `NOTICE` file; they are acknowledged here for provenance:
 * Ktor Client (`io.ktor:ktor-client-core`, `ktor-client-websockets`,
   `ktor-client-okhttp`, `ktor-client-darwin`, `ktor-client-js`) —
   Copyright JetBrains s.r.o. (`anysdui-transport-ktor`, `anysdui-a2a`,
-  `anysdui-compose-basic`, `anysdui-compose-3d`)
+  `anysdui-compose-foundation`, `anysdui-compose-3d`)
   https://github.com/ktorio/ktor
 * OkHttp (`com.squareup.okhttp3:okhttp`) and Okio (`com.squareup.okio:okio`) —
   Copyright Square, Inc. (transitive runtime dependencies of `ktor-client-okhttp`)

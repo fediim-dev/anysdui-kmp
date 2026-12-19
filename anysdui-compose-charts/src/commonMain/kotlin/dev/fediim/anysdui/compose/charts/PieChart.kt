@@ -24,7 +24,9 @@ import com.patrykandpatrick.vico.compose.pie.rememberPieChart
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import kotlinx.serialization.json.JsonElement
 
@@ -50,6 +52,7 @@ import kotlinx.serialization.json.JsonElement
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.DISPLAY, "pie_chart")
 @Composable
 fun PieChart(
     @SduiSchema(

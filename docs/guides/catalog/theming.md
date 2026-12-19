@@ -98,7 +98,7 @@ On the server, `SduiMessageBuilder.theme(…)` attaches a validated theme to `cr
 
 #### Guidance for agents: theme tokens
 
-The Material 3 and Material catalogs quote this text in their `instructions` (`catalog-instructions.md` in each module), each with a token it declares:
+The Material 3 catalog quotes this text in its `instructions` (`catalog-instructions.md` in the module), with a token it declares:
 
 > Style with theme tokens, never literal colors: write `{"type":"color","value":"primary"}`, not `"#6750A4"`. Leave light and dark to the host, or call `setThemeMode`. Send a theme only in `createSurface` or with `setTheme`, never inside a component; animate only through the theme's motion section ([Theme motion](../../reference/protocol/motion.md#theme-motion-themespecmotion-rfc-0006-md-1-md-2)).
 

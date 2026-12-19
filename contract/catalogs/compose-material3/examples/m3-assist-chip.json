@@ -23,7 +23,7 @@
                 },
                 {
                     "id": "label",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Add to calendar"
                 }
             ]

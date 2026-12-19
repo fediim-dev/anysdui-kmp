@@ -99,15 +99,13 @@ internal fun emitCatalogJson(
                 put(
                     "oneOf",
                     buildJsonArray {
-                        validComponents
-                            .sortedBy { it.name }
-                            .forEach { component ->
+                        (validComponents.map { it.name } +
+                                model.includedCatalogs.flatMap { it.components.keys })
+                            .sorted()
+                            .forEach { name ->
                                 add(
                                     buildJsonObject {
-                                        put(
-                                            "\$ref",
-                                            JsonPrimitive("#/components/${component.name}"),
-                                        )
+                                        put("\$ref", JsonPrimitive("#/components/$name"))
                                     }
                                 )
                             }
@@ -141,6 +139,11 @@ internal fun emitCatalogJson(
                 },
             )
         }
+        putIncludedDefs(
+            this,
+            model.includedCatalogs,
+            setOf("anyComponent", "anyFunction") + if (weightRef) setOf("Weight") else emptySet(),
+        )
     }
 
     val catalogJson = buildJsonObject {
@@ -173,6 +176,7 @@ internal fun emitCatalogJson(
                                 if (!component.description.isNullOrBlank()) {
                                     put("description", JsonPrimitive(component.description))
                                 }
+                                putComponentOntology(component)
                                 if (component.deprecatedReason != null) {
                                     put("deprecated", JsonPrimitive(true))
                                     put(
@@ -337,16 +341,9 @@ internal fun emitCatalogJson(
                                                 put(param.name, param.schema)
                                             }
                                             if (model.componentWeight) {
-                                                put(
-                                                    "weight",
-                                                    buildJsonObject {
-                                                        put(
-                                                            "\$ref",
-                                                            JsonPrimitive("#/\$defs/Weight"),
-                                                        )
-                                                    },
-                                                )
+                                                put("weight", weightPropertySchema())
                                             }
+                                            putComponentModifier(model)
                                         }
                                         val required = buildJsonArray {
                                             add(JsonPrimitive("component"))
@@ -377,6 +374,7 @@ internal fun emitCatalogJson(
                             },
                         )
                     }
+                putIncludedComponents(this, model.includedCatalogs)
             },
         )
         put("functions", functionsJson)
@@ -464,6 +462,15 @@ internal fun emitCatalogJson(
             writer.write(prettyJson.encodeToString(JsonElement.serializer(), profileJson))
         }
     }
+
+    emitTypeScriptDtsArtifact(
+        environment,
+        dependencies,
+        sortedCatalogJson.jsonObject,
+        sortedExtensionTypesJson.jsonObject,
+        pinnedCommonTypes,
+        catalogSlug,
+    )
 }
 
 /**

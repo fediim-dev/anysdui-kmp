@@ -7,15 +7,13 @@
     "components": [
       {
         "id": "root",
-        "component": "M3Card",
-        "content": [
-          "column_1"
-        ]
+        "component": "Card",
+        "child": "column_1"
       },
       {
         "id": "column_1",
-        "component": "M3Column",
-        "content": [
+        "component": "Column",
+        "children": [
           "text_name",
           "text_email",
           "row_1"
@@ -23,40 +21,38 @@
       },
       {
         "id": "text_name",
-        "component": "M3Text",
+        "component": "Text",
         "text": {
           "@path": "/user/name"
         }
       },
       {
         "id": "text_email",
-        "component": "M3Text",
+        "component": "Text",
         "text": {
           "@path": "/user/email"
         }
       },
       {
         "id": "row_1",
-        "component": "M3Row",
-        "content": [
+        "component": "Row",
+        "children": [
           "btn_increment"
         ]
       },
       {
         "id": "btn_increment",
-        "component": "M3Button",
-        "onClick": {
+        "component": "Button",
+        "action": {
           "event": {
             "name": "increment"
           }
         },
-        "content": [
-          "btn_text"
-        ]
+        "child": "btn_text"
       },
       {
         "id": "btn_text",
-        "component": "M3Text",
+        "component": "Text",
         "text": {
           "@path": "/counter/value"
         }

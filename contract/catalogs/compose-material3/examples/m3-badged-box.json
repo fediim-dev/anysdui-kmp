@@ -23,7 +23,7 @@
                 },
                 {
                     "id": "icon",
-                    "component": "M3Text",
+                    "component": "Text",
                     "text": "Inbox"
                 }
             ]

@@ -26,14 +26,12 @@ class GenerationProfileTest {
 
     private val catalogs =
         listOf(
-            Profiled("anysdui-compose-material", "compose-material"),
             Profiled("anysdui-compose-material3", "compose-material3"),
-            Profiled("anysdui-compose-foundation", "compose-foundation"),
             Profiled("anysdui-compose-3d", "compose-3d"),
             Profiled("anysdui-compose-charts", "compose-charts"),
             Profiled("anysdui-compose-cupertino", "compose-cupertino"),
             Profiled("anysdui-compose-markdown", "compose-markdown"),
-            Profiled("anysdui-compose-basic", "compose-basic"),
+            Profiled("anysdui-compose-foundation", "compose-foundation"),
             Profiled("anysdui-compose-mcp", "compose-mcp"),
             Profiled("anysdui-compose-xr", "compose-xr"),
         )
@@ -245,8 +243,9 @@ class GenerationProfileTest {
             val components = profile.getValue("components").jsonObject
             assertEquals(selected.keys, components.keys, "${catalog.slug}: components")
             when (catalog.slug) {
-                "compose-material3",
-                "compose-basic" -> assertEquals(17, components.size, catalog.slug)
+                "compose-foundation" -> assertEquals(17, components.size, catalog.slug)
+                // Its own 7 preferred components plus foundation's 17, which it includes.
+                "compose-material3" -> assertEquals(24, components.size, catalog.slug)
                 else -> assertEquals(live.size, components.size, catalog.slug)
             }
 

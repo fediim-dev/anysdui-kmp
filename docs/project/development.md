@@ -1,10 +1,10 @@
 # Development & Architecture
 
-Working on the open-source AnySDUI SDK itself: the 24-module repository layout, test and verification targets, CI and governance gates, and documentation site. To consume published releases in your own app, see [Installation](../get-started/install.md).
+Working on the open-source AnySDUI SDK itself: the 23-module repository layout, test and verification targets, CI and governance gates, and documentation site. To consume published releases in your own app, see [Installation](../get-started/install.md).
 
 ## Repository Layout
 
-The open-source SDK (`fediim-dev/anysdui-kmp`) contains **24 modules** (21 published, 3 unpublished) organized into core protocol/runtime, KSP compiler, Compose catalogs, and agent tooling (the samples live in [anysdui-samples](https://github.com/fediim-dev/anysdui-samples)):
+The open-source SDK (`fediim-dev/anysdui-kmp`) contains **23 modules** (20 published, 3 unpublished) organized into core protocol/runtime, KSP compiler, Compose catalogs, and agent tooling (the samples live in [anysdui-samples](https://github.com/fediim-dev/anysdui-samples)):
 
 ### Core, Compiler & Transports
 
@@ -17,14 +17,13 @@ The open-source SDK (`fediim-dev/anysdui-kmp`) contains **24 modules** (21 publi
 *   [`/anysdui-a2a`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-a2a): A2A v0.3 / v1.0 JSON-RPC + SSE client transport and models. Published as `dev.fediim:anysdui-a2a`.
 *   [`/anysdui-agent`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-agent): Kotlin Agent SDK (RFC-0008) for catalog negotiation, prompts, streaming Direct JSON parsing, and validation. Published as `dev.fediim:anysdui-agent`.
 *   [`/anysdui-compose-testing`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-compose-testing): Headless Compose UI test harness (`SduiTestController`, `SduiTestSurface`). Published as `dev.fediim:anysdui-compose-testing`.
-*   [`/anysdui-bom`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-bom): POM bill of materials aligning versions across all 20 published library modules. Published as `dev.fediim:anysdui-bom`.
+*   [`/anysdui-bom`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-bom): POM bill of materials aligning versions across all 19 published library modules. Published as `dev.fediim:anysdui-bom`.
 
 ### Official Compose Catalogs & Renderers
 
 *   [`/anysdui-compose-foundation`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-compose-foundation): Core Foundation layouts, typography, shapes, and modifiers (`dev.fediim:anysdui-compose-foundation`).
-*   [`/anysdui-compose-material`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-compose-material): Material 2 catalog (`dev.fediim:anysdui-compose-material`).
 *   [`/anysdui-compose-material3`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-compose-material3): Material 3 Expressive catalog (`dev.fediim:anysdui-compose-material3`).
-*   [`/anysdui-compose-basic`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-compose-basic): Upstream A2UI v1.0 basic catalog (`dev.fediim:anysdui-compose-basic`).
+*   [`/anysdui-compose-foundation`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-compose-foundation): Upstream A2UI v1.0 basic catalog (`dev.fediim:anysdui-compose-foundation`).
 *   [`/anysdui-compose-charts`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-compose-charts): Data visualization charts catalog (`dev.fediim:anysdui-compose-charts`).
 *   [`/anysdui-compose-cupertino`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-compose-cupertino): iOS-styled Cupertino catalog (`dev.fediim:anysdui-compose-cupertino`).
 *   [`/anysdui-compose-markdown`](https://github.com/fediim-dev/anysdui-kmp/tree/main/anysdui-compose-markdown): GFM Markdown & code highlighting catalog (`dev.fediim:anysdui-compose-markdown`).
@@ -68,7 +67,7 @@ All contributions must conform to the architectural rules documented in [`CONSTR
 
 Formatting and ABI compatibility:
 *   Run `ktfmt --kotlinlang-style` before pushing `.kt` or `.kts` changes.
-*   Keep API changes checked against `.api` binary compatibility baselines across all 20 published code modules (`make abi-check` / `updateKotlinAbi`).
+*   Keep API changes checked against `.api` binary compatibility baselines across all 19 published code modules (`make abi-check` / `updateKotlinAbi`).
 
 ---
 

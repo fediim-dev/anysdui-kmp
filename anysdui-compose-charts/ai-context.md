@@ -7,7 +7,7 @@ Opt-in Vico charts catalog.
 fun dev.fediim.anysdui.compose.charts.BarChart — Draws one or more series of numbers as grouped vertical bars over shared category labels. (anysdui-compose-charts/src/commonMain/kotlin/dev/fediim/anysdui/compose/charts/CartesianCharts.kt:144-146)
 object dev.fediim.anysdui.compose.charts.ComposeChartsCatalog — Catalog metadata for the opt-in charts catalog. (anysdui-compose-charts/src/commonMain/kotlin/dev/fediim/anysdui/compose/charts/CartesianCharts.kt:68)
 fun dev.fediim.anysdui.compose.charts.LineChart — Plots one or more series of numbers as lines over shared x-axis labels. (anysdui-compose-charts/src/commonMain/kotlin/dev/fediim/anysdui/compose/charts/CartesianCharts.kt:93-95)
-fun dev.fediim.anysdui.compose.charts.PieChart — Draws parts of a whole as slices of a circle, largest first. (anysdui-compose-charts/src/commonMain/kotlin/dev/fediim/anysdui/compose/charts/PieChart.kt:52-54)
+fun dev.fediim.anysdui.compose.charts.PieChart — Draws parts of a whole as slices of a circle, largest first. (anysdui-compose-charts/src/commonMain/kotlin/dev/fediim/anysdui/compose/charts/PieChart.kt:54-56)
 fun dev.fediim.anysdui.compose.charts.Sparkline — Draws a small line of values with no axes, for a trend next to a number or in a list row. (anysdui-compose-charts/src/commonMain/kotlin/dev/fediim/anysdui/compose/charts/CartesianCharts.kt:192-194)
 
 ## L2 — Signatures & Contracts

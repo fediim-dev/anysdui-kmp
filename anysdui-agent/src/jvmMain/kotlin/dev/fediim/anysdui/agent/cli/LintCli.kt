@@ -43,6 +43,9 @@ fun main(args: Array<String>) {
  * and any unexpected failure ends as exit code 2 with one fixed line.
  */
 internal fun runLint(args: List<String>, out: Appendable, err: Appendable): Int {
+    if (args.firstOrNull() == "compile") {
+        return runCompile(args.drop(1), out, err)
+    }
     if (args.size < 2) {
         err.appendLine(USAGE)
         return 2
@@ -86,14 +89,14 @@ internal fun runLint(args: List<String>, out: Appendable, err: Appendable): Int 
 
 private const val MAX_FILE_BYTES = 8L * 1024 * 1024
 
-private fun readBounded(path: String): String {
+internal fun readBounded(path: String): String {
     val file = File(path)
     if (file.length() > MAX_FILE_BYTES)
         throw IllegalArgumentException("A file is larger than 8 MiB.")
     return file.readText()
 }
 
-private fun loadBundle(path: String): RcCatalog {
+internal fun loadBundle(path: String): RcCatalog {
     val document = Json.parseToJsonElement(readBounded(path))
     if (document !is JsonObject)
         throw A2uiCatalogException("A catalog bundle must be a JSON object.")
@@ -103,6 +106,6 @@ private fun loadBundle(path: String): RcCatalog {
 private fun ModelReadableError.asWarning(): String =
     "warning $path: $expected" + (hint?.let { "; hint: $it" } ?: "")
 
-private fun Appendable.appendLine(line: String) {
+internal fun Appendable.appendLine(line: String) {
     append(line).append('\n')
 }

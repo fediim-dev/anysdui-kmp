@@ -23,13 +23,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
 import dev.fediim.anysdui.annotations.ResType
+import dev.fediim.anysdui.annotations.SduiAllowedParents
 import dev.fediim.anysdui.annotations.SduiChild
 import dev.fediim.anysdui.annotations.SduiChildren
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
 import dev.fediim.anysdui.annotations.SduiRes
+import dev.fediim.anysdui.annotations.SduiRole
 import dev.fediim.anysdui.annotations.SduiSchema
+import dev.fediim.anysdui.annotations.SduiSemanticRole
 import dev.fediim.anysdui.annotations.SduiUserGesture
 import dev.fediim.anysdui.runtime.LocalRenderScope
 import dev.fediim.anysdui.runtime.OpenMode
@@ -95,11 +98,12 @@ private const val SHEET_OWNER = "drawerSheet"
   {"version": "1.0", "updateComponents": {"surfaceId": "mail", "components": [
     {"id": "root", "component": "M3ModalNavigationDrawer", "drawerContent": "sheet", "content": "body"},
     {"id": "sheet", "component": "M3ModalDrawerSheet", "value": {"@path": "/nav/page"}, "content": []},
-    {"id": "body", "component": "M3Text", "text": "No mail"}
+    {"id": "body", "component": "Text", "text": "No mail"}
   ]}}
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.CONTAINER, "bounded_height")
 @Composable
 fun M3ModalNavigationDrawer(
     @SduiSchema(
@@ -214,6 +218,7 @@ fun M3ModalNavigationDrawer(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
 @Composable
 fun M3ModalDrawerSheet(
     value: String,
@@ -280,6 +285,8 @@ fun M3ModalDrawerSheet(
 ]""",
 )
 @SduiComponent
+@SduiRole(SduiSemanticRole.NAVIGATION)
+@SduiAllowedParents("M3ModalDrawerSheet")
 @Composable
 fun M3NavigationDrawerItem(
     key: String,

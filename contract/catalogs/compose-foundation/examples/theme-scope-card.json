@@ -3,17 +3,17 @@
         "version": "1.0",
         "createSurface": {
             "surfaceId": "themed",
-            "catalogId": "urn:anysdui:compose-foundation:1.13.0",
+            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
             "metadata": {
                 "extensions": {
                     "anysdui_theme": {
                         "mode": "light",
                         "colors": {
-                            "white": {
+                            "surface": {
                                 "light": "#FFFFFFFF",
                                 "dark": "#FF1E1E1E"
                             },
-                            "black": {
+                            "onSurface": {
                                 "light": "#FF000000",
                                 "dark": "#FFFFFFFF"
                             }
@@ -31,14 +31,14 @@
                 {
                     "id": "root",
                     "component": "Column",
-                    "content": [
+                    "children": [
                         "plain",
                         "dark_panel"
                     ]
                 },
                 {
                     "id": "plain",
-                    "component": "BasicText",
+                    "component": "Text",
                     "text": "Follows the surface theme"
                 },
                 {
@@ -47,17 +47,20 @@
                     "theme": {
                         "mode": "dark"
                     },
-                    "child": "panel"
+                    "children": [
+                        "panel"
+                    ]
                 },
                 {
                     "id": "panel",
                     "component": "Box",
+                    "align": "center",
                     "modifier": [
                         {
                             "type": "background",
                             "color": {
                                 "type": "color",
-                                "value": "white"
+                                "value": "surface"
                             }
                         },
                         {
@@ -65,18 +68,14 @@
                             "all": 16
                         }
                     ],
-                    "content": [
+                    "children": [
                         "panel_text"
                     ]
                 },
                 {
                     "id": "panel_text",
-                    "component": "BasicText",
-                    "text": "Dark inside the scope",
-                    "color": {
-                        "type": "color",
-                        "value": "black"
-                    }
+                    "component": "Text",
+                    "text": "Dark inside the scope"
                 }
             ]
         }

@@ -61,7 +61,7 @@ class KitFoundationTest {
     }
 
     private val redBackgroundAndPadding =
-        """[{"type":"background","color":{"type":"color","value":"red"}},{"type":"padding","all":16}"""
+        """[{"type":"background","color":{"type":"color","value":"#FF0000"}},{"type":"padding","all":16}"""
 
     @Test
     fun containerWithStubbedChildClickSendsTheExactAction() = runComposeUiTest {
@@ -69,8 +69,8 @@ class KitFoundationTest {
         controller.stubById("card") { BasicText("stubbed card") }
         controller.createSurface(
             json(
-                """{"id":"root","component":"Box","modifier":$redBackgroundAndPadding,{"type":"clickable","action":{"event":{"name":"open","context":{"room":{"@path":"/room"}}}}}],"content":["card"]}""",
-                """{"id":"card","component":"BasicText","text":"real card"}""",
+                """{"id":"root","component":"Box","modifier":$redBackgroundAndPadding,{"type":"clickable","action":{"event":{"name":"open","context":{"room":{"@path":"/room"}}}}}],"children":["card"]}""",
+                """{"id":"card","component":"Text","text":"real card"}""",
             ),
             dataModel = buildJsonObject { put("room", "A1") },
         )
@@ -107,7 +107,7 @@ class KitFoundationTest {
     fun dataModelUpdateChangesRenderedText() = runComposeUiTest {
         val controller = SduiTestController(listOf(foundation()))
         controller.createSurface(
-            json("""{"id":"root","component":"BasicText","text":{"@path":"/greeting"}}"""),
+            json("""{"id":"root","component":"Text","text":{"@path":"/greeting"}}"""),
             dataModel = buildJsonObject { put("greeting", "Hello") },
         )
         setContent { SduiTestSurface(controller) }
@@ -128,8 +128,8 @@ class KitFoundationTest {
     fun renderErrorFailsTheTestWithTheComponentIdAndTheMessage() {
         val cycle =
             json(
-                """{"id":"root","component":"Box","content":["loop"]}""",
-                """{"id":"loop","component":"Box","content":["root"]}""",
+                """{"id":"root","component":"Box","children":["loop"]}""",
+                """{"id":"loop","component":"Box","children":["root"]}""",
             )
         val failure =
             assertFailsWith<AssertionError> {
@@ -151,8 +151,8 @@ class KitFoundationTest {
         val controller = SduiTestController(listOf(foundation()))
         controller.createSurface(
             json(
-                """{"id":"root","component":"Box","content":["loop"]}""",
-                """{"id":"loop","component":"Box","content":["root"]}""",
+                """{"id":"root","component":"Box","children":["loop"]}""",
+                """{"id":"loop","component":"Box","children":["root"]}""",
             )
         )
         setContent { SduiTestSurface(controller, onRenderError = { id, _ -> seen += id }) }
@@ -167,8 +167,8 @@ class KitFoundationTest {
         val controller = SduiTestController(listOf(foundation()))
         controller.createSurface(
             json(
-                """{"id":"root","component":"Box","content":["bad"]}""",
-                """{"id":"bad","component":"BasicText"}""",
+                """{"id":"root","component":"Box","children":["bad"]}""",
+                """{"id":"bad","component":"Text"}""",
             )
         )
         setContent { SduiTestSurface(controller) }
@@ -188,13 +188,13 @@ class KitFoundationTest {
         val registrations: List<CatalogRegistration<CatalogRenderer>> =
             listOf(foundation(), material3())
         val controller = SduiTestController(registrations)
-        controller.stubByComponent("M3Text") { node ->
+        controller.stubByComponent("M3Snackbar") { node ->
             BasicText("stub:${node.id}")
         }
         controller.createSurface(
             json(
-                """{"id":"root","component":"Box","modifier":$redBackgroundAndPadding],"content":["m3"]}""",
-                """{"id":"m3","component":"M3Text","text":"real","catalogId":"${ComposeMaterial3Renderer.catalogId}"}""",
+                """{"id":"root","component":"Box","modifier":$redBackgroundAndPadding],"children":["m3"]}""",
+                """{"id":"m3","component":"M3Snackbar","message":"real","catalogId":"${ComposeMaterial3Renderer.catalogId}"}""",
             )
         )
         setContent { SduiTestSurface(controller) }

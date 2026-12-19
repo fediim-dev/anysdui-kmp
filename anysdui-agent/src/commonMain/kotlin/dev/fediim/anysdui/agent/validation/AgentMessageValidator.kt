@@ -1,8 +1,6 @@
 package dev.fediim.anysdui.agent.validation
 
 import dev.fediim.anysdui.agent.AgentLimits
-import dev.fediim.anysdui.agent.catalog.A2uiCatalogException
-import dev.fediim.anysdui.agent.catalog.checkedValidator
 import dev.fediim.anysdui.agent.sanitizeForPrompt
 import dev.fediim.anysdui.protocol.A2uiError
 import dev.fediim.anysdui.protocol.A2uiMessage
@@ -59,33 +57,40 @@ const val VALIDATOR_FAULT: String = "validator_fault"
  * (eight path characters per character of a block), so a very small `maxBlockChars` also refuses
  * ordinary components. [Invariant] The surfaces held are bounded in number (`maxSurfaces` of
  * `maxComponentsPerSurface` components), not in characters: a component is kept as it was sent.
- * [Invariant] A [SurfaceLinter] runs over every call: its ERROR findings (a wrapping `properties`
- * object, a missing `root` on an update, `@index` outside a template, a binding to a value of the
- * wrong JSON type) refuse the call and come first in `validate` and `validateReadable`, the latter
- * with a `hint`; its WARNING findings are in [advisories] and never refuse. A call with a message
- * over `maxComponentsPerSurface` components is not linted. A `root` sent only in a later call does
- * not count. [Anti-Pattern] Not checked here, because only the renderer can: which functions the
- * registry lets an agent call, argument kinds, data-model size and transport limits. A catalog
- * built by hand for a protocol before 1.0 is not refused either. [Recipe] `val errors =
+ * [Invariant] A [SurfaceLinter] runs over every call: its ERROR findings (wrapped `properties`,
+ * missing `root`, `@index` outside template, wrong-type bindings, nested interactive, scope
+ * mismatch, cycle/depth) refuse first; WARNINGs go in [advisories] and never refuse. A call with a
+ * message over `maxComponentsPerSurface` components is not linted. A `root` sent only in a later
+ * call does not count. [Anti-Pattern] Not checked here, because only the renderer can: which
+ * functions the registry lets an agent call, argument kinds, data-model size and transport limits.
+ * A catalog built by hand for a protocol before 1.0 is not refused either. [Recipe] `val errors =
  * validator.validate(messages); if (errors.isNotEmpty()) retryWith(errors.toPromptText())`
  *
  * @throws A2uiCatalogException without a catalog, for two catalogs with one id, for a catalog whose
  *   `$ref`s form a cycle or too long a chain, or one the runtime's validator cannot be built from.
  */
 class AgentMessageValidator
-internal constructor(
-    catalogs: List<RcCatalog>,
+private constructor(
+    private val validator: CompositeCatalogValidator,
+    private val checker: SduiValidator,
+    private val linter: SurfaceLinter,
+    private val catalogsById: Map<String, RcCatalog>,
     private val limits: AgentLimits,
-    treeValidator: SduiValidator?,
 ) {
     constructor(
         catalogs: List<RcCatalog>,
         limits: AgentLimits = AgentLimits(),
     ) : this(catalogs, limits, null)
 
-    private val validator: CompositeCatalogValidator
-    private val catalogsById: Map<String, RcCatalog> = catalogs.associateBy { it.catalogId }
-    private val linter: SurfaceLinter
+    internal constructor(
+        catalogs: List<RcCatalog>,
+        limits: AgentLimits,
+        treeValidator: SduiValidator?,
+    ) : this(buildAgentValidatorState(catalogs, limits, treeValidator))
+
+    private constructor(
+        state: AgentValidatorSharedState
+    ) : this(state.validator, state.checker, state.linter, state.catalogsById, state.limits)
 
     /**
      * The WARNING findings of the last [validate], [validateReadable] or `check` call: things a
@@ -95,11 +100,6 @@ internal constructor(
     var advisories: List<LintFinding> = emptyList()
         private set
 
-    /**
-     * Runs the tree and graph checks; [validator] unless a test gave another, to make those checks
-     * throw.
-     */
-    private val checker: SduiValidator
     private var committed: Map<String, HeldSurface> = emptyMap()
     private var tentative: Map<String, HeldSurface>? = null
 
@@ -112,21 +112,8 @@ internal constructor(
     /** Set while one message is checked: the lint ERRORs that lead its errors. */
     private var leading: List<LintFinding> = emptyList()
 
-    init {
-        if (catalogs.isEmpty())
-            throw A2uiCatalogException("A validator needs at least one catalog.")
-        val validators = catalogs.map { checkedValidator(it, limits) }
-        validator =
-            try {
-                CompositeCatalogValidator(validators)
-            } catch (_: IllegalArgumentException) {
-                throw A2uiCatalogException(
-                    "The catalogs cannot be validated together: two have the same catalog id, one has a blank catalog id, or one is not for protocol 1.0."
-                )
-            }
-        checker = treeValidator ?: validator
-        linter = SurfaceLinter(validator.validators, limits)
-    }
+    internal fun freshSession(): AgentMessageValidator =
+        AgentMessageValidator(validator, checker, linter, catalogsById, limits)
 
     /**
      * The errors of the first message a renderer would refuse, at most `maxReportedErrors` and one

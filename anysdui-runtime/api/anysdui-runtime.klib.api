@@ -43,10 +43,6 @@ abstract interface dev.fediim.anysdui.runtime.codefirst/CatalogComponent { // de
     abstract fun isReady(dev.fediim.anysdui.validation/ComponentNode, dev.fediim.anysdui.runtime/RenderScope): kotlin/Boolean // dev.fediim.anysdui.runtime.codefirst/CatalogComponent.isReady|isReady(dev.fediim.anysdui.validation.ComponentNode;dev.fediim.anysdui.runtime.RenderScope){}[0]
 }
 
-abstract interface dev.fediim.anysdui.runtime.search/CatalogComponentSearch { // dev.fediim.anysdui.runtime.search/CatalogComponentSearch|null[0]
-    abstract fun search(kotlin/String, kotlin/String, kotlin/Int = ...): kotlin.collections/List<kotlin/String> // dev.fediim.anysdui.runtime.search/CatalogComponentSearch.search|search(kotlin.String;kotlin.String;kotlin.Int){}[0]
-}
-
 abstract interface dev.fediim.anysdui.runtime/CatalogRenderer : dev.fediim.anysdui.validation/CatalogIdentity { // dev.fediim.anysdui.runtime/CatalogRenderer|null[0]
     abstract val catalogId // dev.fediim.anysdui.runtime/CatalogRenderer.catalogId|{}catalogId[0]
         abstract fun <get-catalogId>(): kotlin/String // dev.fediim.anysdui.runtime/CatalogRenderer.catalogId.<get-catalogId>|<get-catalogId>(){}[0]
@@ -74,27 +70,6 @@ abstract interface dev.fediim.anysdui.runtime/SduiTransport { // dev.fediim.anys
         abstract fun <get-incoming>(): kotlinx.coroutines.flow/Flow<dev.fediim.anysdui.protocol/A2uiMessage> // dev.fediim.anysdui.runtime/SduiTransport.incoming.<get-incoming>|<get-incoming>(){}[0]
 
     abstract fun send(dev.fediim.anysdui.protocol/A2uiMessage) // dev.fediim.anysdui.runtime/SduiTransport.send|send(dev.fediim.anysdui.protocol.A2uiMessage){}[0]
-}
-
-sealed interface dev.fediim.anysdui.runtime/ModelSourceVerdict { // dev.fediim.anysdui.runtime/ModelSourceVerdict|null[0]
-    final class Rejected : dev.fediim.anysdui.runtime/ModelSourceVerdict { // dev.fediim.anysdui.runtime/ModelSourceVerdict.Rejected|null[0]
-        constructor <init>(kotlin/String) // dev.fediim.anysdui.runtime/ModelSourceVerdict.Rejected.<init>|<init>(kotlin.String){}[0]
-
-        final val reason // dev.fediim.anysdui.runtime/ModelSourceVerdict.Rejected.reason|{}reason[0]
-            final fun <get-reason>(): kotlin/String // dev.fediim.anysdui.runtime/ModelSourceVerdict.Rejected.reason.<get-reason>|<get-reason>(){}[0]
-
-        final fun component1(): kotlin/String // dev.fediim.anysdui.runtime/ModelSourceVerdict.Rejected.component1|component1(){}[0]
-        final fun copy(kotlin/String = ...): dev.fediim.anysdui.runtime/ModelSourceVerdict.Rejected // dev.fediim.anysdui.runtime/ModelSourceVerdict.Rejected.copy|copy(kotlin.String){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.runtime/ModelSourceVerdict.Rejected.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.runtime/ModelSourceVerdict.Rejected.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // dev.fediim.anysdui.runtime/ModelSourceVerdict.Rejected.toString|toString(){}[0]
-    }
-
-    final object Allowed : dev.fediim.anysdui.runtime/ModelSourceVerdict { // dev.fediim.anysdui.runtime/ModelSourceVerdict.Allowed|null[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.runtime/ModelSourceVerdict.Allowed.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // dev.fediim.anysdui.runtime/ModelSourceVerdict.Allowed.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // dev.fediim.anysdui.runtime/ModelSourceVerdict.Allowed.toString|toString(){}[0]
-    }
 }
 
 final class <#A: kotlin/Any?> dev.fediim.anysdui.runtime/TwoWayCodec { // dev.fediim.anysdui.runtime/TwoWayCodec|null[0]
@@ -142,7 +117,7 @@ final class dev.fediim.anysdui.runtime.codefirst/CodeFirstCatalog : dev.fediim.a
 }
 
 final class dev.fediim.anysdui.runtime.codefirst/CodeFirstComponent : dev.fediim.anysdui.runtime.codefirst/CatalogComponent { // dev.fediim.anysdui.runtime.codefirst/CodeFirstComponent|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin.collections/List<dev.fediim.anysdui.runtime.codefirst/ComponentProperty>, kotlin/Function2<dev.fediim.anysdui.validation/ComponentNode, dev.fediim.anysdui.runtime/RenderScope, kotlin/Boolean> = ..., kotlin/Function4<dev.fediim.anysdui.validation/ComponentNode, dev.fediim.anysdui.runtime/RenderScope, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>) // dev.fediim.anysdui.runtime.codefirst/CodeFirstComponent.<init>|<init>(kotlin.String;kotlin.String;kotlin.collections.List<dev.fediim.anysdui.runtime.codefirst.ComponentProperty>;kotlin.Function2<dev.fediim.anysdui.validation.ComponentNode,dev.fediim.anysdui.runtime.RenderScope,kotlin.Boolean>;kotlin.Function4<dev.fediim.anysdui.validation.ComponentNode,dev.fediim.anysdui.runtime.RenderScope,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>){}[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin.collections/List<dev.fediim.anysdui.runtime.codefirst/ComponentProperty>, kotlin/Function2<dev.fediim.anysdui.validation/ComponentNode, dev.fediim.anysdui.runtime/RenderScope, kotlin/Boolean> = ..., dev.fediim.anysdui.annotations/SduiSemanticRole? = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., kotlin.collections/List<kotlin/String>? = ..., kotlin/Function4<dev.fediim.anysdui.validation/ComponentNode, dev.fediim.anysdui.runtime/RenderScope, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>) // dev.fediim.anysdui.runtime.codefirst/CodeFirstComponent.<init>|<init>(kotlin.String;kotlin.String;kotlin.collections.List<dev.fediim.anysdui.runtime.codefirst.ComponentProperty>;kotlin.Function2<dev.fediim.anysdui.validation.ComponentNode,dev.fediim.anysdui.runtime.RenderScope,kotlin.Boolean>;dev.fediim.anysdui.annotations.SduiSemanticRole?;kotlin.collections.Set<kotlin.String>;kotlin.String?;kotlin.collections.List<kotlin.String>?;kotlin.collections.List<kotlin.String>?;kotlin.Function4<dev.fediim.anysdui.validation.ComponentNode,dev.fediim.anysdui.runtime.RenderScope,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>){}[0]
 
     final val name // dev.fediim.anysdui.runtime.codefirst/CodeFirstComponent.name|{}name[0]
         final fun <get-name>(): kotlin/String // dev.fediim.anysdui.runtime.codefirst/CodeFirstComponent.name.<get-name>|<get-name>(){}[0]
@@ -163,32 +138,17 @@ final class dev.fediim.anysdui.runtime.codefirst/ComponentProperty { // dev.fedi
     final val schema // dev.fediim.anysdui.runtime.codefirst/ComponentProperty.schema|{}schema[0]
         final fun <get-schema>(): kotlinx.serialization.json/JsonObject // dev.fediim.anysdui.runtime.codefirst/ComponentProperty.schema.<get-schema>|<get-schema>(){}[0]
 
+    final fun withRequiredScopes(kotlin/Array<out kotlin/String>...): dev.fediim.anysdui.runtime.codefirst/ComponentProperty // dev.fediim.anysdui.runtime.codefirst/ComponentProperty.withRequiredScopes|withRequiredScopes(kotlin.Array<out|kotlin.String>...){}[0]
+    final fun withScope(kotlin/String): dev.fediim.anysdui.runtime.codefirst/ComponentProperty // dev.fediim.anysdui.runtime.codefirst/ComponentProperty.withScope|withScope(kotlin.String){}[0]
+
     final object Companion { // dev.fediim.anysdui.runtime.codefirst/ComponentProperty.Companion|null[0]
         final fun action(kotlin/String = ..., kotlin/String, kotlin/Boolean = ...): dev.fediim.anysdui.runtime.codefirst/ComponentProperty // dev.fediim.anysdui.runtime.codefirst/ComponentProperty.Companion.action|action(kotlin.String;kotlin.String;kotlin.Boolean){}[0]
+        final fun child(kotlin/String = ..., kotlin/String, kotlin/Boolean = ..., kotlin/String? = ...): dev.fediim.anysdui.runtime.codefirst/ComponentProperty // dev.fediim.anysdui.runtime.codefirst/ComponentProperty.Companion.child|child(kotlin.String;kotlin.String;kotlin.Boolean;kotlin.String?){}[0]
         final fun childList(kotlin/String = ..., kotlin/String, kotlin/Boolean = ...): dev.fediim.anysdui.runtime.codefirst/ComponentProperty // dev.fediim.anysdui.runtime.codefirst/ComponentProperty.Companion.childList|childList(kotlin.String;kotlin.String;kotlin.Boolean){}[0]
         final fun custom(kotlin/String, kotlin/String, kotlinx.serialization.json/JsonObject, kotlin/Boolean = ...): dev.fediim.anysdui.runtime.codefirst/ComponentProperty // dev.fediim.anysdui.runtime.codefirst/ComponentProperty.Companion.custom|custom(kotlin.String;kotlin.String;kotlinx.serialization.json.JsonObject;kotlin.Boolean){}[0]
         final fun dynamicString(kotlin/String, kotlin/String, kotlin/Boolean = ...): dev.fediim.anysdui.runtime.codefirst/ComponentProperty // dev.fediim.anysdui.runtime.codefirst/ComponentProperty.Companion.dynamicString|dynamicString(kotlin.String;kotlin.String;kotlin.Boolean){}[0]
         final fun enum(kotlin/String, kotlin/String, kotlin.collections/List<kotlin/String>, kotlin/Boolean = ...): dev.fediim.anysdui.runtime.codefirst/ComponentProperty // dev.fediim.anysdui.runtime.codefirst/ComponentProperty.Companion.enum|enum(kotlin.String;kotlin.String;kotlin.collections.List<kotlin.String>;kotlin.Boolean){}[0]
         final fun string(kotlin/String, kotlin/String, kotlin/Boolean = ...): dev.fediim.anysdui.runtime.codefirst/ComponentProperty // dev.fediim.anysdui.runtime.codefirst/ComponentProperty.Companion.string|string(kotlin.String;kotlin.String;kotlin.Boolean){}[0]
-    }
-}
-
-final class dev.fediim.anysdui.runtime.search/EmbeddingComponentSearch { // dev.fediim.anysdui.runtime.search/EmbeddingComponentSearch|null[0]
-    constructor <init>(kotlin.collections/Map<kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/FloatArray>>) // dev.fediim.anysdui.runtime.search/EmbeddingComponentSearch.<init>|<init>(kotlin.collections.Map<kotlin.String,kotlin.collections.Map<kotlin.String,kotlin.FloatArray>>){}[0]
-
-    final fun search(kotlin/FloatArray, kotlin/String, kotlin/Int = ...): kotlin.collections/List<kotlin/String> // dev.fediim.anysdui.runtime.search/EmbeddingComponentSearch.search|search(kotlin.FloatArray;kotlin.String;kotlin.Int){}[0]
-}
-
-final class dev.fediim.anysdui.runtime.search/LexicalComponentSearch : dev.fediim.anysdui.runtime.search/CatalogComponentSearch { // dev.fediim.anysdui.runtime.search/LexicalComponentSearch|null[0]
-    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.validation.catalog/RcCatalog>) // dev.fediim.anysdui.runtime.search/LexicalComponentSearch.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.validation.catalog.RcCatalog>){}[0]
-
-    final fun search(kotlin/String, kotlin/String, kotlin/Int): kotlin.collections/List<kotlin/String> // dev.fediim.anysdui.runtime.search/LexicalComponentSearch.search|search(kotlin.String;kotlin.String;kotlin.Int){}[0]
-
-    final object Companion { // dev.fediim.anysdui.runtime.search/LexicalComponentSearch.Companion|null[0]
-        final const val MAX_QUERY_CHARS // dev.fediim.anysdui.runtime.search/LexicalComponentSearch.Companion.MAX_QUERY_CHARS|{}MAX_QUERY_CHARS[0]
-            final fun <get-MAX_QUERY_CHARS>(): kotlin/Int // dev.fediim.anysdui.runtime.search/LexicalComponentSearch.Companion.MAX_QUERY_CHARS.<get-MAX_QUERY_CHARS>|<get-MAX_QUERY_CHARS>(){}[0]
-
-        final fun componentText(kotlin/String, kotlinx.serialization.json/JsonObject): kotlin/String // dev.fediim.anysdui.runtime.search/LexicalComponentSearch.Companion.componentText|componentText(kotlin.String;kotlinx.serialization.json.JsonObject){}[0]
     }
 }
 
@@ -240,66 +200,6 @@ final class dev.fediim.anysdui.runtime/FixtureTransport : dev.fediim.anysdui.run
         final fun <get-sentMessages>(): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiMessage> // dev.fediim.anysdui.runtime/FixtureTransport.sentMessages.<get-sentMessages>|<get-sentMessages>(){}[0]
 
     final fun send(dev.fediim.anysdui.protocol/A2uiMessage) // dev.fediim.anysdui.runtime/FixtureTransport.send|send(dev.fediim.anysdui.protocol.A2uiMessage){}[0]
-}
-
-final class dev.fediim.anysdui.runtime/ModelSourceGuard : dev.fediim.anysdui.validation/SduiValidator { // dev.fediim.anysdui.runtime/ModelSourceGuard|null[0]
-    constructor <init>(dev.fediim.anysdui.validation/SduiValidator?, dev.fediim.anysdui.runtime/ModelSourcePolicy, kotlin/Boolean = ..., kotlin.collections/List<kotlin/String>? = ...) // dev.fediim.anysdui.runtime/ModelSourceGuard.<init>|<init>(dev.fediim.anysdui.validation.SduiValidator?;dev.fediim.anysdui.runtime.ModelSourcePolicy;kotlin.Boolean;kotlin.collections.List<kotlin.String>?){}[0]
-
-    final val supportedCatalogIds // dev.fediim.anysdui.runtime/ModelSourceGuard.supportedCatalogIds|{}supportedCatalogIds[0]
-        final fun <get-supportedCatalogIds>(): kotlin.collections/List<kotlin/String> // dev.fediim.anysdui.runtime/ModelSourceGuard.supportedCatalogIds.<get-supportedCatalogIds>|<get-supportedCatalogIds>(){}[0]
-
-    final fun canValidate(kotlin/String): kotlin/Boolean // dev.fediim.anysdui.runtime/ModelSourceGuard.canValidate|canValidate(kotlin.String){}[0]
-    final fun childReferenceField(kotlinx.serialization.json/JsonObject, kotlin/String, kotlin/String?): kotlin/String? // dev.fediim.anysdui.runtime/ModelSourceGuard.childReferenceField|childReferenceField(kotlinx.serialization.json.JsonObject;kotlin.String;kotlin.String?){}[0]
-    final fun childReferences(kotlinx.serialization.json/JsonObject, kotlin/String?): kotlin.collections/List<kotlin/String>? // dev.fediim.anysdui.runtime/ModelSourceGuard.childReferences|childReferences(kotlinx.serialization.json.JsonObject;kotlin.String?){}[0]
-    final fun validateComponent(kotlinx.serialization.json/JsonObject, kotlin/String, kotlin/Int?, kotlin/String?): kotlin.collections/List<dev.fediim.anysdui.protocol/A2uiError.Validation> // dev.fediim.anysdui.runtime/ModelSourceGuard.validateComponent|validateComponent(kotlinx.serialization.json.JsonObject;kotlin.String;kotlin.Int?;kotlin.String?){}[0]
-    final fun validateTree(kotlin.collections/List<kotlinx.serialization.json/JsonObject>, kotlin/String, dev.fediim.anysdui.validation/ValidationMode, kotlin/String?): dev.fediim.anysdui.validation/ValidationResult // dev.fediim.anysdui.runtime/ModelSourceGuard.validateTree|validateTree(kotlin.collections.List<kotlinx.serialization.json.JsonObject>;kotlin.String;dev.fediim.anysdui.validation.ValidationMode;kotlin.String?){}[0]
-    final fun valueProperties(kotlinx.serialization.json/JsonObject, kotlin/String?): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.runtime/ModelSourceGuard.valueProperties|valueProperties(kotlinx.serialization.json.JsonObject;kotlin.String?){}[0]
-}
-
-final class dev.fediim.anysdui.runtime/ModelSourcePolicy { // dev.fediim.anysdui.runtime/ModelSourcePolicy|null[0]
-    constructor <init>(kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Map<kotlin/String, kotlin/Long> = ..., kotlin/Long = ..., kotlin/Int = ..., kotlin/String = ..., kotlin/Boolean? = ...) // dev.fediim.anysdui.runtime/ModelSourcePolicy.<init>|<init>(kotlin.collections.Set<kotlin.String>;kotlin.collections.Set<kotlin.String>;kotlin.collections.Map<kotlin.String,kotlin.Long>;kotlin.Long;kotlin.Int;kotlin.String;kotlin.Boolean?){}[0]
-
-    final val allowedOrigins // dev.fediim.anysdui.runtime/ModelSourcePolicy.allowedOrigins|{}allowedOrigins[0]
-        final fun <get-allowedOrigins>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.runtime/ModelSourcePolicy.allowedOrigins.<get-allowedOrigins>|<get-allowedOrigins>(){}[0]
-    final val allowedSchemes // dev.fediim.anysdui.runtime/ModelSourcePolicy.allowedSchemes|{}allowedSchemes[0]
-        final fun <get-allowedSchemes>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.runtime/ModelSourcePolicy.allowedSchemes.<get-allowedSchemes>|<get-allowedSchemes>(){}[0]
-    final val componentName // dev.fediim.anysdui.runtime/ModelSourcePolicy.componentName|{}componentName[0]
-        final fun <get-componentName>(): kotlin/String // dev.fediim.anysdui.runtime/ModelSourcePolicy.componentName.<get-componentName>|<get-componentName>(){}[0]
-    final val maxBytes // dev.fediim.anysdui.runtime/ModelSourcePolicy.maxBytes|{}maxBytes[0]
-        final fun <get-maxBytes>(): kotlin/Long // dev.fediim.anysdui.runtime/ModelSourcePolicy.maxBytes.<get-maxBytes>|<get-maxBytes>(){}[0]
-    final val maxConcurrentModels // dev.fediim.anysdui.runtime/ModelSourcePolicy.maxConcurrentModels|{}maxConcurrentModels[0]
-        final fun <get-maxConcurrentModels>(): kotlin/Int // dev.fediim.anysdui.runtime/ModelSourcePolicy.maxConcurrentModels.<get-maxConcurrentModels>|<get-maxConcurrentModels>(){}[0]
-    final val requireSizeManifest // dev.fediim.anysdui.runtime/ModelSourcePolicy.requireSizeManifest|{}requireSizeManifest[0]
-        final fun <get-requireSizeManifest>(): kotlin/Boolean // dev.fediim.anysdui.runtime/ModelSourcePolicy.requireSizeManifest.<get-requireSizeManifest>|<get-requireSizeManifest>(){}[0]
-    final val sizeManifest // dev.fediim.anysdui.runtime/ModelSourcePolicy.sizeManifest|{}sizeManifest[0]
-        final fun <get-sizeManifest>(): kotlin.collections/Map<kotlin/String, kotlin/Long> // dev.fediim.anysdui.runtime/ModelSourcePolicy.sizeManifest.<get-sizeManifest>|<get-sizeManifest>(){}[0]
-
-    final fun component1(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.runtime/ModelSourcePolicy.component1|component1(){}[0]
-    final fun component2(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.runtime/ModelSourcePolicy.component2|component2(){}[0]
-    final fun component3(): kotlin.collections/Map<kotlin/String, kotlin/Long> // dev.fediim.anysdui.runtime/ModelSourcePolicy.component3|component3(){}[0]
-    final fun component4(): kotlin/Long // dev.fediim.anysdui.runtime/ModelSourcePolicy.component4|component4(){}[0]
-    final fun component5(): kotlin/Int // dev.fediim.anysdui.runtime/ModelSourcePolicy.component5|component5(){}[0]
-    final fun component6(): kotlin/String // dev.fediim.anysdui.runtime/ModelSourcePolicy.component6|component6(){}[0]
-    final fun copy(kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Map<kotlin/String, kotlin/Long> = ..., kotlin/Long = ..., kotlin/Int = ..., kotlin/String = ..., kotlin/Boolean? = ...): dev.fediim.anysdui.runtime/ModelSourcePolicy // dev.fediim.anysdui.runtime/ModelSourcePolicy.copy|copy(kotlin.collections.Set<kotlin.String>;kotlin.collections.Set<kotlin.String>;kotlin.collections.Map<kotlin.String,kotlin.Long>;kotlin.Long;kotlin.Int;kotlin.String;kotlin.Boolean?){}[0]
-    final fun equals(kotlin/Any?): kotlin/Boolean // dev.fediim.anysdui.runtime/ModelSourcePolicy.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // dev.fediim.anysdui.runtime/ModelSourcePolicy.hashCode|hashCode(){}[0]
-    final fun modelNodeIds(kotlin.collections/List<kotlinx.serialization.json/JsonObject>): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.runtime/ModelSourcePolicy.modelNodeIds|modelNodeIds(kotlin.collections.List<kotlinx.serialization.json.JsonObject>){}[0]
-    final fun toString(): kotlin/String // dev.fediim.anysdui.runtime/ModelSourcePolicy.toString|toString(){}[0]
-    final fun validateByteCount(kotlin/Long): dev.fediim.anysdui.runtime/ModelSourceVerdict // dev.fediim.anysdui.runtime/ModelSourcePolicy.validateByteCount|validateByteCount(kotlin.Long){}[0]
-    final fun validateModelSize(kotlin/String, kotlin/Long? = ...): dev.fediim.anysdui.runtime/ModelSourceVerdict // dev.fediim.anysdui.runtime/ModelSourcePolicy.validateModelSize|validateModelSize(kotlin.String;kotlin.Long?){}[0]
-    final fun validateModelSource(kotlin/String): dev.fediim.anysdui.runtime/ModelSourceVerdict // dev.fediim.anysdui.runtime/ModelSourcePolicy.validateModelSource|validateModelSource(kotlin.String){}[0]
-
-    final object Companion { // dev.fediim.anysdui.runtime/ModelSourcePolicy.Companion|null[0]
-        final const val DEFAULT_COMPONENT_NAME // dev.fediim.anysdui.runtime/ModelSourcePolicy.Companion.DEFAULT_COMPONENT_NAME|{}DEFAULT_COMPONENT_NAME[0]
-            final fun <get-DEFAULT_COMPONENT_NAME>(): kotlin/String // dev.fediim.anysdui.runtime/ModelSourcePolicy.Companion.DEFAULT_COMPONENT_NAME.<get-DEFAULT_COMPONENT_NAME>|<get-DEFAULT_COMPONENT_NAME>(){}[0]
-        final const val DEFAULT_MAX_BYTES // dev.fediim.anysdui.runtime/ModelSourcePolicy.Companion.DEFAULT_MAX_BYTES|{}DEFAULT_MAX_BYTES[0]
-            final fun <get-DEFAULT_MAX_BYTES>(): kotlin/Long // dev.fediim.anysdui.runtime/ModelSourcePolicy.Companion.DEFAULT_MAX_BYTES.<get-DEFAULT_MAX_BYTES>|<get-DEFAULT_MAX_BYTES>(){}[0]
-        final const val DEFAULT_MAX_CONCURRENT_MODELS // dev.fediim.anysdui.runtime/ModelSourcePolicy.Companion.DEFAULT_MAX_CONCURRENT_MODELS|{}DEFAULT_MAX_CONCURRENT_MODELS[0]
-            final fun <get-DEFAULT_MAX_CONCURRENT_MODELS>(): kotlin/Int // dev.fediim.anysdui.runtime/ModelSourcePolicy.Companion.DEFAULT_MAX_CONCURRENT_MODELS.<get-DEFAULT_MAX_CONCURRENT_MODELS>|<get-DEFAULT_MAX_CONCURRENT_MODELS>(){}[0]
-
-        final val DEFAULT_ALLOWED_SCHEMES // dev.fediim.anysdui.runtime/ModelSourcePolicy.Companion.DEFAULT_ALLOWED_SCHEMES|{}DEFAULT_ALLOWED_SCHEMES[0]
-            final fun <get-DEFAULT_ALLOWED_SCHEMES>(): kotlin.collections/Set<kotlin/String> // dev.fediim.anysdui.runtime/ModelSourcePolicy.Companion.DEFAULT_ALLOWED_SCHEMES.<get-DEFAULT_ALLOWED_SCHEMES>|<get-DEFAULT_ALLOWED_SCHEMES>(){}[0]
-    }
 }
 
 final class dev.fediim.anysdui.runtime/RenderScope : dev.fediim.anysdui.validation/CheckScope { // dev.fediim.anysdui.runtime/RenderScope|null[0]
@@ -356,8 +256,8 @@ final class dev.fediim.anysdui.runtime/RenderScope : dev.fediim.anysdui.validati
 }
 
 final class dev.fediim.anysdui.runtime/SurfaceHost : dev.fediim.anysdui.validation/FunctionHost { // dev.fediim.anysdui.runtime/SurfaceHost|null[0]
-    constructor <init>(dev.fediim.anysdui.runtime/SduiTransport? = ..., kotlin/Boolean = ..., dev.fediim.anysdui.validation/SduiValidator? = ..., dev.fediim.anysdui.validation/ValidationMode = ..., dev.fediim.anysdui.validation/FunctionRegistry<dev.fediim.anysdui.runtime/SurfaceHost> = ..., kotlinx.coroutines/CoroutineScope = ..., kotlin.collections/List<dev.fediim.anysdui.validation/CatalogRegistration<dev.fediim.anysdui.runtime/CatalogRenderer>>? = ..., dev.fediim.anysdui.runtime/ModelSourcePolicy? = ..., kotlin/Int = ..., dev.fediim.anysdui.validation/ThemeSpec? = ..., dev.fediim.anysdui.validation/ThemePolicy = ..., kotlin.collections/List<dev.fediim.anysdui.runtime/ActionInterceptor> = ..., dev.fediim.anysdui.runtime/SurfaceHostLimits = ..., dev.fediim.anysdui.runtime/MotionPolicy = ..., kotlin/Boolean = ...) // dev.fediim.anysdui.runtime/SurfaceHost.<init>|<init>(dev.fediim.anysdui.runtime.SduiTransport?;kotlin.Boolean;dev.fediim.anysdui.validation.SduiValidator?;dev.fediim.anysdui.validation.ValidationMode;dev.fediim.anysdui.validation.FunctionRegistry<dev.fediim.anysdui.runtime.SurfaceHost>;kotlinx.coroutines.CoroutineScope;kotlin.collections.List<dev.fediim.anysdui.validation.CatalogRegistration<dev.fediim.anysdui.runtime.CatalogRenderer>>?;dev.fediim.anysdui.runtime.ModelSourcePolicy?;kotlin.Int;dev.fediim.anysdui.validation.ThemeSpec?;dev.fediim.anysdui.validation.ThemePolicy;kotlin.collections.List<dev.fediim.anysdui.runtime.ActionInterceptor>;dev.fediim.anysdui.runtime.SurfaceHostLimits;dev.fediim.anysdui.runtime.MotionPolicy;kotlin.Boolean){}[0]
-    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.validation/CatalogRegistration<dev.fediim.anysdui.runtime/CatalogRenderer>>, dev.fediim.anysdui.runtime/SduiTransport? = ..., kotlin/Boolean = ..., dev.fediim.anysdui.validation/ValidationMode = ..., dev.fediim.anysdui.validation/FunctionRegistry<dev.fediim.anysdui.runtime/SurfaceHost> = ..., kotlinx.coroutines/CoroutineScope = ..., dev.fediim.anysdui.runtime/ModelSourcePolicy? = ..., kotlin/Int = ..., dev.fediim.anysdui.validation/ThemeSpec? = ..., dev.fediim.anysdui.validation/ThemePolicy = ..., kotlin.collections/List<dev.fediim.anysdui.runtime/ActionInterceptor> = ..., dev.fediim.anysdui.runtime/SurfaceHostLimits = ..., dev.fediim.anysdui.runtime/MotionPolicy = ..., kotlin/Boolean = ...) // dev.fediim.anysdui.runtime/SurfaceHost.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.validation.CatalogRegistration<dev.fediim.anysdui.runtime.CatalogRenderer>>;dev.fediim.anysdui.runtime.SduiTransport?;kotlin.Boolean;dev.fediim.anysdui.validation.ValidationMode;dev.fediim.anysdui.validation.FunctionRegistry<dev.fediim.anysdui.runtime.SurfaceHost>;kotlinx.coroutines.CoroutineScope;dev.fediim.anysdui.runtime.ModelSourcePolicy?;kotlin.Int;dev.fediim.anysdui.validation.ThemeSpec?;dev.fediim.anysdui.validation.ThemePolicy;kotlin.collections.List<dev.fediim.anysdui.runtime.ActionInterceptor>;dev.fediim.anysdui.runtime.SurfaceHostLimits;dev.fediim.anysdui.runtime.MotionPolicy;kotlin.Boolean){}[0]
+    constructor <init>(dev.fediim.anysdui.runtime/SduiTransport? = ..., kotlin/Boolean = ..., dev.fediim.anysdui.validation/SduiValidator? = ..., dev.fediim.anysdui.validation/ValidationMode = ..., dev.fediim.anysdui.validation/FunctionRegistry<dev.fediim.anysdui.runtime/SurfaceHost> = ..., kotlinx.coroutines/CoroutineScope = ..., kotlin.collections/List<dev.fediim.anysdui.validation/CatalogRegistration<dev.fediim.anysdui.runtime/CatalogRenderer>>? = ..., dev.fediim.anysdui.validation/ModelSourcePolicy? = ..., kotlin/Int = ..., dev.fediim.anysdui.validation/ThemeSpec? = ..., dev.fediim.anysdui.validation/ThemePolicy = ..., kotlin.collections/List<dev.fediim.anysdui.runtime/ActionInterceptor> = ..., dev.fediim.anysdui.runtime/SurfaceHostLimits = ..., dev.fediim.anysdui.runtime/MotionPolicy = ..., kotlin/Boolean = ...) // dev.fediim.anysdui.runtime/SurfaceHost.<init>|<init>(dev.fediim.anysdui.runtime.SduiTransport?;kotlin.Boolean;dev.fediim.anysdui.validation.SduiValidator?;dev.fediim.anysdui.validation.ValidationMode;dev.fediim.anysdui.validation.FunctionRegistry<dev.fediim.anysdui.runtime.SurfaceHost>;kotlinx.coroutines.CoroutineScope;kotlin.collections.List<dev.fediim.anysdui.validation.CatalogRegistration<dev.fediim.anysdui.runtime.CatalogRenderer>>?;dev.fediim.anysdui.validation.ModelSourcePolicy?;kotlin.Int;dev.fediim.anysdui.validation.ThemeSpec?;dev.fediim.anysdui.validation.ThemePolicy;kotlin.collections.List<dev.fediim.anysdui.runtime.ActionInterceptor>;dev.fediim.anysdui.runtime.SurfaceHostLimits;dev.fediim.anysdui.runtime.MotionPolicy;kotlin.Boolean){}[0]
+    constructor <init>(kotlin.collections/List<dev.fediim.anysdui.validation/CatalogRegistration<dev.fediim.anysdui.runtime/CatalogRenderer>>, dev.fediim.anysdui.runtime/SduiTransport? = ..., kotlin/Boolean = ..., dev.fediim.anysdui.validation/ValidationMode = ..., dev.fediim.anysdui.validation/FunctionRegistry<dev.fediim.anysdui.runtime/SurfaceHost> = ..., kotlinx.coroutines/CoroutineScope = ..., dev.fediim.anysdui.validation/ModelSourcePolicy? = ..., kotlin/Int = ..., dev.fediim.anysdui.validation/ThemeSpec? = ..., dev.fediim.anysdui.validation/ThemePolicy = ..., kotlin.collections/List<dev.fediim.anysdui.runtime/ActionInterceptor> = ..., dev.fediim.anysdui.runtime/SurfaceHostLimits = ..., dev.fediim.anysdui.runtime/MotionPolicy = ..., kotlin/Boolean = ...) // dev.fediim.anysdui.runtime/SurfaceHost.<init>|<init>(kotlin.collections.List<dev.fediim.anysdui.validation.CatalogRegistration<dev.fediim.anysdui.runtime.CatalogRenderer>>;dev.fediim.anysdui.runtime.SduiTransport?;kotlin.Boolean;dev.fediim.anysdui.validation.ValidationMode;dev.fediim.anysdui.validation.FunctionRegistry<dev.fediim.anysdui.runtime.SurfaceHost>;kotlinx.coroutines.CoroutineScope;dev.fediim.anysdui.validation.ModelSourcePolicy?;kotlin.Int;dev.fediim.anysdui.validation.ThemeSpec?;dev.fediim.anysdui.validation.ThemePolicy;kotlin.collections.List<dev.fediim.anysdui.runtime.ActionInterceptor>;dev.fediim.anysdui.runtime.SurfaceHostLimits;dev.fediim.anysdui.runtime.MotionPolicy;kotlin.Boolean){}[0]
 
     final val actionInterceptors // dev.fediim.anysdui.runtime/SurfaceHost.actionInterceptors|{}actionInterceptors[0]
         final fun <get-actionInterceptors>(): kotlin.collections/List<dev.fediim.anysdui.runtime/ActionInterceptor> // dev.fediim.anysdui.runtime/SurfaceHost.actionInterceptors.<get-actionInterceptors>|<get-actionInterceptors>(){}[0]
@@ -378,7 +278,7 @@ final class dev.fediim.anysdui.runtime/SurfaceHost : dev.fediim.anysdui.validati
     final val maxThemeChars // dev.fediim.anysdui.runtime/SurfaceHost.maxThemeChars|{}maxThemeChars[0]
         final fun <get-maxThemeChars>(): kotlin/Int // dev.fediim.anysdui.runtime/SurfaceHost.maxThemeChars.<get-maxThemeChars>|<get-maxThemeChars>(){}[0]
     final val modelSourcePolicy // dev.fediim.anysdui.runtime/SurfaceHost.modelSourcePolicy|{}modelSourcePolicy[0]
-        final fun <get-modelSourcePolicy>(): dev.fediim.anysdui.runtime/ModelSourcePolicy? // dev.fediim.anysdui.runtime/SurfaceHost.modelSourcePolicy.<get-modelSourcePolicy>|<get-modelSourcePolicy>(){}[0]
+        final fun <get-modelSourcePolicy>(): dev.fediim.anysdui.validation/ModelSourcePolicy? // dev.fediim.anysdui.runtime/SurfaceHost.modelSourcePolicy.<get-modelSourcePolicy>|<get-modelSourcePolicy>(){}[0]
     final val motionPolicy // dev.fediim.anysdui.runtime/SurfaceHost.motionPolicy|{}motionPolicy[0]
         final fun <get-motionPolicy>(): dev.fediim.anysdui.runtime/MotionPolicy // dev.fediim.anysdui.runtime/SurfaceHost.motionPolicy.<get-motionPolicy>|<get-motionPolicy>(){}[0]
     final val registeredRenderer // dev.fediim.anysdui.runtime/SurfaceHost.registeredRenderer|{}registeredRenderer[0]
@@ -519,8 +419,6 @@ final class dev.fediim.anysdui.runtime/SurfaceState { // dev.fediim.anysdui.runt
 final val dev.fediim.anysdui.runtime.codefirst/dev_fediim_anysdui_runtime_codefirst_CodeFirstCatalog$stableprop // dev.fediim.anysdui.runtime.codefirst/dev_fediim_anysdui_runtime_codefirst_CodeFirstCatalog$stableprop|#static{}dev_fediim_anysdui_runtime_codefirst_CodeFirstCatalog$stableprop[0]
 final val dev.fediim.anysdui.runtime.codefirst/dev_fediim_anysdui_runtime_codefirst_CodeFirstComponent$stableprop // dev.fediim.anysdui.runtime.codefirst/dev_fediim_anysdui_runtime_codefirst_CodeFirstComponent$stableprop|#static{}dev_fediim_anysdui_runtime_codefirst_CodeFirstComponent$stableprop[0]
 final val dev.fediim.anysdui.runtime.codefirst/dev_fediim_anysdui_runtime_codefirst_ComponentProperty$stableprop // dev.fediim.anysdui.runtime.codefirst/dev_fediim_anysdui_runtime_codefirst_ComponentProperty$stableprop|#static{}dev_fediim_anysdui_runtime_codefirst_ComponentProperty$stableprop[0]
-final val dev.fediim.anysdui.runtime.search/dev_fediim_anysdui_runtime_search_EmbeddingComponentSearch$stableprop // dev.fediim.anysdui.runtime.search/dev_fediim_anysdui_runtime_search_EmbeddingComponentSearch$stableprop|#static{}dev_fediim_anysdui_runtime_search_EmbeddingComponentSearch$stableprop[0]
-final val dev.fediim.anysdui.runtime.search/dev_fediim_anysdui_runtime_search_LexicalComponentSearch$stableprop // dev.fediim.anysdui.runtime.search/dev_fediim_anysdui_runtime_search_LexicalComponentSearch$stableprop|#static{}dev_fediim_anysdui_runtime_search_LexicalComponentSearch$stableprop[0]
 final val dev.fediim.anysdui.runtime/LocalBoxScope // dev.fediim.anysdui.runtime/LocalBoxScope|{}LocalBoxScope[0]
     final fun <get-LocalBoxScope>(): androidx.compose.runtime/ProvidableCompositionLocal<androidx.compose.foundation.layout/BoxScope?> // dev.fediim.anysdui.runtime/LocalBoxScope.<get-LocalBoxScope>|<get-LocalBoxScope>(){}[0]
 final val dev.fediim.anysdui.runtime/LocalColumnScope // dev.fediim.anysdui.runtime/LocalColumnScope|{}LocalColumnScope[0]
@@ -545,10 +443,6 @@ final val dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_DataModel$stable
 final val dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_FixtureTransport$stableprop // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_FixtureTransport$stableprop|#static{}dev_fediim_anysdui_runtime_FixtureTransport$stableprop[0]
 final val dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ImperativeResult_Stopped$stableprop // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ImperativeResult_Stopped$stableprop|#static{}dev_fediim_anysdui_runtime_ImperativeResult_Stopped$stableprop[0]
 final val dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ImperativeResult_Value$stableprop // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ImperativeResult_Value$stableprop|#static{}dev_fediim_anysdui_runtime_ImperativeResult_Value$stableprop[0]
-final val dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourceGuard$stableprop // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourceGuard$stableprop|#static{}dev_fediim_anysdui_runtime_ModelSourceGuard$stableprop[0]
-final val dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourcePolicy$stableprop // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourcePolicy$stableprop|#static{}dev_fediim_anysdui_runtime_ModelSourcePolicy$stableprop[0]
-final val dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourceVerdict_Allowed$stableprop // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourceVerdict_Allowed$stableprop|#static{}dev_fediim_anysdui_runtime_ModelSourceVerdict_Allowed$stableprop[0]
-final val dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourceVerdict_Rejected$stableprop // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourceVerdict_Rejected$stableprop|#static{}dev_fediim_anysdui_runtime_ModelSourceVerdict_Rejected$stableprop[0]
 final val dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_MotionStep_Spring$stableprop // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_MotionStep_Spring$stableprop|#static{}dev_fediim_anysdui_runtime_MotionStep_Spring$stableprop[0]
 final val dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_MotionStep_Timed$stableprop // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_MotionStep_Timed$stableprop|#static{}dev_fediim_anysdui_runtime_MotionStep_Timed$stableprop[0]
 final val dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ParsedArgs_Invalid$stableprop // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ParsedArgs_Invalid$stableprop|#static{}dev_fediim_anysdui_runtime_ParsedArgs_Invalid$stableprop[0]
@@ -593,8 +487,6 @@ final fun <#A: kotlin/Any?> (dev.fediim.anysdui.runtime/RenderScope).dev.fediim.
 final fun dev.fediim.anysdui.runtime.codefirst/dev_fediim_anysdui_runtime_codefirst_CodeFirstCatalog$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime.codefirst/dev_fediim_anysdui_runtime_codefirst_CodeFirstCatalog$stableprop_getter|dev_fediim_anysdui_runtime_codefirst_CodeFirstCatalog$stableprop_getter(){}[0]
 final fun dev.fediim.anysdui.runtime.codefirst/dev_fediim_anysdui_runtime_codefirst_CodeFirstComponent$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime.codefirst/dev_fediim_anysdui_runtime_codefirst_CodeFirstComponent$stableprop_getter|dev_fediim_anysdui_runtime_codefirst_CodeFirstComponent$stableprop_getter(){}[0]
 final fun dev.fediim.anysdui.runtime.codefirst/dev_fediim_anysdui_runtime_codefirst_ComponentProperty$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime.codefirst/dev_fediim_anysdui_runtime_codefirst_ComponentProperty$stableprop_getter|dev_fediim_anysdui_runtime_codefirst_ComponentProperty$stableprop_getter(){}[0]
-final fun dev.fediim.anysdui.runtime.search/dev_fediim_anysdui_runtime_search_EmbeddingComponentSearch$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime.search/dev_fediim_anysdui_runtime_search_EmbeddingComponentSearch$stableprop_getter|dev_fediim_anysdui_runtime_search_EmbeddingComponentSearch$stableprop_getter(){}[0]
-final fun dev.fediim.anysdui.runtime.search/dev_fediim_anysdui_runtime_search_LexicalComponentSearch$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime.search/dev_fediim_anysdui_runtime_search_LexicalComponentSearch$stableprop_getter|dev_fediim_anysdui_runtime_search_LexicalComponentSearch$stableprop_getter(){}[0]
 final fun dev.fediim.anysdui.runtime/SduiPreviewSurface(kotlin.collections/List<dev.fediim.anysdui.validation/CatalogRegistration<dev.fediim.anysdui.runtime/CatalogRenderer>>, kotlin.collections/List<kotlin/String>, androidx.compose.runtime/Composer?, kotlin/Int) // dev.fediim.anysdui.runtime/SduiPreviewSurface|SduiPreviewSurface(kotlin.collections.List<dev.fediim.anysdui.validation.CatalogRegistration<dev.fediim.anysdui.runtime.CatalogRenderer>>;kotlin.collections.List<kotlin.String>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final fun dev.fediim.anysdui.runtime/SduiSurface(dev.fediim.anysdui.runtime/SurfaceHost, kotlin.collections/List<dev.fediim.anysdui.runtime/CatalogRenderer>, kotlin/String?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.fediim.anysdui.runtime/SduiSurface|SduiSurface(dev.fediim.anysdui.runtime.SurfaceHost;kotlin.collections.List<dev.fediim.anysdui.runtime.CatalogRenderer>;kotlin.String?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun dev.fediim.anysdui.runtime/SduiSurface(dev.fediim.anysdui.runtime/SurfaceHost, kotlin.collections/List<dev.fediim.anysdui.validation/CatalogRegistration<dev.fediim.anysdui.runtime/CatalogRenderer>>, kotlin/String?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.fediim.anysdui.runtime/SduiSurface|SduiSurface(dev.fediim.anysdui.runtime.SurfaceHost;kotlin.collections.List<dev.fediim.anysdui.validation.CatalogRegistration<dev.fediim.anysdui.runtime.CatalogRenderer>>;kotlin.String?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
@@ -613,10 +505,6 @@ final fun dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_DataModel$stable
 final fun dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_FixtureTransport$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_FixtureTransport$stableprop_getter|dev_fediim_anysdui_runtime_FixtureTransport$stableprop_getter(){}[0]
 final fun dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ImperativeResult_Stopped$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ImperativeResult_Stopped$stableprop_getter|dev_fediim_anysdui_runtime_ImperativeResult_Stopped$stableprop_getter(){}[0]
 final fun dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ImperativeResult_Value$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ImperativeResult_Value$stableprop_getter|dev_fediim_anysdui_runtime_ImperativeResult_Value$stableprop_getter(){}[0]
-final fun dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourceGuard$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourceGuard$stableprop_getter|dev_fediim_anysdui_runtime_ModelSourceGuard$stableprop_getter(){}[0]
-final fun dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourcePolicy$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourcePolicy$stableprop_getter|dev_fediim_anysdui_runtime_ModelSourcePolicy$stableprop_getter(){}[0]
-final fun dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourceVerdict_Allowed$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourceVerdict_Allowed$stableprop_getter|dev_fediim_anysdui_runtime_ModelSourceVerdict_Allowed$stableprop_getter(){}[0]
-final fun dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourceVerdict_Rejected$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ModelSourceVerdict_Rejected$stableprop_getter|dev_fediim_anysdui_runtime_ModelSourceVerdict_Rejected$stableprop_getter(){}[0]
 final fun dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_MotionStep_Spring$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_MotionStep_Spring$stableprop_getter|dev_fediim_anysdui_runtime_MotionStep_Spring$stableprop_getter(){}[0]
 final fun dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_MotionStep_Timed$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_MotionStep_Timed$stableprop_getter|dev_fediim_anysdui_runtime_MotionStep_Timed$stableprop_getter(){}[0]
 final fun dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ParsedArgs_Invalid$stableprop_getter(): kotlin/Int // dev.fediim.anysdui.runtime/dev_fediim_anysdui_runtime_ParsedArgs_Invalid$stableprop_getter|dev_fediim_anysdui_runtime_ParsedArgs_Invalid$stableprop_getter(){}[0]

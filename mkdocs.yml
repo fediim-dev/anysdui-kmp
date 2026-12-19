@@ -103,9 +103,7 @@ nav:
       - Multiple catalogs: guides/client/multiple-catalogs.md
     - Catalogs:
       - Foundation: guides/catalogs/foundation.md
-      - Material: guides/catalogs/material.md
       - Material3: guides/catalogs/material3.md
-      - Basic: guides/catalogs/basic.md
       - Charts: guides/catalogs/charts.md
       - Cupertino: guides/catalogs/cupertino.md
       - Markdown: guides/catalogs/markdown.md

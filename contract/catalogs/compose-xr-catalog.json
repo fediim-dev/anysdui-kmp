@@ -141,6 +141,24 @@
                 }
             ],
             "description": "Floating spatial chrome container attached to an edge of the enclosing panel (`RFC-0013` §5).",
+            "metadata": {
+                "extensions": {
+                    "anysdui_ontology": {
+                        "paramOrder": [
+                            "edge",
+                            "offsetDp",
+                            "alignment",
+                            "fallback2d",
+                            "child"
+                        ],
+                        "role": "container",
+                        "traits": [
+                            "has_children",
+                            "xr_orbiter"
+                        ]
+                    }
+                }
+            },
             "type": "object",
             "unevaluatedProperties": false,
             "x-example": {

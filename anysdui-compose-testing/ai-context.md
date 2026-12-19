@@ -4,13 +4,22 @@ Test kit for catalog components.
 > Compiled automatically — do not edit. (SAKL-JSON schema v2 / AI-First Documentation spec v1.0)
 
 ## L1 — Symbol Index
+class dev.fediim.anysdui.compose.testing.GeometryBounds — Axis-aligned bounding box in root pixel coordinates. (anysdui-compose-testing/src/commonMain/kotlin/dev/fediim/anysdui/compose/testing/LayoutGeometryCheck.kt:69)
+enum dev.fediim.anysdui.compose.testing.GeometryDefectKind — Categories of layout geometry defects detected from a semantics tree. (anysdui-compose-testing/src/commonMain/kotlin/dev/fediim/anysdui/compose/testing/LayoutGeometryCheck.kt:28-40)
+enum dev.fediim.anysdui.compose.testing.GeometryDefectSeverity — Severity classification for layout geometry inspection findings. (anysdui-compose-testing/src/commonMain/kotlin/dev/fediim/anysdui/compose/testing/LayoutGeometryCheck.kt:19-25)
+class dev.fediim.anysdui.compose.testing.GeometryFinding — A single geometry defect or heuristic warning found on a semantics node. (anysdui-compose-testing/src/commonMain/kotlin/dev/fediim/anysdui/compose/testing/LayoutGeometryCheck.kt:85)
+class dev.fediim.anysdui.compose.testing.GeometryViewport — Target viewport dimensions in pixels and pixel density for geometry verification. (anysdui-compose-testing/src/commonMain/kotlin/dev/fediim/anysdui/compose/testing/LayoutGeometryCheck.kt:49-59)
+object dev.fediim.anysdui.compose.testing.LayoutGeometryCheck — Stateless Compose semantics geometry inspector for detecting hard layout defects and soft usability heuristics without platform-specific views. (anysdui-compose-testing/src/commonMain/kotlin/dev/fediim/anysdui/compose/testing/LayoutGeometryCheck.kt:97-325)
 class dev.fediim.anysdui.compose.testing.SduiTestController — Drives one surface of catalog components in a UI test: creates it from catalog registrations, updates its components and data, replaces components with stubs, and collects what the surface sends. (anysdui-compose-testing/src/commonMain/kotlin/dev/fediim/anysdui/compose/testing/SduiTestController.kt:48-158)
 fun dev.fediim.anysdui.compose.testing.SduiTestSurface — Draws the surface of [controller]; in a test, call it from `setContent` of `runComposeUiTest`. (anysdui-compose-testing/src/commonMain/kotlin/dev/fediim/anysdui/compose/testing/SduiTestSurface.kt:18-28)
+fun dev.fediim.anysdui.compose.testing.checkLayoutGeometry — Inspects the unmerged semantics tree of this [ComposeUiTest] host for layout geometry defects against [viewport] and [minTouchTargetDp]. (anysdui-compose-testing/src/commonMain/kotlin/dev/fediim/anysdui/compose/testing/LayoutGeometryCheck.kt:332-345)
 
 ## L2 — Signatures & Contracts
 ```kotlin
 package dev.fediim.anysdui.compose.testing
 
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.test.ComposeUiTest
 import dev.fediim.anysdui.protocol.A2uiError
 import dev.fediim.anysdui.protocol.Action
 import dev.fediim.anysdui.runtime.CatalogRenderer
@@ -18,8 +27,62 @@ import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.validation.CatalogRegistration
 import dev.fediim.anysdui.validation.ComponentNode
 import dev.fediim.anysdui.validation.FunctionRegistry
+import kotlin.enums.EnumEntries
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+
+/**
+ * @property left Left coordinate in pixels.
+ *  @property top Top coordinate in pixels.
+ *  @property right Right coordinate in pixels.
+ *  @property bottom Bottom coordinate in pixels.
+ */
+data class GeometryBounds {
+    val left: Float
+    val top: Float
+    val right: Float
+    val bottom: Float
+}
+
+enum GeometryDefectKind : Enum<GeometryDefectKind> {
+    val entries: EnumEntries<GeometryDefectKind>
+}
+
+enum GeometryDefectSeverity : Enum<GeometryDefectSeverity> {
+    val entries: EnumEntries<GeometryDefectSeverity>
+}
+
+/**
+ * @property kind Category of defect detected.
+ *  @property severity Whether the finding is blocking ([GeometryDefectSeverity.HARD]) or advisory.
+ *  @property nodeId Semantics node identifier where the finding occurred.
+ *  @property bounds Root-space bounding box of the affected node in pixels.
+ *  @property detail Human-readable diagnostic describing the measurements and threshold.
+ */
+data class GeometryFinding {
+    val kind: GeometryDefectKind
+    val severity: GeometryDefectSeverity
+    val nodeId: Int
+    val bounds: GeometryBounds
+    val detail: String
+}
+
+/**
+ * @property widthPx Viewport width in physical pixels.
+ *  @property heightPx Viewport height in physical pixels.
+ *  @property density Display density scale factor used to convert pixels to dp.
+ */
+data class GeometryViewport {
+    val widthPx: Int
+    val heightPx: Int
+    val density: Float
+}
+
+object LayoutGeometryCheck {
+    // [Invariant] Scrollable containers and their descendants are excluded from
+    fun inspectSemanticsNodes(nodes: List<SemanticsNode>, viewport: GeometryViewport, density: Float, minTouchTargetDp: Float): List<GeometryFinding>
+    constructor()
+}
 
 /**
  * Draw the surface with [SduiTestSurface] inside `runComposeUiTest`.
@@ -68,6 +131,8 @@ class SduiTestController : AutoCloseable {
  *  in place of the failed component.
  */
 fun SduiTestSurface(controller: SduiTestController, onRenderError: Function2<String, Throwable, Unit>): Unit
+
+fun ComposeUiTest.checkLayoutGeometry(viewport: GeometryViewport, minTouchTargetDp: Float): List<GeometryFinding>
 
 ```
 

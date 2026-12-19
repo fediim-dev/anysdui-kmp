@@ -13,8 +13,8 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.HtmlElementView
-import dev.fediim.anysdui.compose.basic.AudioPlayerRenderer
-import dev.fediim.anysdui.compose.basic.VideoRenderer
+import dev.fediim.anysdui.compose.foundation.AudioPlayerRenderer
+import dev.fediim.anysdui.compose.foundation.VideoRenderer
 import kotlinx.browser.document
 import org.w3c.dom.HTMLMediaElement
 

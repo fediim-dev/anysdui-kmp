@@ -45,21 +45,19 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 
 /**
- * #791: the ten shipped `anysdui_types.<slug>.json` load into a [CatalogValidator], accept what
+ * #791: the eight shipped `anysdui_types.<slug>.json` load into a [CatalogValidator], accept what
  * `encodeThemeSpec` writes, and agree with a full JSON Schema validator on the same themes.
  */
 class ShippedThemeSchemaTest {
 
     private val slugs =
         listOf(
-            "compose-material",
             "compose-material3",
             "compose-foundation",
             "compose-3d",
             "compose-charts",
             "compose-cupertino",
             "compose-markdown",
-            "compose-basic",
             "compose-mcp",
             "compose-xr",
         )
@@ -166,14 +164,6 @@ class ShippedThemeSchemaTest {
 
     private val expectedCatalogSets =
         mapOf(
-            "compose-material" to
-                Triple(
-                    "background error onBackground onError onPrimary onSecondary onSurface primary " +
-                        "primaryVariant secondary secondaryVariant surface",
-                    "body1 body2 button caption h1 h2 h3 h4 h5 h6 overline subtitle1 subtitle2",
-                    "add arrowBack arrowDropDown arrowForward check close delete edit email favorite " +
-                        "home info menu notifications person refresh search settings share star warning",
-                ),
             "compose-material3" to
                 Triple(
                     "background error errorContainer inverseOnSurface inversePrimary inverseSurface " +
@@ -194,9 +184,21 @@ class ShippedThemeSchemaTest {
                 ),
             "compose-foundation" to
                 Triple(
-                    "black blue darkGray gray green lightGray red transparent unspecified white",
-                    "default",
-                    "dummy",
+                    "background error errorContainer inverseOnSurface inversePrimary inverseSurface " +
+                        "onBackground onError onErrorContainer onPrimary onPrimaryContainer " +
+                        "onPrimaryFixed onPrimaryFixedVariant onSecondary onSecondaryContainer " +
+                        "onSecondaryFixed onSecondaryFixedVariant onSurface onSurfaceVariant onTertiary " +
+                        "onTertiaryContainer onTertiaryFixed onTertiaryFixedVariant outline " +
+                        "outlineVariant primary primaryContainer primaryFixed primaryFixedDim scrim " +
+                        "secondary secondaryContainer secondaryFixed secondaryFixedDim surface " +
+                        "surfaceBright surfaceContainer surfaceContainerHigh surfaceContainerHighest " +
+                        "surfaceContainerLow surfaceContainerLowest surfaceDim surfaceTint surfaceVariant " +
+                        "tertiary tertiaryContainer tertiaryFixed tertiaryFixedDim",
+                    "bodyLarge bodyMedium bodySmall displayLarge displayMedium displaySmall " +
+                        "headlineLarge headlineMedium headlineSmall labelLarge labelMedium labelSmall " +
+                        "titleLarge titleMedium titleSmall",
+                    "add arrowBack arrowDropDown arrowForward check close delete edit email favorite " +
+                        "home info menu notifications person refresh search settings share star warning",
                 ),
             "compose-3d" to
                 Triple(
@@ -222,12 +224,6 @@ class ShippedThemeSchemaTest {
                     "",
                     "",
                 ),
-            "compose-basic" to
-                Triple(
-                    "",
-                    "",
-                    "",
-                ),
             "compose-mcp" to
                 Triple(
                     "",
@@ -244,14 +240,6 @@ class ShippedThemeSchemaTest {
 
     private val expectedBundleSets =
         mapOf(
-            "compose-material" to
-                Triple(
-                    "background error onBackground onError onPrimary onSecondary onSurface primary " +
-                        "primaryVariant secondary secondaryVariant surface",
-                    "body1 body2 button caption h1 h2 h3 h4 h5 h6 overline subtitle1 subtitle2",
-                    "add arrowBack arrowDropDown arrowForward check close delete edit email favorite " +
-                        "home info menu notifications person refresh search settings share star warning",
-                ),
             "compose-material3" to
                 Triple(
                     "background buttonDisabledContainer cardDisabledContainer disabledContent error " +
@@ -274,9 +262,22 @@ class ShippedThemeSchemaTest {
                 ),
             "compose-foundation" to
                 Triple(
-                    "black blue darkGray gray green lightGray red transparent unspecified white",
-                    "default",
-                    "dummy",
+                    "background buttonDisabledContainer cardDisabledContainer disabledContent error errorContainer inverseOnSurface inversePrimary inverseSurface " +
+                        "onBackground onError onErrorContainer onPrimary onPrimaryContainer " +
+                        "onPrimaryFixed onPrimaryFixedVariant onSecondary onSecondaryContainer " +
+                        "onSecondaryFixed onSecondaryFixedVariant onSurface onSurfaceVariant onTertiary " +
+                        "onTertiaryContainer onTertiaryFixed onTertiaryFixedVariant outline " +
+                        "outlineVariant primary primaryContainer primaryFixed primaryFixedDim scrim " +
+                        "secondary secondaryContainer secondaryFixed secondaryFixedDim surface " +
+                        "surfaceBright surfaceContainer surfaceContainerHigh surfaceContainerHighest " +
+                        "surfaceContainerLow surfaceContainerLowest surfaceDim surfaceTint surfaceVariant " +
+                        "tertiary tertiaryContainer tertiaryFixed tertiaryFixedDim " +
+                        "textFieldDisabledContainer",
+                    "bodyLarge bodyMedium bodySmall displayLarge displayMedium displaySmall " +
+                        "headlineLarge headlineMedium headlineSmall labelLarge labelMedium labelSmall " +
+                        "titleLarge titleMedium titleSmall",
+                    "add arrowBack arrowDropDown arrowForward check close delete edit email favorite " +
+                        "home info menu notifications person refresh search settings share star warning",
                 ),
             "compose-3d" to
                 Triple(
@@ -297,12 +298,6 @@ class ShippedThemeSchemaTest {
                     "",
                 ),
             "compose-markdown" to
-                Triple(
-                    "",
-                    "",
-                    "",
-                ),
-            "compose-basic" to
                 Triple(
                     "",
                     "",
