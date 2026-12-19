@@ -4,6 +4,7 @@ import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.darwin.Darwin
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
+import kotlinx.cinterop.convert
 import kotlinx.cinterop.get
 import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.usePinned
@@ -88,11 +89,14 @@ internal fun darwinPinnedEngine(pin: ByteArray): HttpClientEngine = Darwin.creat
         val serverTrust = challenge.protectionSpace.serverTrust
         if (trusted && serverTrust != null) {
             completionHandler(
-                NSURLSessionAuthChallengeUseCredential,
+                NSURLSessionAuthChallengeUseCredential.convert(),
                 NSURLCredential.credentialForTrust(serverTrust),
             )
         } else {
-            completionHandler(NSURLSessionAuthChallengeCancelAuthenticationChallenge, null)
+            completionHandler(
+                NSURLSessionAuthChallengeCancelAuthenticationChallenge.convert(),
+                null,
+            )
         }
     }
 }
