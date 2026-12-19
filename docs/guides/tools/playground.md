@@ -21,6 +21,7 @@ No local build is required to try the visual Playground / AnySDUI Studio:
 1. Open **[studio.anysdui.dev](https://studio.anysdui.dev)** (or your Self-Hosted Studio Pro instance URL).
 2. Pick a catalog palette, drop components onto the canvas, and edit properties in the right-hand panel (undo/redo with Cmd/Ctrl+Z).
 3. Copy the room pairing code from the top bar and connect a companion renderer (`SurfaceHost` / `/a2ui`) to preview edits on live devices in real time.
+4. To send someone a read-only preview, choose **Share link**. In **Settings → Connection & Room**, supply a push token for a server with [share links enabled](#share-links). Send the generated link to the recipient.
 
 Details: [Interactive Playground & Multi-Catalog Mixing](playground.md#5-interactive-playground-multi-catalog-mixing).
 
@@ -33,6 +34,7 @@ Details: [Interactive Playground & Multi-Catalog Mixing](playground.md#5-interac
     ```
 
 2. Verify live room pairing and refusal handling interactively inside Hosted Studio Demo or Self-Hosted Studio Pro with a connected client: valid trees stream to the device immediately, while refused payloads show validation feedback in the editor and preserve the client's last valid tree.
+3. Before sending a share link, open it in a fresh browser profile or a separate [browser desktop](https://cloudbrowser.tv/browser-in-browser). Confirm that it opens the intended room and shows the current canvas. For a flow with multiple frames, try moving to a second frame. Keep the Studio open in your editor profile so you can compare the recipient view with the canvas.
 
 ---
 
