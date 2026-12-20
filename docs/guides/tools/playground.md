@@ -34,7 +34,7 @@ Details: [Interactive Playground & Multi-Catalog Mixing](playground.md#5-interac
     ```
 
 2. Verify live room pairing and refusal handling interactively inside Hosted Studio Demo or Self-Hosted Studio Pro with a connected client: valid trees stream to the device immediately, while refused payloads show validation feedback in the editor and preserve the client's last valid tree.
-3. Before sending a share link, open it in a fresh browser profile or a separate [browser desktop](https://cloudbrowser.tv/browser-in-browser). Confirm that it opens the intended room and shows the current canvas. For a flow with multiple frames, try moving to a second frame. Keep the Studio open in your editor profile so you can compare the recipient view with the canvas.
+3. Before sending a share link, open it in a fresh browser profile. Confirm that it opens the intended room and shows the current canvas. For a flow with multiple frames, try moving to a second frame. Keep the Studio open in your editor profile so you can compare the recipient view with the canvas.
 
 ---
 
