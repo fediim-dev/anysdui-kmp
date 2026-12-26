@@ -9,18 +9,21 @@
 
 > **Live Hosted Studio Demo (BYOK):** Try generating screens and previewing live A2UI surfaces in the browser without installing anything at **[studio.anysdui.dev](https://studio.anysdui.dev)** (bring your own Gemini, Anthropic, or OpenAI key over TLS — keys are never stored server-side).
 
-> **Alpha release:** `1.0.0-alpha06` is an early pre-release published to **Maven Central**. [Public APIs may still evolve between alpha cuts](COMPATIBILITY.md).
+> **Alpha release:** `1.0.0-alpha06` is an early pre-release published to **Fediim Reposilite** (`https://maven.fediim.dev/releases`) and **Maven Central**. [Public APIs may still evolve between alpha cuts](COMPATIBILITY.md).
 
 ---
 
 ## 30-Second Quickstart (Zero Tokens / No PAT Required)
 
-All published `dev.fediim` libraries resolve directly from `mavenCentral()`. Use the BOM so every AnySDUI dependency aligns to `1.0.0-alpha06`:
+All published `dev.fediim` libraries resolve without credentials from the public Fediim Reposilite repository (`https://maven.fediim.dev/releases`, including partial/early releases) as well as `mavenCentral()`. Use the BOM so every AnySDUI dependency aligns to `1.0.0-alpha06`:
 
 ```kotlin
 // settings.gradle.kts
 dependencyResolutionManagement {
     repositories {
+        maven("https://maven.fediim.dev/releases") {
+            content { includeGroup("dev.fediim") }
+        }
         google()
         mavenCentral()
     }
@@ -68,7 +71,7 @@ dependencies {
 
 ## Published Artifacts (`1.0.0-alpha06`)
 
-All **19 Maven artifacts** (`18` libraries + `anysdui-bom`) are published to Maven Central under `dev.fediim` (`Apache-2.0`):
+All **19 Maven artifacts** (`18` libraries + `anysdui-bom`) are published under `dev.fediim` (`Apache-2.0`) to **Fediim Reposilite** (`https://maven.fediim.dev/releases`, public read, no credentials required) and Maven Central. Maintainers can publish full or partial module subsets via `.github/workflows/publish-reposilite.yml` (runs on `v*` tags or manual `workflow_dispatch` with an optional comma-separated `modules` input):
 
 ### Core, Agent SDK & Transports
 
