@@ -1,3 +1,5 @@
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.authentication.http.BasicAuthentication
 import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
@@ -70,6 +72,52 @@ subprojects {
         tasks
             .named { it.startsWith("ksp") && it != metadataKsp }
             .configureEach { if (metadataKsp in project.tasks.names) dependsOn(metadataKsp) }
+    }
+    plugins.withId("com.vanniktech.maven.publish") {
+        extensions.configure<PublishingExtension> {
+            repositories {
+                val reposiliteBaseUrl =
+                    providers
+                        .gradleProperty("reposilite.url")
+                        .orElse(providers.environmentVariable("REPOSILITE_URL"))
+                        .orNull
+                        ?.trim()
+                        ?.trimEnd('/')
+                if (!reposiliteBaseUrl.isNullOrEmpty()) {
+                    val publishVersion =
+                        providers
+                            .gradleProperty("VERSION_NAME")
+                            .orElse(provider { version.toString() })
+                            .get()
+                    val reposiliteTargetUrl =
+                        if (publishVersion.endsWith("-SNAPSHOT")) {
+                            "$reposiliteBaseUrl/snapshots"
+                        } else {
+                            "$reposiliteBaseUrl/releases"
+                        }
+                    maven {
+                        name = "Reposilite"
+                        url = uri(reposiliteTargetUrl)
+                        isAllowInsecureProtocol = reposiliteTargetUrl.startsWith("http://")
+                        credentials {
+                            username =
+                                providers
+                                    .gradleProperty("reposilite.user")
+                                    .orElse(providers.gradleProperty("ReposiliteUsername"))
+                                    .orElse(providers.environmentVariable("REPOSILITE_USERNAME"))
+                                    .orNull
+                            password =
+                                providers
+                                    .gradleProperty("reposilite.token")
+                                    .orElse(providers.gradleProperty("ReposilitePassword"))
+                                    .orElse(providers.environmentVariable("REPOSILITE_TOKEN"))
+                                    .orNull
+                        }
+                        authentication { create<BasicAuthentication>("basic") }
+                    }
+                }
+            }
+        }
     }
     if (name in abiValidatedModules) {
         pluginManager.apply("org.jetbrains.dokka")
